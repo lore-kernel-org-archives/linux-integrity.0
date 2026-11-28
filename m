@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795903031;
-	b=1k95tIrVYwrlGfSIosKAKWwT5n7sWvGlhM3AR31pVpK9rJLr65X/Ayr96utBs9HOD48W
-	 4J0ZHMMmoQvAbdPGfpj4hXo2wcX3grHlA0b8LMSkhs8K+vLciOnhd0oQawLFPXdgF32YX
-	 vmUISYtZwk//D9QG7XD7lTv0vRqNjiwEIInoBUFrUfl7yZTEMan6kGKBewgeSPN+b6E2i
-	 gD0X/G2guZRoPEmWL6BPikqHkajRy6Td15vQ2Vam/GLiJFwEz1/6kw4Yv44RVuae661CB
-	 TMWUqElPnOBr81RqhBM7agQFUGo373jZnkyZ27Ifyw17gg9ab+yGD4w11jXTQX4Zo3Q==
+	t=1795903034;
+	b=yZOpiTpUYdP/Qpwm2h37i4BaFc7/kPFFDoUDSyDzwm0R05mLwjAz/f1bdzy9wiJWiJr3
+	 OB/hyTlWKHsup1q17oPLlLP+CJ3OzJxtnw4Qt8uBiOizackxUBF1z3uAyXPFZ9y+2pcgR
+	 1UqA4Ox4W16HOM9ULvkIFne7p69DFXPUMyeeQXlZu3xhj3JVrddRYSXkLRjRkg+L0Dm8F
+	 UFRxyW9EULD+F/ohkg59EcRGKdfA7MS8U52D5TLXs21vRNkEuUAKI4Sqi9RgLfWA4MB4f
+	 v7tnF2Jde/l8CXE21mRFouCo4AgAKeJ8gbiOPWlokOZIv3P/npoPQ5g5zr72hfTbZAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795903031;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795903034;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=r7fclzzKOWMyf7ywe58Ae38O43mUtx+8bhUvqry9F/k=;
-	b=VKDJZnzksIzw5hBHG0CcPnZTmPKlfG1U7ISbvMmYXtJVGPGpyRzCt23OfO76ayH9Qfxl
-	 q3Ph37cxtn70iv+hmE2dMo+cbvpTyIUIIBixUeDXLTT8KLut6yJQv7jgzh7Huo+fIRUhM
-	 amwP+QBearlTlHizySTBZ+EmqWYfJEItiTlj786HRH9kh9k/M6fZ1pFSLhuf3rT5f6z84
-	 6YoGVnMmYd0cpinq0AoES/j9LUR+D8Yq6qHXiDZ3/I7xzwW1Fo23sjT9Tw3cJySi/CB2V
-	 8hPdf7wkz6msRlbh3ZebnhG1YhMwr94Ex3aN+Fn9MwVK4MAq+3fP2b8I/ekViz518vA==
+	bh=lH+8DE5vfdSAoLvgIHMx7vNgoxHLlBenWYNMY5RvaDw=;
+	b=5jfPGuvqDFMegTb8r2gcqpYRZ061v62oNaKYfsKJRc10kkyUUHF26Kg3tLaCYX9B4mVr
+	 OhvqNqTMmaeEL2LiMxa1P1eC74DWCn61Q46fHJysPiWsvOkHzw5pvMmzLH69QYHqdJDNm
+	 8PsLmzUxTB2LucI1jrRpitpL1ZDRj0A/k5IZNBF1ESZMroa4lCXWN1Yfhm4VcgYSWYqUt
+	 zRpr2junOXgtGbhGVkr+Hii04VoxEgX3FYwNRPqC/zVMbAGRKQGdmXP/9k+i5IYQFP2BY
+	 PnUllH2sPtcPP6rqLNeWT3uTlDTAoMbvED+MXaJhSLXh9e+LLQ2g386o9I6tUYDnrMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxelTZCK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=grlHFFQz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 20048606A329;
-	Sat, 28 Nov 2026 21:57:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D321B606A32D;
+	Sat, 28 Nov 2026 21:57:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxelTZCK
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id EBF4F1F00899;
-	Sat, 28 Nov 2026 21:57:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=grlHFFQz
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C05881F00925;
+	Sat, 28 Nov 2026 21:57:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795903030;
-	bh=r7fclzzKOWMyf7ywe58Ae38O43mUtx+8bhUvqry9F/k=;
+	s=k20260515; t=1795903034;
+	bh=lH+8DE5vfdSAoLvgIHMx7vNgoxHLlBenWYNMY5RvaDw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QxelTZCKpJ2R4Lx0LZ5pnjAuAGTaU2UKuy0CudTpZsAM7IOGRral8gJTyOjpmO44+
-	 +zT1Wp2RFqCiDYBkNm8qYmiKI55/U1muZ39ZdYFakdZN6nrAGyQPDA4n8JzGCSVZCZ
-	 JrzO0E5qPkRQPVCXoCKagb6i8sLxtaxIU+xuCEgYIxCQO6VSkcKVzRRL6n+Muq0Yeu
-	 xg9NQpQPm7fDZ832qYP9zGqkHqZcmPNQ8y5KlfMpPYQUbf4AB5FxTk4GugvwYj25JU
-	 PsUeZHN5mAOUliazhOGG2wwdkSxVhrsd1QiKNkePzg/X7gL/ZEhULbq2KDT5hn9bRG
-	 UBQMsySHmxflA==
+	b=grlHFFQznAiBuxEvsBFVAVmZ9nsDcYRXH+mPsfRFJ8xqRcTCSSCX0uTa18lEiGkqX
+	 VGMm9Avq3VoOaRTwh3NfT5jUswxPy4JRW1CD9ka1R8S5S+qiGynpEewRRblaZjPVDV
+	 cZ1ZCy+k+xL2tq7uaqUwB2h3T/2UBddu08ZgWyE3wqrzsdndZotKR5admVRNOqa3Bl
+	 yf6IR6ElVxnA+z/+pVXEjS0ck3QeNPfB0ZHsqF+3rLViCxqiqf6yoZu+PSEKHlwRXz
+	 WZKolf9tw3Hw0vIB90evS4phsJcME8zPgFcdpK7RFSp/WFTNNZg2tJi5IgUUHoyicl
+	 L2FETZ+Jp455Q==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -77,9 +77,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Sumit Garg <sumit.garg@kernel.org>
-Subject: [PATCH v6 09/18] lib/asn1_encoder: Add asn1_encode_integer_bytes()
-Date: Sat, 28 Nov 2026 23:56:11 +0200
-Message-ID: <20261128215621.2253928-10-jarkko@kernel.org>
+Subject: [PATCH v6 10/18] tpm: Export tpm2_create_primary()
+Date: Sat, 28 Nov 2026 23:56:12 +0200
+Message-ID: <20261128215621.2253928-11-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261128215621.2253928-1-jarkko@kernel.org>
 References: <20261128215621.2253928-1-jarkko@kernel.org>
@@ -94,102 +94,208 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a helper encoding a positive integer from a byte array in big-endian
-format.
+Move tpm2_create_primary() outside CONFIG_TCG_TPM2_HMAC and export it for
+callers such as trusted keys.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- include/linux/asn1_encoder.h |  3 ++
- lib/asn1_encoder.c           | 56 ++++++++++++++++++++++++++++++++++++
- 2 files changed, 59 insertions(+)
+ drivers/char/tpm/Kconfig         |   2 +-
+ drivers/char/tpm/tpm2-sessions.c | 103 ++++++++++++++++---------------
+ include/linux/tpm.h              |   2 +
+ 3 files changed, 56 insertions(+), 51 deletions(-)
 
-diff --git a/include/linux/asn1_encoder.h b/include/linux/asn1_encoder.h
-index d17484dffb74..e206bd425854 100644
---- a/include/linux/asn1_encoder.h
-+++ b/include/linux/asn1_encoder.h
-@@ -12,6 +12,9 @@ unsigned char *
- asn1_encode_integer(unsigned char *data, const unsigned char *end_data,
- 		    s64 integer);
- unsigned char *
-+asn1_encode_integer_bytes(unsigned char *data, const unsigned char *end_data,
-+			  const unsigned char *integer, u32 integer_len);
-+unsigned char *
- asn1_encode_oid(unsigned char *data, const unsigned char *end_data,
- 		u32 oid[], int oid_len);
- unsigned char *
-diff --git a/lib/asn1_encoder.c b/lib/asn1_encoder.c
-index 92f35aae13b1..8fea70dc0846 100644
---- a/lib/asn1_encoder.c
-+++ b/lib/asn1_encoder.c
-@@ -10,6 +10,8 @@
- #include <linux/string.h>
- #include <linux/module.h>
+diff --git a/drivers/char/tpm/Kconfig b/drivers/char/tpm/Kconfig
+index 5f672f2c01b0..c753cf230e96 100644
+--- a/drivers/char/tpm/Kconfig
++++ b/drivers/char/tpm/Kconfig
+@@ -9,6 +9,7 @@ menuconfig TCG_TPM
+ 	imply SECURITYFS
+ 	select CRYPTO
+ 	select CRYPTO_HASH_INFO
++	select CRYPTO_LIB_SHA256
+ 	help
+ 	  If you have a TPM security chip in your system, which
+ 	  implements the Trusted Computing Group's specification,
+@@ -32,7 +33,6 @@ config TCG_TPM2_HMAC
+ 	default n
+ 	select CRYPTO_ECDH
+ 	select CRYPTO_LIB_AESCFB
+-	select CRYPTO_LIB_SHA256
+ 	select CRYPTO_LIB_UTILS
+ 	help
+ 	  Setting this causes us to deploy a scheme which uses request
+diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
+index 5ca1203df21a..4577df7033a2 100644
+--- a/drivers/char/tpm/tpm2-sessions.c
++++ b/drivers/char/tpm/tpm2-sessions.c
+@@ -413,9 +413,6 @@ EXPORT_SYMBOL_GPL(tpm_buf_append_hmac_session);
  
-+static int asn1_encode_length(unsigned char **data, int *data_len, int len);
-+
- /**
-  * asn1_encode_integer() - encode positive integer to ASN.1
-  * @data:	pointer to the pointer to the data
-@@ -85,6 +87,60 @@ asn1_encode_integer(unsigned char *data, const unsigned char *end_data,
+ #ifdef CONFIG_TCG_TPM2_HMAC
+ 
+-static int tpm2_create_primary(struct tpm_chip *chip, u32 hierarchy,
+-			       u32 *handle, u8 *name);
+-
+ /*
+  * assume hash sha256 and nonces u, v of size SHA256_DIGEST_SIZE but
+  * otherwise standard tpm2_KDFa.  Note output is in bytes not bits.
+@@ -1082,6 +1079,50 @@ int tpm2_start_auth_session(struct tpm_chip *chip)
  }
- EXPORT_SYMBOL_GPL(asn1_encode_integer);
+ EXPORT_SYMBOL(tpm2_start_auth_session);
  
-+/**
-+ * asn1_encode_integer_bytes() - encode positive integer bytes to ASN.1
-+ * @data:		pointer to the pointer to the data
-+ * @end_data:		end of data pointer, points one beyond last usable byte in @data
-+ * @bytes:		integer bytes
-+ * @bytes_len:		amount of bytes
-+ *
-+ * Encode a positive integer from a byte array in big-endian format. Strip
-+ * leading zeros.
-+ */
-+unsigned char *
-+asn1_encode_integer_bytes(unsigned char *data, const unsigned char *end_data,
-+			  const unsigned char *bytes, u32 bytes_len)
++static int tpm2_create_null_primary(struct tpm_chip *chip)
 +{
-+	int data_len = end_data - data;
-+	bool add_pad;
-+	int ret;
++	u32 null_key;
++	int rc;
 +
-+	if (IS_ERR(data))
-+		return data;
++	rc = tpm2_create_primary(chip, TPM2_RH_NULL, &null_key,
++				 chip->null_key_name);
 +
-+	if (!bytes || !bytes_len)
-+		return ERR_PTR(-EINVAL);
++	if (rc == TPM2_RC_SUCCESS) {
++		unsigned int offset = 0; /* dummy offset for null key context */
 +
-+	/* Strip leading zeros: */
-+	while (bytes_len > 1 && bytes[0] == 0) {
-+		bytes++;
-+		bytes_len--;
++		rc = tpm2_save_context(chip, null_key, chip->null_key_context,
++				       sizeof(chip->null_key_context), &offset);
++		tpm2_flush_context(chip, null_key);
 +	}
 +
-+	add_pad = bytes[0] & 0x80;
-+
-+	if (data_len < 2)
-+		return ERR_PTR(-EINVAL);
-+
-+	*(data++) = _tag(UNIV, PRIM, INT);
-+	data_len--;
-+
-+	ret = asn1_encode_length(&data, &data_len, bytes_len + add_pad);
-+	if (ret)
-+		return ERR_PTR(ret);
-+
-+	if (data_len < bytes_len + add_pad)
-+		return ERR_PTR(-EINVAL);
-+
-+	if (add_pad)
-+		*(data++) = 0;
-+
-+	memcpy(data, bytes, bytes_len);
-+	data += bytes_len;
-+	return data;
++	return rc;
 +}
-+EXPORT_SYMBOL_GPL(asn1_encode_integer_bytes);
 +
- /* calculate the base 128 digit values setting the top bit of the first octet */
- static int asn1_encode_oid_digit(unsigned char **_data, int *data_len, u32 oid)
++/**
++ * tpm2_sessions_init() - start of day initialization for the sessions code
++ * @chip: TPM chip
++ *
++ * Derive and context save the null primary and allocate memory in the
++ * struct tpm_chip for the authorizations.
++ *
++ * Return:
++ * * 0		- OK
++ * * -errno	- A system error
++ * * TPM_RC	- A TPM error
++ */
++int tpm2_sessions_init(struct tpm_chip *chip)
++{
++	int rc;
++
++	rc = tpm2_create_null_primary(chip);
++	if (rc) {
++		dev_err(&chip->dev, "null key creation failed with %d\n", rc);
++		return rc;
++	}
++
++	return rc;
++}
++#endif /* CONFIG_TCG_TPM2_HMAC */
+ /*
+  * A mask containing the object attributes for the kernel held null primary key
+  * used in HMAC encryption. For more information on specific attributes look up
+@@ -1231,7 +1272,9 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
+ 
+ 	if (val != EC_PT_SZ)
+ 		return -EINVAL;
++#ifdef CONFIG_TCG_TPM2_HMAC
+ 	memcpy(chip->null_ec_key_x, &buf->data[offset_t], val);
++#endif
+ 	offset_t += val;
+ 
+ 	if (!tpm_buf_read_u16(buf, &offset_t, &val))
+@@ -1239,7 +1282,9 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
+ 
+ 	if (val != EC_PT_SZ)
+ 		return -EINVAL;
++#ifdef CONFIG_TCG_TPM2_HMAC
+ 	memcpy(chip->null_ec_key_y, &buf->data[offset_t], val);
++#endif
+ 	offset_t += val;
+ 
+ 	/* original length of the whole TPM2B */
+@@ -1302,11 +1347,13 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
+ 	if (len != SHA256_DIGEST_SIZE + 2)
+ 		return -EINVAL;
+ 
++#ifdef CONFIG_TCG_TPM2_HMAC
+ 	if (memcmp(chip->null_key_name, &buf->data[offset_r],
+ 		   SHA256_DIGEST_SIZE + 2) != 0) {
+ 		dev_err(&chip->dev, "NULL Seed name comparison failed\n");
+ 		return -EINVAL;
+ 	}
++#endif
+ 
+ 	return 0;
+ }
+@@ -1331,8 +1378,8 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
+  * * -errno	- A system error
+  * * TPM_RC	- A TPM error
+  */
+-static int tpm2_create_primary(struct tpm_chip *chip, u32 hierarchy,
+-			       u32 *handle, u8 *name)
++int tpm2_create_primary(struct tpm_chip *chip, u32 hierarchy, u32 *handle,
++			u8 *name)
+ {
+ 	struct tpm_buf *template __free(kfree) = NULL;
+ 	struct tpm_buf *buf __free(kfree) = NULL;
+@@ -1428,48 +1475,4 @@ static int tpm2_create_primary(struct tpm_chip *chip, u32 hierarchy,
+ 
+ 	return rc;
+ }
+-
+-static int tpm2_create_null_primary(struct tpm_chip *chip)
+-{
+-	u32 null_key;
+-	int rc;
+-
+-	rc = tpm2_create_primary(chip, TPM2_RH_NULL, &null_key,
+-				 chip->null_key_name);
+-
+-	if (rc == TPM2_RC_SUCCESS) {
+-		unsigned int offset = 0; /* dummy offset for null key context */
+-
+-		rc = tpm2_save_context(chip, null_key, chip->null_key_context,
+-				       sizeof(chip->null_key_context), &offset);
+-		tpm2_flush_context(chip, null_key);
+-	}
+-
+-	return rc;
+-}
+-
+-/**
+- * tpm2_sessions_init() - start of day initialization for the sessions code
+- * @chip: TPM chip
+- *
+- * Derive and context save the null primary and allocate memory in the
+- * struct tpm_chip for the authorizations.
+- *
+- * Return:
+- * * 0		- OK
+- * * -errno	- A system error
+- * * TPM_RC	- A TPM error
+- */
+-int tpm2_sessions_init(struct tpm_chip *chip)
+-{
+-	int rc;
+-
+-	rc = tpm2_create_null_primary(chip);
+-	if (rc) {
+-		dev_err(&chip->dev, "null key creation failed with %d\n", rc);
+-		return rc;
+-	}
+-
+-	return rc;
+-}
+-#endif /* CONFIG_TCG_TPM2_HMAC */
++EXPORT_SYMBOL_GPL(tpm2_create_primary);
+diff --git a/include/linux/tpm.h b/include/linux/tpm.h
+index a9fd53363dc4..2230ff848561 100644
+--- a/include/linux/tpm.h
++++ b/include/linux/tpm.h
+@@ -248,6 +248,8 @@ extern int tpm_get_random(struct tpm_chip *chip, u8 *data, size_t max);
+ extern struct tpm_chip *tpm_default_chip(void);
+ void tpm2_flush_context(struct tpm_chip *chip, u32 handle);
+ int tpm2_find_hash_alg(unsigned int crypto_id);
++int tpm2_create_primary(struct tpm_chip *chip, u32 hierarchy, u32 *handle,
++			u8 *name);
+ 
+ static inline void tpm_buf_append_empty_auth(struct tpm_buf *buf, u32 handle)
  {
 -- 
 2.47.3
