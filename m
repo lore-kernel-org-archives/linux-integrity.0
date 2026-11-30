@@ -1,82 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796001250;
-	b=MGrPyaGb319Pacacggqa3hBZvaELAPD3CScYYLJAYO9zmXxZfsQ9XxxQuQBoflTNlP5p
-	 kjDh5j+IUcXn8DrwMJcP8HVH8saj6oNr56HBXWPlP51rCV5XD2WBvkKDQDPhJHtzDHeqv
-	 MuxHET7TYwHso0weYZ+3uWWeHJv/IS53FLwU/sfFY4yymUP4AgVlgNvL+gTj/hSTZNGl8
-	 xYPwvnnUVvxrHeNHB32iCoxAgrD7yizfwkeuEMHjRoy5Uv5g4LyhDIcKBmid5NNXNBcOV
-	 9T/QgCi/nR4050hiuepqWOIyFqw8zOOce3Hr7kPZr0CD4bASiuDiw8CpRncpm/jifTQ==
+	t=1796022142;
+	b=UU5OuqBA+L4NO7nam2pQq3JyAaNfQG+P2d01bMRN95zcL/lXqEw06seSnAgwRQSbN9oB
+	 FJxqquchTVgHmbLoE0vHfbPAGmqdy2Sgzd6dGH65zAdcL99FxSP3ztGtbJkpu1g2Bj7W8
+	 36ondSHwB87iASaVT/1MYPupgDv6lFrGDmA9ieQDIqYJIs4N4DoI5SKWqSFEIyGGqvYO4
+	 KOzQ+/f0Kf0eCRIQbR/f/A49KfoV8hps3BLMI/U+PJlGfpj1tf9winNRNSGNsCC/NFNXG
+	 a0JDAATCRuaSuYQapW9RSD5kxMAyyKH854xsKFvRcWihNEzISZwhW7pVA9UiA4w6Lmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796001250;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=NRc2nuUtY44K7ipw4JplCjw1ZacrqzAE+F2kQ+Z0/u0=;
-	b=rP7B7nWU5AOTTzqF4n3CS4dubzP+nh94dxa6As66yjuwgRW1j8voSSd2KA+g3J81f9hA
-	 Y/D0tZZ4LdjIx7Zn1nEPF2xQn4tvugL+FV+hhwJIzl1o3kc8e4DvxOdyLhhiQWsW5xhbB
-	 OeACc3aucfbH9XdUxi+kaWcrKiZ+vEaLULP2sQUsqGxnxoloG5cBXYpA2jMzjfhNewFiT
-	 JbgSVyPTxoK256V0aP0cEedKa3gl+1cNiW9Uh/nQP7x8lDWVRxQq/7gPpfDBEEdtqZySy
-	 MxXAFxHArxKllXHCfkY7eZnl7uDJQpHwtJHaKyghPItSetUyzxfPMF6ZQMLc14JunLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796022142;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=qt/6vsbdBHwBPU/ush+PQ8T7ECkEitsCkapthL/a2H4=;
+	b=TUY5XuebOYWxPLoPL5rG9Bhd6A5juodvd2m9DbM/S9cA1y9dpCR85XDAuXeoXD7Srocf
+	 fjR8gIupVwEAKkRrRNr8Nd6ou0d8ZZgEd1a+KKLFl7kO4ClCfPsTshtCxlb7zeqWPZhem
+	 U6xiKS4B3pnikye7IIF3O5HMzxiRylsd3Ae0gFIY5ql3DB72kVfB3958KMZBU8BCQxh+X
+	 XlsYDWIYCPQW8EbYposajm5xZt3dOky2X9Qrf4VLn5PZY7bdB8Bx6SES8IgH3Ac5FAuc9
+	 5/HjqM0bsVUiB0UjBFcpEjuQFyp4pKSifAVazfNgGIuL/H8AgMTFnnNYp5pnIbe5FCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TisrLYeR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SOAj51Xf;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="T/c4hu2l";
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DCCFA606A31C;
-	Mon, 30 Nov 2026 01:14:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36500606A31C
+	for <linux-integrity@vger.kernel.org>; Mon, 30 Nov 2026 07:02:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36500606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TisrLYeR
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 64A661F00899;
-	Mon, 30 Nov 2026 01:14:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796001250;
-	bh=NRc2nuUtY44K7ipw4JplCjw1ZacrqzAE+F2kQ+Z0/u0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TisrLYeRM3dC9iE1lzvdxUsHNaO7yZinXQ9x+n5MRJdrfi7O5wZU35dlT3/oCM614
-	 zVHtYNbpFZWUU2in7sDMxwgduYJIwNYX2DWPE4joiyaEywluLeedkAB5/sfgh4GF4c
-	 TuDv1vA9glc/js43eodAi7/pjGbYRaQgdb8j9aC2fBWFS9AixfaJweg7Y94SbzaThN
-	 TC4Yhod5vAoAs8MStLMm/N7P/o0HwPx2QViS36MhU1Y5dlEuVrXXXyy3UJZ7JgwZ9z
-	 o6Lr/DnKUq4o260ty2A8aY8eGIu/VF7ioeoUTQU8VrTnKDacYL8e8uSQ1TguZULt2H
-	 OHX/NkiZVRGnw==
-Date: Mon, 30 Nov 2026 03:14:06 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: keyrings@vger.kernel.org, dm-devel@lists.linux.dev,
-	linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Alasdair Kergon <agk@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	David Laight <david.laight.linux@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	James Prestwood <prestwoj@gmail.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Jonathan McDowell <noodles@meta.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v6 00/18] KEYS: trusted: asymmetric keys
-Message-ID: <awzN3mJnVJWckleF@kernel.org>
-References: <20261128215621.2253928-1-jarkko@kernel.org>
- <20261129232320.GC2118@sol>
- <awzLfoBjOrymaUmx@kernel.org>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SOAj51Xf;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=T/c4hu2l
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5H0272040281
+	for <linux-integrity@vger.kernel.org>; Mon, 30 Nov 2026 07:02:20 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	qt/6vsbdBHwBPU/ush+PQ8T7ECkEitsCkapthL/a2H4=; b=SOAj51Xf8L2529I0
+	asKOdLy9LwjGnjburR00R8e6cdxC7RWfj9pqzfpjEr7D0hJ1IZOQEimvlpwIVbxi
+	+rnKg/d14hSBOK7VkzlZcLqSwQ7MzteZyQ2vuSpbq5qWAV+zJynTT+j0TrQuNCov
+	OcM+n8vcgsIE2NWYLZOQmxO6eagKdeTVd9rSoU3D+gC0kBmjvQJKfrwCeU4SYjiE
+	a6PIvlZzLIBwgIztvr6i+p+PWAqMcpOmsdjjUsGtiJPof0AA7IL8XsGQuUYXhDLq
+	mgx71P+AlWwYeB++OwBry1BhJOdWAcKyTE/uxkExa3SEy2mcB9opFMP5O1f2P4T2
+	TAxv1g==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j92qurc37-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-integrity@vger.kernel.org>; Mon, 30 Nov 2026 07:02:20 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b40b011aa4so2564581a91.0
+        for <linux-integrity@vger.kernel.org>; Sun, 29 Nov 2026 23:02:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796022140; x=1796626940; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qt/6vsbdBHwBPU/ush+PQ8T7ECkEitsCkapthL/a2H4=;
+        b=T/c4hu2lG47fVokZoQn416Rtn9afXh+q/tuZTrsyPW6gXMDdmNMxGZWOKW7VVkJAI9
+         diEC+p+6ct/1DTMTXvwwUZTPF9mD/StVSjdPcOWyxhoTt8UT5ctZMulRPzXuJNIb2j8U
+         01Snq5KhfWK7nU7d7SP89aldW0CYDz5O5a7ohINTiFsTXGDEil82dHE8I1ME05Q9UrY8
+         u0dTh6WUSGTX0t81+bY2JxvpMv/qeXjPwCD/vCv7KjmtE0KIdiKm80aIVxxDoHrmWNkP
+         sg/dDzRqQraCkwnEcMnDsi9IGKSesP66d/TvSB91H/OslpsR00DlDgYBoG/B2hbT8KiP
+         pKOw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796022140; x=1796626940;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qt/6vsbdBHwBPU/ush+PQ8T7ECkEitsCkapthL/a2H4=;
+        b=uDy27Kqxv+lJ4aB2O7U9HoA/2nAJgo1dk3sXrKUIY4fzQbCV3gDXCWNKITJ1cCKjJo
+         Wmb8Mt8dsohYdZUdg3M40rWy572ajMbnDFYJs29fhcLlec1QmAvefZkA8/q5clEQXA2g
+         dr8Si1pDg22Sdy06fChFk/nnYKo+uDRD8k+ErTXLKYi9mbnU2QvNyveN9vYPJsHLprdZ
+         9FaMTdFHThp1gPMDWxXZ1fwwI+OL+ArpLeVjeKBHgqF+UGYHQ95RKz0KC3fR6YQEXzLZ
+         2uOrcF6t2s7a8+efZKOIQUCdh2wq3B+kq8z3yO5mHxGIu2ry9hcOOR3n+qguqrwVd9iF
+         eC3g==
+X-Forwarded-Encrypted: i=1; AL+hErGrHHVtiyGv3WqeEf8eF4hjTJ7CPjivjxW4bwlkPxZqf6WpO+2xu+RnAYXaBsoCwRUjSdjilgOShccKgAPWrPM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8yBZiupzgVuclC4eD9Cmgnvz249ElRcrLgl/DlWOMo26RiJKL1
+	HBTU1hrpavNy/8f/Hzfsh3xiPAt8CvB1oIZIj/GeLRE3ezarn3aIYAYA/N0BzP9waetZYFfrLw4
+	nhD1Arq7T+vS28qpNjHf5TfN2AOtPD5FCH4QbnktJRHr1h2Pd0Z4sOtTSlu6itMhFAq3Zun4=
+X-Gm-Gg: AZFdTZf3AHs8hA/kw8Oo7tAylLtX3tHGuenj0fvE3UAcFRGzbCKUzWs4myCDQW5Hv2N
+	Z/ICGEyV+kT+zwAm81AH9A1k29+fIfGu1L3K2n4WJ9/g7UVwQHkiRroq8/zmVPtosZpITuRcJ9W
+	cqInfg+tyYBtqPmOvfQo6g0ECHP/+I0l7Qf43DvFqf+NbPUScR8ef5gaxdWQCLI4MB+r6z6z2oc
+	tg6pEwFxeLiI/6msvXrWWFQJd3a9fAzBVv5BDZlbqZAp5HfMnxTzAo5xQRaB2pQ6d3zOkP39DGU
+	x0HR8dZe1jpmaJmTniWdEQwg4kmf4XsLZxE8o1g+kXNhm+js4CEZFAkfHMB191AT/1VyMiCXfU6
+	qHndIa6rnbtAdODayWx3s6Q8b4qKnxz8eSUDwdykIjHk7QDUP97LSuB97HkEIuQq9/2dFKCq5BC
+	9znVHC
+X-Received: by 2002:a17:90b:3d4d:b0:3ac:95d7:2fa5 with SMTP id 98e67ed59e1d1-3b41c959e14mr32115718a91.44.1796022139767;
+        Sun, 29 Nov 2026 23:02:19 -0800 (PST)
+X-Received: by 2002:a17:90b:3d4d:b0:3ac:95d7:2fa5 with SMTP id 98e67ed59e1d1-3b41c959e14mr32115674a91.44.1796022139263;
+        Sun, 29 Nov 2026 23:02:19 -0800 (PST)
+Received: from [10.218.31.125] ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b495035339sm38099679a91.0.2026.11.29.23.02.15
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 23:02:18 -0800 (PST)
+Message-ID: <9823faad-5ead-4a20-aa30-d887b2b6cc63@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 12:32:14 +0530
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -86,85 +116,82 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <awzLfoBjOrymaUmx@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 0/3] Add TPM support via Qualcomm TEE TPM TA
+To: Jens Wiklander <jenswi@kernel.org>, Jarkko Sakkinen <jarkko@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, op-tee@lists.trustedfirmware.org,
+        linux-kernel@vger.kernel.org, linux-integrity@vger.kernel.org,
+        Jason Gunthorpe <jgg@ziepe.ca>, Sumit Garg <sumit.garg@kernel.org>,
+        Peter Huewe <peterhuewe@gmx.de>,
+        Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>
+References: <20261120-tpm_qcom_driver-v5-0-3d9321ace107@oss.qualcomm.com>
+Content-Language: en-US
+From: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+In-Reply-To: <20261120-tpm_qcom_driver-v5-0-3d9321ace107@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: i8GeyXKHGwXivrmNE0tCJlnHlfMs8bCa
+X-Authority-Analysis: v=2.4 cv=C4d8WgP+ c=1 sm=1 tr=0 ts=6b0d1f7c cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=QTb_0JKWY7oM6lVZCfEA:9 a=QEXdDO2ut3YA:10
+ a=iS9zxrgQBfv6-_F4QbHw:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAyNyBTYWx0ZWRfX8Qkeps4DNVL5
+ 4pa7Vrs1qZnqIVlcC0wCECLvLwOgsyzZzAjgG8v8Zug0mBmMLnTV9IcafILMNapCDuxTuE2oJDd
+ 0nmrepka7MhPys1BsBA/Rh8lUTO2SdXSVyybBQQKIzVhVw53YFd2RhufNhoM+HOYDySOKKDKOMr
+ W7uhWqx1jZYHFjQzYyIf7l8uHB+4mGzEpzb9hoqUeLF/EINgRAksHKPOyQsw8gFg8QOOq17nZoD
+ uiu6QpOgpQRPxjpC2PvUHvA2Y1r8HbMTAnh7YXstsdVH6S7xCStngP2bL/0xWJNeYLTvOItcJ6/
+ +cmOVxx2pTnawGEKKleIkulgLSCi/oAt/mPl+PKharAL2U/gX873luzNq5csqiHOauaIvtxvXJ5
+ 1qAeAIQ0vb65rgl7kL5AAA72qvABIWZNZ4KECOHE4nOE8nC6fcxlccXL413ikBLBjYdil7U/RVx
+ r1TSGG9zSmTqQBIHukg==
+X-Proofpoint-ORIG-GUID: i8GeyXKHGwXivrmNE0tCJlnHlfMs8bCa
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAyNyBTYWx0ZWRfX4QXKMLXE5bA1
+ 3N3JaQszVnnKSow4RWs6uPqoZh9zH2KRMx3LjwfcTM6sftUkMQkHtBGyAx5IvdEq05aO/1hT2xR
+ WsJAo56eSv6xVicL48WYaz1ZcuEO9u0=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 priorityscore=1501 impostorscore=0 adultscore=0 phishscore=0
+ spamscore=0 suspectscore=0 clxscore=1015 bulkscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300027
 
-On Mon, Nov 30, 2026 at 03:04:03AM +0200, Jarkko Sakkinen wrote:
-> On Sun, Nov 29, 2026 at 03:23:20PM -0800, Eric Biggers wrote:
-> > On Sat, Nov 28, 2026 at 11:56:02PM +0200, Jarkko Sakkinen wrote:
-> > > OVERVIEW
-> > > ========
-> > > 
-> > > Extend TPM 2.0 trusted keys to load ASN.1 TPMKey [1] asymmetric keys
-> > > (OID_TPMLoadableKey, 2.23.133.10.1.3) for RSA (2048/3072/4096) and ECC
-> > > (NIST P-256/P-384/P-521), and expose keyctl pkey-operations directly on
-> > > key_type_trusted. In addition, extend TPMKey support to derive a
-> > > transient TCG H-2 NIST P-256 primary key on the fly for 0x40 permanent
-> > > hierarchy handles (such as TPM2_RH_OWNER).
-> > > 
-> > > This allows provisioning an asymmetric key whose private portion stays
-> > > sealed to the TPM rather than sitting in plaintext on disk or in kernel
-> > > memory, while letting privileged setup load the blob into a keyring and
-> > > grant signing or decryption access via KEYCTL_PKEY_* without exposing
-> > > /dev/tpm0, /dev/tpmrm0, or a userspace PKCS#11 stack. For example, a
-> > > UEFI Secure Boot Machine Owner Key (MOK) used for local module signing
-> > > can have its X.509 certificate enrolled into MokList while its private
-> > > key is wrapped into an OID_TPMLoadableKey blob and shredded from disk;
-> > > network daemons such as iwd can similarly authenticate with TPM-bound
-> > > client keys.
-> > 
-> > Though patch 2 is nice, the feature patches 8-18 seem to add a lot of
-> > unprivileged attack surface.  Unprivileged processes will be able to do
-> > add_key("trusted", ...), then KEYCTL_PKEY_* to do expensive TPM
-> > operations or attack the new ASN.1 and TPMT_PUBLIC parsers.
+On 20-11-2026 16:23, Kuldeep Singh wrote:
+> Qualcomm platforms with a discrete TPM (dTPM) talked to it directly over
+> a non-secure SPI channel from the kernel. Arm's Base Boot Security
+> Requirements (BBSR) v1.4 require that access to go through TrustZone
+> instead, so on affected Qualcomm platforms the TPM 2.0 instance is now
+> fronted by a Trusted Application (TA) running inside Qualcomm's Trusted
+> Execution Environment (QTEE), which talks to the dTPM (or implements an
+> fTPM) on the kernel's behalf.
 > 
-> I don't mind restricting these. It's just that I neither found any cap
-> check from the pre-existing trusted keys either. Except in pcrlock().
+> This series adds a kernel driver for that TA, built on the QCOMTEE
+> object-IPC transport (drivers/tee/qcomtee/) already used to reach other
+> QTEE services.
 > 
-> > 
-> > At the very least CONFIG_TRUSTED_KEYS_ASYMMETRIC needs to be default n,
-> > just like CONFIG_ASYMMETRIC_KEY_PKEY.
+> This patch series functionally depends on below(first 5 changes specially)
+> for qtee service discovery.
+> - https://lore.kernel.org/lkml/20261105-qcom_uefisecapp_migrate_qcomtee-v6-0-c7d68ce05c51@oss.qualcomm.com/
 > 
-> I'm open to that but I don't think that the wider problem is just
-> asymmetric keys.
+> Tested on Glymur-crd target with tpm2-tools utility.
 > 
-> > 
-> > But the motivation (over using the existing /dev/tpm*) seems suspect.
-> > Is anyone actually planning to use this, and if so, why?  And why does
-> > the entire flow including add_key() need to be usable by an unprivileged
-> > user, and even support things like public key operations that do not
-> > need the TPM at all?
+> Validations:
+> - Get capabilities
+> - Random number generator
+> - RSA key creation, encryption and decryption.
 > 
-> I do see benefits for daemons that use keyring for certificate logins
-> and MOK keys. Remains to be seen and however it is, it is fine by me.
-> This is still very reusable code.
-> 
-> Uninvestigated and possibly wrong but it is at least within odds that
-> tpm2-sessions and lockdown-hibernate could be bended also to use trusted
-> key instances instead of ad-hoc protocol code.
-> 
-> Patch 1 and 2 can be applied regardless of how this goes.
+> Signed-off-by: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
 
-This one cherry-picked would be really nice too:
+Hi Jens,
+FYI, The dependent series[1] and this series both are now in ready to
+pick state.
 
-    KEYS: trusted: Allow ASN.1 TPM2 sealed data shorter than MIN_KEY_SIZE
+[1]
+https://lore.kernel.org/lkml/20261105-qcom_uefisecapp_migrate_qcomtee-v6-0-c7d68ce05c51@oss.qualcomm.com/
 
-    tpm2_unseal_cmd() rejects unsealed payloads shorter than MIN_KEY_SIZE (32
-    bytes) with -EFAULT even when loading an ASN.1 TPMKey (OID_TPMSealedData,
-    2.23.133.10.1.5) blob.
+-- 
+Regards
+Kuldeep
 
-    While kernel-generated trusted keys ("new <keylen>") and legacy old_format
-    blobs are at least 32 bytes long, external TPM2 tools allow sealing any
-    non-empty payload up to 128 bytes.
-
-    Keep MIN_KEY_SIZE for legacy old_format blobs and accept 1..MAX_KEY_SIZE
-    bytes for ASN.1 TPMKey sealed blobs.
-
-    Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-
-Makes user space tooling compatible across the board. Or I actually
-would use this. I only now realized that it should be probably like 
-patch number 3.
-
-Br, Jarkko
