@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094668;
-	b=Hjxq8wDcjQjAlSJHDbcOzq5+dUczLU1c0arN+Woo7acl8uyopQBuMlOynNMIxw3ve8in
-	 ItnZZis8o1woE4JiAWbIKwiUIGwuFZxxtFjx2ZiKbdQh8vD0wP/qfwaVvyF1WxpL2TVe9
-	 +6u9qmn695U62TlVKT9fKPo9Ox7lY/qAIoQOvjwKpXHGRckdQ7wPibdSDnto1b4ze34lR
-	 IclGQoB9oT8dg3qz/WwlH7CRwZ5Hg1+8BcmehsCQnndBOsGOonNTqmKq1Z7y1SY9ueXht
-	 fIelSu9sbGNoSDkSDdMErLcK+Cm/5Zll+Di+aQKpfv8Ym0xNzcyX6E0mTNhHVS5T7mQ==
+	t=1796094677;
+	b=O8OaJ/lRddSXQFq8yP4aLXiaj/syaJtUMVwmRDXg3U1rK8r6lS2Jomg1uQFllxkOnzJJ
+	 Q8o3LUsRSvFRL0oqXY/osEGUqI88Yap1IJXk4DR7gTqIme5it5g3BMJJT6eDMSnMWLcBh
+	 aj/Vl2jhYokDSJikt9ifHCaWA1Y3Y4Wc4aNiEyRgNaw3EWRNdIbcCybiKe2VusKltONtn
+	 XlYsloBs13FCY/tjUBRx94IBSTjjYlpf/ykY4BOn6zJ0izBmSde/PsaYrugMdF2yeEwVG
+	 ntyNR1AaoO5nmCRsvq7e81SvAMKi5hsTSCc7CAjI+Mjqzd2AiaFkZ/ispIUnY0yz6tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094668;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094677;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=PSpzlRWMQthMrjHyEFWS5Zj3yGcc76i9zn+YgalUkxA=;
-	b=FVujIHNRNpDScIiDsK3jQv0Yv1xEquuJXDaLYYJTNPFdZzviVubOXkAs8jI494ssSAF2
-	 JFKIZh8zuu6MKSxLFuKzuqLDeH13T+Q1L6Nuy0nZVGs32yf+a4s1NsnUSg5+1PpWR/Kgt
-	 aXigAL27RaYR1lBjzByoR1PIgNuMc8rDaXO0uYR8M3Xs6EUpSWxzFYKmDujV6u2Sfkr+R
-	 JtXccG8e67Ea0aKDSVPkRIwcHO5Nh4sEXCqq7xIu4155j20neeQ4yIftyQg7Iezd9nzTw
-	 Rff66a+yy8Y3We9CuG1Wpdekp9WrnWSjKeisS2aPA9EGjjrqSJVXm0SYsAVP2RW7xYg==
+	bh=+RvpYWt4h8P9+ic5d+2GCo+wq5oOZUsCCSIqf91A03s=;
+	b=s0hLGlaYx9TcWYy5JfncKqYXnafRYmONyzdJ0Th6l+GfoKzq4FOaeUrqpRCJI0of66AN
+	 L4o5pbmYFL26cLd5GfR/ElKI9MyeUlniz6AXp5D9fGplTPUMHAmricSgeR0nuqseEf/te
+	 EMa2RKI9Et6Uy1YPiWzPfhpbukNBlgr6MM5iTDG7B0D5hYzvBGvt5Uh+BFpJq6kvces2X
+	 DrNxxlG6JESc/7kjwZ26ITxvPEJMLUaV4r+L3PdFHwruLJf4t957a66UnbmP6+rY2QK0X
+	 INljhoqX5OGxS94CnmZXum0UcWHbkHPtvNiUqRNktp+RocrXEkIBP+MWIyJeJAFxOMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NGFx+9gG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S2OQ6Jwq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0EBE8606A320;
-	Tue,  1 Dec 2026 03:11:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id ADC03606A329;
+	Tue,  1 Dec 2026 03:11:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NGFx+9gG
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 326651F0093A;
-	Tue,  1 Dec 2026 03:11:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S2OQ6Jwq
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 782361F000C1;
+	Tue,  1 Dec 2026 03:11:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796094667;
-	bh=PSpzlRWMQthMrjHyEFWS5Zj3yGcc76i9zn+YgalUkxA=;
+	s=k20260515; t=1796094677;
+	bh=+RvpYWt4h8P9+ic5d+2GCo+wq5oOZUsCCSIqf91A03s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NGFx+9gG81QSOSo7liTV3kXD4HyOnjPwowNP5EImiuomWCUbm0I8Cz6k9TUXYOKxF
-	 dauyA7i4l9r6vO1ZI5aXg4yHO2rfT6uChpB38D2aunEDIDKodrBf7Bv/7CQi4ctBoT
-	 RXMq6w8WuF1P6AIKp+V59/bICYIqFB2ybxOkKUvRw5N8ElFcAt9K5A+cT/+T1Ql51b
-	 Nity3krlWWlYQTwXsI0bOkpkbXhkEkaLTdU8sms1LtOU8RUlwYSgQ9unZcyFqSQOpj
-	 60T5M8tqMV0DOY/zY1wxYhyTHC+kw3CQ5O0DBg3u9cmlGRDs9rLr+MRlZ6u7uw6ZZv
-	 dyIDY1dsHawCQ==
+	b=S2OQ6JwqkLW6g0DdhmiPED8u4NFqACHdWBLxw/r5zEK8uueQkfOEFJA8P+5QqligY
+	 AlME+MPqvySUbQPH39Zv9jD+V2BPYABuJQ6eSdmL7JdUio2MpgEW3oXKsw2YUtyfR9
+	 wbB6P1anPwsqLOKaP1B9SY0pbyVZo+5klwaRo0b1uRTmcjfu5n7CEhHj7cVMmqFnTs
+	 5ieToGUi5qnuPhly9Iq1GprRaFDlFwC3zhr3mghNX3vs2SnvmMJgAHd5TfUh+WbJmD
+	 SxbCxCUWH7E5SpZv0zD3QzlNPOOpUEaO5eJ1VbepZXPpuk4GHlWF2j7NvpUW56Kbwy
+	 7V7HDHb4tpbYA==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v9 10/29] userns: Factor out install_user_ns_cred()
-Date: Tue,  1 Dec 2026 05:09:42 +0200
-Message-ID: <20261201031002.593830-11-jarkko@kernel.org>
+Subject: [RFC PATCH v9 12/29] nsexec: Add core infrastructure
+Date: Tue,  1 Dec 2026 05:09:44 +0200
+Message-ID: <20261201031002.593830-13-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201031002.593830-1-jarkko@kernel.org>
 References: <20261201031002.593830-1-jarkko@kernel.org>
@@ -134,77 +134,287 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-userns_install() updates a credential's owning user namespace and
-rebinds its ucounts inline, which cannot be reused by fork paths that
-switch a newly allocated child credential into a target user namespace.
+Linux namespaces can be created and entered individually, but userspace
+orchestrators lack a single control object that binds a full detached
+namespace set and an init process lifecycle behind a pollable file
+descriptor. Because this object manages process lifecycle, wait and
+signal delivery, VFS mount delegation, and LSM state rather than
+representing an nsfs namespace entity, model it as a distinct nsexec
+abstraction.
 
-Factor this logic out into install_user_ns_cred() with a !CONFIG_USER_NS
-stub so callers outside kernel/user_namespace.c can install a target
-user namespace on a prepared struct cred.
+Add struct nsexec, its lifecycle states, reference counting, uAPI
+flags, and anonymous inode file operations under CONFIG_NSEXEC. Drop
+active and passive namespace references on final release, send SIGKILL
+to the nsexec init thread group on close when NSEXEC_AUTOKILL
+is set, and report EPOLLHUP from poll() once the nsexec reaches
+NSEXEC_DEAD.
 
 Co-developed-by: David Howells <dhowells@redhat.com>
 Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- include/linux/user_namespace.h |  7 +++++++
- kernel/user_namespace.c        | 12 ++++++++----
- 2 files changed, 15 insertions(+), 4 deletions(-)
+ include/linux/nsexec.h      | 83 ++++++++++++++++++++++++++++++++
+ include/uapi/linux/nsexec.h | 22 +++++++++
+ init/Kconfig                | 10 ++++
+ kernel/Makefile             |  2 +
+ kernel/nsexec.c             | 95 +++++++++++++++++++++++++++++++++++++
+ 5 files changed, 212 insertions(+)
+ create mode 100644 include/linux/nsexec.h
+ create mode 100644 include/uapi/linux/nsexec.h
+ create mode 100644 kernel/nsexec.c
 
-diff --git a/include/linux/user_namespace.h b/include/linux/user_namespace.h
-index b4a50edfe003..ecee91aa2257 100644
---- a/include/linux/user_namespace.h
-+++ b/include/linux/user_namespace.h
-@@ -182,6 +182,7 @@ static inline struct user_namespace *get_user_ns(struct user_namespace *ns)
- }
- 
- extern int create_user_ns(struct cred *new);
-+int install_user_ns_cred(struct cred *cred, struct user_namespace *user_ns);
- extern int unshare_userns(unsigned long unshare_flags, struct cred **new_cred);
- extern void __put_user_ns(struct user_namespace *ns);
- 
-@@ -224,6 +225,12 @@ static inline int create_user_ns(struct cred *new)
- 	return -EINVAL;
- }
- 
-+static inline int install_user_ns_cred(struct cred *cred,
-+				       struct user_namespace *user_ns)
+diff --git a/include/linux/nsexec.h b/include/linux/nsexec.h
+new file mode 100644
+index 000000000000..9ebab74cbed4
+--- /dev/null
++++ b/include/linux/nsexec.h
+@@ -0,0 +1,83 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (C) 2017-2019 Red Hat, Inc. All Rights Reserved.
++ * Copyright (C) 2026 Opinsys Oy
++ */
++
++#ifndef _LINUX_NSEXEC_H
++#define _LINUX_NSEXEC_H
++
++#include <linux/refcount.h>
++#include <linux/spinlock.h>
++#include <linux/wait.h>
++#include <uapi/linux/nsexec.h>
++
++#define NSEXEC_ALL_FLAGS	NSEXEC_AUTOKILL
++
++struct file;
++struct nsproxy;
++struct pid;
++struct user_namespace;
++
++/**
++ * enum nsexec_state - nsexec lifecycle states
++ * @NSEXEC_INIT:	Build phase after ``nsexec_open()`` before any
++ *			process has entered. ``NSEXEC_SHARE_NSFD`` is
++ *			permitted, ID mappings may be configured on the owning
++ *			user namespace, and ``"/"`` must be mounted in the
++ *			mount namespace before entry.
++ * @NSEXEC_FORKING:	Bootstrap phase while the first
++ *			``clone3(CLONE_INTO_NSEXEC)`` call creates PID 1.
++ *			Concurrent callers wait killably; reverts to
++ *			%NSEXEC_INIT if ``copy_process()`` fails, or advances
++ *			to %NSEXEC_RUNNING once PID 1 is attached.
++ * @NSEXEC_RUNNING:	Live phase while PID 1 is attached. Subsequent
++ *			``clone3(CLONE_INTO_NSEXEC)`` calls join the PID
++ *			namespace until teardown begins,
++ *			``NSEXEC_GET_NSFD(CLONE_NEWPID)`` and
++ *			``pidfd_send_signal()`` are enabled, and
++ *			``NSEXEC_SHARE_NSFD`` returns ``-EBUSY``.
++ * @NSEXEC_DEAD:	Terminal phase entered after PID 1 exits and the PID
++ *			namespace has killed and reaped all member processes.
++ *			``poll()`` reports ``EPOLLHUP`` and
++ *			``waitid(P_NSEXEC, ...)`` reports PID 1's exit status
++ *			without consuming it.
++ *
++ * State transitions advance from %NSEXEC_INIT through %NSEXEC_FORKING and
++ * %NSEXEC_RUNNING to %NSEXEC_DEAD, reverting from %NSEXEC_FORKING to
++ * %NSEXEC_INIT only if the initial bootstrap fork fails.
++ */
++enum nsexec_state {
++	NSEXEC_INIT	= 0,
++	NSEXEC_FORKING	= 1,
++	NSEXEC_RUNNING	= 2,
++	NSEXEC_DEAD	= 3,
++};
++
++struct nsexec {
++	refcount_t		usage;
++	int			exit_code;
++	struct user_namespace	*user_ns;
++	struct nsproxy		*ns;
++	struct pid		*init_pid;
++	spinlock_t		lock;		/* Guards nsexec lifecycle state */
++	wait_queue_head_t	waitq;
++	unsigned int		flags;
++	enum nsexec_state	state;
++};
++
++#ifdef CONFIG_NSEXEC
++void nsexec_put(struct nsexec *c);
++bool nsexec_is_file(struct file *file);
++#else
++static inline void nsexec_put(struct nsexec *c)
 +{
-+	return -EINVAL;
 +}
 +
- static inline int unshare_userns(unsigned long unshare_flags,
- 				 struct cred **new_cred)
- {
-diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
-index e5054e273e93..fe60a71f0ba3 100644
---- a/kernel/user_namespace.c
-+++ b/kernel/user_namespace.c
-@@ -1613,6 +1613,13 @@ static void userns_put(struct ns_common *ns)
- 	put_user_ns(to_user_ns(ns));
- }
- 
-+int install_user_ns_cred(struct cred *cred, struct user_namespace *user_ns)
++static inline bool nsexec_is_file(struct file *file)
 +{
-+	put_user_ns(cred->user_ns);
-+	set_cred_user_ns(cred, get_user_ns(user_ns));
-+	return set_cred_ucounts(cred);
++	return false;
++}
++#endif /* CONFIG_NSEXEC */
++
++#endif /* _LINUX_NSEXEC_H */
+diff --git a/include/uapi/linux/nsexec.h b/include/uapi/linux/nsexec.h
+new file mode 100644
+index 000000000000..704eb206de7e
+--- /dev/null
++++ b/include/uapi/linux/nsexec.h
+@@ -0,0 +1,22 @@
++/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
++/*
++ * Copyright (C) 2017-2019 Red Hat, Inc. All Rights Reserved.
++ * Copyright (C) 2026 Opinsys Oy
++ */
++
++#ifndef _UAPI_LINUX_NSEXEC_H
++#define _UAPI_LINUX_NSEXEC_H
++
++/**
++ * enum nsexec_flags - Flags for nsexec_open()
++ * @NSEXEC_AUTOKILL:	Send %SIGKILL to nsexec init on final fd release.
++ *
++ * Every nsexec created by nsexec_open() allocates a full set of
++ * detached namespaces owned by a fresh user namespace and sets %O_CLOEXEC
++ * on the returned control file descriptor.
++ */
++enum nsexec_flags {
++	NSEXEC_AUTOKILL	= 0x00000001,
++};
++
++#endif /* _UAPI_LINUX_NSEXEC_H */
+diff --git a/init/Kconfig b/init/Kconfig
+index c8a7cfa60a6e..9011e6ee72a2 100644
+--- a/init/Kconfig
++++ b/init/Kconfig
+@@ -1281,6 +1281,16 @@ config NET_NS
+ 	  Allow user space to create what appear to be multiple instances
+ 	  of the network stack.
+ 
++config NSEXEC
++	bool "Namespace group support"
++	depends on USER_NS && PID_NS && UTS_NS && IPC_NS && NET_NS && CGROUPS
++	help
++	  Allow user space to open and manage isolated nsexecs and their init
++	  process lifecycle through an anonymous-inode control file descriptor
++	  via nsexec_open(), waitid(P_NSEXEC), pidfd_send_signal(),
++	  NSEXEC_GET_NSFD, NSEXEC_SHARE_NSFD, FSCONFIG_SET_NSEXEC, and
++	  clone3() with CLONE_INTO_NSEXEC.
++
+ endif # NAMESPACES
+ 
+ config CHECKPOINT_RESTORE
+diff --git a/kernel/Makefile b/kernel/Makefile
+index 4ff92e24680c..28a8961815b7 100644
+--- a/kernel/Makefile
++++ b/kernel/Makefile
+@@ -152,6 +152,8 @@ KCOV_INSTRUMENT_kstack_erase.o := n
+ 
+ obj-$(CONFIG_SCF_TORTURE_TEST) += scftorture.o
+ 
++obj-$(CONFIG_NSEXEC) += nsexec.o
++
+ $(obj)/configs.o: $(obj)/config_data.gz
+ 
+ # .config is small, so it is compressed with gzip rather than the image compressor.
+diff --git a/kernel/nsexec.c b/kernel/nsexec.c
+new file mode 100644
+index 000000000000..299f42cd7292
+--- /dev/null
++++ b/kernel/nsexec.c
+@@ -0,0 +1,95 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (C) 2017-2019 Red Hat, Inc. All Rights Reserved.
++ * Copyright (C) 2026 Opinsys Oy
++ */
++
++/**
++ * DOC: Overview
++ *
++ * An nsexec is an anonymous-inode control object opened by ``nsexec_open()``
++ * that binds a detached namespace set, an initially empty mount namespace, an
++ * owning user namespace, and an init process lifecycle.
++ */
++
++#include <linux/poll.h>
++#include <linux/wait.h>
++#include <uapi/linux/wait.h>
++#include <linux/file.h>
++#include <linux/fs.h>
++#include <linux/anon_inodes.h>
++#include <linux/nsexec.h>
++#include <linux/sched/signal.h>
++#include <linux/sched/task.h>
++#include <linux/slab.h>
++#include <linux/syscalls.h>
++#include <linux/uaccess.h>
++#include <linux/mnt_namespace.h>
++#include <linux/nsproxy.h>
++#include <linux/ns_common.h>
++#include <linux/nsfs.h>
++#include <linux/pid.h>
++#include <linux/pid_namespace.h>
++#include <linux/time_namespace.h>
++#include <linux/user_namespace.h>
++#include <linux/idr.h>
++#include <uapi/linux/nsexec.h>
++
++void nsexec_put(struct nsexec *c)
++{
++	if (!c || !refcount_dec_and_test(&c->usage))
++		return;
++
++	if (c->ns)
++		put_nsproxy(c->ns);
++	if (c->init_pid)
++		put_pid(c->init_pid);
++	if (c->user_ns) {
++		ns_ref_active_put(c->user_ns);
++		put_user_ns(c->user_ns);
++	}
++	kfree(c);
 +}
 +
- static int userns_install(struct nsset *nsset, struct ns_common *ns)
- {
- 	struct user_namespace *user_ns = to_user_ns(ns);
-@@ -1638,10 +1645,7 @@ static int userns_install(struct nsset *nsset, struct ns_common *ns)
- 	if (!cred)
- 		return -EINVAL;
- 
--	put_user_ns(cred->user_ns);
--	set_cred_user_ns(cred, get_user_ns(user_ns));
--
--	if (set_cred_ucounts(cred) < 0)
-+	if (install_user_ns_cred(cred, user_ns) < 0)
- 		return -EINVAL;
- 
- 	return 0;
++static __poll_t nsexec_poll(struct file *file, poll_table *wait)
++{
++	struct nsexec *nsexec = file->private_data;
++	__poll_t mask = 0;
++
++	poll_wait(file, &nsexec->waitq, wait);
++
++	if (READ_ONCE(nsexec->state) == NSEXEC_DEAD)
++		mask |= EPOLLHUP;
++
++	return mask;
++}
++
++static int nsexec_release(struct inode *inode, struct file *file)
++{
++	struct nsexec *nsexec = file->private_data;
++
++	if (nsexec->flags & NSEXEC_AUTOKILL) {
++		struct pid *pid = NULL;
++
++		scoped_guard(spinlock, &nsexec->lock) {
++			if (nsexec->state == NSEXEC_RUNNING)
++				pid = get_pid(nsexec->init_pid);
++		}
++		if (pid) {
++			kill_pid(pid, SIGKILL, true);
++			put_pid(pid);
++		}
++	}
++	nsexec_put(nsexec);
++	return 0;
++}
++
++static const struct file_operations nsexec_fops = {
++	.poll		= nsexec_poll,
++	.release	= nsexec_release,
++};
++
++bool nsexec_is_file(struct file *file)
++{
++	return file->f_op == &nsexec_fops;
++}
 -- 
 2.47.3
 
