@@ -1,67 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796089058;
-	b=g/5RQ/hdVVyYcKNURAX73zX61q9CmvcXctReYxRsfCveSiPDdCFGZAWK1UcX4unhFjOG
-	 8k4n7wJg8wtjARB99Ef0k1fg/SDkk1rYfyc8HjQQRXze5LnX0pU8vVZBh86RzvLlw8QHc
-	 slclQeSBeGPxJPxSLxWt5AD+w+ikrrftL8z5xnR3eOu6g7XkRHuRBsRGiaXb4wigaXHPV
-	 6yMMXdTClzHLLK02pLB++LM+2/ObKE+3FWUa6U7pRS32DaYceEMcCNa+w9nR/q3wM9EYH
-	 Zlbi3kXu+Crp/DmggqQHTWxjqjWfZ5KwFlKU3IkEjRW/ej5Awslnbk1lppZjQgbkiTg==
+	t=1796094623;
+	b=qiqSfhIkAvtuVT7nPBvtPRkGs0CueW/NRhZIn5yCS3fLg94v3lcmcblnluKppQRNjB8B
+	 3iTMLysThPM+rzEgcA0QadtRvX5GdoG9qaUbrdT5JO3nSDheyTDEV0XuXgLuyZv4JlrZr
+	 eX/TEXy4El8d7NonbfD2gxEez15q29NrTtA38WUHaRTS3K2hbyCKqVSg3fC4cAMqUhdn3
+	 pGTqbq+mzAQaUSg4UhFF7ppWMLArKcCPwRQ/1V5gKCG1r1NRpYJOXH2S+/ea5i1OicelB
+	 /fIMqmYYIel5qoL1Lr8W6hf3einRYR7PTn7nId5iOWgOnImHTyyLkBGbte4sWPpxBCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796089058;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=+Rt8L9lxG94C5sg/L/NzFpdCNHTh5BJEDNbXGaK/RVg=;
-	b=f6T0ok4io3c+lHkav9g8gBuKzTSYKLlz6MJNjQlVAdFKw0zuWQp7Jbfgf1FJXYJzBwHt
-	 lbMeelOehAWkKbeMn5ZO7wY0syIkCgpfDoAl07EbJa+VniGQ8i5yVBaAa4Exs4GWVqFeg
-	 J/dWz9Z5IqgWQMea0jPGrflC7WtO6oeipfNrPercqs/zv7G++ohl5f1Nn90iGUhU629CD
-	 d9p3NO+ZkjE0VadfeqTY+kznmu/18Sf8/YhyATrOYpGtinyqFROh0JMWflijSYtiy+5TW
-	 HSO+xWtghaP62ofv1MuVt/6dS5nX1VysRk/gZ5xrmOaiohTMYbDV3ZcRjQtJEl9Zzyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094623;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=KtvWorkX0G9YrG9dzUfn0l6wre6C6wBZlfwUzcMbNeI=;
+	b=ue4y9QbE3B8objNdF52Rjmw1VzXg3m+J5813j0iApH4ES2Il1lNve5S4RnWTKrUin56u
+	 meu6+aYa6FRQIpfDhaguc2a+SB/lXub2ZoNJ4+1e5kNmUmd1wkd+DpUzWLpqGDnpIlroJ
+	 4b9nxX5pnWWUqOhgUuem2OWDDxLlhDbFEPbL1n3RI4x86pOa4ZCikR+mlrbG4zv8Senws
+	 oGwp+0RIR65y3lnYjT3ENZ7LHapeCoqRI7ncbQugE1Rwn7seotCunAHO4II4uNKyF+9u0
+	 nyvKkMPzd8BFvrFGVvdZeHdsb3SObUnRA4/Du61dIL82axtLZiZDxLVHfMXg6gC8y9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=RumjzOhF;
-	arc=none smtp.remote-ip=113.46.200.220
-Received: from canpmsgout05.his.huawei.com (canpmsgout05.his.huawei.com [113.46.200.220])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ff1FGyJi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ED66606A31A
-	for <linux-integrity@vger.kernel.org>; Tue,  1 Dec 2026 01:37:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ED66606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7C146606A320;
+	Tue,  1 Dec 2026 03:10:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=RumjzOhF
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=+Rt8L9lxG94C5sg/L/NzFpdCNHTh5BJEDNbXGaK/RVg=;
-	b=RumjzOhFEVTRlMFEUOk9HhNThvO/ZufJFoGLzZmqeC8PnjwEXxacw/vZMzuRuTqT8y7RiPEeI
-	tQ7inbGijxUZ3qTSFLFlVsG3d40+Ckg6yrNh/v4sFRWffsm6p16cr+3joD0yaqRpU5fbrLNpjaW
-	m7YLlXzB8rfL7VY00RhBrfY=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
-	by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jdk5C4FTFz12LD9;
-	Tue,  1 Dec 2026 09:36:47 +0800 (CST)
-Received: from kwepemo100015.china.huawei.com (unknown [7.202.195.69])
-	by mail.maildlp.com (Postfix) with ESMTPS id 751184057F;
-	Tue,  1 Dec 2026 09:37:32 +0800 (CST)
-Received: from huawei.com (10.67.174.33) by kwepemo100015.china.huawei.com
- (7.202.195.69) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 1 Dec
- 2026 09:37:31 +0800
-From: Gong Ruiqi <ruiqi.gong@huawei.com>
-To: Mimi Zohar <zohar@linux.ibm.com>, Roberto Sassu
-	<roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric
- Snowberg <eric.snowberg@oracle.com>
-CC: Michael Ellerman <mpe@ellerman.id.au>, Nayna Jain <nayna@linux.ibm.com>,
-	<linux-integrity@vger.kernel.org>, Weng Jiaxuan <weng_jiaxuan@163.com>, Gong
- Ruiqi <ruiqi.gong@huawei.com>, Lu Jialin <lujialin4@huawei.com>
-Subject: [PATCH] ima: Honor pcr=0 policy rules for buffer measurements
-Date: Tue, 1 Dec 2026 09:54:48 +0800
-Message-ID: <20261201015448.2340726-1-ruiqi.gong@huawei.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ff1FGyJi
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 647801F00893;
+	Tue,  1 Dec 2026 03:10:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796094623;
+	bh=KtvWorkX0G9YrG9dzUfn0l6wre6C6wBZlfwUzcMbNeI=;
+	h=From:To:Cc:Subject:Date;
+	b=ff1FGyJi/LMUDGURyZwSvJq86WABTYYqr6+IO8d9S9PL/WRuht2FY23hsns4Nptw8
+	 p97hqr4leOAUeVTs8KLyscpAZTWR1jNr47OmP7SbdOrNlVh7HYqTWD1jGiol+QFN03
+	 7okxPxxQqE67lRLBkvxpd4BSwk/FgOnRtPG3sPdqDB07l8SZIA6PtBoyn/HsnTUPIo
+	 ZjC3iGuLCbpGobktI31H55NF99nW9ffMw6UwLLk8opWxSn8+5SbaEvCzVB1rtro/KJ
+	 0vomZdJwvwRn6NKBMFNe/lAzqG+wsDnrrszGhiSTgRiCPxGb3DPeWaSB5Qf+Csj7vd
+	 us7m9iU91UJNg==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	bpf@vger.kernel.org,
+	containers@lists.linux.dev,
+	linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>,
+	James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>,
+	Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: [RFC PATCH v9 00/29] nsexec: Staged namespace execution
+Date: Tue,  1 Dec 2026 05:09:32 +0200
+Message-ID: <20261201031002.593830-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -71,133 +130,494 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- kwepemo100015.china.huawei.com (7.202.195.69)
 
-process_buffer_measurement() takes the target PCR as an int argument
-and treats 0 as "no PCR given", replacing it with
-CONFIG_IMA_MEASURE_PCR_IDX. PCR 0 is a legitimate index: it passes
-INVALID_PCR() and ima_parse_rule() accepts a rule with pcr=0, setting
-IMA_PCR on it. ima_match_policy() then writes that 0 back into the
-caller's variable, and the fallback immediately overwrites it with the
-default.
+MOTIVATION
+==========
 
-As a result every buffer measurement governed by a pcr=0 rule lands in
-the default PCR instead: critical data, keys, kexec cmdline, raw policy
-writes, and the auxiliary blacklisted-hash record when the file's rule
-says pcr=0. File measurements take the other route:
-process_measurement() pre-seeds pcr with the default and lets a
-matching rule override it, so pcr=0 works there. The two paths disagree.
+Self-modifying uninitialized state in containers is probably one of the
+biggest security challenges we have at the moment.
 
-Use a dedicated sentinel, IMA_PCR_UNSET (-1), for "no PCR given". A
-negative value is outside the range INVALID_PCR() accepts, so it cannot
-be mistaken for a real index, and it is resolved before
-ima_store_template(), which keeps it away from the u32 pcr_idx of
-tpm_pcr_extend() and from the shifts by pcr in
-ima_store_measurement(). Callers that used to pass 0 now pass the
-sentinel. ima_check_blacklist() passes the PCR of the file's rule on
-purpose and is left alone.
+The primitives for namespaces, credentials, and mounts were designed to be
+invoked from inside the process being isolated, one step at a time.
 
-Fixes: e14555e3d0e9e ("ima: Make process_buffer_measurement() generic")
-Signed-off-by: Weng Jiaxuan <weng_jiaxuan@163.com>
-Signed-off-by: Gong Ruiqi <ruiqi.gong@huawei.com>
----
- security/integrity/ima/ima.h                 |  3 +++
- security/integrity/ima/ima_asymmetric_keys.c |  2 +-
- security/integrity/ima/ima_main.c            | 10 +++++-----
- security/integrity/ima/ima_queue_keys.c      |  2 +-
- 4 files changed, 10 insertions(+), 7 deletions(-)
+Container runtimes and sandboxes (runc, systemd-nspawn, bubblewrap, etc.)
+approach the problem with a chain of short-lived helper processes, which
+are managed by pausing them behind pipes or socket pairs.
 
-diff --git a/security/integrity/ima/ima.h b/security/integrity/ima/ima.h
-index b502854f28ee..5040b8ebf501 100644
---- a/security/integrity/ima/ima.h
-+++ b/security/integrity/ima/ima.h
-@@ -28,6 +28,9 @@ enum ima_show_type { IMA_SHOW_BINARY, IMA_SHOW_BINARY_NO_FIELD_LEN,
- 		     IMA_SHOW_BINARY_OLD_STRING_FMT, IMA_SHOW_ASCII };
- enum tpm_pcrs { TPM_PCR0 = 0, TPM_PCR8 = 8, TPM_PCR10 = 10 };
- 
-+/* "no PCR given": never a valid index, see INVALID_PCR() in ima_policy.c */
-+#define IMA_PCR_UNSET	(-1)
-+
- /*
-  * BINARY: current binary measurements list
-  * BINARY_STAGED: staged binary measurements list
-diff --git a/security/integrity/ima/ima_asymmetric_keys.c b/security/integrity/ima/ima_asymmetric_keys.c
-index caacfe6860b1..223de01703a7 100644
---- a/security/integrity/ima/ima_asymmetric_keys.c
-+++ b/security/integrity/ima/ima_asymmetric_keys.c
-@@ -61,6 +61,6 @@ void ima_post_key_create_or_update(struct key *keyring, struct key *key,
- 	 * to the given keyring.
- 	 */
- 	process_buffer_measurement(&nop_mnt_idmap, NULL, payload, payload_len,
--				   keyring->description, KEY_CHECK, 0,
-+				   keyring->description, KEY_CHECK, IMA_PCR_UNSET,
- 				   keyring->description, false, NULL, 0);
- }
-diff --git a/security/integrity/ima/ima_main.c b/security/integrity/ima/ima_main.c
-index fed80da3ee09..707f4073d1b5 100644
---- a/security/integrity/ima/ima_main.c
-+++ b/security/integrity/ima/ima_main.c
-@@ -1084,7 +1084,7 @@ static int ima_post_load_data(char *buf, loff_t size,
-  * @size: size of buffer(in bytes).
-  * @eventname: event name to be used for the buffer entry.
-  * @func: IMA hook
-- * @pcr: pcr to extend the measurement
-+ * @pcr: pcr to extend the measurement, or IMA_PCR_UNSET for the default PCR
-  * @func_data: func specific data, may be NULL
-  * @buf_hash: measure buffer data hash
-  * @digest: buffer digest will be written to
-@@ -1149,7 +1149,7 @@ int process_buffer_measurement(const struct mnt_idmap *idmap,
- 			return -ENOENT;
- 	}
- 
--	if (!pcr)
-+	if (pcr == IMA_PCR_UNSET)
- 		pcr = CONFIG_IMA_MEASURE_PCR_IDX;
- 
- 	iint.ima_hash = hash_hdr;
-@@ -1221,7 +1221,7 @@ void ima_kexec_cmdline(int kernel_fd, const void *buf, int size)
- 		return;
- 
- 	process_buffer_measurement(file_mnt_idmap(fd_file(f)), file_inode(fd_file(f)),
--				   buf, size, "kexec-cmdline", KEXEC_CMDLINE, 0,
-+				   buf, size, "kexec-cmdline", KEXEC_CMDLINE, IMA_PCR_UNSET,
- 				   NULL, false, NULL, 0);
- }
- 
-@@ -1253,7 +1253,7 @@ int ima_measure_critical_data(const char *event_label,
- 		return -ENOPARAM;
- 
- 	return process_buffer_measurement(&nop_mnt_idmap, NULL, buf, buf_len,
--					  event_name, CRITICAL_DATA, 0,
-+					  event_name, CRITICAL_DATA, IMA_PCR_UNSET,
- 					  event_label, hash, digest,
- 					  digest_len);
- }
-@@ -1278,7 +1278,7 @@ int ima_measure_raw_policy(const char *buf, size_t buf_len)
- 
- 	return process_buffer_measurement(&nop_mnt_idmap, NULL, buf, buf_len,
- 					  "ima_policy_written", POLICY_CHECK,
--					  0, NULL, false, NULL, 0);
-+					  IMA_PCR_UNSET, NULL, false, NULL, 0);
- }
- 
- #ifdef CONFIG_INTEGRITY_ASYMMETRIC_KEYS
-diff --git a/security/integrity/ima/ima_queue_keys.c b/security/integrity/ima/ima_queue_keys.c
-index 8adc8863ad5a..c3077bd0e247 100644
---- a/security/integrity/ima/ima_queue_keys.c
-+++ b/security/integrity/ima/ima_queue_keys.c
-@@ -163,7 +163,7 @@ void ima_process_queued_keys(void)
- 						   entry->payload,
- 						   entry->payload_len,
- 						   entry->keyring_name,
--						   KEY_CHECK, 0,
-+						   KEY_CHECK, IMA_PCR_UNSET,
- 						   entry->keyring_name,
- 						   false, NULL, 0);
- 		list_del(&entry->list);
--- 
-2.43.0
+While this is happening, the parent process does the whole shebang of
+obscure management tasks:
+
+1. Writes /proc/<pid>/uid_map and /proc/<pid>/gid_map.
+2. Clones the host's entire mount table only to tear it back down with
+   pivot_root() and fork yet again before PID 1 can finally call execve().
+
+   runc has one of the worst-case scenarios in this regard given that the
+   Go runtime is always multi-threaded. This disallows calling
+   unshare(CLONE_NEWUSER | CLONE_NEWNS) or setns(CLONE_NEWUSER) directly
+   from Go. The workaround addressing this is based on a C trampoline.
+
+I.e., packing the cargo happens exactly at the time when the ship is
+lifting the anchor and detaching from the harbor, and with the current
+syscall API there's no common-sense way around this.
+
+For what it is worth, any practical cryptography such as authenticated
+measurement is also not doable, because the primitives can only measure a
+static and immutable target.
+
+OVERVIEW
+========
+
+If the root of the problem is that an isolated process has to assemble its
+own prison from the inside while already running, the natural alternative
+is to invert the sequence: construct the entire execution environment from
+the outside while it is still inert, and only spawn a process once setup
+is complete.
+
+Building on David Howells' earlier work on kernel container objects [1],
+this series introduces nsexec: an anonymous-inode control descriptor that
+splits namespace setup and process execution into distinct build and live
+phases.
+
+Opening an nsexec descriptor allocates a fresh user namespace together
+with a detached set of mount, PID, UTS, IPC, network, cgroup, and time
+namespaces. Crucially, the mount namespace starts completely empty
+(CLONE_EMPTY_MNTNS) rather than cloning the caller's mount table, and no
+task exists inside any of the new namespaces during the build phase
+(NSEXEC_INIT).
+
+Because the caller's own credentials, root directory, and thread group are
+never mutated during construction, even a multi-threaded runtime such as Go
+can drive the entire setup directly over file descriptors without helper
+processes or C trampolines. Rather than introducing a parallel namespace
+API, nsexec plugs into existing descriptor-based syscalls for ID mapping,
+filesystem configuration, mount placement, process creation, waiting, and
+signaling.
+
+[1] https://lwn.net/Articles/780364/
+
+SOLUTION
+========
+
+The standalone primitives at the front of the series (patches 01-09) make
+both user namespaces and mount namespaces configurable via nsfs file
+descriptors without a paused child task, while the remaining patches tie
+them together around the nsexec lifecycle.
+
+1. Allocating namespaces and programming ID maps
+
+A manager begins by calling nsexec_open(), which returns a close-on-exec
+control descriptor in NSEXEC_INIT. While in this build phase, the manager
+can optionally opt individual cgroup, IPC, UTS, network, or time
+namespaces into existing nsfs descriptors via ioctl(NSEXEC_SHARE_NSFD), or
+extract nsfs descriptors for member namespaces via ioctl(NSEXEC_GET_NSFD).
+
+Instead of formatting text into /proc/<pid>/uid_map and gid_map while a
+helper blocks on a pipe, userns_set_idmap() programs UID, GID, and project
+ID extents (along with USERNS_SETGROUPS_ALLOWED) atomically on the user
+namespace descriptor:
+
+    nsexec_fd = nsexec_open(NSEXEC_AUTOKILL);
+    userns_fd = ioctl(nsexec_fd, NSEXEC_GET_NSFD, CLONE_NEWUSER);
+    mntns_fd  = ioctl(nsexec_fd, NSEXEC_GET_NSFD, CLONE_NEWNS);
+
+    struct userns_idmap_extent ext = {
+            .first = 0,
+            .lower_first = 1000,
+            .count = 1,
+    };
+    struct userns_idmap map = {
+            .nr_uid_extents = 1,
+            .nr_gid_extents = 1,
+            .uid_extents = (__u64)(uintptr_t)&ext,
+            .gid_extents = (__u64)(uintptr_t)&ext,
+    };
+
+    userns_set_idmap(userns_fd, &map, sizeof(map), 0);
+
+Parent ID ranges are authorized against the caller of userns_set_idmap(),
+allowing an unprivileged runtime to pass userns_fd over SCM_RIGHTS to a
+privileged mapping helper without keeping an embryonic child alive.
+
+2. Assembling the mount tree without pivot_root()
+
+With ID mappings in place, superblocks can be instantiated directly inside
+the nsexec's user, network, PID (proc), and IPC (mqueue) namespaces by
+binding a mount-API context via FSCONFIG_SET_NSEXEC. Filesystems opt into
+unprivileged delegation with FS_NSEXEC_MOUNT (tmpfs, ramfs, devpts, proc,
+and mqueue) or FS_USERNS_DELEGATABLE.
+
+To populate the empty mount namespace without entering it, move_mount()
+learns two flags: MOVE_MOUNT_T_MNTNS resolves to_dfd as a mount namespace
+descriptor (attaching "/" onto its nullfs root once, and resolving
+relative paths beneath that root thereafter), and MOVE_MOUNT_CLONE
+recursively bind-clones a source tree without requiring OPEN_TREE_CLONE or
+host CAP_SYS_ADMIN:
+
+    fs_fd = fsopen("tmpfs", FSOPEN_CLOEXEC);
+    fsconfig(fs_fd, FSCONFIG_SET_NSEXEC, NULL, NULL, nsexec_fd);
+    fsconfig(fs_fd, FSCONFIG_CMD_CREATE, NULL, NULL, 0);
+    root_fd = fsmount(fs_fd, FSMOUNT_CLOEXEC, 0);
+
+    mkdirat(root_fd, "usr", 0755);
+    move_mount(root_fd, "", mntns_fd, "/",
+               MOVE_MOUNT_F_EMPTY_PATH | MOVE_MOUNT_T_MNTNS);
+    move_mount(AT_FDCWD, "/usr", mntns_fd, "usr",
+               MOVE_MOUNT_T_MNTNS | MOVE_MOUNT_CLONE);
+
+Mounts crossing user namespace boundaries are locked with MNT_LOCKED, and
+LSMs mediate MOVE_MOUNT_CLONE as MS_BIND | MS_REC. The same
+MOVE_MOUNT_T_MNTNS path remains available after boot for live mount
+hotplug, which workloads can observe via fanotify(FAN_MNT_ATTACH) and
+statmount().
+
+3. Spawning PID 1 and supervising the lifecycle
+
+Once "/" has been installed, clone3() with CLONE_INTO_NSEXEC spawns the
+first child directly into the configured environment as PID 1,
+transitioning the descriptor from NSEXEC_INIT through NSEXEC_FORKING to
+NSEXEC_RUNNING:
+
+    struct clone_args args = {
+            .flags = CLONE_INTO_NSEXEC,
+            .nsexec = nsexec_fd,
+    };
+
+    pid = clone3(&args, sizeof(args));
+    if (pid == 0)
+            execve("/sbin/init", argv, envp);
+
+    waitid(P_NSEXEC, nsexec_fd, &info, WEXITED);
+
+Subsequent CLONE_INTO_NSEXEC calls join the running PID namespace directly
+for management or diagnostic sessions. To prevent half-transitioned task
+state, CLONE_VM, CLONE_FILES, CLONE_FS, and CLONE_SIGHAND are rejected;
+when the caller originates outside the target user namespace,
+exec_state->user_ns stays anchored in that outer namespace with
+dumpability reset to suid_dumpable until execve(), blocking member tasks
+from tracing the child or reading /proc/<pid>/{exe,mem,fd}.
+
+At runtime, pidfd_send_signal() broadcasts signals across member thread
+groups, poll() reports EPOLLHUP once PID 1 exits and the PID namespace is
+reaped, and waitid(P_NSEXEC) reads init's exit status without consuming
+it. Dedicated LSM hooks (wired into Landlock and BPF LSM) mediate
+allocation, namespace sharing, process entry, and signaling.
+
+Experimental userspace support with runtime fallback on older kernels is
+maintained for systemd [2], bubblewrap [3], and podman [4], integrated end
+to end in linux-tpmdd-test [5].
+
+[2] https://github.com/jarkkojs/systemd/commits/nsexec
+[3] https://github.com/jarkkojs/bubblewrap/commits/nsexec
+[4] https://github.com/jarkkojs/podman/commits/nsexec
+[5] https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/
+
+CHANGES
+=======
+
+v9:
+- The main theme is the refactorization of userland_open() into nsexec()
+  and rewriting the cover letter to be focused on execution rather than
+  data structures, as latter should be only consequence of the former.
+- Rewrite the kselftest as a seed-replayable model-based fuzzer.
+- Rename userland to nsexec across syscalls, ioctls, clone3(), waitid(),
+  fsconfig(), LSM hooks, documentation, selftests, and MAINTAINERS.
+- Rename USERLAND_KILL_ON_CLOSE to NSEXEC_AUTOKILL and drop
+  USERLAND_CLOEXEC in favor of unconditional O_CLOEXEC on nsexec_open().
+- Recheck CAP_SYS_ADMIN on fc->user_ns after ->set_nsexec(), gate
+  FSCONFIG_SET_NSEXEC on CONFIG_NSEXEC, preserve proc and mqueue
+  namespaces on FS_CONTEXT_FOR_RECONFIGURE, and validate proc gid= against
+  fc->user_ns via fsparam_gid().
+- NOTE: Despite the patch set size grows, the feature size does not,
+  which is about 2400 lines added and 260 removed. This patch set is
+  dominated by the Python test suite (for a good reason).
+
+v8:
+- Pass MOVE_MOUNT_* flags to security_move_mount(), mediate
+  MOVE_MOUNT_CLONE as MS_BIND | MS_REC in AppArmor, and enforce Landlock
+  namespace restrictions on userland entry and sharing (Sashiko).
+- Move USERLAND_ALL_FLAGS out of uAPI, rename USERLAND_CLOSE_ON_EXEC to
+  USERLAND_CLOEXEC, drop unused userland_copy(), userland_exit(), and
+  fsconfig_set_userland() code, and reset exec_state->dumpable whenever
+  exec_state->user_ns originates outside the target user namespace
+  (Sashiko, Askar Safin).
+- Fix sys_userns_set_idmap() kernel-doc range syntax and document
+  CLONE_INTO_USERLAND pre-execve() ptrace_may_access() isolation
+  (Sashiko, Askar Safin).
+- Route unshare() and setns() via ctypes for Python 3.9 compatibility,
+  isolate /tmp mount propagation when running as root, and derive the
+  E2BIG buffer size from SC_PAGE_SIZE in selftests/userland (Sashiko).
+
+v7:
+- Move userland_copy() outside tasklist_lock, loop in userland_waitid()
+  across bootstrap retries, defer fsmount() may_mount() on
+  userland_bound contexts, and clean up mount/idmap helpers (Sashiko).
+- Move userland.rst prose into modular kernel-doc comments, document
+  ->set_userland() in mount_api.rst, and harden selftests/userland for
+  x32/i386, CONFIG_TIME_NS=n, and SOCK_SEQPACKET fd passing (Sashiko).
+
+v6:
+- Rename rootns to userland, replace ROOTNS_WAIT and ROOTNS_KILL ioctls
+  with waitid(P_USERLAND) and pidfd_send_signal(), and add
+  USERLAND_SHARE_NSFD plus security_userland_share().
+- Gate FSCONFIG_SET_USERLAND on FS_USERLAND_MOUNT, pass
+  USERNS_SETGROUPS_ALLOWED via syscall flags, bound userns_set_idmap()
+  size to PAGE_SIZE, and tighten mount and pidns checks (Sashiko).
+
+v5:
+- Split standalone fd-based user and mount namespace setup ahead of core
+  control object patches, and add userns_set_idmap() (Andy Lutomirski)
+  plus MOVE_MOUNT_CLONE.
+
+v4:
+- Consolidate control syscalls into an anonymous-inode fd, add LSM hooks
+  and bpf_lsm wiring, disallow CLONE_VM, and rewrite kselftests in
+  Python (Sashiko).
+
+v3:
+- Replace MOVE_MOUNT_T_ROOTNS_ROOT with MOVE_MOUNT_T_MNTNS, add
+  GET_NSFD ioctl, and support unprivileged FSCONFIG_SET_ROOTNS mount
+  configuration (Andy Lutomirski, Sashiko).
+
+v2:
+- Rely on user_namespace ownership for setns() isolation and replace
+  rootns_enter() with clone3() entry (Andy Lutomirski).
+
+VERSIONS
+========
+
+v8: https://lore.kernel.org/linux-fsdevel/20261128235808.2369970-1-jarkko@kernel.org/
+v7: https://lore.kernel.org/linux-fsdevel/20261122193539.3334213-1-jarkko@kernel.org/
+v6: https://lore.kernel.org/linux-fsdevel/20261122011809.2667684-1-jarkko@kernel.org/
+v5: https://lore.kernel.org/linux-fsdevel/20261121000844.1863324-1-jarkko@kernel.org/
+v4: https://lore.kernel.org/linux-fsdevel/20261119224312.1037966-1-jarkko@kernel.org/
+v3: https://lore.kernel.org/linux-fsdevel/20261118193539.240065-1-jarkko@kernel.org/
+v2: https://lore.kernel.org/linux-fsdevel/20261117231352.3816603-1-jarkko@kernel.org/
+v1: https://lore.kernel.org/linux-fsdevel/20261117050841.3289652-1-jarkko@kernel.org/
+
+Cc: bpf@vger.kernel.org
+Cc: containers@lists.linux.dev
+Cc: linux-api@vger.kernel.org
+Cc: linux-arch@vger.kernel.org
+Cc: linux-doc@vger.kernel.org
+Cc: linux-fsdevel@vger.kernel.org
+Cc: linux-integrity@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-kselftest@vger.kernel.org
+Cc: linux-mm@kvack.org
+Cc: linux-security-module@vger.kernel.org
+Cc: Aleksa Sarai <aleksa@amutable.com>
+Cc: Alexander Mikhalitsyn <alex@amutable.com>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>
+Cc: Alexei Starovoitov <ast@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: Andrii Nakryiko <andrii@kernel.org>
+Cc: Andy Lutomirski <luto@amacapital.net>
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Ben Segall <bsegall@google.com>
+Cc: Christian Brauner <brauner@kernel.org>
+Cc: Daniel Borkmann <daniel@iogearbox.net>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: David Howells <dhowells@redhat.com>
+Cc: David Woodhouse <dwmw2@infradead.org>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>
+Cc: Eduard Zingerman <eddyz87@gmail.com>
+Cc: Emil Tsalapatis <emil@etsalapatis.com>
+Cc: Eric Biggers <ebiggers@kernel.org>
+Cc: Georgia Garcia <georgia.garcia@canonical.com>
+Cc: Giuseppe Scrivano <giuseppe@scrivano.org>
+Cc: "Günther Noack" <gnoack@google.com>
+Cc: Hugh Dickins <hughd@google.com>
+Cc: Ihor Solodrai <ihor.solodrai@linux.dev>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: James Morris <jmorris@namei.org>
+Cc: Jan Kara <jack@suse.cz>
+Cc: Jason Gunthorpe <jgg@nvidia.com>
+Cc: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Jeff Layton <jlayton@kernel.org>
+Cc: Jiri Olsa <jolsa@kernel.org>
+Cc: John Johansen <john.johansen@canonical.com>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Josef Bacik <josef@toxicpanda.com>
+Cc: Juri Lelli <juri.lelli@redhat.com>
+Cc: Kees Cook <kees@kernel.org>
+Cc: K Prateek Nayak <kprateek.nayak@amd.com>
+Cc: KP Singh <kpsingh@kernel.org>
+Cc: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Cc: Lennart Poettering <lennart@poettering.net>
+Cc: "Liam R. Howlett" <liam@infradead.org>
+Cc: Manfred Spraul <manfred@colorfullife.com>
+Cc: Martin KaFai Lau <martin.lau@linux.dev>
+Cc: Matt Bobrowski <matt@bobrowski.net>
+Cc: Mel Gorman <mgorman@suse.de>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: "Mickaël Salaün" <mic@digikod.net>
+Cc: Mickaël Salaün <mic@digikod.net>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Neal Gompa <neal@gompa.dev>
+Cc: Oleg Nesterov <oleg@redhat.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Serge Hallyn <sergeh@kernel.org>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Song Liu <song@kernel.org>
+Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>
+Cc: Valentin Schneider <vschneid@redhat.com>
+Cc: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Yonghong Song <yonghong.song@linux.dev>
+Cc: Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+
+Jarkko Sakkinen (29):
+  userns: Factor out idmap validation and commit helpers
+  userns: Add userns_set_idmap() system call
+  arch: Wire up userns_set_idmap() system call
+  mount: Add mnt_ns_get_root()
+  mount: Enforce mount_too_revealing() for foreign mntns
+  mount: Support MOVE_MOUNT_T_MNTNS in move_mount()
+  security: Pass flags to security_move_mount()
+  mount: Support MOVE_MOUNT_CLONE with MOVE_MOUNT_T_MNTNS
+  apparmor: Mediate MOVE_MOUNT_CLONE as recursive bind
+  userns: Factor out install_user_ns_cred()
+  nsproxy: Expose create_new_namespaces()
+  nsexec: Add core infrastructure
+  nsexec: Track init lifecycle via copy_process() and pid_namespace
+  nsexec: Add nsexec_open() system call
+  nsexec: Add NSEXEC_GET_NSFD ioctl
+  nsexec: Add NSEXEC_SHARE_NSFD ioctl
+  exit: Support P_NSEXEC in waitid()
+  signal: Support nsexec fds in pidfd_send_signal()
+  fork: Support CLONE_INTO_NSEXEC in clone3()
+  fs: Support FSCONFIG_SET_NSEXEC in fsconfig()
+  proc: Implement ->set_nsexec() fs_context operation
+  ipc/mqueue: Implement ->set_nsexec() fs_context operation
+  security: Add nsexec LSM hooks
+  landlock: Enforce namespace use restrictions on nsexec
+  bpf: Register nsexec LSM hooks
+  arch: Wire up nsexec_open() system call
+  docs: Document nsexec uAPI
+  selftests/nsexec: Add nsexec test suite
+  MAINTAINERS: Add entry for NSEXEC
+
+ Documentation/filesystems/mount_api.rst       |   35 +-
+ Documentation/userspace-api/index.rst         |    1 +
+ .../userspace-api/ioctl/ioctl-number.rst      |    1 +
+ Documentation/userspace-api/nsexec.rst        |   77 +
+ MAINTAINERS                                   |   11 +
+ arch/alpha/kernel/syscalls/syscall.tbl        |    2 +
+ arch/arm/tools/syscall.tbl                    |    2 +
+ arch/arm64/tools/syscall_32.tbl               |    2 +
+ arch/m68k/kernel/syscalls/syscall.tbl         |    2 +
+ arch/microblaze/kernel/syscalls/syscall.tbl   |    2 +
+ arch/mips/kernel/syscalls/syscall_n32.tbl     |    2 +
+ arch/mips/kernel/syscalls/syscall_n64.tbl     |    2 +
+ arch/mips/kernel/syscalls/syscall_o32.tbl     |    2 +
+ arch/parisc/kernel/syscalls/syscall.tbl       |    2 +
+ arch/powerpc/kernel/syscalls/syscall.tbl      |    2 +
+ arch/s390/kernel/syscalls/syscall.tbl         |    2 +
+ arch/sh/kernel/syscalls/syscall.tbl           |    2 +
+ arch/sparc/kernel/syscalls/syscall.tbl        |    2 +
+ arch/x86/entry/syscalls/syscall_32.tbl        |    2 +
+ arch/x86/entry/syscalls/syscall_64.tbl        |    2 +
+ arch/xtensa/kernel/syscalls/syscall.tbl       |    2 +
+ fs/devpts/inode.c                             |    8 +-
+ fs/filesystems.c                              |   15 +
+ fs/fs_context.c                               |   21 +-
+ fs/fsopen.c                                   |  131 +-
+ fs/internal.h                                 |    7 +-
+ fs/namespace.c                                |  376 ++-
+ fs/pnode.c                                    |    7 +-
+ fs/pnode.h                                    |    3 +-
+ fs/proc/root.c                                |   61 +-
+ fs/ramfs/inode.c                              |    2 +-
+ include/linux/cred.h                          |    4 +-
+ include/linux/fs.h                            |    1 +
+ include/linux/fs_context.h                    |    6 +
+ include/linux/lsm_hook_defs.h                 |   10 +-
+ include/linux/lsm_hooks.h                     |    3 +
+ include/linux/mnt_namespace.h                 |    2 +
+ include/linux/nsexec.h                        |  136 +
+ include/linux/nsfs.h                          |    1 +
+ include/linux/nsproxy.h                       |    8 +-
+ include/linux/pid_namespace.h                 |    4 +
+ include/linux/sched/task.h                    |    6 +
+ include/linux/security.h                      |   43 +-
+ include/linux/syscalls.h                      |    5 +
+ include/linux/user_namespace.h                |    9 +-
+ include/uapi/asm-generic/unistd.h             |   10 +-
+ include/uapi/linux/mount.h                    |    5 +-
+ include/uapi/linux/nsexec.h                   |   55 +
+ include/uapi/linux/nsfs.h                     |   46 +
+ include/uapi/linux/sched.h                    |    5 +
+ include/uapi/linux/wait.h                     |    1 +
+ init/Kconfig                                  |   10 +
+ ipc/mqueue.c                                  |   28 +-
+ kernel/Makefile                               |    2 +
+ kernel/bpf/bpf_lsm.c                          |   11 +
+ kernel/cred.c                                 |   20 +-
+ kernel/exit.c                                 |    4 +
+ kernel/fork.c                                 |   85 +-
+ kernel/nsexec.c                               |  760 +++++
+ kernel/nsproxy.c                              |   15 +-
+ kernel/pid_namespace.c                        |    2 +
+ kernel/signal.c                               |    4 +
+ kernel/sys_ni.c                               |    4 +
+ kernel/user_namespace.c                       |  459 ++-
+ mm/shmem.c                                    |    5 +-
+ scripts/syscall.tbl                           |    2 +
+ security/apparmor/include/mount.h             |    2 +-
+ security/apparmor/include/path.h              |    1 +
+ security/apparmor/lsm.c                       |    4 +-
+ security/apparmor/mount.c                     |   50 +-
+ security/apparmor/path.c                      |    6 +-
+ security/apparmor/policy_unpack.c             |    6 +-
+ security/landlock/fs.c                        |    3 +-
+ security/landlock/ns.c                        |   63 +-
+ security/lsm_init.c                           |    6 +
+ security/security.c                           |   79 +-
+ security/selinux/hooks.c                      |    2 +-
+ tools/include/uapi/asm-generic/unistd.h       |   10 +-
+ .../perf/arch/arm/entry/syscalls/syscall.tbl  |    2 +
+ .../arch/mips/entry/syscalls/syscall_n64.tbl  |    2 +
+ .../arch/powerpc/entry/syscalls/syscall.tbl   |    2 +
+ .../perf/arch/s390/entry/syscalls/syscall.tbl |    2 +
+ tools/perf/arch/sh/entry/syscalls/syscall.tbl |    2 +
+ .../arch/sparc/entry/syscalls/syscall.tbl     |    2 +
+ .../arch/x86/entry/syscalls/syscall_32.tbl    |    2 +
+ .../arch/x86/entry/syscalls/syscall_64.tbl    |    2 +
+ .../arch/xtensa/entry/syscalls/syscall.tbl    |    2 +
+ tools/scripts/syscall.tbl                     |    2 +
+ tools/testing/selftests/Makefile              |    1 +
+ tools/testing/selftests/nsexec/Makefile       |    7 +
+ tools/testing/selftests/nsexec/cells.py       | 1560 +++++++++
+ tools/testing/selftests/nsexec/config         |   13 +
+ tools/testing/selftests/nsexec/machine.py     |  333 ++
+ tools/testing/selftests/nsexec/oracle.py      |  386 +++
+ tools/testing/selftests/nsexec/selftest.py    | 2887 +++++++++++++++++
+ tools/testing/selftests/nsexec/settings       |    1 +
+ tools/testing/selftests/nsexec/test_smoke.sh  |   11 +
+ 97 files changed, 7745 insertions(+), 265 deletions(-)
+ create mode 100644 Documentation/userspace-api/nsexec.rst
+ create mode 100644 include/linux/nsexec.h
+ create mode 100644 include/uapi/linux/nsexec.h
+ create mode 100644 kernel/nsexec.c
+ create mode 100644 tools/testing/selftests/nsexec/Makefile
+ create mode 100644 tools/testing/selftests/nsexec/cells.py
+ create mode 100644 tools/testing/selftests/nsexec/config
+ create mode 100644 tools/testing/selftests/nsexec/machine.py
+ create mode 100644 tools/testing/selftests/nsexec/oracle.py
+ create mode 100755 tools/testing/selftests/nsexec/selftest.py
+ create mode 100644 tools/testing/selftests/nsexec/settings
+ create mode 100755 tools/testing/selftests/nsexec/test_smoke.sh
+
+
+base-commit: fd7e96c6c90bb18c9b23f2bbfbbde4d89ac6d88a
+--
+2.47.3
 
