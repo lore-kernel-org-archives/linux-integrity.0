@@ -1,145 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796247270;
-	b=yNJ5i587L1k+J517oT72R1kO4FqQ6mns+aUvuvcrWYcotRtq3rClfjW4H+9lJVHSl9//
-	 TqttX708oROvZ/Avr0+fR0/pwujo3lC/VqSBBVRyjttk3roDfluAdJjB9XWXdrtzVk8HX
-	 eCvHQ2TIX8I19WQ2oy3nVxlSiAmSV5nRAaxrrxOqvWlSOryVZLY6uio71ADdb1pT0gov3
-	 7EbKVUhX37vtovgauCnxAjKFzMRX9G7L3LFOFvyi7wnZb5dCz0kxzx8f7lgWF6wd2Ikne
-	 HSGfS305DhSdVH4E+o45BLsFIq1tg1bJ9L07b5lgRcsIGmuRIWn/8qwumbzmPG8DNmw==
+	t=1796249918;
+	b=uiPXoV5hpSxawHObEXjruhxKBFreNdwpBd6rv6tJfrULSOCk9D2nDTyscc3r5MBOr6NI
+	 dYuLfUeUe7sFrnIsGRK0ApFYDAO3ZCUD4Cj03Lkf4LvMWGb87DkHp/CtXCZt28Ck7aoMN
+	 MIJCpx/BWrltyhQ1idyeNHCqfbqhDkcn4DZOR5nHdU+3aZdP/4dDW+IPHxCR62VhUXgpL
+	 ivdTXbc3C1H3XlvqgerILV0n60EDD4hE4aiMjW+0VVFd+xrhug/4b/qSqs1adX3COjf5h
+	 UxQb7lxO/F5mX6oukSkLTeQSQb6yTu2TuIwto078HEPAIjgh61W36VPsqGmQyAxNCaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796247270;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=omqYWhVqMOT50g1k6P+qZSjcEmapQunIcBNENfkNHQM=;
-	b=22OI0py5YQSC9KlYcj/VNs1DTZ7Ua06MY6UdkKq0gEcSo9mo8aGJAiMw6F/nygo+W0dJ
-	 nWMVKMTZVXVti2J7L54lQVZDdA+q2LlwZlesZ31krY3dXhFoXyu5NJZ2NIuYneXgOrnSo
-	 zeb2v682FM4LtewleMuzd7IO+ZinlMoXNXPnnYeAWt/2OOsMspIBEAuwUeRfGwF07t5X1
-	 GY8iqva62apDy3BU8he/KGMgnvoNRZzN6blWJZ0AZq80fDT3GWBDdZ5Clr8tJH8Wzk7UK
-	 zED817HBKXCSukt05juoBLf9iVzDe6Oi6TOJK0PWHSc2M2TfTRovKF1cpmJfD5vyZaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796249918;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=Uwz9otmNFxxV6w7gsbizHDyv6cPLzL/dmF3IObW3yXc=;
+	b=Z2FJEqNH6EPqPqFvGtBBfeRc7htlu5EQtHPm8ryPrw1y4icl9Pu03Sv2eLJa88GvEp6C
+	 CWL7dp0ja/I5KMrQSlZq77njjNuMDEEPM1i6BrJ7dfYiXyDax73NmK+ku7vKgvvODXxiK
+	 Vcf1ecJsEZMEtl0LjmnpPARPQBYEMxXBEGn3pN+9SjTLlmenU6JNIJP+Xr8ukXNT0W8Bl
+	 N2FyLrQE03BBN5RkGInfC9Z6GmcEuznmoTwCppCePh4/D1d7rz1f90fwvwEa5ftvW8m2G
+	 OvJq9uR45AQtS9/8GkHTjmWvKFkVgfyxxwhtM86Yir6X4jgnCqOm+SfWrZiyrBhBzcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gvGkwi2S;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CPolo8G6;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LvmfaAel;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 066A1606A32F
-	for <linux-integrity@vger.kernel.org>; Wed,  2 Dec 2026 21:34:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 066A1606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 183AC606A330;
+	Wed,  2 Dec 2026 22:18:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 183AC606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gvGkwi2S;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CPolo8G6
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2LGpBL1316142
-	for <linux-integrity@vger.kernel.org>; Wed, 2 Dec 2026 21:34:28 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	omqYWhVqMOT50g1k6P+qZSjcEmapQunIcBNENfkNHQM=; b=gvGkwi2SR3qzO3WZ
-	t1FnAT0htujBdlcOcrcWa8gI5WW+pCDOW8KUPk3NzsAjMenWbR5nQnjUYTeWZ2MZ
-	M7kUP1ecLoTJk0eWaG6p7ChTB9ncssUYgVyGq0uDXikGwuAaUPkEX6kOJ4UGKtXD
-	OlNGHru8wTg9FugIzFERTyGaYwXzK7Hw8av0ugjSBanzhiM5Hw4jjnp6DaXXCWMG
-	/EtZPzBbun9qI94fAQjwxSsyXsV+41D8KQMOjwC+1C3sao+aV86qAF6YYL6QqgxW
-	lq3lGVW1I+euUYIBneHIPPXH8nZ87jSwBoWql9DtUL0WDiB0JjGI3O0kHvvQNEsH
-	21FEgg==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jaj5a2c84-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-integrity@vger.kernel.org>; Wed, 02 Dec 2026 21:34:28 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386b8624cf7so3408350eec.1
-        for <linux-integrity@vger.kernel.org>; Wed, 02 Dec 2026 13:34:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796247268; x=1796852068; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=omqYWhVqMOT50g1k6P+qZSjcEmapQunIcBNENfkNHQM=;
-        b=CPolo8G6NXkHu8OOx2jyuruKVg65FZm44TxP/OHrPt2RHpjpLFZ14vTQCEgOUQ/t08
-         YgtinsjHYYqbDYbIccl79nCi0rU6K0+QrWFjDfWrxq4tLEDnzVl2IG1XOvPT25Jq2ilM
-         flJXBokzXzoQMz0feZeM6mzlMcKXIMvIvFi6ns0fNP7f39Y24eLvfUqnSiEOCqCMhLKy
-         xcEI/fHuqvZhaJVLjEtZkImwm027QxbftSWb2JxvQ5+ogjK7O1to/bMW32efcBo9fQbe
-         bzNUXfwncZGwUJRN+WlTUOkN20fbU2gmWioXUuHiMecyGdR5Ce9TRLdS1mSH+4f97Wz7
-         +ZQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796247268; x=1796852068;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=omqYWhVqMOT50g1k6P+qZSjcEmapQunIcBNENfkNHQM=;
-        b=qTe+7pI6CZ+MY/gKA/DpM6mTCwv7vtbUx9sWfzDUmgfxbzoCRIpY/M0FR6jrk3ivMG
-         vqmZ3kh3z+cUO6XEl7KuV5y0GgUHGICCeu3VTAAcfGrPvTqkZss/II+01cQEJhPdrWTR
-         xQUjrqClNdTZsDoFJZsvp0wSAl+6YcGapzOCd73JONC92eCTOEn7DhRzjE7cS49MZEqZ
-         Tu6jXAITbY4UCJaN/X2EFVx/aMPxTg9MgVVm9EyuZuxzgbbbDZYXHqRY98cCc7GTRc6X
-         4G5wRJ68El0mtGb0WSOJuUKYaJyIFacVnQmQcssz93r3gw6un7NJng8fLUmw0/Vyqeu5
-         3YbQ==
-X-Forwarded-Encrypted: i=1; AL+hErEqp+XTuWiAAYCDYe0Tckc6jfCc8Fw7Wa8XvtaijlLuJKJhyM2rYro8JCe2jKsBXAY5iDA99fQpj2t0F1NLrG0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8DEJR4mnffcqxk1N2hTIguW9QP+dDhaYbc5j7DGbMROPPvlL4T
-	bhUSkpk8vjUtRVXytjmDUW2Y0rNbeEGMkzkcfL+QLRsZTfwtLPDfoilq0q2fgrFJSlPWKd7A/3H
-	y67/zSwRdwzFxQhlsGdrn79HZ11AjTEgDtASO/guInvn9Q5wlmi1wBtO++EpK/9jpNrnov60=
-X-Gm-Gg: AZFdTZcQ7pRNveJEGxP73b5Hg9m2rnULh9cX7WVmN4KT3VZdTWfVffE7ji2UrE72Rd/
-	zGF50el8OrTnVBMErW9T5LQmJPqOVRESqUp+tv/OZl8zH9WMyhDD9YQa0Oj9dEVBdX05H5ur5hw
-	J0CoIAZih16avOBvCE3sziSTxgKc8LaKRgZrhxyDBHK7ztguJCMT6nfQG/ihjuVhXJd8SydQ435
-	rOOf3/wBqYq33PHVnVePt24PTJTijwZbVEXVyCD1vbhRddmYSRtRfyagkhOtooTExBqA/xNgXEF
-	tCkwNVKQwHUthZG1p6sAaBCdQdoMRi7fKl/71eYlI10YEIP4tfxrT7pkpt5RIIrVdYp+wo9hIL2
-	qcowLOQv1AHneH8gja6RDFdnXu9vo71+XxJby0srqqMI4T63DVatvjuuHayrraLD8UhkseWq1sg
-	FCgUJkcCpI8MAJ+dS0HuaXxIJjcpk=
-X-Received: by 2002:a05:7300:d108:b0:386:c6dd:2616 with SMTP id 5a478bee46e88-386c6dd29ffmr26366036eec.41.1796247267444;
-        Wed, 02 Dec 2026 13:34:27 -0800 (PST)
-X-Received: by 2002:a05:7300:d108:b0:386:c6dd:2616 with SMTP id 5a478bee46e88-386c6dd29ffmr26366007eec.41.1796247266979;
-        Wed, 02 Dec 2026 13:34:26 -0800 (PST)
-Received: from localhost (i-global254.qualcomm.com. [199.106.103.254])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f6651e2asm47454691eec.27.2026.12.02.13.34.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 13:34:26 -0800 (PST)
-Date: Wed, 2 Dec 2026 13:34:21 -0800
-From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: Alexandre Ghiti <alex@ghiti.fr>, Albert Ou <aou@eecs.berkeley.edu>,
-        Ard
- Biesheuvel <ardb@kernel.org>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Jonathan Corbet <corbet@lwn.net>,
-        Ilias Apalodimas
- <ilias.apalodimas@linaro.org>,
-        Justin Stitt <justinstitt@google.com>,
-        linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org,
-        linux-efi@vger.kernel.org, linux-riscv@lists.infradead.org,
-        llvm@lists.linux.dev, Mark Rutland <mark.rutland@arm.com>,
-        Bill Wendling
- <morbo@google.com>,
-        Nathan Chancellor <nathan@kernel.org>,
-        Nick Desaulniers
- <ndesaulniers@google.com>,
-        Palmer Dabbelt <palmer@dabbelt.com>, Paul
- Walmsley <pjw@kernel.org>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Shuah Khan
- <skhan@linuxfoundation.org>, Will Deacon <will@kernel.org>,
-        linux-integrity@vger.kernel.org, patches@lists.linux.dev,
-        Piotr
- =?ISO-8859-1?Q?Kr=F3l?= <piotr.krol@3mdeb.com>,
-        Ross Philipson
- <ross.philipson@gmail.com>
-Subject: Re: [PATCH v3 11/11] efi/arm64: Implement ARM64 DRTM in the stub
-Message-ID: <20261202133421.00005177@oss.qualcomm.com>
-In-Reply-To: <11-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
-References: <0-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
-	<11-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
-Organization: Qualcomm
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LvmfaAel
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2LZG0W1582921;
+	Wed, 2 Dec 2026 22:18:20 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=Uwz9ot
+	mNFxxV6w7gsbizHDyv6cPLzL/dmF3IObW3yXc=; b=LvmfaAelbn3o2SmA8kxm9u
+	7Fgqqxr+2LtpLCx4iaqn2iJbqmr0tOWMCGv6kHpxNaaDc01ALb+e7QXM/x674/wv
+	iB+Lw2BoL9NBQOxJOKnpU1tMWq9bJAWGPa/1o3T/iayOORTlDFtA7S1fCyJgevRG
+	FYw+kZCYQIJVq8MyU0UY72/RGDtAaJ/hCOg4BR8qFW6eoXOnUtCIOPSI4rm6uzkJ
+	Nud6nuO2qvDh326jzisj1shyZyk9n2V53JhAYwxX1IsuR5PpAOtfBIKO6W38zoEA
+	8jBBy5uRnHsMkg84sUoLGgao5aBIV37j9hEo4wMoLOj5+SFpq/kN43ztclohadrA
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jan7ustx0-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 22:18:19 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2LJPxN2590671;
+	Wed, 2 Dec 2026 22:18:19 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4ja0pq5vyp-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 22:18:19 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2MIIfe13042004
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 2 Dec 2026 22:18:18 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id EBB135805A;
+	Wed,  2 Dec 2026 22:18:17 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7A3A25805F;
+	Wed,  2 Dec 2026 22:18:17 +0000 (GMT)
+Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.77.162.217])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  2 Dec 2026 22:18:17 +0000 (GMT)
+Message-ID: <130326f3dc0cdccadb8577d411b0cd5645c70115.camel@linux.ibm.com>
+Subject: Re: [PATCH 1/3] certs: blacklist: define skid: entries and add
+ is_key_blacklisted()
+From: Mimi Zohar <zohar@linux.ibm.com>
+To: Bruno Meneguele <bmeneg@redhat.com>, linux-integrity@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>, David Howells
+ <dhowells@redhat.com>,
+        Roberto Sassu <roberto.sassu@huawei.com>,
+        =?ISO-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+        keyrings@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <DN66LCLCYBP5.O2KSAOOS8SYO@redhat.com>
+References: <20261106173149.707244-1-zohar@linux.ibm.com>
+	 <20261106173149.707244-2-zohar@linux.ibm.com>
+	 <DN66LCLCYBP5.O2KSAOOS8SYO@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 17:18:17 -0500
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -149,92 +100,129 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: dDEndlt1GCXWzy-f97Jp3x99Yq3kwhGc
-X-Authority-Analysis: v=2.4 cv=TYYDJhQh c=1 sm=1 tr=0 ts=6b108ee4 cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=Ikd4Dj_1AAAA:8 a=EUspDBNiAAAA:8 a=RkTgK740hJReAd0VgacA:9 a=CjuIK1q_8ugA:10
- a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA4NSBTYWx0ZWRfX4XY/g219K9IY
- 4TSnE8oIG9vMiogd//9RFrTEYIG5kfKpam8gHlGW5SGaE66P9K2BL6ANsOnpWer5eAWlJB4mlea
- 5v4riQPDsg5Xz0z7ZAt4c3FrPeW9hOQryaiUQoKKnF+7oc123YdLbtI3j/9CgG3JYEAiH+RQUO8
- Y4Oga/Gr42KVT+OBPx0DXIO/djDj/+v1EGaoAqI2RdzjV6rNCOmvUoKmwmIRUWY3u39OZqNpTkj
- 7286/lp6aH9BjY1CAzQogdumhCB+J+7/4RFp3CvMK2B7dWBOnp59zeINQHUh9EH4YEW9RLWEaKB
- TbBaqjNjiOKaOreyx0MVZcWewvuNYcR47OjDR+VSSPPxKkVljERKbPf/p5tX/NjGXfK3at3jJD0
- YE4ixguQOYb7VnHMDDeOrikf7mk6sMdhQCq9Bo220yC6YKD6ti/Z1SJoN1NF8JAEa21ReQIkJ67
- sFaw4Pj2LUA2oNE7vZA==
-X-Proofpoint-GUID: dDEndlt1GCXWzy-f97Jp3x99Yq3kwhGc
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA4NSBTYWx0ZWRfX00qzOqMOfSpE
- SWeRSGPx1yWlzH7mOlOCOr969zMGU0sGeb4xuaOGPLDUHjumRZCsHiKSewASrx8SWm62QkYrVKB
- YPkmTZszGL3S53CJHBypb4hc4eUkeRE=
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=Vvy2kO2n c=1 sm=1 tr=0 ts=6b10992b cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8
+ a=bDusTIR8Lvus6cAnHCwA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: HOEaQ11yBlrse4GWbc--MEQiWay0anKe
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA4OCBTYWx0ZWRfXz3chUYvSYgLu
+ rmrgKnNjetdxggeB1Q09VLACgZmGvBtyJG0TWw/LaHyCVifMzb5yEzy+PtEcL+6eQ5ORzyiEr+N
+ nq/WAbbF/TGSo6GOBb4JOR8S6JTUEMk=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA4OCBTYWx0ZWRfX7B69A4AHVPnW
+ uXORIgv4xJoBB9JPt9H2qOGGCNLhXHrj5BggbVTjXzPwSBzMEUnueMD+N4dfft7ZgPhCt07qMwy
+ q55Yf+oER/gnuK8hdIlfEz4Ub4wx/D9T3Cc9/lEPEZuVTuFBXQ4oRi0ulmUvok3qWed7s2JmNAu
+ bsWNxYbG9w9cYLd34aHjO3hAtcebiUaFC6gIEXZcL7HXRNjBXjc2IcQvSX4Ny4aa6TwwNvYJr9J
+ wvKwubFCL84TCwH+fInyxBMM9nJkIoPz9cbizvktXS73F4Rfv1gdNGwg7vqPg9qUQTWo7Kdyo2+
+ UXnV6DlEX3ng+j89TBIjTolJ2n5AI/YB/oQLzhdAeA2mnoSIcB8MDMHB+ZKfSf3rxDibJkCNd3u
+ rUUos9is0WoSjD8sC/G3lNyLdv/ZDWCSLUQNTl2u7fggkJ82uVZNdTLnowrZnowKhe7UsTpN5Uk
+ tqFM4Vtj1jqebSWJGww==
+X-Proofpoint-ORIG-GUID: HOEaQ11yBlrse4GWbc--MEQiWay0anKe
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_06,2026-12-02_07,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 impostorscore=0 priorityscore=1501 adultscore=0 malwarescore=0
- phishscore=0 spamscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0
+ bulkscore=0 adultscore=0 priorityscore=1501 spamscore=0 impostorscore=0
+ phishscore=0 clxscore=1015 lowpriorityscore=0 suspectscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020085
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020088
 
-On Fri, 20 Nov 2026 13:52:04 -0400
-Jason Gunthorpe <jgg@nvidia.com> wrote:
+On Fri, 2026-11-27 at 14:49 -0300, Bruno Meneguele wrote:
+> On Fri Nov 6, 2026 at 2:31 PM -03, Mimi Zohar wrote:
+> > A "tbs:" blacklist entry is only compared against certificates being
+> > added to a keyring or presented in a signature chain, so it does not
+> > stop a key that is already loaded from being used as a trust anchor.
+> >=20
+> > Define a new "skid:<hex>" blacklist entry, holding a Subject Key
+> > Identifier, and add is_key_blacklisted(), which looks up the SKID of an
+> > asymmetric key in the system blacklist.  Entries are added like "tbs:"
+> > and "bin:" entries and are subject to CONFIG_SYSTEM_BLACKLIST_AUTH_UPDA=
+TE.
+> >=20
+> > blacklist_vet_description() now uses a prefix table, since the prefixes
+> > no longer all have the same length.  "tbs:" and "bin:" entries behave
+> > as before.
+> >=20
+> > For example, to add an entry for a certificate (the signed string must
+> > not include a trailing newline):
+> >=20
+> >   skid=3D$(openssl x509 -in cert.pem -noout -ext subjectKeyIdentifier |
+> >          sed -n '2s/[ :]//gp' | tr A-F a-f)
+> >   printf 'skid:%s' "$skid" > skid.txt
+> >   openssl smime -sign -binary -noattr -in skid.txt -signer signer.crt \
+> >           -inkey signer.key -outform DER -out skid.p7s
+> >   keyctl padd blacklist "skid:$skid" %:.blacklist < skid.p7s
+> >=20
+> > The SKID is also the hex string in the description of the key on a
+> > keyring, and its last four bytes are the key ID in the security.ima
+> > xattr, so an entry is easy to correlate with the key it revokes:
+> >=20
+> >   # keyctl show %:.ima | grep 073d
+> >   927946571 --als--v  0  0   \_ asymmetric: test signing key: b7809c337=
+2a07fe87248dcec7ff047a40fb3073d
+> >   # keyctl show %:.blacklist | grep skid
+> >   1014808518 ----s--v 0  0   \_ blacklist: skid:b7809c3372a07fe87248dce=
+c7ff047a40fb3073d
+> >=20
+> > Signed-off-by: Mimi Zohar <zohar@linux.ibm.com>
+> > ---
+> > Changelog v1:
+> > - Addressed Sashiko issues: drop Kconfig change, linking issues when
+> > blacklist support configured, but without CONFIG_ASYMMETRIC_KEY_TYPE
+> > configured.
+> >=20
+> >  certs/blacklist.c             | 83 ++++++++++++++++++++++++-----------
+> >  include/keys/system_keyring.h | 12 +++++
+> >  2 files changed, 70 insertions(+), 25 deletions(-)
+> >=20
+> > diff --git a/certs/blacklist.c b/certs/blacklist.c
+> > index fa561c12eabf..9158bd9f9fc9 100644
+> > --- a/certs/blacklist.c
+> > +++ b/certs/blacklist.c
+> > @@ -32,6 +32,7 @@
+> >=20
+> >  static const char tbs_prefix[] =3D "tbs";
+> >  static const char bin_prefix[] =3D "bin";
+> > +static const char skid_prefix[] =3D "skid";
+> >=20
+> >  static struct key *blacklist_keyring;
+> >=20
+>=20
+> Hi Mimi,
+>=20
+> the script certs/check-blacklist-hashes.awk needs to be updated to allow =
+"skid:"
+> hash type too, otherwise build fails with "unknown prefix":
+>=20
+> $ echo '"skid:3afbecd5ee1d3d787c61270797e5c85065d030cc"' > certs/blacklis=
+t.txt
+> $ scripts/config --set-str SYSTEM_BLACKLIST_HASH_LIST certs/blacklist.txt
+> $ make certs/
+>   DESCEND objtool
+>   GEN     certs/blacklist_hash_list
+> Unknown prefix (item 1): skid:3afbecd5ee1d3d787c61270797e5c85065d030cc
+> make[3]: *** [certs/Makefile:21: certs/blacklist_hash_list] Error 1
+> make[2]: *** [scripts/Makefile.build:572: certs] Error 2
+> make[1]: *** [/home/brdeoliv/git/linux/Makefile:2244: .] Error 2
+> make: *** [Makefile:248: __sub-make] Error 2
+>=20
+> It seems to be just a single line of code and the file documentation:
+>=20
+> -       if (!match(part1[1], "^(tbs|bin):(.*)$", part2)) {
+> +       if (!match(part1[1], "^(tbs|bin|skid):(.*)$", part2)) {
+>=20
+> At the same time, I noticed you also dropped the Kconfig documentation ch=
+ange
+> for CONFIG_SYSTEM_BLACKLIST_HASH_LIST when you fixed Sashiko's report.
 
-> Provide an implementation of the CONFIG_EFI_STUB_DRTM protocol for ARM64
-> DEN0113 >= v1.1.
-> 
-> First, it queries the FW for support and collects all the
-> information. This is needed to compute the extra_size, which comes
-> from FW reporting how much memory it needs during the launch for the
-> DLME Data and DCE-owned data. The generic stub ensures there is
-> trailing memory after Image for this.
-> 
-> Then the DRTM_PARAMETERS launch structure is computed using the
-> offsets in the efi_info.
-> 
-> Finally, the stub does ExitBootServices and calls the actual launch.
-> 
-> The feature discovery process is deliberately fairly verbose to help
-> debug any FW weirdness in the field. Enable it with efi=debug
-> 
-> It looks something like:
-> 
->  EFI stub: DRTM: interface version 1.4
->  EFI stub: DEBUG: DRTM: TPM algorithm 0xc, TPM hashing unavailable, PCR schemas 0x1
->  EFI stub: DEBUG: DRTM: minimum DLME data 73728 bytes, Normal-world DCE 0 bytes
->  EFI stub: Decompressing Linux Kernel...
->  EFI stub: Generating empty DTB
->  EFI stub: Exiting boot services...
->  EFI stub: DEBUG: DRTM: will launch, selected launch features 0x0
->  [    0.000000] Booting Linux on physical CPU 0x0000000000 [0x000f0510]
-> 
-> Eventually the launch'd kernel is going to require built in crypto
-> libraries that match what the FW is using so it can validate some of the
-> information left behind during early boot. Refuse to launch if these are
-> not built in and build in the most common ones from the ARM64_DRTM
-> kconfig.
-> 
-> Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
+Based on Sashiko's comment, either drop the documentation change making the=
+ code
+self consistent or, as you suggested, update the script to fully support "s=
+kid:"
+rules like "tbs:" and "bin:".
 
-Naturally I focused on the important stuff - see below.
+Either way is acceptable, at least to me.
 
-
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-
-
-> +
-> +efi_status_t efi_drtm_prepare_launch(const struct efi_image_info *image_info,
-> +				     unsigned long fdt_addr)
-> +{
-> +	struct arm64_drtm_handoff *handoff =
-> +		efistub_drtm_handoff(image_info);
-
-That is under 80 chars on one line.
-
-> +	struct arm_drtm_parameters *params;
-> +	unsigned long measured_offset;
-
-
-
+Mimi
