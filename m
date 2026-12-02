@@ -1,117 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207932;
-	b=SiuMKcT5TibTUHWU2DeD4QP5RoxbWc8cz4QOVkQBeetCT12z2w1qTqKd49d409jIwrnT
-	 fU/WvpSZrKvonBqQRcPje4OjBClOdtxLdipMp+/9R/WaBjQ+gQWMMkglFkP99XuTrD2Zy
-	 TURWCkh88cqEYy5tXxnev+i4vxYK7R2/aJj9ETJoZFCeCY/JNQYixdpNQ5xeYtuJ9k7XV
-	 gmCu82L7XeiTn6tFVeHJsoyh1jTcxJjN2fwy3AITSkWKQaG46jBKUmqkGsQoSJcjNfg/a
-	 hl6gXD+yRPxF3xqBCOH+cUPoOc4YCMgEO+8gt802BdDAGvPDBkhKnwMkfFEpFxTfL2Q==
+	t=1796209078;
+	b=Sdldm3jbqC9bny7l/lWMZXUtMopkNI+eH1QX/9mHWHvqgpdPgvi+pbsC7Mg3j9OEbY4H
+	 L0tPUQD9noC5gZ8oLLe3D6s6zSXaosryET4xkQ54EKEy+Y9ZVe1ERUEGFo2xHOO+ok+Nn
+	 BmD2aab1CckZBCw+a7soGf/ycE7Deuh7wUtWoUm50HcHjR1HbKbOuMUnsPoCUVfo844bA
+	 u6tTkHf780XaeGndLBRQo+EDL2S/9jZ1E8bAdk5KN7a43gcnUrcxADpdtRrrd0gU5kAmr
+	 dEeWGv0vJZs4Ala9R5f6M17RuXq3uZzKLrwWGfLFQqYCzTxU5f0wJzVvPzYLOoyLzfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207932;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1OkOjupRMcnJWAPJ8/8wxNv4cnwIeYNhTR3Ca23FHcs=;
-	b=HRI3kk8CiKVgcDh+R7EGEMUQisrztTs9J+oJBcP7Ghlyr16MSD+9RZyykTmn0p/fGBxP
-	 PhG2WUcjQCiwNCoRJ4GP2qZJOe8ycb1IeVlu4w09JvswSGP5I+gYnKZsPWroas7yO6NI2
-	 262XY+5AASOXoU58oueD3Iekk7wvlSFm8p5QYyaphbbNxe3vXeWzXWHsn1xD02IcEmIda
-	 oShFODgEZkrGW4666gJ6f8mUeSqi1nmxiNvwdmU/Yi18aD2rj5JNaP7eXJbNZrDuwvCOl
-	 48F+/fad/2RMphy0Pnwm5LSNwmE6JTdi5CXkHrNINWIg8atMYA68VmbaKnUz7a2MHdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209078;
+	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=tdHCn55i1xtua7yfYsTls+xHBkSL0VStloTfFd86U3w=;
+	b=lxHxxpnsNg7oVOuCyuCQOgGCcuMImOkBD6ClMUniwqQrWMz4NIelrtimEzirrJtw6MgB
+	 wIhjYBIHGitvhMG2RgcG+wMZ3mZZMh3wF8BY28KxorJPkdDj3KRKT6LTmdfUWxQTyxQDp
+	 D3sFXUii+h1LraFMOMcwfsOWh3+vnWPGcHkCkkcUtkTCevw1Bth+xsjwtPwuuF1bxpbSn
+	 bgZ86mmdQh6YbTpldYwmap3zSKJdWnTZmXx1kn2j4igZdbu/L7+se6oVcRBnmV6xaDzLh
+	 VU+E8TilRM1IfAWXnMoH/hrbM/8paLbdCLUWYHgvkZ9xGEMAfxGTY5TBHh6sAmo8juQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SV3R+Li/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=14.137.139.154
+Received: from frasgout12.his.huawei.com (frasgout12.his.huawei.com [14.137.139.154])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 53E9D606A331;
-	Wed,  2 Dec 2026 10:38:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SV3R+Li/
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 10D371F00893;
-	Wed,  2 Dec 2026 10:38:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796207931;
-	bh=1OkOjupRMcnJWAPJ8/8wxNv4cnwIeYNhTR3Ca23FHcs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SV3R+Li/nfhAglnRmaIED0BXIIQgG4lCOQ4qU2xICb1cT9AakFp+U8lgSXol4ju2q
-	 TA2E9QJT0bKrvWTqnjUVlWMqJADv8kDlnfgEeUhMfsdsHLWRUt0QWnYtAx1e9ieJuX
-	 Z54UGTV9uDZEMmCyznxt9k+4xWQXGhq91iECgjSvj8qGD8i1ujCfOhuahmSf8vUvPV
-	 jzeq6+8NMLRtz0ASUFxduZN7MzjdX0uJpJ3uCgtM8dlh0QH4Vd9TcV50RKdK+YAn5p
-	 TlO/XDd4EHdzQ3Gg149b2JdGAI1Srj8j46xNlkUVmLjvUqR3bsUAvg3iAuEp/zd+dA
-	 xNvJ47VZJBCvQ==
-Date: Wed, 2 Dec 2026 12:38:47 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CACB3606A31A;
+	Wed,  2 Dec 2026 10:57:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CACB3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.18.224.235])
+	by frasgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jfZT5303CztG5r;
+	Wed,  2 Dec 2026 18:56:57 +0800 (CST)
+Received: from mail02.huawei.com (unknown [7.182.16.218])
+	by mail.maildlp.com (Postfix) with ESMTP id 9552E40559;
+	Wed,  2 Dec 2026 18:57:46 +0800 (CST)
+Received: from huaweicloud.com (unknown [10.204.63.22])
+	by dep2_app2 (Coremail) with UTF8SMTPA id 2hC2B0AWIE6i+Q9rlCs+AA--.31202S2;
+	Wed, 02 Dec 2026 11:57:46 +0100 (CET)
+From: Roberto Sassu <roberto.sassu@huaweicloud.com>
+To: zohar@linux.ibm.com,
+	dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com,
+	paul@paul-moore.com,
+	jmorris@namei.org,
+	serge@hallyn.com,
+	fabrice.derepas@canonical.com
+Cc: linux-integrity@vger.kernel.org,
 	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v9 29/29] MAINTAINERS: Add entry for NSEXEC
-Message-ID: <aw_1N_zn85YSjjRK@kernel.org>
-References: <20261201031002.593830-1-jarkko@kernel.org>
- <20261201031002.593830-30-jarkko@kernel.org>
- <aw86AMDZZdPft3m3@kernel.org>
- <aw89-6Z7cNQXs_zr@kernel.org>
- <aw_uHbrZwtRzu1s5@kernel.org>
- <aw_vr8pSdPtBupK9@kernel.org>
+	linux-kernel@vger.kernel.org,
+	Roberto Sassu <roberto.sassu@huawei.com>
+Subject: [PATCH v2] ima: Fix out-of-bounds read in ima_read_policy()
+Date: Wed,  2 Dec 2026 11:57:24 +0100
+Message-ID: <20261202105724.3056284-1-roberto.sassu@huaweicloud.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -121,65 +64,65 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw_vr8pSdPtBupK9@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:2hC2B0AWIE6i+Q9rlCs+AA--.31202S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7ur15urWruF48KrW5Ary8Grg_yoW8Wryrpa
+	n0gF1UGryDXryxCFs7A3Wa9FyFka9xXFWUWa95X3Wjv3Zxurn3uw18JryUWr1Fyr10yr1f
+	trZ0gryYk3WDCrJanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvFb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIEc7CjxV
+	AFwI0_Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
+	x7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
+	0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAa
+	w2AFwI0_GFv_Wryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxV
+	Aqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q
+	6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6x
+	kF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AK
+	xVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvj
+	xU4NB_UUUUU
+X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAQABDWsPjU5beQAAsI
 
-On Wed, Dec 02, 2026 at 12:15:16PM +0200, Jarkko Sakkinen wrote:
-> On Wed, Dec 02, 2026 at 12:08:45PM +0200, Jarkko Sakkinen wrote:
-> > On Tue, Dec 01, 2026 at 11:37:04PM +0200, Jarkko Sakkinen wrote:
-> > > And if the patch set won't fly, I'll discard it without second thought.
-> > > 
-> > > I can measure this and if the quantitative facts fight against what I've
-> > > been doing, then I can at least fail with a peaceful mind :-) I also
-> > > proactively want to prove myself wrong, and there are odds that of that
-> > > being a legit outcome. That'd be totally fine by me.
-> > > 
-> > > The topic is complex enough that I rather trust in measurement than
-> > > arguments (including my own ones).
-> > 
-> > I ended up doing a trivial and non-portable wrapper called nsexec-cells,
-> > and instead of deleting kselftest, I ported it to use Cells uAPI via
-> > in-kernel syscalls. The commit was renamed as
-> > 
-> > 	"selftests/cells: Add Cells test suite"
-> > 
-> > The code for kselftest shrunk to about quarter of its old size.
-> > 
-> > I can run it either with Cells-enabled kernel or, with nsexec-enabled
-> > kernel by issuing:
-> > 
-> > 	nsexec-cells tools/testing/selftests/nsexec/test_smoke.sh
-> > 
-> > nsexcel-cells traps Cells syscalls and sysfs using SECCOMP, and
-> > executes syscalls I introduced and pre-existing syscalls, such as BPF
-> > LSM shenanigans, which is a sweet spot complement to what I've created.
-> > 
-> > I've now peaked the source code of Cells a bit but it is not comparable
-> > to my code.
-> > 
-> > My code is not specially awesome kernel code but I mean... Cells is just
-> > across the board quite bad stuff. There's no other way to put it.
-> > 
-> > It's now so that I finished the job; and Mythos finished the slop.
-> > 
-> > So we'll wait for it so that we can let it win this artificially mounted
-> > context :-) Love this reality.
->   ~~~~~~~
->   contest
-> 
-> Freudian slip ;-)
+From: Roberto Sassu <roberto.sassu@huawei.com>
 
-If someone claims that it was done with tears and sweat, it is fine by
-me, and I believe that.
+ima_read_policy() reads the policy file with kernel_read_file_from_path()
+and splits it into rules with strsep(). However, the buffer allocated by
+kernel_read_file_from_path() is exactly the size of the file and is not
+NUL-terminated. If the policy file does not end with a newline, strsep()
+scans past the end of the buffer while looking for the next separator. If
+the file size is a multiple of PAGE_SIZE, the scan reaches the vmalloc
+guard page and the kernel oopses.
 
-If someone claims that the quality is actually great and it all makes
-sense, I'd think again about tokenmaxxing, start going to gym and do
-something to recover the cognitive abilities on top of that :-)
+To avoid the problem, reject the read policy if does not end with a newline
+or the NUL terminator.
 
-I'm also poet of Claude alike Haikus, so let's put the previous
-paragraph into nutshell:
+Fixes: 7429b092811f ("ima: load policy using path")
+Reported-by: Fabrice Derepas <fabrice.derepas@canonical.com>
+Closes: https://lore.kernel.org/linux-integrity/20260814085443.1211989-1-fabrice.derepas@canonical.com/
+Suggested-by: Mimi Zohar <zohar@linux.ibm.com>
+Signed-off-by: Roberto Sassu <roberto.sassu@huawei.com>
+---
+ security/integrity/ima/ima_fs.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-	AI is like a car; but for brains.
+diff --git a/security/integrity/ima/ima_fs.c b/security/integrity/ima/ima_fs.c
+index 2a0bca554316..872b2c31ca02 100644
+--- a/security/integrity/ima/ima_fs.c
++++ b/security/integrity/ima/ima_fs.c
+@@ -548,6 +548,12 @@ static ssize_t ima_read_policy(char *path)
+ 	rc = 0;
+ 
+ 	datap = data;
++
++	if (size && datap[size - 1] != '\n' && datap[size - 1] != '\0') {
++		vfree(data);
++		return -EINVAL;
++	}
++
+ 	while (size > 0 && (p = strsep(&datap, "\n"))) {
+ 		pr_debug("rule: %s\n", p);
+ 		rc = ima_parse_add_rule(p);
+-- 
+2.43.0
 
-Br, Jarkko
