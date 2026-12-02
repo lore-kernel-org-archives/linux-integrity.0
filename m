@@ -1,57 +1,115 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796186262;
-	b=miiZO674uEBTmnZ7UGN3FBIBecZ1GgD4XJ8c0YiLOPX0TYwFCDQR/u6CNdRIAwec7EY5
-	 K1n4VUid3fn9AN0nvm/ggpuKlB5SMnpRSc3iNBfWOw+5yIbcNRY+iXseaglHobH7rf9ZL
-	 P3AUYYyTDaLduAYvqK491jFMbewAaCC+itaIi4yizVm9eydvwaNbZB+V/YrJEU17eMbfJ
-	 DXKEpNGUMCXwWlCE3jPRrd9WpbgHNOSI+TGodVHJLytWFIHhsSg1zdLhKzKJIaiZZjNf/
-	 mHbEjIfvYoZu10FZCT2VsswhB0Gy6nKL3KeXxjzNgX8P1DuJzXhh9q6dVcBjWROjaOQ==
+	t=1796206125;
+	b=U1RV8k6S4MNfVTddvetpgwTPis5GRr6lh8i0rTSTigEP7cT7877tKbnr/t0F7GFAe5q6
+	 1jQZgoT8yQLe/DIqMgzcpij/ROyAAsYcpWl2kH16xSiIPLZ30dehvd/NJh8iE4muV35oR
+	 xiqmnPoONHrbXhYW+mtIVxQ0mxOhQK9ZMzb7Qw6Pnlx2RBWqs1q0tTDzFqwWPjaEQUsFy
+	 MCF8MnKw/b8jmxKTJ68JkHzGnkdPBmCaKLEoP0UFzGQEBkI6TPRW5r0uMR4I1BWcdZnoH
+	 k22qS65cATjV2WLOpXT9/F9svthwFC38ZwOsuhcrhBLvWCHK6XwyZmPnB0cnZ+xil3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796186262;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206125;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:X-Mailer;
-	bh=PD2DIt6REGpmYQ6HcR1q9ieDW5KWH0qdg7pmV/dDnHc=;
-	b=LNLV89ix77c3N+h/IoPZPEcNcRHb96Ve67c7WO07pi7h3io5bQeWusstsRvTjCzHTOnH
-	 bFBWj4Y1MEnXvur1T2JXNAZdRiJgOD6+dz68ovmrTR9HJaQPpO2mgS6+UEOneK5gAXONW
-	 4fGr+Cw9yFpBliPFuDi0QaMHpRfp0CSjaBSsEI5TqiPSc4ZF8nncYx6Vjp5LtYt5FzcMG
-	 LRW5HDePCyVZEBvkSgstyFznF1U9tO5TRmj8A+WZRQ6FrMgwV3Q6lYiHQznCOfyi+CC7O
-	 aF8uIWDKDKe5AMb0o7wUbPN2Fwnr7zQknW/ZdKNhNDllJiAKs5MEphiYEJ+nem0XxTg==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=q2Kvc0IYljwYUznE2KORz9nhVyEdkoeblsjTfxwjcc0=;
+	b=whcs3oPs6TDNX3lXQ/z4yKdouDHNWMxh4LRGqSN8Ehwm5pLOAaTYCCgMT/grwa2Zcqds
+	 /fxbEaYqDtgn1C5UXjX6SOqdKOzr9Vknjdu7OqkocQGklQFQ+e+NZmjFW4HXfC4IIZDF2
+	 8FOUMKUs0t72Im8d/bZGnk5q9lJuGmM0rRsUm9tcdTQqSG+89t49Ocy7ID1DswOVZrV1C
+	 HAxabGcu3IMmK0GWV3GwTRX8vgeYN5j4afek9Wr3L0Wdl4bCuZKl7xXQeokzkJ7PuMW4s
+	 b3Fa+jIzHlwzWCA3fRNPyXwvw67TBtsgCbBYXV6PO/tbX0BvdpglY1zwIl9WLe5KVCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cU5Pxyeq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6e1WYA+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DAD6D606A31A;
-	Wed,  2 Dec 2026 04:37:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 90706606A329;
+	Wed,  2 Dec 2026 10:08:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cU5Pxyeq
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 06F9E1F000C1;
-	Wed,  2 Dec 2026 04:37:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6e1WYA+
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 94DB61F00927;
+	Wed,  2 Dec 2026 10:08:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796186262;
-	bh=PD2DIt6REGpmYQ6HcR1q9ieDW5KWH0qdg7pmV/dDnHc=;
-	h=Date:From:To:Cc:Subject;
-	b=cU5PxyeqprnK9x/tFABF6vLy4QPcqk1hwVFleuGX8LFMWHGuaBC/X0zIDNLXsGg9V
-	 JIBWBmAy3ESg7cXiDkQTTyYBgsEVUWP8G8dnzJty45QM4H/HB+YaSUgarfNRco9NMa
-	 7KGXpl+YUXfvYYPxoy+mbnHyyswh/53XkqmGavd2X6DW+BD8Ww64pWn9Y2H8y9aCAM
-	 +ErYj2PckYnzWRfstvA7QWrcvNTrqmhs2iw5d+2+AmLa5SCHwN3mnoFtUGBBLN/9j+
-	 eJx7ssoNZhFiOzJ6O6fhL3AYdPHF2GRHAXZyMunfPfNzVFxH6tBuxpp0aqQoJQralE
-	 G7DReOoqYx5kQ==
-Date: Wed, 2 Dec 2026 06:37:38 +0200
+	s=k20260515; t=1796206123;
+	bh=q2Kvc0IYljwYUznE2KORz9nhVyEdkoeblsjTfxwjcc0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=m6e1WYA+nnCmAsBsTH2haRhLOVbzxu1YlvQw/o9RK+5QXtvYknkCqtNPo9Y8sQd67
+	 AihOIZyd9qgPucsVftgtmBVXiiAODlhXHOktOzuaaYdGOqbeupIYd5Qhhhx72JNkQi
+	 8582Mb6AI8q6b3O3Wc1qhSAU8AE3jGsZ2er/xsRQ6u0tcefK4QjvpuN9oORwAQuFqS
+	 8EAh2CWS7cFtY4Pe5mNm1dMVA5jvV2GIlNRfLIg9Lr7VKqGOkmaxN7l/KekE+huLT+
+	 X4CIl6Fv5fyO7JCMJR9YlI+3qPibQM/cs1/LgNtbIm9AUA22H3SGPepyCSS/qbkMIv
+	 ewfHq05BbbulA==
+Date: Wed, 2 Dec 2026 12:08:29 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: David Howells <dhowells@redhat.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Eric Biggers <ebiggers@kernel.org>, keyrings@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-security-module@vger.kernel.org
-Subject: [GIT PULL] KEYS: changes for v7.4-rc6
-Message-ID: <aw-gkqV7KjfxbXNx@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v9 29/29] MAINTAINERS: Add entry for NSEXEC
+Message-ID: <aw_uHbrZwtRzu1s5@kernel.org>
+References: <20261201031002.593830-1-jarkko@kernel.org>
+ <20261201031002.593830-30-jarkko@kernel.org>
+ <aw86AMDZZdPft3m3@kernel.org>
+ <aw89-6Z7cNQXs_zr@kernel.org>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -63,59 +121,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-X-Mailer: aerc
+In-Reply-To: <aw89-6Z7cNQXs_zr@kernel.org>
 
-The following changes since commit 822ba3a89c7896b26e4beb70e2ebffb881924dfe:
+On Tue, Dec 01, 2026 at 11:37:04PM +0200, Jarkko Sakkinen wrote:
+> And if the patch set won't fly, I'll discard it without second thought.
+> 
+> I can measure this and if the quantitative facts fight against what I've
+> been doing, then I can at least fail with a peaceful mind :-) I also
+> proactively want to prove myself wrong, and there are odds that of that
+> being a legit outcome. That'd be totally fine by me.
+> 
+> The topic is complex enough that I rather trust in measurement than
+> arguments (including my own ones).
 
-  Merge tag 'arm64-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux (2026-11-27 09:56:00 -0800)
+I ended up doing a trivial and non-portable wrapper called nsexec-cells,
+and instead of deleting kselftest, I ported it to use Cells uAPI via
+in-kernel syscalls. The commit was renamed as
 
-are available in the Git repository at:
+	"selftests/cells: Add Cells test suite"
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git tags/keys-v7.4-rc6
+The code for kselftest shrunk to about quarter of its old size.
 
-for you to fetch changes up to fd7e96c6c90bb18c9b23f2bbfbbde4d89ac6d88a:
+I can run it either with Cells-enabled kernel or, with nsexec-enabled
+kernel by issuing:
 
-  KEYS: Reject keyring creation with overridden credentials (2026-11-29 23:31:38 +0200)
+	nsexec-cells tools/testing/selftests/nsexec/test_smoke.sh
 
-----------------------------------------------------------------
-[GIT PULL] KEYS: changes for v7.4-rc6
+nsexcel-cells traps Cells syscalls and sysfs using SECCOMP, and
+executes syscalls I introduced and pre-existing syscalls, such as BPF
+LSM shenanigans, which is a sweet spot complement to what I've created.
 
-The summary of bug fixes in this PR:
+I've now peaked the source code of Cells a bit but it is not comparable
+to my code.
 
-1  Synchronize key_instantiate_and_link() and key_reject_and_link() with
-   unregister_key_type() using SRCU, so that a concurrent type removal
-   does not fail on null deref.
-2. Call rcu_barrier() at module exit so that encrypted_rcu_free() and
-   trusted_rcu_free() callbacks queued by ->update() cannot run in freed
-   module memory.
-3. Return user_session directly instead of installing it into the task's
-   credentials on a lookup without KEY_LOOKUP_CREATE, as mutating struct
-   cred, as client subsystem will then end up having a stale struct
-   cred.
-4. Reject KEY_LOOKUP_CREATE with -EPERM when the task runs with
-   overridden credentials, instead of triggering BUG_ON() in
-   commit_creds().
+My code is not specially awesome kernel code but I mean... Cells is just
+across the board quite bad stuff. There's no other way to put it.
 
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+It's now so that I finished the job; and Mythos finished the slop.
 
-----------------------------------------------------------------
-Guicai Ma (1):
-      KEYS: Protect key instantiation and rejection against type removal
+So we'll wait for it so that we can let it win this artificially mounted
+context :-) Love this reality.
 
-Jarkko Sakkinen (2):
-      KEYS: Return user session keyring on lookup
-      KEYS: Reject keyring creation with overridden credentials
-
-Zhenwen Liang (2):
-      KEYS: encrypted: Wait for RCU callbacks before module unload
-      KEYS: trusted: Wait for RCU callbacks before module unload
-
- Documentation/security/keys/core.rst      |   7 +-
- security/keys/encrypted-keys/encrypted.c  |   1 +
- security/keys/gc.c                        |  13 +++
- security/keys/internal.h                  |   2 +
- security/keys/key.c                       | 160 +++++++++++++++++++++---------
- security/keys/keyctl.c                    |   5 +-
- security/keys/process_keys.c              |  50 +++-------
- security/keys/trusted-keys/trusted_core.c |   1 +
- 8 files changed, 153 insertions(+), 86 deletions(-)
+Br, Jarkko
