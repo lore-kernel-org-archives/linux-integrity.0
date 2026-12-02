@@ -1,55 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.196
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211815;
-	b=DwLzjxhXPQmz4UMiO1nln2or68DIGnUBOs7tSgfGSJUOIPI5fG1YPRPaX3JdqO6Xx+oe
-	 1xREmXNfimzMyunc29O1wp0Lp7xdFmZt1o85+hSy8ffo4NVFfe0o7N/uFCFMqbKG1W1go
-	 TnSvwzK3RANMbECz9TB5jksqpCp1whRTgi6hE2L7OZ32RPh4g2TztM7PXQSenr6bDF0Me
-	 HzAcuPQhACgRTwVsY/XvUgth39RJQm0r+LNTqzHkDFNJojos5d5XYK0jJeB7v9JWbwkrE
-	 YIZS+SA92tLbFyLBz/wwEeZ59k9z7BCNoek9nda/UwxYaPP1a+xg+YgmhHDEk9mCjfg==
+	t=1796211894;
+	b=J3BqRYL+U+cM4Ymv2uB3tJKYGCM9BqnPW4pXaXqdwGutdGIF24QzJKd7X02JDcZ5KwDz
+	 rx1C9DVxyfJGB3uafgSXEpYxbJhR7u3PTXSmS0mOBgOiBdPTLt0j2ub+wimkSM3+Q8B9M
+	 fPZiLTSfghDppF1z4mS4el6Bjv/LKRhVp9o8xJSS+NFSKOnaHTq03X9C0SiIGfrUFC9ql
+	 Qw/cv7I5VglGFqB56ez9T8Zx+r9HMiL5Ke1Gqo2xJJkYMMAvOxtlVpy3h6VtAirJbM8gj
+	 IiycN1ZMWrhMCrOJDnsWoafiEPTGadiVrP+DE3Kn09fq/GFivyBh3PQboRP/6ViWG7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211815;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Nagims29h4nAcRCNzr0LCPSdTWPDggFCPraL+La+GiA=;
-	b=IZqlNNMSS9B8HTO842yw1eugzmmompdvQ3+KBQqa30qdfGxW/uV5QLGL8fxkjgiMr8cH
-	 1AiLyA3D5awP/NYmUvLYox8Czdz0OvLSnmCX/jIovJqMBmG50hlrSQzR9fLFW1ZrL3jo5
-	 l76brRkFFzH9eK8s35jiTVA8qZOI8561m6d8nqLfUxoC38icW/uXA/3WwW/4YrR7KGyVw
-	 gFZZUO6IQgbJM/D4DheUuroMYMWTRILxd85GrJvBnSgO5PsJN8ikOJJwO7TwzipcqgPqZ
-	 7HBs7YAEhYgoku8949mXc8cMeXESsY72cdmow/6n5NA70jdpHW3W23IKb2TDuUkK0qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211894;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=W1j10uoXs3rgkvjvXO24lGrmkNSx4M5lSG3NrEdKHJk=;
+	b=hozyzO7WqlBqI0IljdLZUfMRveB10203t0+VX3myg1uVHzelBAk0dJbmOnoO3l8aC1yn
+	 PTtaA8pc2F35DDB+5MH5Gy2Bb8JNhg0Qr6lkng2GnxALwA1qfNdT8myp26Y8nmcmp37HS
+	 56vXklStgTAvdjTkpj/W0tKi3DB8IPunR5yD5nc3vgcO6V4k67zI9gH6gN7GZdWLIFqJw
+	 KD9D8Eap7iHga4BtIQLWqVAVhHzjjh7EAKb8qXvjEM7jfQeKiftytTPXIk9FBaGWjiGTU
+	 ttmRvcgnFFfG9a5JGlLZ7UVJgaQWgvLNEZzn9nQY/Y+xRzERrLJ0Wwf8Qcys/8U7yrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0dIIPXk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=WcdpIqJM;
+	arc=none smtp.remote-ip=115.124.28.196
+Received: from out28-196.mail.aliyun.com (out28-196.mail.aliyun.com [115.124.28.196])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C2E5606A334
-	for <linux-integrity@vger.kernel.org>; Wed,  2 Dec 2026 11:43:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDA1B606A322;
+	Wed,  2 Dec 2026 11:44:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDA1B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0dIIPXk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E81121F00934
-	for <linux-integrity@vger.kernel.org>; Wed,  2 Dec 2026 11:43:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796211814;
-	bh=Nagims29h4nAcRCNzr0LCPSdTWPDggFCPraL+La+GiA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=g0dIIPXkwLhJfK20nhuE7BaRW3zeFm0aP3+mOH6zSjv7DgWCf6vAihGRMezrINolf
-	 M3QxEr5kPk3CFhPtrDZCKrq81YIsqfEZ2LWp8F8kJ50QufzjCYxJFfi/djMJ9Huzc+
-	 H4bGQ8yG+b3T68+gKbZTz0/MzfRhvB9t8NMxKDvyJRNUMzL0CkwJ9ejhEh6KHpY2/m
-	 R+dMuaM/Lusc6wPMB5BffaqujvmKFW9TObWM+y/yoOKkDMFBflRIL2pLP9nES4MuEW
-	 ghGAppLmY+jB73WkLE2lGMuI5jXINIF1LCNG2c1L/2fvyJJBMs8CD8LZltJjbOSM0x
-	 wBTZgNNQCeDRw==
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-943e8d35f74so1250360885a.0
-        for <linux-integrity@vger.kernel.org>; Wed, 02 Dec 2026 03:43:34 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGfka+Ve4/K5wTACuChArKtkMuZ4Bm+BIVeotbt/BYgczFDkUjEFs2UTmmQpDWw09fkUM0ONL6XmYmMWRmo0Kg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8otN03Z2/GT4s0tLvyU+nq6ZKT2k8plZVG50E+FMj3tjE4UvFV
-	qZJ065CKHmMBExgu9rP6RclrC4HHngH9Qa1C5dg4ZwSyl3cfQum78z1pOgtB2s2/WukXyRi8MCs
-	ElTI8OWW6BRVELCdWxHF72PW56gRnxIo=
-X-Received: by 2002:a05:620a:4008:b0:949:72f0:cc12 with SMTP id
- af79cd13be357-949baa151a2mr7850242585a.64.1796211813113; Wed, 02 Dec 2026
- 03:43:33 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=WcdpIqJM
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1796211888; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=W1j10uoXs3rgkvjvXO24lGrmkNSx4M5lSG3NrEdKHJk=;
+	b=WcdpIqJMYkt+JWFlcWJaJrKV7CmJMtrp3S8s66yh57RlRSZzYmPSB/sK+W4xVfcBeFrybuzVL5pATm3wy9hPeuEnuSSaHy/vMBotFT0cShiG1LpDaRtNaIu6r0wqPZZwdso3QhjaKyo7xXKYNX8k9KEZo6mvNnTPXbtFdkEQVr8=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07155123|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00155726-0.000564291-0.997878;FP=13704562644704914650|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam011083006203;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kF2vgwk_1796211886;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kF2vgwk_1796211886 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Wed, 02 Dec 2026 19:44:47 +0800
+From: Fang Xieyan <fangxy@xiaopeng.com>
+To: Qunqin Zhao <zhaoqunqin@loongson.cn>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>,
+	Yinggang Gu <guyinggang@loongson.cn>,
+	Lee Jones <lee@kernel.org>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	linux-crypto@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Lin Qiaojie <linqj@xiaopeng.com>
+Subject: [PATCH v3] tpm: loongson: reject an undersized DMA window
+Date: Wed,  2 Dec 2026 19:44:45 +0800
+Message-ID: <20261202114445.37551-1-fangxy@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -59,74 +68,105 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124-late-2026-vma-flags-v2-0-bf3fade93064@kernel.org> <20261124-late-2026-vma-flags-v2-5-bf3fade93064@kernel.org>
-In-Reply-To: <20261124-late-2026-vma-flags-v2-5-bf3fade93064@kernel.org>
-From: Barry Song <baohua@kernel.org>
-Date: Wed, 2 Dec 2026 19:43:08 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4wK_1_pGm4zvYdjdeEBODWXhh_5qBZaPhrhQ_rfKZCOLg@mail.gmail.com>
-X-Gm-Features: Aa3M54o6vCWVVrYfsG9uTpE5r5haNavKKUJmr64OeEiIUJR_fWbVbSAIu3nYYRg
-Message-ID: <CAGsJ_4wK_1_pGm4zvYdjdeEBODWXhh_5qBZaPhrhQ_rfKZCOLg@mail.gmail.com>
-Subject: Re: [PATCH v2 05/11] fs/coredump: convert vma_dump_size() to use vma_flags_t
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, Rik van Riel <riel@surriel.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
-	Jann Horn <jannh@google.com>, Lance Yang <lance.yang@linux.dev>, Zi Yan <ziy@nvidia.com>, 
-	Matthew Brost <matthew.brost@intel.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
-	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Shrikanth Hegde <sshegde@linux.ibm.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Leon Romanovsky <leon@kernel.org>, 
-	SJ Park <sj@kernel.org>, Rakie Kim <rakie.kim@sk.com>, David Rientjes <rientjes@google.com>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Oleg Nesterov <oleg@redhat.com>, John Johansen <john.johansen@canonical.com>, 
-	Georgia Garcia <georgia.garcia@canonical.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, Mimi Zohar <zohar@linux.ibm.com>, 
-	Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, 
-	Eric Snowberg <eric.snowberg@oracle.com>, Fan Wu <wufan@kernel.org>, 
-	Stephen Smalley <stephen.smalley.work@gmail.com>, =?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
-	kvm@vger.kernel.org, damon@lists.linux.dev, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	apparmor@lists.ubuntu.com, linux-security-module@vger.kernel.org, 
-	linux-integrity@vger.kernel.org, selinux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Nov 25, 2026 at 1:10=E2=80=AFAM Lorenzo Stoakes (ARM) <ljs@kernel.o=
-rg> wrote:
->
-> Replace use of the legacy vm_flags_t flags with vma_flags_t values when
-> determining how much of a VMA to dump.
->
-> The flags copied into struct core_vma_metadata remain legacy flags as the=
-y
-> are consumed by the binfmt handlers.
->
-> No functional change intended.
->
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> Reviewed-by: Lance Yang <lance.yang@linux.dev>
-> ---
->  fs/coredump.c | 16 ++++++++--------
->  1 file changed, 8 insertions(+), 8 deletions(-)
+The Loongson Security Engine MFD driver splits the DMA region described by
+the ACPI "dmam_size" property into 16 equal windows, so the TPM engine gets
+dmam_size / 16 bytes for a response, while the TPM core passes recv() a
+buffer of up to TPM_BUFSIZE (4096) bytes.  A dmam_size below
+16 * TPM_BUFSIZE therefore leaves the engine window too small for the
+largest response the core can request.
 
-Reviewed-by: Barry Song <baohua@kernel.org>
+tpm_loongson_recv() bounds the response against the caller's count only.
+When the window is smaller than count, a response longer than the window
+but no longer than count passes that check, and memcpy() reads past the end
+of the TPM engine's window into the following engine windows of the shared
+DMA region.  The over-read bytes are then returned as response payload.
+
+Reject such a configuration at probe time: if the TPM engine's window is
+smaller than TPM_BUFSIZE, report the value and return -EINVAL instead of
+registering a chip that cannot hold a valid response.  Read data_len once
+with READ_ONCE() as well, so the bounds check, the copy length and the
+returned length all refer to the same value.
+
+Fixes: 5c83b07df9c5 ("tpm: Add a driver for Loongson TPM device")
+Suggested-by: Qunqin Zhao <zhaoqunqin@loongson.cn>
+Cc: stable@vger.kernel.org
+Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
+---
+Changes v2 -> v3:
+- Check the TPM engine's DMA window in probe and refuse to register the
+  chip when it cannot hold a TPM_BUFSIZE response, instead of reporting an
+  error on the receive path.
+- Drop the buffer_size bound from tpm_loongson_recv(); the probe-time
+  invariant covers it.
+- Subject and commit message now describe the DMA window sizing.
+
+Base: d998a300b881 (mainline).
+
+v2 discussion:
+  https://lore.kernel.org/all/20261202011913.65166-1-fangxy@xiaopeng.com/
+
+Boundary analysis: the probe-time check establishes
+buffer_size >= TPM_BUFSIZE before tpm_chip_register(), and
+tpm_try_transmit() clamps the buffer handed to recv() to TPM_BUFSIZE, so
+count <= TPM_BUFSIZE.  Rejecting data_len > count then keeps data_len
+within the TPM engine's own window, so memcpy() reads [0, data_len) from
+inside that window.  READ_ONCE() folds the former repeated loads of
+cmd_ret->data_len into a single load.
+
+Testing: builds with W=1 for ARCH=loongarch (defconfig plus
+CONFIG_MFD_LOONGSON_SE=y and CONFIG_TCG_LOONGSON=y).  No runtime test, as
+no Loongson platform with a Security Engine is available.
+
+ drivers/char/tpm/tpm_loongson.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/char/tpm/tpm_loongson.c b/drivers/char/tpm/tpm_loongson.c
+index 9e50250763d1..bbb131097d39 100644
+--- a/drivers/char/tpm/tpm_loongson.c
++++ b/drivers/char/tpm/tpm_loongson.c
+@@ -4,6 +4,7 @@
+ #include <linux/device.h>
+ #include <linux/mfd/loongson-se.h>
+ #include <linux/platform_device.h>
++#include <linux/tpm_command.h>
+ #include <linux/wait.h>
+ 
+ #include "tpm.h"
+@@ -19,13 +20,14 @@ static int tpm_loongson_recv(struct tpm_chip *chip, u8 *buf, size_t count)
+ {
+ 	struct loongson_se_engine *tpm_engine = dev_get_drvdata(&chip->dev);
+ 	struct tpm_loongson_cmd *cmd_ret = tpm_engine->command_ret;
++	u32 data_len = READ_ONCE(cmd_ret->data_len);
+ 
+-	if (cmd_ret->data_len > count)
++	if (data_len > count)
+ 		return -EIO;
+ 
+-	memcpy(buf, tpm_engine->data_buffer, cmd_ret->data_len);
++	memcpy(buf, tpm_engine->data_buffer, data_len);
+ 
+-	return cmd_ret->data_len;
++	return data_len;
+ }
+ 
+ static int tpm_loongson_send(struct tpm_chip *chip, u8 *buf, size_t bufsiz, size_t count)
+@@ -58,6 +60,13 @@ static int tpm_loongson_probe(struct platform_device *pdev)
+ 	tpm_engine = loongson_se_init_engine(dev->parent, SE_ENGINE_TPM);
+ 	if (!tpm_engine)
+ 		return -ENODEV;
++
++	if (tpm_engine->buffer_size < TPM_BUFSIZE) {
++		dev_err(dev, "TPM DMA window too small: %u < %u\n",
++			tpm_engine->buffer_size, TPM_BUFSIZE);
++		return -EINVAL;
++	}
++
+ 	cmd = tpm_engine->command;
+ 	cmd->cmd_id = SE_CMD_TPM;
+ 	cmd->data_off = tpm_engine->buffer_off;
+-- 
+2.50.1
+
