@@ -1,60 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209078;
-	b=Sdldm3jbqC9bny7l/lWMZXUtMopkNI+eH1QX/9mHWHvqgpdPgvi+pbsC7Mg3j9OEbY4H
-	 L0tPUQD9noC5gZ8oLLe3D6s6zSXaosryET4xkQ54EKEy+Y9ZVe1ERUEGFo2xHOO+ok+Nn
-	 BmD2aab1CckZBCw+a7soGf/ycE7Deuh7wUtWoUm50HcHjR1HbKbOuMUnsPoCUVfo844bA
-	 u6tTkHf780XaeGndLBRQo+EDL2S/9jZ1E8bAdk5KN7a43gcnUrcxADpdtRrrd0gU5kAmr
-	 dEeWGv0vJZs4Ala9R5f6M17RuXq3uZzKLrwWGfLFQqYCzTxU5f0wJzVvPzYLOoyLzfw==
+	t=1796209334;
+	b=LfvHxm0MTGSz5ATAzqcmDFQK9g5rgaPgGHHRCBFCMN+Ce1QaQDk3I72kmkEkjFNz52bD
+	 J/L6vYuV0hloeh+OZsGm+u1JNR24LZcQpZi2yhHaTHRTEqi0e8A0gYc+9Vl+LHTYj/5A3
+	 wLR6bW5QCDNqzuKEgFI6zlsltsrXUbYUAFRsG5v7FTMRS7XwCAowSdt5ejV3PYu6FM48H
+	 msrci3Sq1VIwYyAZH3Lmq0V/48p4zq7J55iIgRtYBGnEAE8JNni0q2SKzwkdh45jkmuBF
+	 oDgpaPkew5sJjntId/q1UMu1u+mY9DYaGSL5NUw9ybcMcazjjRDShfR+c8hqqrKyg8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209078;
-	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=tdHCn55i1xtua7yfYsTls+xHBkSL0VStloTfFd86U3w=;
-	b=lxHxxpnsNg7oVOuCyuCQOgGCcuMImOkBD6ClMUniwqQrWMz4NIelrtimEzirrJtw6MgB
-	 wIhjYBIHGitvhMG2RgcG+wMZ3mZZMh3wF8BY28KxorJPkdDj3KRKT6LTmdfUWxQTyxQDp
-	 D3sFXUii+h1LraFMOMcwfsOWh3+vnWPGcHkCkkcUtkTCevw1Bth+xsjwtPwuuF1bxpbSn
-	 bgZ86mmdQh6YbTpldYwmap3zSKJdWnTZmXx1kn2j4igZdbu/L7+se6oVcRBnmV6xaDzLh
-	 VU+E8TilRM1IfAWXnMoH/hrbM/8paLbdCLUWYHgvkZ9xGEMAfxGTY5TBHh6sAmo8juQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209334;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GNSYAG4HEO7Q2psFLIEXatrPMJUzIwLtgewq1lI3x6Q=;
+	b=KH8VwG2krAQKWNggE5D8edF6sbV2nJ5gLVeGiNZ8NdphNGcbHPnINd2/7pX0L1JiqUMY
+	 7Bsg43TgIPVxpuodCAIoHpiOMKwC0Esa/tRJhNWShO1IVBUv0ZZUH5I2IOo0kGRo9WONa
+	 IOQuCtH12fg6jx837DK5/QHJYtS4kHi3aJuosXjS9hvgQRHXOR7ro0TH81HOKNc5a8Rdp
+	 xdzttZm2xh50BiuHSyom0vWxYEAwkdue0JuYUmF6jMe6iOPAxPffk1/26ig+WljkUnV7q
+	 DzhVmUsZfC1kda2c3Ain3mp7YOjH9kP1bnFbByN0d8NCgZknuTzq5w/F9oCQOkBxG9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=14.137.139.154
-Received: from frasgout12.his.huawei.com (frasgout12.his.huawei.com [14.137.139.154])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oK+Bhps8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CACB3606A31A;
-	Wed,  2 Dec 2026 10:57:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CACB3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.18.224.235])
-	by frasgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jfZT5303CztG5r;
-	Wed,  2 Dec 2026 18:56:57 +0800 (CST)
-Received: from mail02.huawei.com (unknown [7.182.16.218])
-	by mail.maildlp.com (Postfix) with ESMTP id 9552E40559;
-	Wed,  2 Dec 2026 18:57:46 +0800 (CST)
-Received: from huaweicloud.com (unknown [10.204.63.22])
-	by dep2_app2 (Coremail) with UTF8SMTPA id 2hC2B0AWIE6i+Q9rlCs+AA--.31202S2;
-	Wed, 02 Dec 2026 11:57:46 +0100 (CET)
-From: Roberto Sassu <roberto.sassu@huaweicloud.com>
-To: zohar@linux.ibm.com,
-	dmitry.kasatkin@gmail.com,
-	eric.snowberg@oracle.com,
-	paul@paul-moore.com,
-	jmorris@namei.org,
-	serge@hallyn.com,
-	fabrice.derepas@canonical.com
-Cc: linux-integrity@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Roberto Sassu <roberto.sassu@huawei.com>
-Subject: [PATCH v2] ima: Fix out-of-bounds read in ima_read_policy()
-Date: Wed,  2 Dec 2026 11:57:24 +0100
-Message-ID: <20261202105724.3056284-1-roberto.sassu@huaweicloud.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 451FC606A31A;
+	Wed,  2 Dec 2026 11:02:14 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oK+Bhps8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D26F71F00919;
+	Wed,  2 Dec 2026 11:01:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796209333;
+	bh=GNSYAG4HEO7Q2psFLIEXatrPMJUzIwLtgewq1lI3x6Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oK+Bhps8N28HY3+9/kzZ6tIwXLbtyJIX9fQFobK/9IE4PVslFk5WaLBJqjVMGkrmn
+	 jJP6xoWAq0WTCyVrq98buSDEKiaeeWo6Q5rhHtoIWW0ak0elBZYu11bJt/b+QLOfHA
+	 QnJBx2X0xamRnSWNCyIYacaDAe2i4lZM73Wk1y3+VEx6HhTwoOwt38bUz+Xx2EanPE
+	 OsrYmvb1cMC9D72LaeSKiakMLcch3ICyfkJC3HGRgTUvqYY8qJTKqHKCnyKKuQR6wf
+	 X+DYPnzJJeTbSVqep7syBdHgX8JqYN8VCvVJ4z+BgZs9TzF+avQ9G43NI2+PmV0yy0
+	 aUsxO3wnJ3mMw==
+Date: Wed, 2 Dec 2026 12:01:52 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, Rik van Riel <riel@surriel.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Lance Yang <lance.yang@linux.dev>, 
+	Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Usama Arif <usama.arif@linux.dev>, 
+	Kiryl Shutsemau <kas@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Shrikanth Hegde <sshegde@linux.ibm.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Leon Romanovsky <leon@kernel.org>, SJ Park <sj@kernel.org>, 
+	Rakie Kim <rakie.kim@sk.com>, David Rientjes <rientjes@google.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	John Johansen <john.johansen@canonical.com>, Georgia Garcia <georgia.garcia@canonical.com>, 
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+	"Serge E. Hallyn" <serge@hallyn.com>, Mimi Zohar <zohar@linux.ibm.com>, 
+	Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, 
+	Eric Snowberg <eric.snowberg@oracle.com>, Fan Wu <wufan@kernel.org>, 
+	Stephen Smalley <stephen.smalley.work@gmail.com>, Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org, 
+	damon@lists.linux.dev, linux-trace-kernel@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, apparmor@lists.ubuntu.com, linux-security-module@vger.kernel.org, 
+	linux-integrity@vger.kernel.org, selinux@vger.kernel.org
+Subject: Re: [PATCH v2 05/11] fs/coredump: convert vma_dump_size() to use
+ vma_flags_t
+Message-ID: <20261202-buche-abtropfen-uhrwerk-c21869630581@brauner>
+References: <20261124-late-2026-vma-flags-v2-0-bf3fade93064@kernel.org>
+ <20261124-late-2026-vma-flags-v2-5-bf3fade93064@kernel.org>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -64,65 +95,21 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:2hC2B0AWIE6i+Q9rlCs+AA--.31202S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7ur15urWruF48KrW5Ary8Grg_yoW8Wryrpa
-	n0gF1UGryDXryxCFs7A3Wa9FyFka9xXFWUWa95X3Wjv3Zxurn3uw18JryUWr1Fyr10yr1f
-	trZ0gryYk3WDCrJanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvFb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIEc7CjxV
-	AFwI0_Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
-	x7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
-	0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAa
-	w2AFwI0_GFv_Wryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxV
-	Aqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q
-	6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6x
-	kF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AK
-	xVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvj
-	xU4NB_UUUUU
-X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAQABDWsPjU5beQAAsI
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261124-late-2026-vma-flags-v2-5-bf3fade93064@kernel.org>
 
-From: Roberto Sassu <roberto.sassu@huawei.com>
+On Tue, Nov 24, 2026 at 05:07:57PM +0000, Lorenzo Stoakes (ARM) wrote:
+> Replace use of the legacy vm_flags_t flags with vma_flags_t values when
+> determining how much of a VMA to dump.
+> 
+> The flags copied into struct core_vma_metadata remain legacy flags as they
+> are consumed by the binfmt handlers.
+> 
+> No functional change intended.
+> 
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Reviewed-by: Lance Yang <lance.yang@linux.dev>
+> ---
 
-ima_read_policy() reads the policy file with kernel_read_file_from_path()
-and splits it into rules with strsep(). However, the buffer allocated by
-kernel_read_file_from_path() is exactly the size of the file and is not
-NUL-terminated. If the policy file does not end with a newline, strsep()
-scans past the end of the buffer while looking for the next separator. If
-the file size is a multiple of PAGE_SIZE, the scan reaches the vmalloc
-guard page and the kernel oopses.
-
-To avoid the problem, reject the read policy if does not end with a newline
-or the NUL terminator.
-
-Fixes: 7429b092811f ("ima: load policy using path")
-Reported-by: Fabrice Derepas <fabrice.derepas@canonical.com>
-Closes: https://lore.kernel.org/linux-integrity/20260814085443.1211989-1-fabrice.derepas@canonical.com/
-Suggested-by: Mimi Zohar <zohar@linux.ibm.com>
-Signed-off-by: Roberto Sassu <roberto.sassu@huawei.com>
----
- security/integrity/ima/ima_fs.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/security/integrity/ima/ima_fs.c b/security/integrity/ima/ima_fs.c
-index 2a0bca554316..872b2c31ca02 100644
---- a/security/integrity/ima/ima_fs.c
-+++ b/security/integrity/ima/ima_fs.c
-@@ -548,6 +548,12 @@ static ssize_t ima_read_policy(char *path)
- 	rc = 0;
- 
- 	datap = data;
-+
-+	if (size && datap[size - 1] != '\n' && datap[size - 1] != '\0') {
-+		vfree(data);
-+		return -EINVAL;
-+	}
-+
- 	while (size > 0 && (p = strsep(&datap, "\n"))) {
- 		pr_debug("rule: %s\n", p);
- 		rc = ima_parse_add_rule(p);
--- 
-2.43.0
-
+Reviewed-by: Christian Brauner <brauner@kernel.org>
