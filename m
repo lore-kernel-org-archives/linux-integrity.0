@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213100;
-	b=MtURdJBORHfNlPQ6iK3iVkeSbNHpdn/bbawPDQAGn+0tOfrtmxsCNJhVr/fXZ16U3L1j
-	 +TGNiFSGZSA8NSVeH9y8Pa6wS2pyXYd2HEQj7PUupKBWI7Qr8ku3tR4yZqX2d8U2bw6x2
-	 sVu9NR4GvgJKLOTtnCmHQtDm3JfZKlUi491NzgcHy+9P3Frq5u5slgVpGvrSUUSD5REHk
-	 32ZvQ7Ki/5dzB6G6dzgg0MSwxRa7fuURM03EgDt6Rjqe0yKwAgkVwGx9ljz6QShu9KSZS
-	 d9bwBOoXSN0ptq0W5mxB1gvcpxMY3FJWayV8kyLr5JbZvrTbqQjGxUmwWBTWvwo5o4A==
+	t=1796213793;
+	b=1zE5NVsZYj/7qUuqU7wDhuHjwLVDtmGtvmpzm5alCaiJ180m/ERKueXKbaT30wxqdzrE
+	 1Dvt4qG145W3hbjjf8sdQm+rBtGM0J0YJxSckuABCfPHxaxyulihnY6+Qfbr9FLwg5aol
+	 YliHqcSpKq35IFMbdnuKlqGCPFEPeacfI7Lc8xBqvBeBzGoK49hx/lSMme8mO91lYtOXo
+	 6HeNpWXLcnmWhS8QcGTiz117SdfBGTYKSo5EVwa9Ij/sI210FOXjz+n0CEcZ9hzhu00ur
+	 9jpy7tJ0yzpae6lPQKV0lgVvaYeyV29kx+L4UbWBnHRMwAY7V29VTawsAZvAZc1VfAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213100;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213793;
 	h=DMARC-Filter:Received:Received:Received:Message-ID:Subject:From:To:
 	 Cc:Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 User-Agent:MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=RSQcY9qttmTmRNgAlIAFBk8yhPG+z2e8ViZJj1i/eS0=;
-	b=WEeYIR79rO0hapFVLf4g4FPBQDdJahH3V3zXc76YAcncB8owE/jsJPCUfaE/vCwBF0ws
-	 b6tr9usxlIu3l1TvAS4UhlJYo23+PZBIm5xDbMp2X6dC+a3y+SugDwehDgLa0YBlhGA07
-	 8OYy6jGOz2uccH0rAoziQdQ/lqHsFnZnCPl8aCEVr+5A7BTtt8a+MLjEINOWhKh/ffhTa
-	 VeJt6DLh5K7l4Lf1HGsUoRD4DbjSLtipBG4lM4j2IIYPgoHgHmdxvqOkBgsz1kUACBeyB
-	 0Sp6b/xIb017m0Wk6Y/XndJYf0sg5OhU9KdnIW4en/scDeWNpHMTKqhSWUp4c9Huz8A==
+	bh=HyK7IfjUYBPtGb48bXxhsJiRT8Il+QaEdxyfwGC7F0Q=;
+	b=uYkP754gHkmJDwUTLv6KezUx2lWg4D0ozlkrw/wyU8Vv4qqK/V3Xavr3lWFaSiZvBXJ5
+	 gaqpPzrWDU8w5sRaTGJwxrFweeJlxy9tuNfUQGp2jy1juXjgJloC7eyYsRNa4JijbIRBO
+	 QOLORCMiAUvMwsDK/87CmLSncazl77/zHxYlszdK98f4Xypn0dEFxO6AeFMrt5ZQBnym7
+	 CAIZR3fxTycvcp5QdTLPdb9hG5P0fGIlLLl3YXpgQvTy3h8TA3i7zRpSy0tPGG+AldIxv
+	 SGHzeQHpkA4h+YuCT2/lqPtIcBU9giQJmsUigWhdVwXmtPV9h0ot3ijul+QqlqQladQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=huaweicloud.com;
 	spf=pass smtp.mailfrom=huaweicloud.com;
 	arc=none smtp.remote-ip=14.137.139.154
 Received: from frasgout12.his.huawei.com (frasgout12.his.huawei.com [14.137.139.154])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56BF1606A31A;
-	Wed,  2 Dec 2026 12:04:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56BF1606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B3C606A331;
+	Wed,  2 Dec 2026 12:16:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86B3C606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
 Received: from mail.maildlp.com (unknown [172.18.224.196])
-	by frasgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jfbyY56pBztK2H;
-	Wed,  2 Dec 2026 20:04:05 +0800 (CST)
+	by frasgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jfcCt6T2YztK0q;
+	Wed,  2 Dec 2026 20:15:38 +0800 (CST)
 Received: from mail02.huawei.com (unknown [7.182.16.218])
-	by mail.maildlp.com (Postfix) with ESMTP id EBD6040491;
-	Wed,  2 Dec 2026 20:04:54 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTP id 28CC3404A4;
+	Wed,  2 Dec 2026 20:16:28 +0800 (CST)
 Received: from [10.204.63.22] (unknown [10.204.63.22])
-	by dep2_app2 (Coremail) with UTF8SMTPA id 2hC2B0BWY1FfCRBrKks+AA--.1104S2;
-	Wed, 02 Dec 2026 13:04:54 +0100 (CET)
-Message-ID: <67cb8cb4f78e41359b15089c59b266847bfbbc2a.camel@huaweicloud.com>
-Subject: Re: [PATCH] ima: free the restored template entry on error in
- ima_restore_measurement_list()
+	by dep2_app2 (Coremail) with UTF8SMTPA id 2hC2B0BWY1EUDBBrv1A+AA--.1121S2;
+	Wed, 02 Dec 2026 13:16:27 +0100 (CET)
+Message-ID: <00ee31e280b2929e81ca35dbca7d43762bc7645b.camel@huaweicloud.com>
+Subject: Re: [PATCH] ima: allocate the new hash table before detaching
+ staged measurements
 From: Roberto Sassu <roberto.sassu@huaweicloud.com>
 To: Cong Nguyen <congnt264@gmail.com>, Mimi Zohar <zohar@linux.ibm.com>, 
  Roberto Sassu <roberto.sassu@huawei.com>
 Cc: Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric Snowberg
 	 <eric.snowberg@oracle.com>, linux-integrity@vger.kernel.org, 
 	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 02 Dec 2026 13:04:43 +0100
-In-Reply-To: <20261127073233.181925-1-congnt264@gmail.com>
-References: <20261127073233.181925-1-congnt264@gmail.com>
+Date: Wed, 02 Dec 2026 13:16:17 +0100
+In-Reply-To: <20261127075732.252471-1-congnt264@gmail.com>
+References: <20261127075732.252471-1-congnt264@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.52.3-0ubuntu1 
@@ -64,10 +64,10 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:2hC2B0BWY1FfCRBrKks+AA--.1104S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7Zr1UXw4xWr1DCr1DKF1DAwb_yoW8Ar4kpa
-	nrWF17GFW8Jr97Kr1fXa47uF4fu3ykXryUXan8Gw17KFy3Ar90kr43G3Z29rWDtryUZFy0
-	qa4qqrZ8uw4qvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID:2hC2B0BWY1EUDBBrv1A+AA--.1121S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7WF4UWF1kXryfCr18JF4Utwb_yoW8tr17pa
+	9a9340k3yrtrWxtryrG34Syr93G3ykCr1UGw4UJ34xCF1fXF1j9rs0kryI9Fs5GrWFqa1r
+	tw4aqrsxAa1qyaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDU0xBIdaVrnRJUUUylb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
 	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
 	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7Cj
@@ -80,20 +80,22 @@ X-Coremail-Antispam: 1UD129KBjvJXoW7Zr1UXw4xWr1DCr1DKF1DAwb_yoW8Ar4kpa
 	cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8V
 	AvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E
 	14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUotCzDUUUU
-X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAgABDWsPjTxicwABsL
+X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAQABDWsPjU5jtwAAs+
 
-On Fri, 2026-11-27 at 14:32 +0700, Cong Nguyen wrote:
-> ima_restore_template_data() allocates a template entry that the caller
-> owns once it returns success. ima_restore_measurement_list() breaks out
-> of its loop without freeing it when ima_calc_field_array_hash() fails
-> or when ima_restore_measurement_entry() fails, so the entry, its digests
-> and its field data are leaked.
+On Fri, 2026-11-27 at 14:57 +0700, Cong Nguyen wrote:
+> ima_queue_staged_delete_all() moves the staged measurements to a local
+> list and clears the staged counters before it allocates the replacement
+> hash table with ima_alloc_replace_htable(). If that allocation fails, the
+> function returns -ENOMEM with the entries already detached from
+> ima_measurements_staged and never freed, because ima_queue_delete() is
+> only reached on success. The entries are then on no list, and a retry
+> finds nothing to delete.
 >=20
-> Free the entry with ima_free_template_entry() on both paths.
+> Allocate the hash table first, so that the -ENOMEM return leaves the
+> staged state unchanged. Both steps run under ima_extend_list_mutex.
 >=20
-> Fixes: 1ea973df6e21 ("ima: Calculate and extend PCR with digests in ima_t=
-emplate_entry")
-> Fixes: 94c3aac567a9 ("ima: on soft reboot, restore the measurement list")
+> Fixes: c26d9d9246cc ("ima: Add support for flushing the hash table when s=
+taging measurements")
 > Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 
 Reviewed-by: Roberto Sassu <roberto.sassu@huawei.com>
@@ -103,34 +105,42 @@ Thanks
 Roberto
 
 > ---
->  security/integrity/ima/ima_template.c | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
+>  security/integrity/ima/ima_queue.c | 16 ++++++++--------
+>  1 file changed, 8 insertions(+), 8 deletions(-)
 >=20
-> diff --git a/security/integrity/ima/ima_template.c b/security/integrity/i=
-ma/ima_template.c
-> index 16154078fd70..d5256da8f76e 100644
-> --- a/security/integrity/ima/ima_template.c
-> +++ b/security/integrity/ima/ima_template.c
-> @@ -526,6 +526,7 @@ int ima_restore_measurement_list(loff_t size, void *b=
-uf)
->  						entry);
->  			if (ret < 0) {
->  				pr_err("cannot calculate template digest\n");
-> +				ima_free_template_entry(entry);
->  				ret =3D -EINVAL;
->  				break;
->  			}
-> @@ -541,8 +542,10 @@ int ima_restore_measurement_list(loff_t size, void *=
-buf)
->  		entry->pcr =3D !ima_canonical_fmt ? *(u32 *)(hdr[HDR_PCR].data) :
->  			     le32_to_cpu(*(__le32 *)(hdr[HDR_PCR].data));
->  		ret =3D ima_restore_measurement_entry(entry);
-> -		if (ret < 0)
-> +		if (ret < 0) {
-> +			ima_free_template_entry(entry);
->  			break;
-> +		}
-> =20
+> diff --git a/security/integrity/ima/ima_queue.c b/security/integrity/ima/=
+ima_queue.c
+> index 67782c004cdf..d58b33950bcc 100644
+> --- a/security/integrity/ima/ima_queue.c
+> +++ b/security/integrity/ima/ima_queue.c
+> @@ -377,14 +377,6 @@ int ima_queue_staged_delete_all(void)
+>  		return -ESTALE;
 >  	}
->  	return ret;
+> =20
+> -	list_replace(&ima_measurements_staged, &ima_measurements_trim);
+> -	INIT_LIST_HEAD(&ima_measurements_staged);
+> -
+> -	atomic_long_set(&ima_num_records[BINARY_STAGED], 0);
+> -
+> -	if (IS_ENABLED(CONFIG_IMA_KEXEC))
+> -		binary_runtime_size[BINARY_STAGED] =3D 0;
+> -
+>  	if (ima_flush_htable) {
+>  		old_queue =3D ima_alloc_replace_htable();
+>  		if (IS_ERR(old_queue)) {
+> @@ -393,6 +385,14 @@ int ima_queue_staged_delete_all(void)
+>  		}
+>  	}
+> =20
+> +	list_replace(&ima_measurements_staged, &ima_measurements_trim);
+> +	INIT_LIST_HEAD(&ima_measurements_staged);
+> +
+> +	atomic_long_set(&ima_num_records[BINARY_STAGED], 0);
+> +
+> +	if (IS_ENABLED(CONFIG_IMA_KEXEC))
+> +		binary_runtime_size[BINARY_STAGED] =3D 0;
+> +
+>  	mutex_unlock(&ima_extend_list_mutex);
+> =20
+>  	if (ima_flush_htable) {
 
