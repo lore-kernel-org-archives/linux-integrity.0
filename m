@@ -1,41 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181034;
-	b=FErUCeMJh+9P15YJJQNXcVPUz/hmuzdA6y/4UCqYHPGYCLsp9Dvppj6rHSdX/n30/vt0
-	 uhWMYYYIh2qjUTwEstV5GGVRUbZ8pQfYF3MbfPk2IzUQ5YBMfTtaRR/kGfcgaVMUt4TPI
-	 KKJ8dctojPF9ftcK/bFAMWb6cZqQh+tclBdxl1Kl0Q+jdINtw3dzXtkS6/eN0S9VCxXZ5
-	 W91eASHJ8AmmSMgwaMvatqY8+f0jQds+sc4g4Hfxsar4v6SfCSyEXDQQ6V0rd02wiIp8N
-	 KS6SHrNg+XbMAOM8F4ffZ1l3LXwE5IA4E+IyWMDJOiqgx/WHeQ8PXef0S5l/brnLDug==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181034;
-	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=DkzpJ/aG2D6lGZJQRWUxfMjRWjrE6en0WVXEixyVV9A=;
-	b=z/vhdrEJUTmxyaqvNlTddgnpvs7G1YDLVNSTxzmYVxHorxJWrRCbU86kA9S1YKbY+Gjj
-	 C3Xw3e3mybt/V6I3r9+wW4epJe6v9XXd+jFEEM1mvgNQHEeh6OfEayXpwMdTEp+h431X/
-	 5mmlH14EB/6BOz45rppQzCgfYBvUkSyHIzBjBOBqk9TKFAupGuR/28olJd44jLcA72xzE
-	 lUnWYH3MN7G0XTsRxjzKd4brwi304t7SkvREgsut94o/7ifJfbQnD3EByHeigCb0KFYXp
-	 R9gOjm6cCNYgrO/ASi2eB/Rh4fOdyoEs4db2A1ZyTP4dnzVrdWOLs906Vb7xyUKF/2g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E26B0606A31A;
-	Wed,  2 Dec 2026 03:10:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E26B0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [10.20.42.102])
-	by gateway (Coremail) with SMTP id _____8DxOvAbjA9rpeokAA--.38472S3;
-	Wed, 02 Dec 2026 11:10:19 +0800 (CST)
-Received: from [127.0.0.1] (unknown [127.0.0.1])
-	by front1 (Coremail) with SMTP id qMiowJAxmM0XjA9ry6k4AA--.44630S2;
-	Wed, 02 Dec 2026 11:10:17 +0800 (CST)
-Message-ID: <b83386e4-907c-4cc9-83ca-bca7dcdacf4f@loongson.cn>
-Date: Wed, 2 Dec 2026 11:07:25 +0800
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796183370;
+	b=ZzkUkhwLZGRq6/q0lY7rHV71MOVecjerMx6C8afo/4lU4I2SLS5DxJvUf9e5GAWihsjg
+	 D6jy0+rNA9QIIQO1u6u9ZCdZA6WKFqzZ7xEz6i6VY6ZcTKGOkdkBN4JaV3/qGBGMQ26HZ
+	 qEijPYzMqaPfIuXcfZh7Cy+hiSgaXmibx6zLSmP9QqG5GebsAERvotH5BKzDoAaYTKajm
+	 S5ynn0TEoELA+9Ycyp7i/WhzVp8AOqCowMhv18txrxm+YqX76a8JnIezz36RBi7HrQmwG
+	 YZian0p5fBSQcwOUGNoNCcL/i9eL8IgliaERd6Mz7o9tSV1wDy0CHPg5L/mNUTw1BQA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183370;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=5ZS9emfQaqfzQsXhNBLzEfZOdQa0mHpQNugXwWtvFf0=;
+	b=y7eGCekMq/LSCq4D8E52Qc2ZNQbi1LoMSV/asVL/eD9kKFKtymUoDpKJEcgvVM77h0Xk
+	 4uQp6ja9Ocg1BnJoT6bxNWlvYrSIvHzx9hdiOCp12YpuCIBSD/9doeSAZzu436ugbP40t
+	 tm65ZN+y40cx2fHn/Q7yRgk7hjLobpRCA6+GFpDz+uu5ug412Z2ZwXchnDpRY0u3mlHoV
+	 5LiChH4hncZ24qW7pLR6qJdKhLegngrK+mhpQVB7YMtrhOFPdmxBc/yGWZgcaF7ai1u5N
+	 U5M0XbkvOmtfOylONTiSew5xawGgkB/HCwAmOvnvt5meKZyqAUuxfsbtxrlzLTNytRg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=Kbti9Ie1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A05606A32D
+	for <linux-integrity@vger.kernel.org>; Wed,  2 Dec 2026 03:49:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91A05606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=Kbti9Ie1
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ccca948203aso8669579a12.3
+        for <linux-integrity@vger.kernel.org>; Tue, 01 Dec 2026 19:49:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796183370; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lLABjMKbfe7Ksah3TYkLqCMMq9QV2ujCOdelvfN3DXdSJ+emLxCAw59YyqQ7YhO3ZV
+         zSqRxq/f8v+Xqh1cI1TVjJ4xeUonQcPsMQwGJPqFcVgo/+j0KDg5ntuB4HMZ+KIu3l8d
+         zGtn7/cyRwVTBd2YNR1DWUJndLljKFV4nRchaSbmT/NktnWwf9yK7FGEE0xvs4FwggHH
+         X2iCW/NbiX9CTnw3SgXKUQt+RyzKFASM1ozOAE39ov07ALr6EBqcY3pJdxm1ruSZsjqz
+         GVd2Cu2gsdAcSADjeESeGa8NCdat3/8Sgb3/EZzeknuAksorisb2qdgt23nxGGm+Bnvj
+         UX6Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=5ZS9emfQaqfzQsXhNBLzEfZOdQa0mHpQNugXwWtvFf0=;
+        fh=cj3YvCT/GrPaok2i7pm8ODl1x8iGkXPRhb+E/vkVwI4=;
+        b=r/sEULryhXh9WehqdwhHQbydyiR0PMJ4ocZ1sn09lN7PYEWPuRyLImS57ozSP4LJP2
+         03CHmzhDj0cl7aCeFKU2rC5lT+eOizkOQqdbGIW39pZa+acklMkNZoww6YLfEonD3e0R
+         +tE2QVSr8A7ZR08Jw3GraU53jClcPtILQx3NsmEf/AhDgzJE/lbOK4QZywW5A3p0cfnK
+         o7LBdC5qWsRArbIMEePWyT6I0g5ZJrPiLob3rcKllzrcO/3+2oMnHb3sv13vRCJeRIJP
+         UBXIdMUmUaSgjMQcDqUAm7gAsdi1dskW2hY8nN+XWC8XDDGecQTCwGXKLkKmTcCiX/uL
+         2Jlw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=paul-moore.com; s=google; t=1796183370; x=1796788170; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5ZS9emfQaqfzQsXhNBLzEfZOdQa0mHpQNugXwWtvFf0=;
+        b=Kbti9Ie1utI7+hkLwTmrtVdTNwjYnznrPdTe669C01pYyyvJwoZldN1C+1D+vn4dOo
+         5TKl/DEAK7Z9Y8YRG3nDInD7ZJKhZhAaPy/5bN8tCSNW3gAHlL9NLbHfNykY2qbK1yiM
+         kuOXo+VE7T3t1o+mkaGY3zyBKefP8/C6IixI8UsrF4UFE1+DOgKLIqGgugRI7RsRflHS
+         XCcefFeTop80zuJ7K6nep3r8ek4APAY9QN8A2YUwQno/xWb9ggx6C0M4aXPJc9NLQORs
+         PxY1JX24wJwblaGO42nSedFr8pH9ygd0rmvBqat86A0gtW4RLfpzOsyvhM4UaD1q+K6P
+         Ob+g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796183370; x=1796788170;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5ZS9emfQaqfzQsXhNBLzEfZOdQa0mHpQNugXwWtvFf0=;
+        b=Jh0vVu3Co+qB/IIvnUZxQ2MF1a9zV/o5dwUPFi7ZTXTiP0W3Jr1+lcjzUbqHjWzWOy
+         wv+LHpNviollB3smULkE3+UdQsS9ImR9RT4OryvODBA1AdNFuScdSVYUWogyVSa2/tOj
+         pPZSMzMngaZV4Fckh2Ed3xpmKbaGc8ISASdHPpdYi3WTnlGM7IglQfo3Ti4fGwonpE5M
+         paEmcZjT3tdzlu/4uvKlDKwIBDWHp+TpTVtyDoicXkQCpM1pcKybSPWhYftfwrrwd/xO
+         vYduUdvMzj5zFOh/n0eU7CLVn93JgcLCVDeJzR7J+zSRdwydEUDxPTGsqy2eVwAnZZ+4
+         mviA==
+X-Forwarded-Encrypted: i=1; AL+hErHIKgZo6itHD1xlu4aZydlHhHVLOccH4TYTBdR0bGuhBi4qCqaSr6DI0xTK7pkF2OHDHNfZBxcQpcarDebmj14=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+F6wTdFr46V1ZXOAwYypV93zP5k30zvXnI006goaSnxDsUeWmr
+	bbCF5EmlUykMCVkMixsezxDPxq475HMlfgyyuZkyZfIP5MVgmtA36BFIFdfEKnny5Gqb9Y9o9a6
+	g8fWzWLGMLs+PokZNltVAJvjGqi6FpRBfoMYs0Cze
+X-Gm-Gg: AZFdTZdDNS/egcBpNt6ux7orakHvTzH4mA5sLGh0uN5u327gMSgNIXfGMOPg09XiPNH
+	qh1eQFBZCRdOJolsv+yEgz3T22OiHI6HKFZajZIxqVVyFSPmW9Rvia5Bze2VGARYZkeVhzfz6EW
+	ZxEH54TfFuWNfWdFLUFpZmriul1wuzDH4qsAWrboDc54n5VUpm/4RRNsxg294Q8kuMAO5a7O+bj
+	LMsL1W7Jt+KOENolKMI+wje49Vx4pQpzGOmo8DxNA3smohudEgWVduLlNB1gF4jShwoSHuKCi2V
+	6O94M5xXBxnu8885z85//XZEQqd5X8vDBFf1oLTHnRuz1eoAPNQf2N+mS3NzuuyYb3Yfmc8oMBx
+	LrwIab0XvlKDD4nU4L3kgoBR/mjG6Z5gIX2MMqtKe8YRWcyoI3Ar9WMT8KOGNsRoC+2ip
+X-Received: by 2002:a17:90b:1801:b0:3b0:9984:18c9 with SMTP id
+ 98e67ed59e1d1-3b41c8e16efmr37426913a91.11.1796183369704; Tue, 01 Dec 2026
+ 19:49:29 -0800 (PST)
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -45,89 +104,75 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] tpm: loongson: bound the response by the shared buffer
- size
-To: Fang Xieyan <fangxy@xiaopeng.com>, Peter Huewe <peterhuewe@gmx.de>,
- Jarkko Sakkinen <jarkko@kernel.org>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, linux-crypto@vger.kernel.org,
- linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, Lin Qiaojie <linqj@xiaopeng.com>
-References: <20261202011913.65166-1-fangxy@xiaopeng.com>
-Content-Language: en-US
-From: Qunqin Zhao <zhaoqunqin@loongson.cn>
-In-Reply-To: <20261202011913.65166-1-fangxy@xiaopeng.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJAxmM0XjA9ry6k4AA--.44630S2
-X-CM-SenderInfo: 52kd01pxqtx0o6or00hjvr0hdfq/
-X-Coremail-Antispam: 1Uk129KBj93XoW7CF13CF47KFykWFykZw1UArc_yoW8Cr18pF
-	WrC3y7Cry5Jr1xCw15tr45Zry3Arn8J34qgaykAa48AF1UJr4FgryUXry2gry7Cr4kGr17
-	K3yvgF48uF1qvrcCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUyCb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
-	Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I
-	8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AK
-	xVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41l42xK82IYc2Ij64vIr4
-	1l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK
-	67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI
-	8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAv
-	wI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14
-	v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07j0FALUUUUU=
+References: <20261124-late-2026-vma-flags-v2-0-bf3fade93064@kernel.org> <20261124-late-2026-vma-flags-v2-8-bf3fade93064@kernel.org>
+In-Reply-To: <20261124-late-2026-vma-flags-v2-8-bf3fade93064@kernel.org>
+From: Paul Moore <paul@paul-moore.com>
+Date: Tue, 1 Dec 2026 22:49:16 -0500
+X-Gm-Features: Aa3M54rT2qnYy7emnbXES_ZTDWJYVOtMkgXZQVmc4-TDaeotIlxuH4o_hlxcR7w
+Message-ID: <CAHC9VhRdwy2jBUMhBirO9PocVdD2Xm0d7fwUphxn1be4k5ESkw@mail.gmail.com>
+Subject: Re: [PATCH v2 08/11] selinux: convert VMA flag tests to use vma_flags_t
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, Rik van Riel <riel@surriel.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+	Jann Horn <jannh@google.com>, Lance Yang <lance.yang@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+	Matthew Brost <matthew.brost@intel.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Nico Pache <nico.pache@linux.dev>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Shrikanth Hegde <sshegde@linux.ibm.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Leon Romanovsky <leon@kernel.org>, 
+	SJ Park <sj@kernel.org>, Rakie Kim <rakie.kim@sk.com>, David Rientjes <rientjes@google.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	Oleg Nesterov <oleg@redhat.com>, John Johansen <john.johansen@canonical.com>, 
+	Georgia Garcia <georgia.garcia@canonical.com>, James Morris <jmorris@namei.org>, 
+	"Serge E. Hallyn" <serge@hallyn.com>, Mimi Zohar <zohar@linux.ibm.com>, 
+	Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, 
+	Eric Snowberg <eric.snowberg@oracle.com>, Fan Wu <wufan@kernel.org>, 
+	Stephen Smalley <stephen.smalley.work@gmail.com>, =?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+	kvm@vger.kernel.org, damon@lists.linux.dev, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	apparmor@lists.ubuntu.com, linux-security-module@vger.kernel.org, 
+	linux-integrity@vger.kernel.org, selinux@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Tue, Nov 24, 2026 at 12:11=E2=80=AFPM Lorenzo Stoakes (ARM) <ljs@kernel.=
+org> wrote:
+>
+> Replace use of the legacy vm_flags_t flags with vma_flags_t values in the
+> SELinux mmap backing file and mprotect LSM hooks.
+>
+> No functional change intended.
+>
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Acked-by: Paul Moore <paul@paul-moore.com>
+> Reviewed-by: Lance Yang <lance.yang@linux.dev>
+> ---
+>  security/selinux/hooks.c | 14 +++++++-------
+>  1 file changed, 7 insertions(+), 7 deletions(-)
 
-在 2026/12/2 09:19, Fang Xieyan 写道:
-> @@ -19,13 +19,17 @@ static int tpm_loongson_recv(struct tpm_chip *chip, u8 *buf, size_t count)
->  {
->  	struct loongson_se_engine *tpm_engine = dev_get_drvdata(&chip->dev);
->  	struct tpm_loongson_cmd *cmd_ret = tpm_engine->command_ret;
-> +	u32 data_len = READ_ONCE(cmd_ret->data_len);
->  
-> -	if (cmd_ret->data_len > count)
-> +	if (data_len > count)
->  		return -EIO;
->  
-> -	memcpy(buf, tpm_engine->data_buffer, cmd_ret->data_len);
-> +	if (data_len > tpm_engine->buffer_size)
-> +		return -EIO;
+As it doesn't appear this has been picked up yet (?), I've gone ahead
+and merged this patch into selinux/dev.  If you would prefer this to
+go up via some other means let me know so I can drop it.
 
-The hardware returns correct data and the transfer itself succeeds. 
-
-The issue is that the DMA buffer allocated by the kernel is too small, 
-
-hence -EIO should not be returned here. I guess we can do it like this:
-
-
-@@ -20,9 +20,12 @@ static int tpm_loongson_recv(struct tpm_chip *chip, u8 *buf, size_t count)
-        struct loongson_se_engine *tpm_engine = dev_get_drvdata(&chip->dev);
-        struct tpm_loongson_cmd *cmd_ret = tpm_engine->command_ret;
-
--       if (cmd_ret->data_len > count)
-+       if (data_len > TPM_BUFFSIZE)
-                return -EIO;
-
-+       if (count < data_len)
-+               return -EINVAL;
-+
-        memcpy(buf, tpm_engine->data_buffer, cmd_ret->data_len);
-
-        return cmd_ret->data_len;
-@@ -58,6 +61,10 @@ static int tpm_loongson_probe(struct platform_device *pdev)
-        tpm_engine = loongson_se_init_engine(dev->parent, SE_ENGINE_TPM);
-        if (!tpm_engine)
-                return -ENODEV;
-+
-+       if (tpm_engine->buffer_size < TPM_BUFSIZE)
-+               return -ENOMEM;
-+
-        cmd = tpm_engine->command;
-        cmd->cmd_id = SE_CMD_TPM;
-        cmd->data_off = tpm_engine->buffer_off;
-
-Qunqin,
-
-Thanks.
-
+--=20
+paul-moore.com
