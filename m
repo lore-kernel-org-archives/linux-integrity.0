@@ -1,114 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.76
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796161024;
-	b=eb6/MoyPA5+2wEOKgTTAA9w6rCMNWZn8404XAUQP4QwqPphE6Y1yt9gn/rFgIQg3j8rJ
-	 21M5wy5jgfRqAV6SAQm1MWesdxM5OeOIXCumc7vfBcdLK+gIete2RKIBpUV69AbeT/rGZ
-	 XI3+BeFLv2lzMN9R4yIXrR2JEDu92d697iErHlboZ7eZxbFwePr93THN81rNcvKtXgCl2
-	 yw+0BQuz+SPuldMhWtaeNRz5SAtNm4S1QboMDYy+CCbfldkfHyzq+oFx8SEZ3VyE9hHCc
-	 5frBhz6nSqgjqshn8BY5Xg/Fi/mVI5OpgyUasHJ3JRiC6VCKEFbWDndtyjH9AZXhh6Q==
+	t=1796174359;
+	b=Db4DcrxW/jeMihhJAB+GAU/F+4hUQuUzoMDkFIj2pe2FIBMe4y1uhjJ2iR2wjsEr8acf
+	 QHO99QRASBtj0MPTOLE28ACRKJgmORRmdBnPFQw0piY4HWnfnwc/blMGgQUMFoWrOQmd2
+	 DOWENIhGfAhrQSjwmuqBOdw89pJDE6KTSweCLRXr0R7zLjUT2E6YwiS5o2fGS+Zh4Znb1
+	 0+462qd6lCCvXHit6t+UZ06YmzCUNJnEeoB7/brUGDcQMd3Ps1Wfc1skUZ8DqD1P7APLD
+	 LwLh0yvVW7TiKyP0v0M5vngYuFL2loDm45tllIs4kfcYh/Z4X8IkYE8UQ0ojST5hH0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796161024;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KVbtsBvSACJL4UoAuppG8TjGJHKXM2a2m5A0O/6LKn8=;
-	b=vKHQtB5XCgeN/bLB4p2hGLaI16skYHt5FbalfB6sfRRntlYB7usHqxy8X9FeeUueoNEK
-	 uoh12zrxiH4AQaMfle16Swbd+5UDF9xbZlfJE7DF6DPpBme4YTvLXDwx42rzCL9vsq++y
-	 HoMD17a8nvFHIejvAc7kMkXfbUj0u8uTUXBZTzNRUiQXCvMAblES0PK9Q2o9js5bNg/lE
-	 sxUgo3E4eYT094pEgd6mAmoXpSWT2qUAH8tDDYNhHuujAzlr2agMwtVmmXh61NDLzTVs1
-	 MGVQAcK3eETA68crpGohTbczVwwldmBh3yQh/wkFTL1yvpPyvgGzKRYj/wwMUOlF1Gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796174359;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UHMH91WaWbavqIzagZe+TkfnL2CiZE9vXGDG4hsw3I8=;
+	b=rBvlQMleu/XcV40ySdXMLKv1X1vd7ciH7xdUmnwEtPYe7FejQhgJ7zu3MqH1VI+hFVKc
+	 UuISFZ4jMzLQZ/6S5D6qhIWRPWmg2eDtDI0lKDgnnipaiXYgpbWbkIz6PLMrdvWcC7mme
+	 1UzUvAgOMB53tkJVv2MH+Gb0CMfxouruk5gaTfdQuGh3gODs4rMcCxgpN907qYI2XUAvH
+	 X1n+8UJ0jMBENc8KLKuzVRlS4JH2mr6n9mzCMi9eC/iLmOZy8JRheCcs0U8Jznjw+rcfH
+	 uH2J9apC5ihUJttBt0GzolgyK9spyZVn6Vb7XX2RT81XS6KHLoG3iKurLkXcIRPLi8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HiGGhy5Q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=SOMaWo5S;
+	arc=none smtp.remote-ip=115.124.28.76
+Received: from out28-76.mail.aliyun.com (out28-76.mail.aliyun.com [115.124.28.76])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4433E606A327;
-	Tue,  1 Dec 2026 21:37:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D482F606A31A;
+	Wed,  2 Dec 2026 01:19:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D482F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HiGGhy5Q
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 08CA51F000C1;
-	Tue,  1 Dec 2026 21:37:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796161023;
-	bh=KVbtsBvSACJL4UoAuppG8TjGJHKXM2a2m5A0O/6LKn8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HiGGhy5QT1rlRKcZqmcniEZdm9Bx60iUlyNKZa7WuV5U4+NUFaLL2Hjvjxg0QK39Z
-	 Lq93BQc3XpQakyLpOLPOBbbwMoNZHZjT7QMdetIUhQrlqz5O2z43tPO7thztjBj8rb
-	 254Gk4T/j/ZUp6LpGSSxsavP0uU1TRnF0ePMUsZ/eTNZUXlqkNzuMlhJJxCEH91Zbi
-	 nbs/pfNUSM3KitFqH/tXERxtIUROS7kuEI3y+c8czRTunH0ukrqbfZ2Qn3PsL/+vmY
-	 UhcX0DadMuWYOTtMFCuaOdYnOIi7mQiyQQEosk5+q2rG/ER2n7NrzBIzwb3W6UFjAT
-	 x7YiVbE+9pUng==
-Date: Tue, 1 Dec 2026 23:36:59 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v9 29/29] MAINTAINERS: Add entry for NSEXEC
-Message-ID: <aw89-6Z7cNQXs_zr@kernel.org>
-References: <20261201031002.593830-1-jarkko@kernel.org>
- <20261201031002.593830-30-jarkko@kernel.org>
- <aw86AMDZZdPft3m3@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=SOMaWo5S
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1796174355; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=UHMH91WaWbavqIzagZe+TkfnL2CiZE9vXGDG4hsw3I8=;
+	b=SOMaWo5SioYo4mTn8RP3TZO6RKGUKyRjLAyEVH5EWmrGtANOSCdqy5WMjjxkIRprWVvYzeWp3YSo4DmXaxWGd87o6HpOGXwo121EISq9fuE4gaCOlDUGpBaOjqu1Xx36sWtC+XKCugFM/GnEZ05pOqeEt4dQbc2qeUTpUn+ynzA=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.04512517|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00208775-0.0009193-0.996993;FP=11219675093824791770|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034184;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kEXzHnX_1796174353;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kEXzHnX_1796174353 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Wed, 02 Dec 2026 09:19:14 +0800
+From: Fang Xieyan <fangxy@xiaopeng.com>
+To: Qunqin Zhao <zhaoqunqin@loongson.cn>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>,
+	linux-crypto@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Lin Qiaojie <linqj@xiaopeng.com>
+Subject: [PATCH v2] tpm: loongson: bound the response by the shared buffer size
+Date: Wed,  2 Dec 2026 09:19:13 +0800
+Message-ID: <20261202011913.65166-1-fangxy@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -118,62 +65,106 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw86AMDZZdPft3m3@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 11:20:04PM +0200, Jarkko Sakkinen wrote:
-> On Tue, Dec 01, 2026 at 05:10:01AM +0200, Jarkko Sakkinen wrote:
-> > Record maintainership and mailing list routing for nsexecs across
-> > their uAPI headers, core implementation, documentation, and selftests.
-> > 
-> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> > ---
-> >  MAINTAINERS | 11 +++++++++++
-> >  1 file changed, 11 insertions(+)
-> > 
-> > diff --git a/MAINTAINERS b/MAINTAINERS
-> > index c72a281a8167..9a856e611796 100644
-> > --- a/MAINTAINERS
-> > +++ b/MAINTAINERS
-> > @@ -19976,6 +19976,17 @@ S:	Maintained
-> >  F:	Documentation/core-api/symbol-namespaces.rst
-> >  F:	scripts/nsdeps
-> >  
-> > +NSEXEC
-> > +M:	David Howells <dhowells@redhat.com>
-> > +M:	Jarkko Sakkinen <jarkko@kernel.org>
-> > +L:	linux-fsdevel@vger.kernel.org
-> > +S:	Maintained
-> > +F:	Documentation/userspace-api/nsexec.rst
-> > +F:	include/linux/nsexec.h
-> > +F:	include/uapi/linux/nsexec.h
-> > +F:	kernel/nsexec.c
-> > +F:	tools/testing/selftests/nsexec/
-> > +
-> >  NTB AMD DRIVER
-> >  M:	Basavaraj Natikar <Basavaraj.Natikar@amd.com>
-> >  M:	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-> > -- 
-> > 2.47.3
-> > 
-> > 
-> 
-> This is a technicality; not a goal - as Claude likes to phrase arguments
-> at social media.
-> 
-> I.e., I have no opinion on this at all and any possible outcome is an
-> acceptable outcome on this patch. I'm ready to help but I'm also ready
-> to give space (N/R/M is I guess the tristate here).
+tpm_loongson_recv() reads the response length from the SE engine's
+command_ret->data_len and copies that many bytes out of the engine's
+shared data buffer into the caller's buffer.  The length is checked
+against the caller-supplied count but not against
+tpm_engine->buffer_size, which is the size of the source window the
+copy reads from.  A faulty or compromised engine can report a length
+larger than its own window.
 
-And if the patch set won't fly, I'll discard it without second thought.
+A reported data_len above buffer_size makes memcpy() read past the
+end of the TPM engine's DMA window into subsequent portions of the
+shared SE DMA region.  The over-read bytes are copied into the
+caller's response buffer, and the returned length makes the TPM
+core treat them as response payload.  Large values can also run off
+the end of the entire DMA region.  In addition, data_len sits in
+DMA-coherent memory the engine can rewrite; without a single-read
+discipline, the value that passes the bounds checks and the value
+that reaches memcpy() or the return can differ.
 
-I can measure this and if the quantitative facts fight against what I've
-been doing, then I can at least fail with a peaceful mind :-) I also
-proactively want to prove myself wrong, and there are odds that of that
-being a legit outcome. That'd be totally fine by me.
+Read data_len once with READ_ONCE() so the bounds checks, the copy
+length and the returned value refer to the same number, and bound
+data_len against tpm_engine->buffer_size on the receive path,
+matching the check the send path already applies against the same
+buffer.
 
-The topic is complex enough that I rather trust in measurement than
-arguments (including my own ones).
+Fixes: 5c83b07df9c5 ("tpm: Add a driver for Loongson TPM device")
+Cc: stable@vger.kernel.org
+Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
+---
+Changes v1 -> v2:
+- Read cmd_ret->data_len once via READ_ONCE() into a local so the two
+  bounds checks, the memcpy() length and the return value all operate
+  on the same number; the field lives in DMA-coherent memory the SE
+  engine can rewrite between reads (sashiko-bot, Medium).
+- Commit message: third paragraph now describes both actions; second
+  paragraph notes the double-fetch consequence alongside the
+  over-read.
 
-Br, Jarkko
+Base: d998a300b881 (mainline).
+
+v1 discussion:
+  https://lore.kernel.org/all/20261130122041.59360-1-fangxy@xiaopeng.com/
+  sashiko review:
+  https://sashiko.dev/#/patchset/20261130122041.59360-1-fangxy@xiaopeng.com?part=1
+
+The receive path is unchanged from the code introduced by
+5c83b07df9c5.
+
+Boundary analysis: data_len is loaded once from the shared DMA
+reply region via READ_ONCE(), so both bounds checks, memcpy() and
+the return value refer to the same number; the engine rewriting
+cmd_ret->data_len after that load cannot cause a value that
+passed a check to differ from the value used at the sink.  With
+the checks in place, data_len <= count and data_len <= buffer_size
+hold before memcpy() runs, so the copy reads [0, data_len) inside
+the TPM engine's own DMA window and writes [0, data_len) inside
+the caller's buffer.  READ_ONCE() addresses the CPU-side repeated
+load of the length field; it does not stop the engine from
+rewriting data_buffer contents during the copy, which is outside
+the scope of this fix.
+
+Testing: the over-read source (tpm_engine->data_buffer) is
+dmam_alloc_coherent() memory rather than a KASAN-tracked slab, so
+a KASAN harness would only fire by mocking the buffer with
+kmalloc(), which would be weaker evidence than the real allocation
+path.  No QEMU device model of the Loongson Security Engine
+exists.  Verified by the static bound analysis above; the driver
+builds cleanly for ARCH=loongarch with W=1 (loongson64
+defconfig) with the fix applied, and no new warnings appear.
+
+ drivers/char/tpm/tpm_loongson.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/char/tpm/tpm_loongson.c b/drivers/char/tpm/tpm_loongson.c
+index 9e50250763d1..2dc3c9270873 100644
+--- a/drivers/char/tpm/tpm_loongson.c
++++ b/drivers/char/tpm/tpm_loongson.c
+@@ -19,13 +19,17 @@ static int tpm_loongson_recv(struct tpm_chip *chip, u8 *buf, size_t count)
+ {
+ 	struct loongson_se_engine *tpm_engine = dev_get_drvdata(&chip->dev);
+ 	struct tpm_loongson_cmd *cmd_ret = tpm_engine->command_ret;
++	u32 data_len = READ_ONCE(cmd_ret->data_len);
+ 
+-	if (cmd_ret->data_len > count)
++	if (data_len > count)
+ 		return -EIO;
+ 
+-	memcpy(buf, tpm_engine->data_buffer, cmd_ret->data_len);
++	if (data_len > tpm_engine->buffer_size)
++		return -EIO;
++
++	memcpy(buf, tpm_engine->data_buffer, data_len);
+ 
+-	return cmd_ret->data_len;
++	return data_len;
+ }
+ 
+ static int tpm_loongson_send(struct tpm_chip *chip, u8 *buf, size_t bufsiz, size_t count)
+-- 
+2.50.1
+
