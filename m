@@ -1,64 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311374;
-	b=r1ZN7Thk2SmFUTx9b7rNa+E2CZAd7NGpQrHcn3Y3p5OyBjJqdBVVBVQ1Q2IuHU4nOctq
-	 J/SjgVHdQJZHSDXRSjmezoG5wu85ZZF9Kto6SXbEZyFO9YkWeIc8uC3iJQ/uJjRVeX3mi
-	 icuzQ3iubB/Z49MXxNMU+cQqe379wYU8taUaa0yc9nHQQ6AxvQWR/i+DPReEpKoEmBdfS
-	 yEp1O1j8rJyZUq2VLnsMt7qQiiyzyFaq4pvZHo7eKgZA3NKCACnMFr7Z0C2IJX6Y5zqY3
-	 OSfchu5LKkvWx1r+l8FrMVakENUQbsUq2vmZuhZ/D89P+6iHZ4SNYhNtY59AbONABIQ==
+	t=1796311617;
+	b=fQ9LHpv4vVAtCm2mdobLXdIshlOykWx9Oc2epiSnQy46nfxVY6Vjtjyq97/wPa8l9Ti9
+	 wfL85+qkFvdvJQUR7gkf7lRRIpsPiabi7REVnmZ3FvmtbO/eUqqYgENwyUGiUQ5AsSCFa
+	 3Hpv8CefGfBomB6IxEnZn6fmZYkMUGO9GE8DmoaRgT+lVxOl0PStGdlcKuHGX9cXAd3T7
+	 9fUgj4nPcwrX7O/uNMsAdjH/kwpLG538zAqXUvxXsfX1sqBK+PcuAMRNi5SXlrpoQaQDF
+	 JCznS/4RXV13zVmVt4BuYdpA9FdPT9r4/aQxWqIraX36OM53/B0Z9Cl6HiFJrF/cgig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311374;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311617;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:Mime-Version:Content-Type:
-	 Date:Message-Id:Cc:From:To:Subject:References:In-Reply-To:
+	 Date:Message-Id:Subject:Cc:From:To:References:In-Reply-To:
 	 X-Scanned-By;
-	bh=OsZdPKkkt2bvA7bJ9ZD57ewTFkDGkZmfoe6rajR4ewU=;
-	b=hkFVbp8RLAXCq9oK8EB57RWR+kkiWj/UutZ5nk0NunfOojGsifzgJM9ONIWbCiswfz4w
-	 TLXi/4WF5ReyaIar+AN4Z9bkJKQawF/6ggphEWXTKwkKKprV9RDUZf6lDGL3jvBgwGSH7
-	 ejz6wN+i0linZBTC2V+RvZBZ67mF/bXDVn5TrPJa1okw/279fQdhgUGIWxYfKQIzQGW2g
-	 8WVMKLkAy/Zehq43Qeb40pFgzk3HkMCcbPDNDIQesFe2iWOSTS/yyrO3UeH2SzugvKGjK
-	 o+ZaKtnp8AwsUOuW67YyoMsqi3MJkF2JDzqkvlqTS/F/qNWxdhT6HFnqh1yYJYpzZeQ==
+	bh=INx5ZTOBCVbDBbsEUO1vls/j8EjIrlMEWlSwg4wzs6Y=;
+	b=Svx41YbmzqQptogjL9zbNoJqnt7Hv8Xr5A+4QdOrxR6jYMPR2L7pTCa/qwSanxpmbFEd
+	 hJEAKjXGwXj/La2MsYXB5NGUYH7MXHWlUjYSNzZBdbY6p5zmV2z5vzxw7auq21tcUKB1O
+	 290NKACjebIzX3bgsaHoQ1dz3dh907sxSC8rnHa6chGRD8AnxYwckvWHBn7Kt3zNwNpBu
+	 Y8zciXrGkUyjcjXYYBEXiBuGXQqGCdE2gxvln24vMiJz3DvkZKy+HiIVG4ajdQKnEOWZv
+	 J6OQqDK8H4FkWRj3W8ZsDLRdb9k9zmx8R0t6L3UreFEGBcgdwpX1QFQRVJbm2A3V3/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LpMOW4hN;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iUyN0CPr;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D682B606A688
-	for <linux-integrity@vger.kernel.org>; Thu,  3 Dec 2026 15:22:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D682B606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D745F606A322
+	for <linux-integrity@vger.kernel.org>; Thu,  3 Dec 2026 15:26:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D745F606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LpMOW4hN
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iUyN0CPr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796311373;
+	s=mimecast20190719; t=1796311615;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=OsZdPKkkt2bvA7bJ9ZD57ewTFkDGkZmfoe6rajR4ewU=;
-	b=LpMOW4hNO1OZ75BOz6XtWorPVBksnj83hJIh/HbV2ft+xcM4PhRvOP7RhIKb7d/lneiZ1Q
-	yd1SwIcFgprQbKomkIAPPmFUE+3WdV80I2r/Oz34ljqGDMHbNVrEockQXhy1Ejzh07avlC
-	r+3KuepLVUM9lasHImyxk2hDuZh2V4k=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+	bh=INx5ZTOBCVbDBbsEUO1vls/j8EjIrlMEWlSwg4wzs6Y=;
+	b=iUyN0CPrkhJmD9G4XxF4ZxyrtVg/iyZ8RRpA8aoacL1nwVCgrquHzUUpZIDHxCZF4o615R
+	/3Q2JOu0m1UhjK9d2EnY7ozDUibRV7nHQIiLoXfsRfniCdKbdUu67W0V+eLi9Hi1W2fmRY
+	auQgvAdXf7xYPAqtZeNblPdElD46Xbc=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-678-w6ImN19SOcCQWjyFf0STzg-1; Thu,
- 3 Dec 2026 15:22:47 +0000
-X-MC-Unique: w6ImN19SOcCQWjyFf0STzg-1
-X-Mimecast-MFC-AGG-ID: w6ImN19SOcCQWjyFf0STzg_1796311365
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-643-iKxJEUJXO5eLQWcOd_GA_Q-1; Thu,
+ 3 Dec 2026 15:26:51 +0000
+X-MC-Unique: iKxJEUJXO5eLQWcOd_GA_Q-1
+X-Mimecast-MFC-AGG-ID: iKxJEUJXO5eLQWcOd_GA_Q_1796311609
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 145B118D97EA;
-	Thu,  3 Dec 2026 15:22:45 +0000 (UTC)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 869B3188EEDA;
+	Thu,  3 Dec 2026 15:26:48 +0000 (UTC)
 Received: from localhost (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 2E9103001DB4;
-	Thu,  3 Dec 2026 15:22:41 +0000 (UTC)
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 12F231809B40;
+	Thu,  3 Dec 2026 15:26:46 +0000 (UTC)
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -69,145 +69,124 @@ List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 Content-Type: multipart/signed;
- boundary=29e98d009fafb0f0f94258b17d95b395573324856a3e7ed68be143b5ef7f;
+ boundary=3eae75eccacd290d6f91968e3ffac459f4a91cbe17f73dc149eb8058175e;
  micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Thu, 03 Dec 2026 12:22:40 -0300
-Message-Id: <DNB78EX2XOF9.1243PL8WAPS0R@redhat.com>
-Cc: "Jarkko Sakkinen" <jarkko@kernel.org>, "David Howells"
- <dhowells@redhat.com>, "Roberto Sassu" <roberto.sassu@huawei.com>,
- =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- <keyrings@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Date: Thu, 03 Dec 2026 12:26:45 -0300
+Message-Id: <DNB7BJCQAS68.K4JVTGL6VAAM@redhat.com>
+Subject: Re: [PATCH v2] ima: Fix out-of-bounds read in ima_read_policy()
+Cc: <linux-integrity@vger.kernel.org>,
+ <linux-security-module@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ "Roberto Sassu" <roberto.sassu@huawei.com>
 From: "Bruno Meneguele" <bmeneg@redhat.com>
-To: "Mimi Zohar" <zohar@linux.ibm.com>, <linux-integrity@vger.kernel.org>
-Subject: Re: [PATCH 1/3] certs: blacklist: define skid: entries and add
- is_key_blacklisted()
-References: <20261106173149.707244-1-zohar@linux.ibm.com>
- <20261106173149.707244-2-zohar@linux.ibm.com>
- <DN66LCLCYBP5.O2KSAOOS8SYO@redhat.com>
- <130326f3dc0cdccadb8577d411b0cd5645c70115.camel@linux.ibm.com>
-In-Reply-To: <130326f3dc0cdccadb8577d411b0cd5645c70115.camel@linux.ibm.com>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+To: "Mimi Zohar" <zohar@linux.ibm.com>, "Roberto Sassu"
+ <roberto.sassu@huaweicloud.com>, <dmitry.kasatkin@gmail.com>,
+ <eric.snowberg@oracle.com>, <paul@paul-moore.com>, <jmorris@namei.org>,
+ <serge@hallyn.com>, <fabrice.derepas@canonical.com>, "Kenneth Goldman"
+ <kgoldman@us.ibm.com>
+References: <20261202105724.3056284-1-roberto.sassu@huaweicloud.com>
+ <DNAA2KXTP7QV.CTM6YZ3WHTN4@redhat.com>
+ <6d816790f56a45f95790dd240c56f1625fb5d66e.camel@linux.ibm.com>
+In-Reply-To: <6d816790f56a45f95790dd240c56f1625fb5d66e.camel@linux.ibm.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
---29e98d009fafb0f0f94258b17d95b395573324856a3e7ed68be143b5ef7f
+--3eae75eccacd290d6f91968e3ffac459f4a91cbe17f73dc149eb8058175e
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8; format=Flowed
 
-On Wed Dec 2, 2026 at 7:18 PM -03, Mimi Zohar wrote:
-> On Fri, 2026-11-27 at 14:49 -0300, Bruno Meneguele wrote:
->> On Fri Nov 6, 2026 at 2:31 PM -03, Mimi Zohar wrote:
->> > A "tbs:" blacklist entry is only compared against certificates being
->> > added to a keyring or presented in a signature chain, so it does not
->> > stop a key that is already loaded from being used as a trust anchor.
+On Wed Dec 2, 2026 at 5:15 PM -03, Mimi Zohar wrote:
+> On Wed, 2026-12-02 at 10:23 -0300, Bruno Meneguele wrote:
+>> On Wed Dec 2, 2026 at 7:57 AM -03, Roberto Sassu wrote:
+>> > From: Roberto Sassu <roberto.sassu@huawei.com>
 >> >
->> > Define a new "skid:<hex>" blacklist entry, holding a Subject Key
->> > Identifier, and add is_key_blacklisted(), which looks up the SKID of a=
-n
->> > asymmetric key in the system blacklist.  Entries are added like "tbs:"
->> > and "bin:" entries and are subject to CONFIG_SYSTEM_BLACKLIST_AUTH_UPD=
-ATE.
->> >
->> > blacklist_vet_description() now uses a prefix table, since the prefixe=
-s
->> > no longer all have the same length.  "tbs:" and "bin:" entries behave
->> > as before.
->> >
->> > For example, to add an entry for a certificate (the signed string must
->> > not include a trailing newline):
->> >
->> >   skid=3D$(openssl x509 -in cert.pem -noout -ext subjectKeyIdentifier =
-|
->> >          sed -n '2s/[ :]//gp' | tr A-F a-f)
->> >   printf 'skid:%s' "$skid" > skid.txt
->> >   openssl smime -sign -binary -noattr -in skid.txt -signer signer.crt =
-\
->> >           -inkey signer.key -outform DER -out skid.p7s
->> >   keyctl padd blacklist "skid:$skid" %:.blacklist < skid.p7s
->> >
->> > The SKID is also the hex string in the description of the key on a
->> > keyring, and its last four bytes are the key ID in the security.ima
->> > xattr, so an entry is easy to correlate with the key it revokes:
->> >
->> >   # keyctl show %:.ima | grep 073d
->> >   927946571 --als--v  0  0   \_ asymmetric: test signing key: b7809c33=
-72a07fe87248dcec7ff047a40fb3073d
->> >   # keyctl show %:.blacklist | grep skid
->> >   1014808518 ----s--v 0  0   \_ blacklist: skid:b7809c3372a07fe87248dc=
-ec7ff047a40fb3073d
->> >
->> > Signed-off-by: Mimi Zohar <zohar@linux.ibm.com>
->> > ---
->> > Changelog v1:
->> > - Addressed Sashiko issues: drop Kconfig change, linking issues when
->> > blacklist support configured, but without CONFIG_ASYMMETRIC_KEY_TYPE
->> > configured.
->> >
->> >  certs/blacklist.c             | 83 ++++++++++++++++++++++++----------=
--
->> >  include/keys/system_keyring.h | 12 +++++
->> >  2 files changed, 70 insertions(+), 25 deletions(-)
->> >
->> > diff --git a/certs/blacklist.c b/certs/blacklist.c
->> > index fa561c12eabf..9158bd9f9fc9 100644
->> > --- a/certs/blacklist.c
->> > +++ b/certs/blacklist.c
->> > @@ -32,6 +32,7 @@
->> >
->> >  static const char tbs_prefix[] =3D "tbs";
->> >  static const char bin_prefix[] =3D "bin";
->> > +static const char skid_prefix[] =3D "skid";
->> >
->> >  static struct key *blacklist_keyring;
->> >
->>
->> Hi Mimi,
->>
->> the script certs/check-blacklist-hashes.awk needs to be updated to allow=
- "skid:"
->> hash type too, otherwise build fails with "unknown prefix":
->>
->> $ echo '"skid:3afbecd5ee1d3d787c61270797e5c85065d030cc"' > certs/blackli=
-st.txt
->> $ scripts/config --set-str SYSTEM_BLACKLIST_HASH_LIST certs/blacklist.tx=
+>> > ima_read_policy() reads the policy file with kernel_read_file_from_pat=
+h()
+>> > and splits it into rules with strsep(). However, the buffer allocated =
+by
+>> > kernel_read_file_from_path() is exactly the size of the file and is no=
 t
->> $ make certs/
->>   DESCEND objtool
->>   GEN     certs/blacklist_hash_list
->> Unknown prefix (item 1): skid:3afbecd5ee1d3d787c61270797e5c85065d030cc
->> make[3]: *** [certs/Makefile:21: certs/blacklist_hash_list] Error 1
->> make[2]: *** [scripts/Makefile.build:572: certs] Error 2
->> make[1]: *** [/home/brdeoliv/git/linux/Makefile:2244: .] Error 2
->> make: *** [Makefile:248: __sub-make] Error 2
+>> > NUL-terminated. If the policy file does not end with a newline, strsep=
+()
+>> > scans past the end of the buffer while looking for the next separator.=
+ If
+>> > the file size is a multiple of PAGE_SIZE, the scan reaches the vmalloc
+>> > guard page and the kernel oopses.
+>> >
+>> > To avoid the problem, reject the read policy if does not end with a ne=
+wline
+>> > or the NUL terminator.
+>> >
+>> > Fixes: 7429b092811f ("ima: load policy using path")
+>> > Reported-by: Fabrice Derepas <fabrice.derepas@canonical.com>
+>> > Closes: https://lore.kernel.org/linux-integrity/20260814085443.1211989=
+-1-fabrice.derepas@canonical.com/
+>> > Suggested-by: Mimi Zohar <zohar@linux.ibm.com>
+>> > Signed-off-by: Roberto Sassu <roberto.sassu@huawei.com>
+>> > ---
+>> >  security/integrity/ima/ima_fs.c | 6 ++++++
+>> >  1 file changed, 6 insertions(+)
+>> >
+>> > diff --git a/security/integrity/ima/ima_fs.c b/security/integrity/ima/=
+ima_fs.c
+>> > index 2a0bca554316..872b2c31ca02 100644
+>> > --- a/security/integrity/ima/ima_fs.c
+>> > +++ b/security/integrity/ima/ima_fs.c
+>> > @@ -548,6 +548,12 @@ static ssize_t ima_read_policy(char *path)
+>> >  	rc =3D 0;
+>> >
+>> >  	datap =3D data;
+>> > +
+>> > +	if (size && datap[size - 1] !=3D '\n' && datap[size - 1] !=3D '\0') =
+{
+>> > +		vfree(data);
+>> > +		return -EINVAL;
+>> > +	}
+>> > +
+>> >  	while (size > 0 && (p =3D strsep(&datap, "\n"))) {
+>> >  		pr_debug("rule: %s\n", p);
+>> >  		rc =3D ima_parse_add_rule(p);
 >>
->> It seems to be just a single line of code and the file documentation:
+>> May I suggest an addition to [1] about it? That's literally an invisible=
+ failure
+>> the user won't find out the reason easily.
 >>
->> -       if (!match(part1[1], "^(tbs|bin):(.*)$", part2)) {
->> +       if (!match(part1[1], "^(tbs|bin|skid):(.*)$", part2)) {
->>
->> At the same time, I noticed you also dropped the Kconfig documentation c=
-hange
->> for CONFIG_SYSTEM_BLACKLIST_HASH_LIST when you fixed Sashiko's report.
+>> [1] https://github.com/linux-integrity/ima-doc
 >
-> Based on Sashiko's comment, either drop the documentation change making t=
-he code
-> self consistent or, as you suggested, update the script to fully support =
-"skid:"
-> rules like "tbs:" and "bin:".
+> Thanks, Bruno.
 >
-> Either way is acceptable, at least to me.
+> Agreed, ima-docs should be updated.  It belongs as the last sentence of t=
+he
+> initial custom policy paragraph[1].=C2=A0
 >
+> [1] https://ima-doc.readthedocs.io/en/latest/ima-policy.html#custom-polic=
+y
 
-Ok, I see your point: SKID it not really a hash to be added through
-BLACKLIST_HASH_LIST like full X.509 is also not supported here. So I'm fine
-ack'ing it as-is.
+Yes. It fits nicely there.
 
-However, to maintain the ability to add entries to blacklist at build time =
-like
-we have for binaries, TBS and X.509 (with CONFIG_SYSTEM_REVOCATION_KEYS) it
-would be good to have a config option for adding SKID in the same format we=
- have
-for hash, not requiring the actual certificate in, e.g., the revocation key=
-s PEM
-file.
+Thanks Mimi.
+
+>>
+>>
+>> Acked-by: Bruno Meneguele <bmeneg@redhat.com>
+>
+> As per the relatively new "Acked-by" usage, let's append a comment like t=
+he one
+> described below (e.g. As primary user, userspace pkg maintainer, etc).
+>
+> From submitting-patches documentation:
+>    Acked-by: may also be used by other stakeholders, such as people with =
+domain
+>    knowledge (e.g. the original author of the code being modified), users=
+pace-
+>    side reviewers for a kernel uAPI patch or key users of a feature. Opti=
+onally,
+>    in these cases, it can be useful to add a =E2=80=9C# Suffix=E2=80=9D t=
+o clarify its meaning:
+>
+>    Acked-by: The Stakeholder <stakeholder@example.org> # As primary user
+
+Oh, sure thing. Thanks for the heads-up and pointer.
+
+Acked-by: Bruno Meneguele <bmeneg@redhat.com> # As primary user
 
 
 --
@@ -215,20 +194,20 @@ Bruno Meneguele
 PGP Key: http://bmeneg.com/pubkey.txt
 
 
---29e98d009fafb0f0f94258b17d95b395573324856a3e7ed68be143b5ef7f
+--3eae75eccacd290d6f91968e3ffac459f4a91cbe17f73dc149eb8058175e
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQFGBAABCgAwFiEEdWo6nTbnZdbDmXutYdRkFR+RokMFAmsRiUASHGJtZW5lZ0By
-ZWRoYXQuY29tAAoJEGHUZBUfkaJD9ssIAMCb4nepLj5+2S+EPmS8YHqWkJuFzPeu
-Er7p2wzT9pCNmcPFcaO416JVHhsrCKwvPT5gStzah/tQptSZid1DXvi4JiRzrs9g
-LfP6hsr1N5PI/MszR1i3SVl9oEIJRVEEgPAW3Jm8tpbJrX+dwfmFVr+XejwGLPHD
-/DBM2iSUckdp7sPsfEimo3OS6BHH/zvCPr3T8M7tWYBUKic/7q85b/cX371TADUN
-ababxmC9/g1jqNGJp5IN5uwmWLTvRbC7K18k+H7Y8X05O6klbjzTgkvVJd6P8tWw
-NOj1kIu5EHpUxJLWBU3gDknAe1UCoj284t5x9Le2mxxZm3K8daCHZSc=
-=98tS
+iQFGBAABCgAwFiEEdWo6nTbnZdbDmXutYdRkFR+RokMFAmsRijUSHGJtZW5lZ0By
+ZWRoYXQuY29tAAoJEGHUZBUfkaJDGnIIAL1NUAcG73ej/2sXBe2/jk1Xdm1I3+sn
+K2xTgRXEUFbXqs8TVkxucs6pjl/U1kWpZ3u3VfdfB32j4PkxKOr7JzXx9Sg/LyUm
+yx9mUQTN1UOeU4xn+3WbAFJWKKSgQMGYE4nWZDyWoQmcSDNJGh2XyxFciYhPuy0h
+QvvpoK5S4sLft3H1BAufcWW+ffpblSKfEyegP48qN8K9nzDHEzlHN0HVhRgbb1+i
+py3W+nPL9nOely7+6ifRkf3VJXc80xM9MQPSL6v7W4tSOIkYyLgiV3bYPklGWkjg
+UPPnn2asYfRixlDJ8xi2crkta9YrdBTkHS02xMoicRhuoZdKiMTn3Pk=
+=ReDF
 -----END PGP SIGNATURE-----
 
---29e98d009fafb0f0f94258b17d95b395573324856a3e7ed68be143b5ef7f--
+--3eae75eccacd290d6f91968e3ffac459f4a91cbe17f73dc149eb8058175e--
 
