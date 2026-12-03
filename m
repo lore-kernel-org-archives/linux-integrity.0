@@ -1,60 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796264653;
-	b=k2UlXgF1CVIz9zLTILBppEnO7TlBwJ8hsjdkrLWBPZ6Fqp4NhKvlcuV7f8duY7XWLhmF
-	 8ot39xreiAMkRKiELpWiNjbH4WpiDaO5iQ7LWsr9wUgqmzWyDSHPuW2uAB+sa2XGRU5CW
-	 SRAj4aYRzZxH9lr3NMHuYYGXiZmr6zUKgFbjTqD7lWlmZM6Eh6Wechry1naPUNXzF/6eC
-	 G4Aetz49cYLafEoWfrjhPkftMXJ5/mkNWF9rUz2H6cSlQ5Wp0MDVgCDe5T226fhbRwkEa
-	 ghFcWj8DD2Jy32gNrSCupsoyVACQ/B5pSt1LPv8Fs17y9ZpKctz8Olfzp4d02B6jc+g==
+	t=1796280279;
+	b=HOjLFlcUQsKz8t9u9p8dfVFKLkkXqsyhET/AwoT9aU905bQ1mY8TuudLRo7N89coYjof
+	 AFXvcHkwqRbro+HyffNLT7YrmM121qfImVZI3iTGa4zKGaEv0vvcI1mesMCri0t1bucKQ
+	 YWVTJSs7wLmZnq1uWoj5s55Zzaf7FSiSp0qo2ji414EOxZWALYLDWYHQBkbQ/n60hzutW
+	 hMIR7Q357sj/t58tcaFEP2W6qjKINHLMhoXvsTrzlR98JigN9kBUedBOEm3ah2FvgvViS
+	 qTNYzIHy2ZSIwytwTH2/mYwPzCkdoSBx0ifDhP3rqz7+SKmQfLHcnjmOBS0uRaqJp0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796264653;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=OsLjIUBTEQId1z1VbG8hrvecBq17QVkFog5dVZ+aSV0=;
-	b=FkK+gwxI/eOw7rVQrrEJQ/R4q0Mdavq873uTxVH24gn16VvG/iM02YII82k5QS2ilm4b
-	 DTPEABu0xwSN5crrMaUfmt85aaaGqScyHw8PppL2pXuTUJxGWjXyHB8FYf/HQYAUiwOnn
-	 oCBOwnSRBSgaj7kATHHXSKQU7rfy5TdqTANP39P8x42LKONEJ3Ia6YEmGUvWcdzWJAVVg
-	 3a6kI6JJ1ga1/EwBEJ0KUFKDJ7y73AA/ohOpbquhnGAtoJaGrJszU0GLpcARz3lkponJn
-	 bNd7CuLFHX26SRAtezofbrMeBdUO437jJPfD0Lhn8pLrVmSaawAHh4HHUQxIK+RfToA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796280279;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DYqT1QPmFJEYloZjH761/2z/3T2tcDeZMm5/5cjZy4A=;
+	b=0XohyYg73BVBL4by0V06oHV88+mCs6W9ku3kilbLdh6b5Ssxyy9VQs+QwN+UTCw3JW75
+	 9/s+fCWZklWdONDVRUwT3jork681HHW1PHq4JeHpb11XdBlt0Gqg8mBWOm09j6Y3llh1v
+	 wEBfuKD1Og//ezkMi7FmSF+GRl39QeHFDLu8fgfBViIusdXcsRxd4fEN32cu6z/OlIc7h
+	 5YzSnywRnEabb47C5aIcMgJZVwbhh4kjKFlQXsbhWN1i03bdndd78ahno4MhuAKXIJqqL
+	 nZi1Jmaonr+suBIRPTSWk9PAU6qjs+pgjUC1LsU6F+2KfpZZyR/YuWU4HjV9v+8yjXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b="ZFf/Sn4m";
-	arc=none smtp.remote-ip=115.124.28.98
-Received: from out28-98.mail.aliyun.com (out28-98.mail.aliyun.com [115.124.28.98])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K/yOa6rL";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C5C9606A32C;
-	Thu,  3 Dec 2026 02:24:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C5C9606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC946606A322;
+	Thu,  3 Dec 2026 06:44:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=ZFf/Sn4m
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1796264643; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=OsLjIUBTEQId1z1VbG8hrvecBq17QVkFog5dVZ+aSV0=;
-	b=ZFf/Sn4mK1tw/RRKj35tMPZd6ddZsj90iKoostaUP92f46e+BL+0BLg0l1KuxGodPv9hKedl2IUjGA2FTO30/BMfCfsiGpfitIqpDxxlvqIQyA6trC3pvGilfTJXSom7ZDlY4U7szAexGEnsDocjH7nhXlutCmkNKt7xDo/2jiA=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2851815|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.190145-0.00215066-0.807704;FP=8845322269438324894|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024159255;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kFNO6oc_1796264641;
-Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kFNO6oc_1796264641 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Thu, 03 Dec 2026 10:24:02 +0800
-From: Fang Xieyan <fangxy@xiaopeng.com>
-To: Qunqin Zhao <zhaoqunqin@loongson.cn>
-Cc: Peter Huewe <peterhuewe@gmx.de>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] tpm: loongson: reject an undersized DMA window
-Date: Thu,  3 Dec 2026 10:23:57 +0800
-Message-ID: <20261203022357.44242-1-fangxy@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261202114445.37551-1-fangxy@xiaopeng.com>
-References: <20261202114445.37551-1-fangxy@xiaopeng.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K/yOa6rL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B4041F000C1;
+	Thu,  3 Dec 2026 06:44:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796280279;
+	bh=DYqT1QPmFJEYloZjH761/2z/3T2tcDeZMm5/5cjZy4A=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=K/yOa6rLWyaZaFmC6N0lKnTi0Lo4vIjhVnMwiBTe4LkaTp5XpsBItgQuQj32Utuk4
+	 /nzFknYNg+JFQmfG47XRv22Z4P3p+JHoBCf1tmBVYgRylz6hg8NcR3dYyt6O6Ujtzf
+	 0Y1ahBBKkgoLTMestjh4vi3ZfnXy8sYDCG43Xdwq1SbS7GrVANn/BRtLzMJgZTOFBT
+	 H7evriVNTp2qYvHB+DLwXEejIg9uA7djTOcfUhDoi4DGJdp4bfaqCBIYJJnti8Q/9b
+	 sibgrWgKQ/aChDfzGTETrsk4ak5cwK+2vIQl6w/EqYwmaXmEJlVvqvdD+RYxuVQHM5
+	 E39WQWSLlQ3lQ==
+Date: Wed, 2 Dec 2026 22:44:37 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Dan Carpenter <dan@pereq.eu>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Nicolai Stange <nicstange@gmail.com>, Mimi Zohar <zohar@us.ibm.com>,
+	Karthik Bhargavan <karthik@pereq.eu>,
+	=?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+	linux-crypto@vger.kernel.org, linux-integrity@vger.kernel.org,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
+Subject: Re: [PATCH 0/3] lib/digsig: fix some bugs in digsig
+Message-ID: <20261203064437.GA69004@sol>
+References: <20261202-digsig_send-v1-0-2797f094dac3@pereq.eu>
+ <20261202125716.6d3b02ad55f627a480550617@linux-foundation.org>
+ <axEJzXaPNmEYtgSG@stanley.mountain>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -64,26 +65,64 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axEJzXaPNmEYtgSG@stanley.mountain>
 
-Hi Qunqin,
+[ +Cc linux-crypto@vger.kernel.org and linux-integrity@vger.kernel.org ]
 
-The automated review raised a coupling concern: if TPM_BUFSIZE is ever
-raised above the hardware's per-engine window size (currently 4096 for
-dmam_size = 64 KiB / 16), the probe check would reject working hardware.
+On Thu, Dec 03, 2026 at 09:18:53AM +0300, Dan Carpenter wrote:
+> On Wed, Dec 02, 2026 at 12:57:16PM -0800, Andrew Morton wrote:
+> > On Wed, 02 Dec 2026 15:20:27 +0300 Dan Carpenter <dan@pereq.eu> wrote:
+> > 
+> > > Pereq is doing formal verification work.  These are some bugs we found.
+> > > 
+> > > * Dereferencing an error pointer on the error path
+> > > * Not implementing the RFC correctly
+> > > * Allowing garbage bytes after a signature
+> > > 
+> > > Fixing the last two bugs is just about correctness and they don't
+> > > actually affect real life.
+> > > 
+> > >  lib/digsig.c | 11 +++++++++++
+> > 
+> > Thanks.
+> > 
+> > hp2:/usr/src/mm> scripts/get_maintainer.pl -f lib/digsig.c 
+> > Andrew Morton <akpm@linux-foundation.org> (maintainer:LIBRARY CODE)
+> > linux-kernel@vger.kernel.org (open list:LIBRARY CODE)
+> > LIBRARY CODE status: Supported
+> > hp2:/usr/src/mm> 
+> > 
+> > Someone please change this!!
+> 
+> Someone needs to summon Greg.  Say his name three times.  :P
+> 
+> Realistically, it's probably going to fall to Mimi or maybe we could put
+> it under crypto?
+> 
+> regards,
+> dan carpenter
 
-Two possible directions:
+lib/crypto/ is for standalone cryptographic algorithm implementations.
 
-A) Keep the probe-time rejection as-is (v3).  Simple, and correct as
-   long as buffer_size >= TPM_BUFSIZE holds on all supported platforms.
+lib/digsig.c is a high-level keyring consumer (using the keyrings
+subsystem, which lib/crypto/ has no dependency on) that implements
+support for the IMA/EVM-specific obsolete v1 IMA/EVM signature format,
+hardcodes SHA-1 hashing, and uses a bespoke implementation of RSA PKCS#1
+v1.5 on top of the MPI library.  Only that last part is a cryptographic
+algorithm implementation (of an obsolete algorithm, of course).
 
-B) Move the buffer_size bound to recv-time instead, so the driver
-   adapts to whatever window the firmware provides without coupling
-   to TPM_BUFSIZE:
+I think it should be moved to be alongside its only caller in
+security/integrity/ and renamed to digsig_v1.c.  That would make it be
+owned by "INTEGRITY MEASUREMENT ARCHITECTURE" in MAINTAINERS.  Likewise,
+include/linux/digsig.h should be a local header in security/integrity/.
+Documentation/security/digsig.rst should just be deleted, I think.
 
-     if (data_len > tpm_engine->buffer_size)
-         return -EIO;
+Mimi, Roberto, Dmitry: does that sound good to you?
 
-   Probe stays unconditional.
+Note: at some point I'd like to fix the kernel's RSA code, in which case
+digsig_v1.c would have something better to call than the MPI library.
+But security/integrity/ is still the right place for this file.
 
-Do you have a preference?  Happy to send v4 either way.
+- Eric
