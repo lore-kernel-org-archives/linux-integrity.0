@@ -1,49 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796300399;
-	b=RrIHOYTqG2xH0fGNqtPHDuzvIS61Dk02BWOQZLfoWU5JCzhVKP4k9vX27iOFCeXprlQL
-	 Ad3D0Jj0HsfEDlHzKwU0jy+VrhvK9pVUAjq775P2onk5suCgxq8oCPSpvZWZ+rPuhoYUZ
-	 eM1LgRX27m13xVMhQU7FclUzVS7AStcitln964Qzx1wdKLAYmvpx+0Xv3jWmc/9z9R2Ml
-	 NhmuzdEszRbPuYp5Gfhh1PGDsjbcZ7QWzyNbTaNcgVXvLGA3h0CJ9a8Y0927RBF8ec3GM
-	 zv0B1dmQwzeljTPOenYVMankyhJ/DLWuUeoB+XYzT1PHFaJz9ms8pbWpLEyEFJxE2dQ==
+	t=1796302325;
+	b=MLAFIZHLs/ohs9D8kY9TaubBg1ofbG+m72P1ZNKUWeVIWKVWCQJotM/td999UL0WhNLX
+	 j5GiYb2TLQ4lZnxZ7iHkcJPDJFJ7ezwzg5hVh+opiQSNS86ha9gcizXQqyikSzJUyyuV+
+	 8LumXztE9Gor6Vto7zC5R1BrvAg+su8yP2+xwD7hwzHlLbK7UsxyQ1ym+Tiz2QDhPZ6yU
+	 xtLMRQ99OJdHuPbqqGp3t7x0HSv4aTABw2/dIxSon1Zwam4XqBBnEEOr0wVeRCXJZtkKZ
+	 zw1Rnpzno5sSSrDU3MQ6g5Uhf2aMJV2YKvlX/G9M02At1CoZtOwYA1ciRs417RlUi+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300399;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=RK9nGcfgnYKDEqvc1cegffb19USKUM6AchCzENK6AqE=;
-	b=2VKWON0lXRLBh1nNbnestZwzis3wwuNtWbgWaMBUXH3BCc4BIgbBKcg/ErxkaglBakME
-	 YLJYA3g5q5y7oOOcJOg8EbK6ZDZG1LPMRJUWsQmvyYnRxL+jtVRlmaOJcZSptpEhUdoIK
-	 l7U4h6LiK2mX+8S6v2tGKMxWtW66SYGgOaYJaytKccSOjLwmi91XhJGBuasttB4iP//MC
-	 eFfaqSp0SxvGKMsK6Gmotst6gEd3vkX3IROWugZM5ID0iqMP/UbjQIij3KCvXr9SyfXDV
-	 JnZdyy9c6HocfXDhsxbuEmtKWMsvGbFkHA314+KcevZ7Z/FMaxrObGfNEVSL0yCqbUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796302325;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=xqjAqdOqN7At3wWg88lGOwf63rMNN6hwNfb+3TYNxd0=;
+	b=o51Yun1aejRqGFFVPr6tAbZBzu4cUCxDPlNwSB/aBUHAd6xlkm/k7P2BI2FaeV4JLUSB
+	 owsePsNPDCxfDHzDY/YMcUxDskL7zHJeqEPt/aubs/mN8dvNvaz6YMowLzo6xfk3xubGw
+	 4EUH0oz3DnFCpMiuhXN5vj1GF+lLpkFHWAf/WrbHxI487MxXKdDC0oN5I2eYaPk060wgU
+	 iqf933qpl7j715g6cG/rox1zahrQxlUEbN10gD5p3aLDOTiw7v4tBGYy5pCoSrII+jOc/
+	 Xn8jE2y1OqEr40nE1j2fr+XNHscAom6F1Oi12BmlNdNu3SKj5hsp0XQY8M1SYqgcP2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=apa9eX8n;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=r5G99K5E;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4F7FD606A32C;
-	Thu,  3 Dec 2026 12:19:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C0BF606A32C
+	for <linux-integrity@vger.kernel.org>; Thu,  3 Dec 2026 12:52:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C0BF606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=apa9eX8n
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 101F71F0089C;
-	Thu,  3 Dec 2026 12:19:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796300398;
-	bh=RK9nGcfgnYKDEqvc1cegffb19USKUM6AchCzENK6AqE=;
-	h=From:To:Cc:Subject:Date;
-	b=apa9eX8nN1rzzwCp82T7Xln9AFGEPlllU0IxKyNW3FH3A7s2kTBQOnKgaxJHgcnL8
-	 np6Bg9qaN4d3q86VwByXqrUh3+lQ7vk8IVtxcZ3ggxZskmN9YNBjZrYCb83OUlTGH3
-	 4tV2TBT5Q6WW/f9wfIlaVdGX8EmzX84f/6gTW/agc1IL3ZgF01XMGg1OcP7rtHUzZt
-	 lnreQjQuP6JuBEDOqd3dquJkrxqVKrAVsu7ke89f2m4ACmicNNke0nZFMZ2ExtOcTq
-	 jD3R+YIG1mc3os/F5iEtWCLWQLUP4z/rymJUbS7RFa3kV7RMex6VCL/KlJdPnh375u
-	 M0iq7WYQ0zUQQ==
-From: "syzbot" <syzbot@kernel.org>
-To: syzkaller-bugs@googlegroups.com, Krystian Kaniewski <krystianmkaniewski@gmail.com>, "Christian Brauner" <brauner@kernel.org>, "Dmitry Kasatkin" <dmitry.kasatkin@gmail.com>, "James Morris" <jmorris@namei.org>, <linux-fsdevel@vger.kernel.org>, <linux-integrity@vger.kernel.org>, <linux-security-module@vger.kernel.org>, "Paul Moore" <paul@paul-moore.com>, "Roberto Sassu" <roberto.sassu@huawei.com>, "Serge E. Hallyn" <serge@hallyn.com>, "Alexander Viro" <viro@zeniv.linux.org.uk>, "Mimi Zohar" <zohar@linux.ibm.com>
-Cc: eric.snowberg@oracle.com, jack@suse.cz, syzbot@lists.linux.dev
-Subject: [PATCH] ima: annotate iint->mutex per filesystem type and stacking depth
-Message-ID: <4281b2df-1f40-4c78-ae36-c5f1b05df7ee@mail.kernel.org>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=r5G99K5E
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AYps63165987;
+	Thu, 3 Dec 2026 12:51:33 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=xqjAqd
+	OqN7At3wWg88lGOwf63rMNN6hwNfb+3TYNxd0=; b=r5G99K5EaPogLv6oj8V8Yy
+	w8myOoajIvyiz5yRqhF8XyUzUhyg3cfBTz6Ft3SF5VeV4X6utz4hiY2QFRBLUvtJ
+	KKviPw/c7K6dRXQ+PVhp4kQqcI1xEeTyTczNrU6e27cwUMY6GdlT9iA2AteYAvx1
+	FjbtyFI092C8fICdvKZdz8qDKf08U+cJJQAtmBUWuRh6thkHpP2m5OKwKfOB+kL+
+	/fFXuLznXIx9hi+jIgtjBK03ZWIxutJZ0UCAFbuUa/OfRM+w5yAb7jsFgc910elJ
+	8yc2QyXFtM1ROc7zQzcQWqrQ2f66dKF8Nh604uJLDFr5FOtwqtJKaSnbooEFf4nA
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pkuey47-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 12:51:32 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AJLS71784740;
+	Thu, 3 Dec 2026 12:51:32 GMT
+Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jb2wa1a75-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 12:51:32 +0000 (GMT)
+Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com [10.39.53.231])
+	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3CpVDj26935992
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 3 Dec 2026 12:51:31 GMT
+Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 75F8E58045;
+	Thu,  3 Dec 2026 12:51:31 +0000 (GMT)
+Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4E38B58050;
+	Thu,  3 Dec 2026 12:51:30 +0000 (GMT)
+Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.61.4.246])
+	by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Thu,  3 Dec 2026 12:51:30 +0000 (GMT)
+Message-ID: <941e6b76d97c3e7fc81dda44802cf3b47f0e53a7.camel@linux.ibm.com>
+Subject: Re: [PATCH] ima: Honor pcr=0 policy rules for buffer measurements
+From: Mimi Zohar <zohar@linux.ibm.com>
+To: GONG Ruiqi <gongruiqi1@huawei.com>,
+        Roberto Sassu	
+ <roberto.sassu@huaweicloud.com>,
+        Gong Ruiqi <ruiqi.gong@huawei.com>,
+        Roberto Sassu <roberto.sassu@huawei.com>,
+        Dmitry Kasatkin
+ <dmitry.kasatkin@gmail.com>,
+        Eric Snowberg	 <eric.snowberg@oracle.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>, Nayna Jain
+ <nayna@linux.ibm.com>,
+        linux-integrity@vger.kernel.org, Weng Jiaxuan
+ <weng_jiaxuan@163.com>,
+        Lu Jialin	 <lujialin4@huawei.com>
+In-Reply-To: <30f23576-e4d4-4195-9f8d-98c080f5ddf2@huawei.com>
+References: <20261201015448.2340726-1-ruiqi.gong@huawei.com>
+	 <073e15e2db3880b706caf45b9ad069a5aab2cc28.camel@huaweicloud.com>
+	 <30f23576-e4d4-4195-9f8d-98c080f5ddf2@huawei.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 07:51:29 -0500
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -53,104 +106,70 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Thu,  3 Dec 2026 12:19:58 +0000 (UTC)
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b1165d5 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
+ a=fxJcL_dCAAAA:8 a=pgrjZUrBW3xQ2MrI2lkA:9 a=QEXdDO2ut3YA:10 a=ZXulRonScM0A:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA1MCBTYWx0ZWRfX4pZL38MF4A9q
+ 9abdjCaOtcen+O0e8oC4pzM4a6yXc/orL+hlK+7zbW/YCNcVyLhYRC4KY72avRtPjXK/vgUgjxP
+ Mz1H0kanNZ94R/Ngq2umvp/kd2BnG+eO25K2o9RjbyIESOUR23WffrOMAbYdfIBMzjh5ZNExnW3
+ A0fOeVJMDEaYlyibGtDv8nAH4iIGkIwhOs8Q/P1vPNGgQT6rPmtnizADmA3GWAsDQHPBgdoIytP
+ VtDLf0SNo82pwQm1546Yxe7M58DXu7YXYWpgkvFKag/3Dfyyu/MdLr3S6soxA/OeyHAXvRgqbQA
+ W0eTLxV3FFrP2kUVunUxWUzDDOabvy90xy8mUAa619JRQeNiB+gYOa/Lhi4rc3VtYYHV2q3WeDs
+ 5wTQvJh3eCxpIsYYrF3JUxf96rEOWMH7vb33Vm6AHF0bN0pqoIQjrck1CI5JWqxvAMNpaIvCKn+
+ f2OddBUPbW1tjG2IR0A==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA1MCBTYWx0ZWRfX0yuIOCcPO2i+
+ CPp1AkwnLbELQ18xAV+luyTxZXmK366i6s5htxX9xAm1Iu0xeA4egeOWV7BdR2eoOHJLlHyztpc
+ KL+daqnpgVzu+bG/kOx46a2/pI+RW80=
+X-Proofpoint-ORIG-GUID: 9IBJNyMuUBOJZaLLkvISZVN-pPJLx0h5
+X-Proofpoint-GUID: e3XLywFg4OSwIAEfe36FFL-VjYtGw04-
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 bulkscore=0 malwarescore=0 adultscore=0 spamscore=0
+ suspectscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1011
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612030050
 
-From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+On Thu, 2026-12-03 at 15:38 +0800, GONG Ruiqi wrote:
+> On 12/2/2026 8:50 PM, Roberto Sassu wrote:
+>=20
+> Hi Roberto.
+>=20
+> > On Tue, 2026-12-01 at 09:54 +0800, Gong Ruiqi wrote:
+> >=20
+> > Hi Ruiqi
+> >=20
+> > in general, I think it is a good practice to CC the linux-security-
+> > module and linux-kernel mailing lists too.
+>=20
+> Oops, my mistake. Will do when sending v2.
 
-ima_iint_lockdep_annotate() currently assigns a global lockdep class
-ima_iint_mutex_key[depth] indexed solely by inode->i_sb->s_stack_depth.
-Consequently, all non-stacked filesystems (s_stack_depth == 0) share the
-same lockdep class for iint->mutex, allowing lockdep to falsely bridge lock
-dependencies across unrelated filesystems.
+Ruiqi, Roberto,
 
-With a custom IMA FILE_CHECK policy measuring files across filesystems,
-lockdep observes a false circular dependency cycle between overlayfs, ext4,
-and sysfs: overlayfs directory creation links ovl_i_mutex_dir_key to ext4
-sb_writers, opening an ext4 file with O_TRUNC links sb_writers to
-ima_iint_mutex_key[0] in process_measurement(), opening /sys/power/resume
-with O_RDWR links the same ima_iint_mutex_key[0] to kernfs of->mutex via
-integrity_kernel_read(), and writing an overlayfs path to /sys/power/resume
-acquires ovl_i_mutex_dir_key while holding of->mutex in resume_store().
+A clarification on when to Cc other lists. get_maintainer.pl includes the l=
+inux-
+security-module list for IMA patches, but there's no need to flood it. The
+individual LSMs have their own lists, for example selinux@vger.kernel.org f=
+or
+SELinux and apparmor@lists.ubuntu.com for AppArmor. The linux-security-modu=
+le
+list only needs to be Cc'd on patches that affect or change the security ho=
+oks
+or other LSMs. Patches that only touch IMA should go to
+linux-integrity@vger.kernel.org.
 
-Fix this by adding per-filesystem-type lockdep keys
-i_ima_iint_key[FILESYSTEM_MAX_STACK_DEPTH + 1] (guarded by CONFIG_IMA) to
-struct file_system_type and updating ima_iint_lockdep_annotate() to set the
-class of iint->mutex to &sb->s_type->i_ima_iint_key[depth]. This isolates
-iint->mutex across unrelated filesystems, breaks the false cycle between
-ext4 and sysfs, and preserves distinct lockdep classes for each stacking
-layer (including nested overlayfs and pseudo-filesystems with s_stack_depth
-== FILESYSTEM_MAX_STACK_DEPTH).
+get_maintainer.pl should really be updated so it no longer suggests the sec=
+urity
+list for IMA-only patches.
 
-Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+da1d15f707a556f6e48c@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=da1d15f707a556f6e48c
-Link: https://syzkaller.appspot.com/ai_job?id=f0feaef1-2d84-47cc-908f-143543aa7da9
-Signed-off-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+thanks,
 
----
-diff --git a/include/linux/fs.h b/include/linux/fs.h
-index 5b3a100ab..8fd02c303 100644
---- a/include/linux/fs.h
-+++ b/include/linux/fs.h
-@@ -2323,6 +2323,9 @@ struct file_system_type {
- 	struct lock_class_key i_mutex_key;
- 	struct lock_class_key invalidate_lock_key;
- 	struct lock_class_key i_mutex_dir_key;
-+#ifdef CONFIG_IMA
-+	struct lock_class_key i_ima_iint_key[FILESYSTEM_MAX_STACK_DEPTH + 1];
-+#endif
- 
- 	struct lock_class_key d_lookup_key;
- };
-diff --git a/security/integrity/ima/ima_iint.c b/security/integrity/ima/ima_iint.c
-index 00b249101..9372a2eec 100644
---- a/security/integrity/ima/ima_iint.c
-+++ b/security/integrity/ima/ima_iint.c
-@@ -32,26 +32,26 @@ struct ima_iint_cache *ima_iint_find(struct inode *inode)
- 	return ima_inode_get_iint(inode);
- }
- 
--#define IMA_MAX_NESTING (FILESYSTEM_MAX_STACK_DEPTH + 1)
--
- /*
-- * It is not clear that IMA should be nested at all, but as long is it measures
-- * files both on overlayfs and on underlying fs, we need to annotate the iint
-- * mutex to avoid lockdep false positives related to IMA + overlayfs.
-- * See ovl_lockdep_annotate_inode_mutex_key() for more details.
-+ * Annotate the iint mutex per filesystem type and stacking depth to avoid
-+ * lockdep false positives across unrelated filesystems as well as between
-+ * stacked filesystems (e.g. overlayfs, including nested overlayfs) and their
-+ * underlying filesystems.
-+ * See lockdep_annotate_inode_mutex_key() and
-+ * ovl_lockdep_annotate_inode_mutex_key() for more details.
-  */
- static inline void ima_iint_lockdep_annotate(struct ima_iint_cache *iint,
- 					     struct inode *inode)
- {
- #ifdef CONFIG_LOCKDEP
--	static struct lock_class_key ima_iint_mutex_key[IMA_MAX_NESTING];
--
--	int depth = inode->i_sb->s_stack_depth;
-+	struct super_block *sb = inode->i_sb;
-+	struct file_system_type *type = sb->s_type;
-+	int depth = sb->s_stack_depth;
- 
--	if (WARN_ON_ONCE(depth < 0 || depth >= IMA_MAX_NESTING))
-+	if (WARN_ON_ONCE(depth < 0 || depth > FILESYSTEM_MAX_STACK_DEPTH))
- 		depth = 0;
- 
--	lockdep_set_class(&iint->mutex, &ima_iint_mutex_key[depth]);
-+	lockdep_set_class(&iint->mutex, &type->i_ima_iint_key[depth]);
- #endif
- }
- 
-
-
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
--- 
-See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
-The person who has signed off on the patch is responsible for
-addressing comments.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+Mimi
+>=20
