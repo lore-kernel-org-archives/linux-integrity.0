@@ -1,64 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.219
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796326621;
-	b=qXGFgvFfai6DFStju+JdvC1DGtNovh1/O2ky3+cSCEd2Jf6pVdQGZ85K5uRlbpatZhHh
-	 8HZose4OOIX+0Y0pGHbENOKSpPPFJ7ec6f/O0WtRwaRd28Zwb2TBJduc2HI0peja8WMvf
-	 Ot7BDyfcMGrPySxV+kOeIxkN2y0we/FzXLLfkiew/2pfig9TbO8Q9xBrcFysjeARpIqvy
-	 qtLF/Kx6XAyPDSdwgw/Kh9qdFeyHDYY49/Gy/77HYU1wOk/KtpmmXKxn/Pzw7BcAZfL9k
-	 vELJU9wrbSHwwHhflInCfR6/NU4dM7krlsq7f7jHs3WxkkcReDCfMZfHSNyYeWzdHIA==
+	t=1796369757;
+	b=AQbQj0sgWiFJcs6i/7Yj98cb1axqbbIMh1NGheumLua7+LMrjNrXXP/UF1Ywm0O26CsL
+	 LzQry/yb+yo+JrPJgC+vVErxGlhMz+0w3fpfCruJ6pO0xZ62GP+u/rK9Afm8X7moqI28S
+	 G3xbOh5NrwlSbNbzhsOcswIM/wDI3me5srAwPRIZq4Ft8RfwqUmKjK0S6MIRSivYAIa22
+	 n8posbETqaN1cXVf7Vk40vS2q0+dABdWPVNREu5c+++V1vDhbKiPJF1ktw7m68kt4VU85
+	 JRex1Awm4z3QkNlGMj2/b53heMmnaFEon5irQ4i5pF8Q5z+qbOxrQZV8MDat+UEeJTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326621;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jLMWOlaTWn48PeDz+fLHEvdE4q6wHP+yYmAZkK+gV/w=;
-	b=QazEW06yPBxDGYD1LLcEG2Qbbg1ON9nBwYHGlItCl8QKp2mwUgm2OD/ihRtQn169Q3k9
-	 uMba8Y+7QP2z+Z7tGToSNWaMVz2cgjI4mUa/8wk+htZqKvA+5JwdZchF1iycKjvLuaEFM
-	 q1Ubma1OEiB1WnkLj8RGrYNhaV4MQfkSwOO6zn9mSV6SfzszrR88CoRjWXs2spKWfqxzQ
-	 4ySA+ZIJP+2bdkXh0ZRdM8iM0HqBQRugIaFzuFXP8uBoZBVWczhchagoBScqb51dGqgVK
-	 RNztuh5HOOjEwW9pdgBHbhj4v0IbS9opcFaZSZY6oooI+w6c83hNDdLCXQkClCBYHvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369757;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
+	bh=fXf46hbogGDLcTqcQznPrbd0wmkZKpAPl8jrJ2u+3KE=;
+	b=Tnv9vS8mYR6yEExm2EE2ivnCCIRE+wqV1R9JG7D6t9dmHuk84YH//9CaTeA7IZbcc2+o
+	 f1S5mrLRc84mlGWmc1pTYO91a9aIMFmsjw257d16uvS2vg8lx2hzMY4rSQ0kpReF3RXVS
+	 zuLHhtv5xWOVrBUHCWuMho6TtWmAt/jZD5//+Fp+DN5usnzKwgymyKEYYDY2l1KIyWPdB
+	 /D1iEbGd1LnhYMJl2BuFjI8IKZqyOkaJxhG8O1IDme8b7y3opyMKNS9UqfZJ7lX3CaluY
+	 bRZ9KWPsNEHvir4aAFCxiYEmJcbJbJwFnxJ6lfrSxP9yx557umxeIurPbzKQ10BJTTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BF36haVO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=p0rXr5Hs;
+	arc=none smtp.remote-ip=113.46.200.219
+Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com [113.46.200.219])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3598360A261A;
-	Thu,  3 Dec 2026 19:37:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36DE4606A322
+	for <linux-integrity@vger.kernel.org>; Fri,  4 Dec 2026 07:35:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36DE4606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BF36haVO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FD6D1F000CE;
-	Thu,  3 Dec 2026 19:37:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796326620;
-	bh=jLMWOlaTWn48PeDz+fLHEvdE4q6wHP+yYmAZkK+gV/w=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=BF36haVOnqbVrtt5iIX9FIR1s77WgdCNJbLhlcKwfwKlOAo+Ax8Q05aj9/P7LJadY
-	 BjbflPPljg42LBgTK+CCOsRt36iMlR9hzbS4TztdnZ40OVTbvHX0UW8OexHZmcKHAH
-	 Q+ltJio9qzwabo8gLPrjrbbLZbDA3cbsI5QNRNO4=
-Date: Thu, 3 Dec 2026 11:36:59 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Mimi Zohar <zohar@us.ibm.com>, Dan Carpenter <dan@pereq.eu>, Herbert Xu
- <herbert@gondor.apana.org.au>, Nicolai Stange <nicstange@gmail.com>,
- Karthik Bhargavan <karthik@pereq.eu>, =?ISO-8859-1?Q?Cl=E9ment?= Blaudeau
- <clement@cryspen.com>, "linux-kernel@vger.kernel.org"
- <linux-kernel@vger.kernel.org>, "stable@vger.kernel.org"
- <stable@vger.kernel.org>, "linux-crypto@vger.kernel.org"
- <linux-crypto@vger.kernel.org>, "linux-integrity@vger.kernel.org"
- <linux-integrity@vger.kernel.org>, Roberto Sassu
- <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
-Subject: Re: [PATCH 0/3] lib/digsig: fix some bugs in digsig
-Message-Id: <20261203113659.a6384cb3f8c412a754d9ab57@linux-foundation.org>
-In-Reply-To: <20261203184528.GD2267@sol>
-References: <20261202-digsig_send-v1-0-2797f094dac3@pereq.eu>
-	<20261202125716.6d3b02ad55f627a480550617@linux-foundation.org>
-	<axEJzXaPNmEYtgSG@stanley.mountain>
-	<20261203064437.GA69004@sol>
-	<dc14dcfbd1a0ff17aabc36593276341fe78e3cf4.camel@us.ibm.com>
-	<20261203184528.GD2267@sol>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=p0rXr5Hs
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=fXf46hbogGDLcTqcQznPrbd0wmkZKpAPl8jrJ2u+3KE=;
+	b=p0rXr5HsyXCsrJwbDamEgtB/PhuDgtUEUJCM7llT/kcibgHZON6cJspfUqjKHKlSWiCvFgO1z
+	GGiI2wJcG5+b+/09li6MpXxc9ptU5aX65RhMAKzvWca0SCwOjyYy/vc7tWBwKdF9yFmiIO7vkh7
+	an4iAcLN7q4q689dO126IdE=
+Received: from mail.maildlp.com (unknown [172.19.162.140])
+	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jgjtQ0vvMz1prL8;
+	Fri,  4 Dec 2026 15:34:22 +0800 (CST)
+Received: from kwepemo100015.china.huawei.com (unknown [7.202.195.69])
+	by mail.maildlp.com (Postfix) with ESMTPS id 4CF8D20333;
+	Fri,  4 Dec 2026 15:35:47 +0800 (CST)
+Received: from [10.67.111.244] (10.67.111.244) by
+ kwepemo100015.china.huawei.com (7.202.195.69) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Fri, 4 Dec 2026 15:35:46 +0800
+Message-ID: <6d5d43fe-3109-4b92-81fa-b5dfd57407bf@huawei.com>
+Date: Fri, 4 Dec 2026 15:35:46 +0800
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -67,25 +61,69 @@ List-Subscribe: <mailto:linux-integrity+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ima: Honor pcr=0 policy rules for buffer measurements
+To: Mimi Zohar <zohar@linux.ibm.com>, Roberto Sassu
+	<roberto.sassu@huaweicloud.com>, Gong Ruiqi <ruiqi.gong@huawei.com>, Roberto
+ Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin
+	<dmitry.kasatkin@gmail.com>, Eric Snowberg <eric.snowberg@oracle.com>
+CC: Michael Ellerman <mpe@ellerman.id.au>, Nayna Jain <nayna@linux.ibm.com>,
+	<linux-integrity@vger.kernel.org>, Weng Jiaxuan <weng_jiaxuan@163.com>, Lu
+ Jialin <lujialin4@huawei.com>
+References: <20261201015448.2340726-1-ruiqi.gong@huawei.com>
+ <073e15e2db3880b706caf45b9ad069a5aab2cc28.camel@huaweicloud.com>
+ <30f23576-e4d4-4195-9f8d-98c080f5ddf2@huawei.com>
+ <941e6b76d97c3e7fc81dda44802cf3b47f0e53a7.camel@linux.ibm.com>
+Content-Language: en-US
+From: GONG Ruiqi <gongruiqi1@huawei.com>
+In-Reply-To: <941e6b76d97c3e7fc81dda44802cf3b47f0e53a7.camel@linux.ibm.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ kwepemo100015.china.huawei.com (7.202.195.69)
 
-On Thu, 3 Dec 2026 10:45:28 -0800 Eric Biggers <ebiggers@kernel.org> wrote:
 
-> > Eric, that sounds fine. At some point, the original IMA v1 signature format
-> > should be deprecated and removed. It played an important role at the time, but
-> > was replaced relatively quickly with sigv2 to support other hash algorithms.
-> > 
-> > Would you be willing to review Dan's fixes?
-> > 
+
+On 12/3/2026 8:51 PM, Mimi Zohar wrote:
+> On Thu, 2026-12-03 at 15:38 +0800, GONG Ruiqi wrote:
+>> On 12/2/2026 8:50 PM, Roberto Sassu wrote:
+>>
+>> Hi Roberto.
+>>
+>>> On Tue, 2026-12-01 at 09:54 +0800, Gong Ruiqi wrote:
+>>>
+>>> Hi Ruiqi
+>>>
+>>> in general, I think it is a good practice to CC the linux-security-
+>>> module and linux-kernel mailing lists too.
+>>
+>> Oops, my mistake. Will do when sending v2.
 > 
-> For the series:
+> Ruiqi, Roberto,
 > 
-> Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+> A clarification on when to Cc other lists. get_maintainer.pl includes the linux-
+> security-module list for IMA patches, but there's no need to flood it. The
+> individual LSMs have their own lists, for example selinux@vger.kernel.org for
+> SELinux and apparmor@lists.ubuntu.com for AppArmor. The linux-security-module
+> list only needs to be Cc'd on patches that affect or change the security hooks
+> or other LSMs. Patches that only touch IMA should go to
+> linux-integrity@vger.kernel.org.
+> 
+> get_maintainer.pl should really be updated so it no longer suggests the security
+> list for IMA-only patches.
 
-Thanks.  I'll grab this series as presumably any new arrangements will
-take a bit of setup.
+Hi Mimi,
 
-As usual, if someone else merges this material I'll drop the mm.git
-copy.
+Thanks for the clarification. I will send v2 to only the integrity and
+the linux-kernel mailing lists.
+
+BR,
+Ruiqi
+
+> 
+> thanks,
+> 
+> Mimi
+>>
+
