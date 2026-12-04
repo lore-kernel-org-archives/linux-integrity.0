@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390366;
-	b=K08qXSIcYROSavW3qkNmh5cdjWuCtNgcl3/FR92YkJ5zf8AWDWJUdwvFK5hZ7mj6DceU
-	 gpusmHHwmxm5wa4m4fXCDq9hJ//lRQLgF00IauqB0xYEohQjjpQD3UPxNuO22nw3DnKCW
-	 MFaZAS8uMsBkQYsRHwQbtT+It7jg+SqKTyo0RRCElK5gfhF6Kg+Vcji+3lGMuiuWPnPFg
-	 4Fvh5mtFiRnWCcgF8qsow/xUwpTva5k5Sk4IckwPxnJK6grtJf7W4OlNhDPZiPCI1ogOB
-	 6YPE17OgifQ5i61tfXf81NAdPGarxH8yleTx+RC0cD4Tn6/891juP2gAx7epl5rj/UA==
+	t=1796390394;
+	b=BhTthDgi/2f3fsP9UoIOAPzhMw0AwfWJ+Xj2czvti3iQiRSv46oebD3+/vH8rEOLbSc/
+	 4GyHjVQUMV2VL43x6QjjDA1vZU28GoUnde3XOEs9tnNs7thDM0LKHk17EG/4fSk3e3X6h
+	 cmDyxfWawjksognjjOMGEPPPFYCKRvmk5706aj9AiClG1HmbqB6I2ymfMh4wT8QYQsQgx
+	 r2Om+D8/eM427JkaadKBdWAA38YCS7ev9ndz+wyXgpM/Lt/nWWbPxl6NRcj4OWVl9y1y4
+	 c6YpfIKHdwNQA7Gg8zHi8QOK4FW/U399cHhUMFm62srJRVMQYXjkCRX2vCVeEqJKAug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390366;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390394;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HJFlYzIBn4G2zw6/qF2kp1mdsMc0UH0nPe2YCSdSgAI=;
-	b=QxPk82ziQD3vaqh1gVza94r4VuogDBuNqcuaiukmA0FRHcwCRDXrpVZsaVENKyLwd26f
-	 7I7aS68OYWKketMtSOQDJmqH8aBMKjEGN7l7Hbg7iD5JpsQJbfTtW3PT/cryl2S/rwayu
-	 U22G6SwB1acUoYxFQkZ3IH5yzU4dquedbx4A6XA49ruZ+v4/O82F1mdaZpbjfjQq73wZQ
-	 YyU9PipBtGQ2hueoIkfCHWGZRiQ1XezuK9tKDfHV7u7s2Yfl+5R0cITXS9xoK5jOiaaJ3
-	 zuEJqDZsLxryJZ/sRGPrJ3duOw8CSi7p8eBNalD1GYabVVEqxHH/6ET7EJVRqlVJwBw==
+	bh=hreOwEE3tbPHOZXuoCDkOLR0+DxI7gnGSEZIhxwW1AA=;
+	b=pY1OK4P47m7RcI2B3asRGSlJoRp+xWlwg8raBSBoE+2bru5ASIWI35qXDI5/aX1/1+Qq
+	 DQreNjucidiGPbVWcI0tCQiu6w4wBT88dSd+Uu+z+Z2kM3uUq5XRCZ/vQtI5VZbI5NPti
+	 LoscDJJh7prY/lVdFLIhi13opJlGXLGfFENPK3cYYfFidBtAEE2XtCtqjK/HJ2Dbfw+lT
+	 T2UCFGcsX0JeZnDEckk2dqflzMufZurMXXVHgXbtACud8NAaQ7qesFCodm8a+z1p3KaY6
+	 yiIci0L2PZHl1onbPpYUoQax/6RWgvKO39v9SjDqqn+74Tv/y7F4HYZCIEieepTP4rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qlqZaDPN;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zNXvqsQ4;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7C34606A334
-	for <linux-integrity@vger.kernel.org>; Fri,  4 Dec 2026 13:19:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7C34606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 214A2606A334
+	for <linux-integrity@vger.kernel.org>; Fri,  4 Dec 2026 13:19:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 214A2606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qlqZaDPN
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-33fb4680717so1865427eec.1
-        for <linux-integrity@vger.kernel.org>; Fri, 04 Dec 2026 05:19:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zNXvqsQ4
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386bd881d39so1672492eec.1
+        for <linux-integrity@vger.kernel.org>; Fri, 04 Dec 2026 05:19:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796390364; x=1796995164; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796390392; x=1796995192; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HJFlYzIBn4G2zw6/qF2kp1mdsMc0UH0nPe2YCSdSgAI=;
-        b=qlqZaDPN8tNy71xRXdtO3vDpWBY6NQtCIwoGSHv7l3PNUWfL/NtVQgxvUjeHWXCc1a
-         Yfk0BEEyoE9IYHNlA/eRLQnyECx9vvgbWNhEpFZQJw+PZCxrDpkdA8eUpq57ivDWNRdl
-         wrGOvcDWIa8iqUDs5ap4QAIV8FY4FLg3iZcNB34K3g4Jvw7Vdmlt3J56uMqh5+PgXXKT
-         iyJFFdHFEZT14rAVLotfX1y77mzTppteV0C+fS8Hq7+M9M6LGyA4o3abG38+NbMPu3Fc
-         LKcqBV4/a1EZQUlMTmBGFQhknUSJGOT77X+Sp7+Xg4n+Tzigz4GMIAtyqmCXGtLzKOy+
-         Xy/g==
+        bh=hreOwEE3tbPHOZXuoCDkOLR0+DxI7gnGSEZIhxwW1AA=;
+        b=zNXvqsQ43F2yYzLUphD+y3iXBj6Zn/GWVgISKslq4i6clsC5OBKtvxf4mdfQQ/gwJW
+         VTrn1810iOOjQ4HSOokvGRMC6Fz62fDcN2oREPQ2YUGq/exR2CLtCjumd1kyXzA3W2Rb
+         kMl9XMyo+YsOofKUQviZYUhOQsoKHpowLFUoEo8/9BZkPtCQvhyqhTB9z9IypIX4gieD
+         EgH8F4zVdHwsE4A+bHPqTcWVaPdlysW4tIS2L0hjYMmLdZObmIZL807BWPCIhhjlPY1L
+         bQoxPX9EQCbx1BlZjc3kg+Sz9oOfZAHT5qMrplFKYr4qtDOlXRF3m1sae/Arq1Ti/93L
+         2eKQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796390364; x=1796995164;
+        d=1e100.net; s=20260707; t=1796390392; x=1796995192;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HJFlYzIBn4G2zw6/qF2kp1mdsMc0UH0nPe2YCSdSgAI=;
-        b=aOCa0D9ddduQwPn+NJ46ZJpx8gWuYL32O9xB/+pDkzQ/d1xgvGzCFT1iNHv76T1TC7
-         25qTbmbr64CaMhCk8dQ0wwdOYN7N5sPsvaJ0kIfgyzHLXPbPJFFgqPNlF0vMrWgMhg1j
-         UPzuiWMigInObiOU4en9D0XFoDnZHsAC1D2GG8+m7g0Wgcc7XKw++Kni9pIvnfHIZSWG
-         m/JklBNGYHeVZE2Go7rMsEGY09h+C0oVvTJYkA+9Qp5HgyWVQkaUQ3ZOPh5sqd+ECJxs
-         E5OkK2653xVLZTx9JOIEBs4NLG85St4IAzJPQJ0B9vhoy0j5GHns6YkBmxCaYxyafCpy
-         Aipg==
-X-Forwarded-Encrypted: i=1; AL+hErElftkEjKuIJORsGfMlbkE4txulciuzfKoCnFL2fGVW6Ui/5jsm9ABeV8+gQplPRdv3Z/awG7iKk1qQ4xBzR98=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHirEdHCMG2pOswWQP+ygWQ0wT9VM9DClJ1NgaZk0uNzMJkDFpv
-	TK5XMay9fSh6bvUoWuWuJ09NgCHP13wFH3Ktt0xVQM4pszR+MSRGa3s=
-X-Gm-Gg: AZFdTZd37l1sglRNQdQuLGNNRYE1GejWgzG5ouwyj95ChVFXlk1c45xhWjH/IKQY1vY
-	LQzfdxKTuFI5s8in9dJy08BhxqC1FzQFbiboB7/2NdBc/653GY88YSSExs1ZYTUBbVhMmz3kWDe
-	QG/6IPZOQOq4klSOMB73hbCMUa5Ug+BUer0UUR7V6Y26b3WF1TrU1m9fzL6e2cCnRhwZ37zeR8i
-	TZPqWS9ub1EKzDJVVosPPAzycw06Y6C5ZLU4Qz15A9+a+ewnxVmeYin4/92o8lgQJDXulPXay+Y
-	KhNvo2IJgWpdqfKitO6w8gn1o4jQSE3s262jSW3BqnSZynAOrulsCvUK8ZmeUoiAVsATKBhT+jF
-	TMWzNE3Rifw2wTYeqQ1uaG7Qfvlsl9hxn6tiYK2tQaznr4ej7LPs3n4MrKwJ4Uq6Z1XdVDO0o/e
-	6P0+3pelPYV6gbfxykEtPQC6aMtPyjj19mvfHJid1u28pdRZupB5PrCDFCFBnYfDdVaLQHM4Z87
-	5KdDjYX/TqSjtFVeviE7ydoE2R6Wh/ofoo4YDAB2BDMi8Jwa6G73k4HSNcKJjFaCuHSsInlXx2N
-	oyrFO1j6lDupuZ91PVhLmfiav+vPbi7oZ7D630k6XVO0y+QMRub55qq3lrVOmw==
-X-Received: by 2002:a05:7301:d805:b0:386:e9bb:d9d3 with SMTP id 5a478bee46e88-3875216c2a3mr1977470eec.28.1796390363703;
-        Fri, 04 Dec 2026 05:19:23 -0800 (PST)
+        bh=hreOwEE3tbPHOZXuoCDkOLR0+DxI7gnGSEZIhxwW1AA=;
+        b=c73tSvt559GNLSf1f0LOHiLc9SFM7JTD5x6FM0Cc2BaJxt5IVVm3DbMwPbfUYEAR31
+         9SZPBjVMaveEgZdPRPpPjp2RA7lr5OqyvpzPzhaEv2GKz8OpJ4D2NzW6xkZTPkJwC4GO
+         eX2zt+BsehLnxClwt/978dLuuvUROuQAIaXT2xd12lT0GoPCLegUB9JqMNz74teFcJAU
+         F9MQt+qD9euAJ/c6ygYRTYpAd/biE8vmD06I+TP4XC5VXyVv1Yclpll/oj6zc67PsTkl
+         nKYc0OViPKwZJt3s0BCmSp8fJ5PzZbjoRbPU76OLlR2iz9ak+VQ73Tn4Yzzsd0iidgIK
+         EQqw==
+X-Forwarded-Encrypted: i=1; AL+hErECWxJf65hYoTDSpSfQe1cEcjFSoZUlsuDEpBdeTYb8XSiMhHsOin3EMtSqweuUYKatoXntVXUlpggYXpwdrn0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGOE4/VFwrjNtw4n82vlmjXc2rbxPjIRQCUFLr3EsSNPK3it3mR
+	pkaNagooX94mEST3OfT2Ys8GMXpp1p+iw7jqDcXYrFkiKCFI33mfWCQ=
+X-Gm-Gg: AZFdTZcln/rQUuY/4Gl+iLcOwebyIptNVZaM/eezMy6x4dCSVzvgS8SoNZIHKAZUidX
+	1gQo4hM3Ykdw5XcFhhRnpwwONsGnoThptvbrHFYSXu/u2SzT/12q1tPVY/A+6RW3lqJZEg0nG6D
+	VbDUQR/C8I/e0xMtL5VBDnYTOdJ7Jw6GTKZhO1q3E7LKhOugFYJN2lMmdvAk0HjIjnd2VjH4sm9
+	PVjcjcD23ZgmJ/zYr+bSVMeAoPTK+vx7CG0rOBpm2sqryi5gXb/Mm/XLr31ArDlZtvBg87lxnli
+	VPRL2Akrjg+utZwZNwPqzz6G1QFiDJQPHtu4NYdfAXpZ0aQLLzuEQAraD9rfkxQVbjsAgVsfHoe
+	DN4olIUzUkYirfJ1lTOmNFA+F6Mv1qkG3v6Ms2VPP52bcxOwLj4RediRrGHae/4iyBwDjxbhjmc
+	j2r9b+S2eo8QarhGET/Op+ydGQOtaxk0+3WXaGbYNWE2mXu5B5OB7ionnkkpsXnR2egAMKUnmit
+	YTgNcumqpqSwqF61iQawqsXRaRz91qblSIa/Mbg0BRpgx4BbhSsHsP84SVp+KVtAcmpvLkPkdWO
+	U0WLXLMWgH37a652VqARzON32Ak1pN6gG9ZB2NUZMapwsEzs4bhBHXp/3zXDHQ==
+X-Received: by 2002:a05:7301:d805:b0:36d:3c0f:cc6f with SMTP id 5a478bee46e88-38751fc94b6mr2062790eec.3.1796390392127;
+        Fri, 04 Dec 2026 05:19:52 -0800 (PST)
 Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.19.07
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.19.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 05:19:22 -0800 (PST)
+        Fri, 04 Dec 2026 05:19:51 -0800 (PST)
 From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 To: 
 Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
@@ -136,9 +136,9 @@ Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
 	linux-integrity@vger.kernel.org,
 	keyrings@vger.kernel.org,
 	linux-security-module@vger.kernel.org
-Subject: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
-Date: Fri,  4 Dec 2026 08:12:42 -0500
-Message-ID: <20261204131619.5059-3-atharvatiwarilinuxdev@gmail.com>
+Subject: [PATCH 03/14] watchdog: add driver for apple smc
+Date: Fri,  4 Dec 2026 08:12:43 -0500
+Message-ID: <20261204131619.5059-4-atharvatiwarilinuxdev@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
 References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
@@ -153,759 +153,249 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a backend that talks to the SMC on Intel Macs over ACPI.
-It supports the old I/O port interface, and also MMIO and
-interrupt-driven completion, which applesmc doesn't have.
-If an interrupt is missed it falls back to polling.
-
-This is the base that lets the macsmc drivers replace
-applesmc.
+Add a watchdog driver for the SMC on Intel Macs. It can
+reset the machine if the system stops responding. It works
+on both newer and older SMC versions.
 
 Tested-by: Ihor Odainyi <pv4k@odayny.com>
 Tested-by: Antoine Sidem <sidemantoine@gmail.com>
 Tested-by: Aditya Garg <aditya.garg@linux.dev>
 Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 ---
- drivers/platform/x86/Kconfig       |  10 +
- drivers/platform/x86/Makefile      |   1 +
- drivers/platform/x86/macsmc-acpi.c | 695 +++++++++++++++++++++++++++++
- 3 files changed, 706 insertions(+)
- create mode 100644 drivers/platform/x86/macsmc-acpi.c
+ drivers/mfd/macsmc-core.c     |  11 +++
+ drivers/watchdog/Kconfig      |  11 +++
+ drivers/watchdog/Makefile     |   1 +
+ drivers/watchdog/macsmc_wdt.c | 158 ++++++++++++++++++++++++++++++++++
+ 4 files changed, 181 insertions(+)
+ create mode 100644 drivers/watchdog/macsmc_wdt.c
 
-diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
-index 4851bf451..00474f31b 100644
---- a/drivers/platform/x86/Kconfig
-+++ b/drivers/platform/x86/Kconfig
-@@ -202,6 +202,16 @@ config ADV_SWBUTTON
- 	  To compile this driver as a module, choose M here. The module will
- 	  be called adv_swbutton.
+diff --git a/drivers/mfd/macsmc-core.c b/drivers/mfd/macsmc-core.c
+index b8905c834..1c1469828 100644
+--- a/drivers/mfd/macsmc-core.c
++++ b/drivers/mfd/macsmc-core.c
+@@ -33,6 +33,10 @@ static const struct mfd_cell apple_smc_acpi_rtc[] = {
+ 	MFD_CELL_NAME("macsmc-rtc"),
+ };
  
-+config MACSMC_ACPI
-+	tristate "Apple SMC (System Management Controller) ACPI Backend"
-+	depends on MFD_MACSMC_CORE && ACPI
++static const struct mfd_cell apple_smc_acpi_wdt[] = {
++	MFD_CELL_NAME("macsmc-wdt"),
++};
++
+ int apple_smc_read(struct apple_smc *smc, smc_key key, void *buf, size_t size)
+ {
+ 	guard(mutex)(&smc->mutex);
+@@ -147,6 +151,13 @@ int apple_smc_probe(struct device *dev, const struct apple_smc_backend_ops *ops,
+ 				return ret;
+ 		}
+ 
++		if (apple_smc_key_exists(smc, SMC_KEY(NATJ))) {
++			ret = devm_mfd_add_devices(dev, -1, apple_smc_acpi_wdt,
++				ARRAY_SIZE(apple_smc_acpi_wdt), NULL, 0, NULL);
++			if (ret < 0)
++				return ret;
++		}
++
+ 	} else
+ 		ret = devm_mfd_add_devices(dev, -1, apple_smc_rtkit_devs,
+ 			ARRAY_SIZE(apple_smc_rtkit_devs), NULL, 0, NULL);
+diff --git a/drivers/watchdog/Kconfig b/drivers/watchdog/Kconfig
+index f7d0a0c2c..d80949bff 100644
+--- a/drivers/watchdog/Kconfig
++++ b/drivers/watchdog/Kconfig
+@@ -1517,6 +1517,17 @@ config KEMPLD_WDT
+ 	  This driver can also be built as a module. If so, the module will be
+ 	  called kempld_wdt.
+ 
++config MACSMC_WDT
++	tristate "Apple SMC Watchdog"
++	depends on X86 && MACSMC_ACPI
++	select WATCHDOG_CORE
 +	help
-+	  This driver allows communication with the SMC (System Management Controller)
-+	  on Intel-Macs. It is used to control fans, control battery, and more.
++	  This driver adds support for the watchdog in Intel Macs using
++	  the Apple SMC.
 +
-+	  To compile this driver as a module, choose M here. The module will
-+	  be called macsmc_acpi.
++	  To compile this driver as a module, choose M here: the module will be
++	  called macsmc_wdt.
 +
- config APPLE_GMUX
- 	tristate "Apple Gmux Driver"
- 	depends on ACPI && PCI
-diff --git a/drivers/platform/x86/Makefile b/drivers/platform/x86/Makefile
-index cab20a414..933aed4a8 100644
---- a/drivers/platform/x86/Makefile
-+++ b/drivers/platform/x86/Makefile
-@@ -28,6 +28,7 @@ obj-y				+= amd/
- obj-$(CONFIG_ADV_SWBUTTON)	+= adv_swbutton.o
- 
- # Apple
-+obj-$(CONFIG_MACSMC_ACPI)	+= macsmc-acpi.o
- obj-$(CONFIG_APPLE_GMUX)	+= apple-gmux.o
- 
- # ASUS
-diff --git a/drivers/platform/x86/macsmc-acpi.c b/drivers/platform/x86/macsmc-acpi.c
+ config SC1200_WDT
+ 	tristate "National Semiconductor PC87307/PC97307 (ala SC1200) Watchdog"
+ 	depends on (X86 || COMPILE_TEST) && HAS_IOPORT
+diff --git a/drivers/watchdog/Makefile b/drivers/watchdog/Makefile
+index 9ac406677..275e6aad8 100644
+--- a/drivers/watchdog/Makefile
++++ b/drivers/watchdog/Makefile
+@@ -134,6 +134,7 @@ obj-$(CONFIG_IT8712F_WDT) += it8712f_wdt.o
+ obj-$(CONFIG_IT87_WDT) += it87_wdt.o
+ obj-$(CONFIG_HP_WATCHDOG) += hpwdt.o
+ obj-$(CONFIG_KEMPLD_WDT) += kempld_wdt.o
++obj-$(CONFIG_MACSMC_WDT) += macsmc_wdt.o
+ obj-$(CONFIG_SC1200_WDT) += sc1200wdt.o
+ obj-$(CONFIG_SCx200_WDT) += scx200_wdt.o
+ obj-$(CONFIG_PC87413_WDT) += pc87413_wdt.o
+diff --git a/drivers/watchdog/macsmc_wdt.c b/drivers/watchdog/macsmc_wdt.c
 new file mode 100644
-index 000000000..8a93245c9
+index 000000000..e2fc7f4e3
 --- /dev/null
-+++ b/drivers/platform/x86/macsmc-acpi.c
-@@ -0,0 +1,695 @@
-+// SPDX-License-Identifier: GPL-2.0-only OR MIT
++++ b/drivers/watchdog/macsmc_wdt.c
+@@ -0,0 +1,158 @@
++// SPDX-License-Identifier: GPL-2.0 OR MIT
 +/*
-+ * Apple SMC ACPI backend
-+ * Copyright (C) 2026 Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
++ * Apple SMC Watchdog Driver
 + *
-+ * PIO code taken from drivers/hwmon/applesmc.c:
-+ * Copyright (C) 2007 Nicolas Boichat <nicolas@boichat.ch>
-+ * Copyright (C) 2010 Henrik Rydberg <rydberg@euromail.se>
++ * Copyright (C) 2026 Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 + */
 +
-+#include <linux/acpi.h>
-+#include <linux/bits.h>
-+#include <linux/byteorder/generic.h>
-+#include <linux/cleanup.h>
-+#include <linux/compiler.h>
-+#include <linux/completion.h>
-+#include <linux/device.h>
-+#include <linux/devm-helpers.h>
-+#include <linux/interrupt.h>
-+#include <linux/io.h>
-+#include <linux/ioport.h>
-+#include <linux/iopoll.h>
-+#include <linux/kfifo.h>
 +#include <linux/mfd/macsmc.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
 +#include <linux/platform_device.h>
-+#include <linux/pm.h>
-+#include <linux/reboot.h>
-+#include <linux/spinlock.h>
-+#include <linux/time.h>
-+#include <linux/types.h>
-+#include <linux/unaligned.h>
-+#include <linux/workqueue.h>
++#include <linux/watchdog.h>
 +
-+#define SMC_IO_DATA_PORT	0
-+#define SMC_IO_CMD_PORT		4
-+#define SMC_IO_NR_PORTS		32
++#define WATCHDOG_TIMEOUT 60 /* 60 sec default timeout */
 +
-+#define SMC_IO_STATUS_AWAITING_DATA	BIT(0)
-+#define SMC_IO_STATUS_IB_CLOSED		BIT(1)
-+#define SMC_IO_STATUS_BUSY		BIT(2)
-+#define SMC_IO_STATUS_IRQ_PENDING	BIT(6)
-+#define SMC_IO_INT_PLIMIT		0x10
-+#define SMC_IO_INT_PLIMIT_GPU		0x14
-+#define SMC_IO_INT_ID_PORT		0x1F
++static bool nowayout = WATCHDOG_NOWAYOUT;
++module_param(nowayout, bool, 0);
++MODULE_PARM_DESC(nowayout, "Watchdog cannot be stopped once started default="
++		 __MODULE_STRING(WATCHDOG_NOWAYOUT) ")");
 +
-+#define SMC_MMIO_KEY_DATA		0
-+#define SMC_MMIO_KEY_INFO_SIZE		(SMC_MMIO_KEY_DATA + 5)
-+#define SMC_MMIO_KEY_INFO_FLAGS		(SMC_MMIO_KEY_DATA + 6)
-+#define SMC_MMIO_KEY_INTERRUPT_STATUS	0x4000
-+#define SMC_MMIO_KEY_STATUS		0x4005
-+#define SMC_MMIO_KEY_NAME		0x78
-+#define SMC_MMIO_KEY_DATA_LEN		0x7D
-+#define SMC_MMIO_KEY_SMC_ID		0x7E
-+#define SMC_MMIO_KEY_CMD		0x7F
-+#define SMC_MMIO_MIN_SIZE		0x4006
-+#define SMC_MMIO_STATUS_DONE		BIT(5)
-+#define SMC_MMIO_IRQ_PENDING		BIT(5)
++static int timeout = WATCHDOG_TIMEOUT; /* in secounds */
++module_param(timeout, int, 0);
++MODULE_PARM_DESC(timeout,
++		 "Watchdog timeout in seconds. 1 <= timeout <= 255, default="
++		 __MODULE_STRING(WATCHDOG_TIMEOUT) ".");
 +
-+#define SMC_TIMEOUT_MS			1000
-+
-+struct apple_smc_acpi {
-+	struct device *dev;
-+
-+	u8 __iomem *iomem_base;
-+	u32 iomem_base_addr, iomem_base_size;
-+	bool is_mmio;
-+
-+	u16 port_base;
-+	bool has_port;
-+
-+	int irq;
-+	bool has_interrupt;
-+	bool interrupt_enabled;
-+	struct completion cmd_done;
-+
-+	struct blocking_notifier_head event_handlers;
-+	struct work_struct shutdown_work;
-+	struct work_struct notifier_work;
-+
-+	DECLARE_KFIFO(event_fifo, u8, 64);
-+	/* Protects event_fifo, shared between the IRQ handler and notifier_work */
-+	spinlock_t event_lock;
++struct macsmc_wdt {
++	struct watchdog_device wdd;
++	struct apple_smc *smc;
++	bool has_oswd; /* Newer version of watchdogs in macsmc */
 +};
 +
-+
-+static int apple_smc_acpi_port_wait(struct apple_smc_acpi *smc, u8 val, u8 mask)
-+{
-+	u8 status;
-+	int ret;
-+
-+	if (smc->interrupt_enabled) {
-+		reinit_completion(&smc->cmd_done);
-+		if (wait_for_completion_timeout(&smc->cmd_done,
-+					msecs_to_jiffies(SMC_TIMEOUT_MS)) > 0)
-+			return 0;
-+
-+		smc->interrupt_enabled = 0;
-+		dev_dbg(smc->dev, "mmio/wait: interrupt missed, reverting to polling\n");
-+	}
-+
-+	ret = read_poll_timeout(inb, status, (status & mask) == val,
-+				USEC_PER_MSEC, SMC_TIMEOUT_MS * USEC_PER_MSEC,
-+				false, smc->port_base + SMC_IO_CMD_PORT);
-+	if (ret)
-+		dev_dbg(smc->dev, "port/wait: timeout value:%u, mask:%u\n", val, mask);
-+
-+	return ret;
-+}
-+
-+static int apple_smc_acpi_port_write_byte(struct apple_smc_acpi *smc, u8 buf)
++static int macsmc_wdt_write_timeout(struct macsmc_wdt *drv, unsigned int timeout)
 +{
 +	int ret;
 +
-+	ret = apple_smc_acpi_port_wait(smc, 0, SMC_IO_STATUS_IB_CLOSED);
-+	if (ret)
-+		return ret;
-+
-+	ret = apple_smc_acpi_port_wait(smc, SMC_IO_STATUS_BUSY, SMC_IO_STATUS_BUSY);
-+	if (ret)
-+		return ret;
-+
-+	outb(buf, smc->port_base + SMC_IO_DATA_PORT);
-+	return 0;
-+}
-+
-+static int apple_smc_acpi_port_write_cmd(struct apple_smc_acpi *smc, u8 buf)
-+{
-+	int ret;
-+
-+	ret = apple_smc_acpi_port_wait(smc, 0, SMC_IO_STATUS_IB_CLOSED);
-+	if (ret)
-+		return ret;
-+
-+	outb(buf, smc->port_base + SMC_IO_CMD_PORT);
-+	return 0;
-+}
-+
-+static int apple_smc_acpi_port_write_key(struct apple_smc_acpi *smc, smc_key key)
-+{
-+	int i;
-+
-+	for (i = 3; i >= 0; i--) {
-+		if (apple_smc_acpi_port_write_byte(smc, (key >> (i * 8)) & 0xff))
-+			return -EIO;
-+	}
-+	return 0;
-+}
-+
-+static int apple_smc_acpi_port_valid(struct apple_smc_acpi *smc)
-+{
-+	int ret;
-+
-+	ret = apple_smc_acpi_port_wait(smc, 0, SMC_IO_STATUS_BUSY);
-+	if (!ret)
-+		return ret;
-+
-+	ret = apple_smc_acpi_port_write_cmd(smc, SMC_MSG_READ_KEY);
-+	if (ret)
-+		return ret;
-+
-+	return apple_smc_acpi_port_wait(smc, 0, SMC_IO_STATUS_BUSY);
-+}
-+
-+static int apple_smc_acpi_port_read(struct apple_smc_acpi *smc, u8 cmd, smc_key key,
-+				u8 *buffer, size_t len)
-+{
-+	int ret;
-+
-+	ret = apple_smc_acpi_port_valid(smc);
-+	if (ret)
-+		return ret;
-+
-+	if (apple_smc_acpi_port_write_cmd(smc, cmd) || apple_smc_acpi_port_write_key(smc, key)) {
-+		dev_dbg(smc->dev, "port/read: read argument failed, key: 0x%X, cmd: 0x%X\n",
-+				key, cmd);
-+		return -EIO;
-+	}
-+
-+	if (apple_smc_acpi_port_write_byte(smc, len)) {
-+		dev_dbg(smc->dev, "port/read: read len failed, key: 0x%X, len: 0x%zX\n", key, len);
-+		return -EIO;
-+	}
-+
-+	for (ret = 0; ret < len; ret++) {
-+		if (apple_smc_acpi_port_wait(smc,
-+				SMC_IO_STATUS_AWAITING_DATA | SMC_IO_STATUS_BUSY,
-+				SMC_IO_STATUS_AWAITING_DATA | SMC_IO_STATUS_BUSY)) {
-+			dev_dbg(smc->dev, "port/read: read failed, key: 0x%X\n", key);
-+			return -EIO;
-+		}
-+		buffer[ret] = inb(smc->port_base + SMC_IO_DATA_PORT);
-+	}
-+
-+	return apple_smc_acpi_port_wait(smc, 0, SMC_IO_STATUS_BUSY);
-+}
-+
-+static int apple_smc_acpi_port_write(struct apple_smc_acpi *smc, smc_key key, const u8 *buffer,
-+		size_t len)
-+{
-+	int ret;
-+
-+	ret = apple_smc_acpi_port_valid(smc);
-+	if (ret)
-+		return ret;
-+
-+	if (apple_smc_acpi_port_write_cmd(smc, SMC_MSG_WRITE_KEY) ||
-+			apple_smc_acpi_port_write_key(smc, key)) {
-+		dev_dbg(smc->dev, "port/write: write argument failed, key: 0x%X\n", key);
-+		return -EIO;
-+	}
-+
-+	if (apple_smc_acpi_port_write_byte(smc, len)) {
-+		dev_dbg(smc->dev, "port/write: write len failed, key: 0x%X, len: 0x%zX\n",
-+				key, len);
-+		return -EIO;
-+	}
-+
-+	for (ret = 0; ret < len; ret++) {
-+		if (apple_smc_acpi_port_write_byte(smc, buffer[ret])) {
-+			dev_dbg(smc->dev, "port/write: write failed, key: 0x%X\n", key);
-+			return -EIO;
-+		}
-+	}
-+	return apple_smc_acpi_port_wait(smc, 0, SMC_IO_STATUS_BUSY);
-+}
-+
-+static int apple_smc_acpi_port_get_key_info(struct apple_smc_acpi *smc,
-+			smc_key key, struct apple_smc_key_info *info)
-+{
-+	u8 buf[6];
-+
-+	if (apple_smc_acpi_port_read(smc, SMC_MSG_GET_KEY_INFO, key, buf, sizeof(buf)))
-+		return -EIO;
-+
-+	if (!info)
-+		return 0;
-+
-+	info->size = buf[0];
-+	info->type_code = get_unaligned_be32(&buf[1]);
-+	info->flags = buf[5];
-+
-+	return 0;
-+}
-+
-+static void apple_smc_acpi_mmio_clear(struct apple_smc_acpi *smc)
-+{
-+	if (ioread8(smc->iomem_base + SMC_MMIO_KEY_STATUS))
-+		return iowrite8(0, smc->iomem_base + SMC_MMIO_KEY_STATUS);
-+}
-+
-+static int apple_smc_acpi_mmio_wait(struct apple_smc_acpi *smc)
-+{
-+	u8 status;
-+	int ret;
-+
-+	if (smc->interrupt_enabled) {
-+		if (wait_for_completion_timeout(&smc->cmd_done,
-+					msecs_to_jiffies(SMC_TIMEOUT_MS)) > 0)
-+			return 0;
-+
-+		smc->interrupt_enabled = 0;
-+		dev_dbg(smc->dev, "mmio/wait: interrupt missed, reverting to polling\n");
-+	}
-+
-+	ret = read_poll_timeout(ioread8, status, status & SMC_MMIO_STATUS_DONE,
-+				USEC_PER_MSEC, SMC_TIMEOUT_MS * USEC_PER_MSEC,
-+				false, smc->iomem_base + SMC_MMIO_KEY_STATUS);
-+	if (ret)
-+		dev_dbg(smc->dev, "mmio/wait: timeout");
-+
-+	return ret;
-+}
-+
-+static int apple_smc_acpi_mmio_result(struct apple_smc_acpi *smc, smc_key key)
-+{
-+	u8 status;
-+
-+	if (apple_smc_acpi_mmio_wait(smc))
-+		return -EIO;
-+
-+	status = ioread8(smc->iomem_base + SMC_MMIO_KEY_CMD);
-+	if (status) {
-+		dev_dbg(smc->dev, "mmio: command failed, status: 0x%X, key: 0x%X\n",
-+			status, key);
-+		return -EIO;
-+	}
-+
-+	return 0;
-+}
-+
-+static int apple_smc_acpi_mmio_read(struct apple_smc_acpi *smc, u8 cmd, smc_key key,
-+		void *buffer, size_t len)
-+{
-+	int ret;
-+
-+	reinit_completion(&smc->cmd_done);
-+	apple_smc_acpi_mmio_clear(smc);
-+	iowrite32be(key, smc->iomem_base + SMC_MMIO_KEY_NAME);
-+	iowrite8(0, smc->iomem_base + SMC_MMIO_KEY_SMC_ID);
-+	iowrite8(cmd, smc->iomem_base + SMC_MMIO_KEY_CMD);
-+
-+	ret = apple_smc_acpi_mmio_result(smc, key);
-+	if (ret)
-+		return ret;
-+
-+	memcpy_fromio(buffer, smc->iomem_base + SMC_MMIO_KEY_DATA, len);
-+	return 0;
-+}
-+
-+static int apple_smc_acpi_mmio_write(struct apple_smc_acpi *smc, smc_key key, const void *buffer,
-+		size_t len)
-+{
-+	reinit_completion(&smc->cmd_done);
-+	apple_smc_acpi_mmio_clear(smc);
-+	iowrite32be(key, smc->iomem_base + SMC_MMIO_KEY_NAME);
-+	memcpy_toio(smc->iomem_base + SMC_MMIO_KEY_DATA, buffer, len);
-+	iowrite8(len, smc->iomem_base + SMC_MMIO_KEY_DATA_LEN);
-+	iowrite8(0, smc->iomem_base + SMC_MMIO_KEY_SMC_ID);
-+	iowrite8(SMC_MSG_WRITE_KEY, smc->iomem_base + SMC_MMIO_KEY_CMD);
-+
-+	return apple_smc_acpi_mmio_result(smc, key);
-+}
-+
-+static int apple_smc_acpi_mmio_get_key_info(struct apple_smc_acpi *smc, smc_key key,
-+					struct apple_smc_key_info *info)
-+{
-+	int ret;
-+
-+	reinit_completion(&smc->cmd_done);
-+	apple_smc_acpi_mmio_clear(smc);
-+	iowrite32be(key, smc->iomem_base + SMC_MMIO_KEY_NAME);
-+	iowrite8(0, smc->iomem_base + SMC_MMIO_KEY_SMC_ID);
-+	iowrite8(SMC_MSG_GET_KEY_INFO, smc->iomem_base + SMC_MMIO_KEY_CMD);
-+	ret = apple_smc_acpi_mmio_result(smc, key);
-+	if (ret)
-+		return ret;
-+
-+	if (!info)
-+		return 0;
-+
-+	info->type_code = cpu_to_be32(ioread32(smc->iomem_base + SMC_MMIO_KEY_DATA));
-+	info->size = ioread8(smc->iomem_base + SMC_MMIO_KEY_INFO_SIZE);
-+	info->flags = ioread8(smc->iomem_base + SMC_MMIO_KEY_INFO_FLAGS);
-+
-+	return 0;
-+}
-+
-+static void apple_smc_acpi_shutdown_work(struct work_struct *work)
-+{
-+	orderly_poweroff(true);
-+}
-+
-+static void apple_smc_acpi_notifier_work(struct work_struct *work)
-+{
-+	struct apple_smc_acpi *smc =
-+		container_of(work, struct apple_smc_acpi, notifier_work);
-+
-+	u8 event;
-+
-+	for (;;) {
-+		scoped_guard(spinlock_irqsave, &smc->event_lock) {
-+			if (!kfifo_get(&smc->event_fifo, &event))
-+				return;
-+		}
-+
-+		blocking_notifier_call_chain(&smc->event_handlers, event, NULL);
-+	}
-+}
-+
-+static irqreturn_t apple_smc_acpi_irq(int irq, void *data)
-+{
-+	struct apple_smc_acpi *smc = data;
-+	u8 status, int_id;
-+
-+	if (smc->is_mmio) {
-+		status = ioread8(smc->iomem_base + SMC_MMIO_KEY_INTERRUPT_STATUS);
-+		if (!(status & SMC_MMIO_IRQ_PENDING) && status)
-+			return IRQ_NONE;
++	if (drv->has_oswd) {
++		ret = apple_smc_write_u16(drv->smc, SMC_KEY(OSWD), (u16)(timeout << 8));
++		if (ret < 0)
++			return ret;
 +	} else {
-+		status = inb(smc->port_base + SMC_IO_CMD_PORT);
-+		if (!(status & SMC_IO_STATUS_IRQ_PENDING) && status)
-+			return IRQ_NONE;
-+	}
-+
-+	int_id = inb(smc->port_base + SMC_IO_INT_ID_PORT);
-+	switch (int_id) {
-+	case SMC_INT_CMD_DONE:
-+		complete(&smc->cmd_done);
-+		break;
-+	case SMC_INT_SHUTDOWN:
-+		schedule_work(&smc->shutdown_work);
-+		break;
-+	case SMC_INT_BRIDGEOS_CRASH:
-+		dev_crit(smc->dev, "BridgeOS Crashed!!!\n");
-+		break;
-+	case SMC_INT_ALS_CHANGE:
-+	case SMC_INT_THERMAL_LEVEL:
-+	case SMC_INT_PLATFORM_FUNCTION:
-+	case SMC_INT_SMS_DROP:
-+	case SMC_INT_SMS_ORIENTATION:
-+	case SMC_INT_SMS_SHOCK:
-+	case SMC_INT_PLIMIT_CHANGED:
-+		scoped_guard(spinlock_irqsave, &smc->event_lock) {
-+			if (!kfifo_put(&smc->event_fifo, int_id))
-+				dev_warn_ratelimited(smc->dev, "Notification lost: %u\n",
-+						     int_id);
++		/*
++		 * NATJ = 2, makes the watchdog do force restart if NATi == 0
++		 * NATJ = 0, makes the watchdog do nothing if NATi == 0
++		 */
++		if (timeout == 0) {
++			ret = apple_smc_write_u8(drv->smc, SMC_KEY(NATJ), 0);
++			if (ret < 0)
++				return ret;
 +		}
++		ret = apple_smc_write_u16(drv->smc, SMC_KEY(NATi), (u16)(timeout << 8));
++		if (ret < 0)
++			return ret;
 +
-+		schedule_work(&smc->notifier_work);
-+		break;
++		if (timeout != 0) {
++			ret = apple_smc_write_u8(drv->smc, SMC_KEY(NATJ), 2);
++			if (ret < 0)
++				return ret;
++		}
 +	}
 +
-+	return IRQ_HANDLED;
++	return 0;
 +}
 +
-+static acpi_status apple_smc_acpi_walk_resources(struct acpi_resource *res, void *data)
++static int macsmc_wdt_set_timeout(struct watchdog_device *wdd, unsigned int timeout)
 +{
-+	struct apple_smc_acpi *smc = data;
-+
-+	switch (res->type) {
-+	case ACPI_RESOURCE_TYPE_IO:
-+		if (!smc->has_port) {
-+			if (res->data.io.address_length < SMC_IO_NR_PORTS)
-+				return AE_ERROR;
-+			smc->port_base = res->data.io.minimum;
-+			smc->has_port = true;
-+		}
-+		return AE_OK;
-+
-+	case ACPI_RESOURCE_TYPE_FIXED_MEMORY32:
-+		if (!smc->is_mmio) {
-+			if (res->data.fixed_memory32.address_length < SMC_MMIO_MIN_SIZE) {
-+				dev_dbg(smc->dev, "found mmio support but its too small: %u\n",
-+					res->data.fixed_memory32.address_length);
-+				return AE_OK;
-+			}
-+			smc->iomem_base_addr = res->data.fixed_memory32.address;
-+			smc->iomem_base_size = res->data.fixed_memory32.address_length;
-+			smc->is_mmio = true;
-+		}
-+		return AE_OK;
-+
-+	case ACPI_RESOURCE_TYPE_IRQ:
-+		smc->irq = res->data.irq.interrupts[0];
-+		return AE_OK;
-+
-+	case ACPI_RESOURCE_TYPE_END_TAG:
-+		if (!smc->has_port)
-+			return AE_NOT_FOUND;
-+
-+		return AE_OK;
-+
-+	default:
-+		return AE_OK;
-+	}
-+}
-+
-+static void apple_smc_acpi_try_enable_mmio(struct apple_smc_acpi *smc)
-+{
-+	u8 ldkn;
-+
-+	if (!smc->is_mmio)
-+		return;
-+
-+	smc->iomem_base = devm_ioremap(smc->dev, smc->iomem_base_addr,
-+					smc->iomem_base_size);
-+	if (!smc->iomem_base)
-+		goto out;
-+
-+	if (ioread8(smc->iomem_base + SMC_MMIO_KEY_STATUS) == 0xFF) {
-+		dev_dbg(smc->dev, "mmio enable failed: init status is 0xff\n");
-+		goto out_iomem;
-+	}
-+
-+	if (apple_smc_acpi_mmio_read(smc, SMC_MSG_READ_KEY, SMC_KEY(LDKN), &ldkn,
-+				     sizeof(ldkn))) {
-+		dev_dbg(smc->dev, "mmio enable failed: ldkn read failed\n");
-+		goto out_iomem;
-+	}
-+
-+	if (ldkn < 2) {
-+		dev_dbg(smc->dev, "mmio enable failed: ldkn version less than 2\n");
-+		goto out_iomem;
-+	}
-+	return;
-+
-+out_iomem:
-+	devm_iounmap(smc->dev, smc->iomem_base);
-+	smc->iomem_base = NULL;
-+out:
-+	smc->is_mmio = false;
-+}
-+
-+static void apple_smc_acpi_try_enable_interrupts(struct apple_smc_acpi *smc)
-+{
-+	const u8 enable = 1;
++	struct macsmc_wdt *drv = watchdog_get_drvdata(wdd);
 +	int ret;
 +
-+	if (!smc->has_interrupt)
-+		return;
-+
-+	if (smc->is_mmio)
-+		ret = apple_smc_acpi_mmio_write(smc, SMC_KEY(NTOK), &enable, sizeof(enable));
-+	else
-+		ret = apple_smc_acpi_port_write(smc, SMC_KEY(NTOK), &enable, sizeof(enable));
-+
-+	if (ret < 0) {
-+		dev_dbg(smc->dev, "Unable to enable interrupts\n");
-+		smc->interrupt_enabled = 0;
-+		return;
++	if (watchdog_active(wdd)) {
++		ret = macsmc_wdt_write_timeout(drv, timeout);
++		if (ret)
++			return ret;
 +	}
 +
-+	smc->interrupt_enabled = 1;
++	wdd->timeout = timeout;
++
++	return 0;
 +}
 +
-+static int apple_smc_acpi_read(void *cookie, smc_key key, void *buf, size_t size)
++static int macsmc_wdt_start(struct watchdog_device *wdd)
 +{
-+	struct apple_smc_acpi *smc = cookie;
++	return macsmc_wdt_write_timeout(watchdog_get_drvdata(wdd), wdd->timeout);
++}
++
++static int macsmc_wdt_stop(struct watchdog_device *wdd)
++{
++	return macsmc_wdt_write_timeout(watchdog_get_drvdata(wdd), 0);
++}
++
++static int macsmc_wdt_ping(struct watchdog_device *wdd)
++{
++	struct macsmc_wdt *drv = watchdog_get_drvdata(wdd);
 +	int ret;
 +
-+	if (smc->is_mmio)
-+		ret = apple_smc_acpi_mmio_read(smc, SMC_MSG_READ_KEY,
-+			key, buf, size);
++	if (drv->has_oswd)
++		ret = apple_smc_write_u16(drv->smc, SMC_KEY(OSWD), (u16)(wdd->timeout << 8));
 +	else
-+		ret = apple_smc_acpi_port_read(smc, SMC_MSG_READ_KEY,
-+			key, buf, size);
++		ret = apple_smc_write_u16(drv->smc, SMC_KEY(NATi), (u16)(wdd->timeout << 8));
 +
 +	if (ret < 0)
 +		return ret;
 +
-+	return size;
-+
++	return 0;
 +}
 +
-+static int apple_smc_acpi_write(void *cookie, smc_key key, const void *buf, size_t size)
-+{
-+	struct apple_smc_acpi *smc = cookie;
-+	int ret;
-+
-+	if (smc->is_mmio)
-+		ret = apple_smc_acpi_mmio_write(smc, key, buf, size);
-+	else
-+		ret = apple_smc_acpi_port_write(smc, key, buf, size);
-+
-+	if (ret < 0)
-+		return ret;
-+
-+	return size;
-+}
-+
-+static int apple_smc_acpi_get_key_by_index(void *cookie, int index, smc_key *key)
-+{
-+	struct apple_smc_acpi *smc = cookie;
-+
-+	if (smc->is_mmio)
-+		return apple_smc_acpi_mmio_read(smc, SMC_MSG_GET_KEY_BY_INDEX, (smc_key) index,
-+				key, 4);
-+	else
-+		return apple_smc_acpi_port_read(smc, SMC_MSG_GET_KEY_BY_INDEX, (smc_key) index,
-+				(u8 *)key, 4);
-+
-+}
-+
-+static int apple_smc_acpi_get_key_info(void *cookie, smc_key key,
-+		struct apple_smc_key_info *info)
-+{
-+	struct apple_smc_acpi *smc = cookie;
-+
-+	if (smc->is_mmio)
-+		return apple_smc_acpi_mmio_get_key_info(smc, key, info);
-+	else
-+		return apple_smc_acpi_port_get_key_info(smc, key, info);
-+
-+}
-+
-+static void apple_smc_acpi_notifications(void *cookie)
-+{
-+	const u8 buf = 0;
-+
-+	apple_smc_acpi_write(cookie, SMC_KEY(NTOK), &buf, sizeof(buf));
-+}
-+
-+static const struct apple_smc_backend_ops apple_smc_acpi_be_ops = {
-+	.read = apple_smc_acpi_read,
-+	.write = apple_smc_acpi_write,
-+	.get_key_by_index = apple_smc_acpi_get_key_by_index,
-+	.get_key_info = apple_smc_acpi_get_key_info,
-+	.disable_notifications = apple_smc_acpi_notifications,
++static const struct watchdog_ops macsmc_wdt_ops = {
++	.owner =	THIS_MODULE,
++	.start =	macsmc_wdt_start,
++	.stop  =	macsmc_wdt_stop,
++	.set_timeout =	macsmc_wdt_set_timeout,
++	.ping =	macsmc_wdt_ping,
 +};
 +
-+static ssize_t plimit_show(struct device *dev, struct device_attribute *attr, char *buf)
-+{
-+	struct apple_smc *smc = dev_get_drvdata(dev);
-+	struct apple_smc_acpi *smc_acpi = smc->be_cookie;
-+
-+	return sysfs_emit(buf, "%08x %02x\n",
-+			inl(smc_acpi->port_base + SMC_IO_INT_PLIMIT),
-+			inb(smc_acpi->port_base + SMC_IO_INT_PLIMIT_GPU));
-+}
-+static DEVICE_ATTR_RO(plimit);
-+
-+static struct attribute *apple_smc_acpi_attrs[] = {
-+	&dev_attr_plimit.attr,
-+	NULL
++static const struct watchdog_info macsmc_wdt_info = {
++	.options = WDIOF_SETTIMEOUT | WDIOF_KEEPALIVEPING | WDIOF_MAGICCLOSE,
++	.identity = "Macsmc Watchdog timer",
 +};
-+ATTRIBUTE_GROUPS(apple_smc_acpi);
 +
-+static int apple_smc_acpi_probe(struct platform_device *pdev)
++static int macsmc_wdt_probe(struct platform_device *pdev)
 +{
-+	struct acpi_device *adev = ACPI_COMPANION(&pdev->dev);
-+	struct apple_smc_acpi *smc;
-+	acpi_status status;
-+	int ret;
++	struct macsmc_wdt *drv;
 +
-+	smc = devm_kzalloc(&pdev->dev, sizeof(*smc), GFP_KERNEL);
-+	if (!smc)
++	drv = devm_kzalloc(&pdev->dev, sizeof(struct macsmc_wdt), GFP_KERNEL);
++	if (!drv)
 +		return -ENOMEM;
 +
-+	smc->dev = &pdev->dev;
-+	init_completion(&smc->cmd_done);
-+	status = acpi_walk_resources(adev->handle, METHOD_NAME__CRS,
-+				apple_smc_acpi_walk_resources, smc);
++	drv->smc = dev_get_drvdata(pdev->dev.parent);
++	if (apple_smc_key_exists(drv->smc, SMC_KEY(OSWD)))
++		drv->has_oswd = true;
++	else
++		drv->has_oswd = false;
 +
-+	if (ACPI_FAILURE(status))
-+		return -ENODEV;
++	drv->wdd.parent = &pdev->dev;
++	drv->wdd.ops = &macsmc_wdt_ops;
++	drv->wdd.info = &macsmc_wdt_info;
++	drv->wdd.min_timeout = 1;
++	drv->wdd.max_timeout = 255;
++	drv->wdd.timeout = WATCHDOG_TIMEOUT;
++	watchdog_init_timeout(&drv->wdd, timeout, &pdev->dev);
++	watchdog_set_nowayout(&drv->wdd, nowayout);
++	watchdog_stop_on_reboot(&drv->wdd);
++	watchdog_stop_on_unregister(&drv->wdd);
++	watchdog_set_drvdata(&drv->wdd, drv);
 +
-+	if (!devm_request_region(smc->dev, smc->port_base, SMC_IO_NR_PORTS, "macsmc-acpi"))
-+		return -EBUSY;
-+
-+	apple_smc_acpi_try_enable_mmio(smc);
-+	BLOCKING_INIT_NOTIFIER_HEAD(&smc->event_handlers);
-+	spin_lock_init(&smc->event_lock);
-+	INIT_KFIFO(smc->event_fifo);
-+
-+	ret = devm_work_autocancel(smc->dev, &smc->shutdown_work,
-+				   apple_smc_acpi_shutdown_work);
-+	if (ret)
-+		return ret;
-+
-+	ret = devm_work_autocancel(smc->dev, &smc->notifier_work,
-+				   apple_smc_acpi_notifier_work);
-+	if (ret)
-+		return ret;
-+
-+	if (smc->irq) {
-+		ret = devm_request_irq(smc->dev, smc->irq, apple_smc_acpi_irq,
-+				       0, "macsmc-acpi", smc);
-+		if (ret < 0)
-+			dev_dbg(smc->dev, "Unable to register interrupts\n");
-+		smc->has_interrupt = !ret;
-+	}
-+	apple_smc_acpi_try_enable_interrupts(smc);
-+
-+	return apple_smc_probe(smc->dev, &apple_smc_acpi_be_ops, smc, &smc->event_handlers, true);
++	return devm_watchdog_register_device(&pdev->dev, &drv->wdd);
 +}
 +
-+static int apple_smc_acpi_resume(struct device *dev)
-+{
-+	struct apple_smc *smc = dev_get_drvdata(dev);
-+	struct apple_smc_acpi *smc_acpi = smc->be_cookie;
-+
-+	/* NTOK may be set to 0 on resume */
-+	if (smc_acpi->interrupt_enabled) {
-+		mutex_lock(&smc->mutex);
-+		smc_acpi->interrupt_enabled = 0;
-+		apple_smc_acpi_try_enable_interrupts(smc_acpi);
-+		mutex_unlock(&smc->mutex);
-+	}
-+	return 0;
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(apple_smc_acpi_ops, NULL, apple_smc_acpi_resume);
-+
-+static const struct acpi_device_id apple_smc_acpi_ids[] = {
-+	{"APP0001", 0},
-+	{}
-+};
-+MODULE_DEVICE_TABLE(acpi, apple_smc_acpi_ids);
-+
-+static struct platform_driver apple_smc_acpi_driver = {
-+	.probe = apple_smc_acpi_probe,
++static struct platform_driver macsmc_wdt_driver = {
++	.probe = macsmc_wdt_probe,
 +	.driver = {
-+		.name = "macsmc-acpi",
-+		.acpi_match_table = apple_smc_acpi_ids,
-+		.pm = pm_sleep_ptr(&apple_smc_acpi_ops),
-+		.dev_groups = apple_smc_acpi_groups,
++		.name = "macsmc-wdt",
 +	},
 +};
-+module_platform_driver(apple_smc_acpi_driver);
++module_platform_driver(macsmc_wdt_driver);
 +
 +MODULE_AUTHOR("Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>");
 +MODULE_LICENSE("Dual MIT/GPL");
-+MODULE_DESCRIPTION("Apple SMC ACPI backend");
++MODULE_DESCRIPTION("Apple SMC Watchdog Driver");
++MODULE_ALIAS("platform:macsmc-wdt");
 -- 
 2.55.0
 
