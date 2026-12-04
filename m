@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.128
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409283;
-	b=UkQUkuOmJ5oJ+WixYcqO4FLcnf3W8ieKqOxHyqsbSab7y7eW96FojvEdDcNyqlCRaifE
-	 5T73c0GtVl+Zqs3kWROM1eE1RqkGLSkdMBBqfp4x/c7rZ3xAUSvzzIDO86WVgu+0+TO1j
-	 H6N7riuxerUF9SxrVcoTAwW79HjbV0dGrVAfvM3+c7Nfpyps47C62AVfshXvjvEAI8UgG
-	 NUrH+UtWStZ/SfMzx2AgHv8ZoFKn63LvlvSO5GvnhMIeIKa8NuQwRarkxQMR69CkjKWA7
-	 k0frj0Q3UvQu6YJEy5sb9Bi4PB0HXlGFYexInRhEWNocndrCkyVOIMI+To3Y3D90CDw==
+	t=1796410292;
+	b=dxpvPB3q1m7pM681B8ULmOobQqpZKqmB4TDYX5/vmP1FUXPe8VBH+YCne/wAXJaGUsWg
+	 udGpOR6r7xPuj+QeUlb5741eEXsrfhI4dEtAfn2xSJ8dVgMI6hkickwPZ8Xw5/+vi8yDg
+	 OtyeeGnRnOC224Fh3SMAeT2s1iUotro0ViPx2ir45ZzLW5hEBH+QLAQMLOFBaqhF3nvL+
+	 /wfrMw3G5uiws7MYCtWNFuxVCIV2xzqKgMRJfmShO/sOnw/DGe8yhZGaip1o+w+UL7hbm
+	 MFRqoHxBs6b07W1e7CRZJRRSzXobJtSfCrZK6lBIT45/k6N4s4G4nTolrX8JJE9mgwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410292;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=8rN4rAUEEKLgDSAA6FtwOV2rqGMESQNw7UbQbDn/Sp8=;
-	b=uXb4hRjpS3tDWVB5jhNszn0MkgxBEr0pxoQATrddDapqhMikWoC21QwDq0BOwtTFc+xN
-	 oTAj3QtS5c3Y/JjecJHe2u8XicjxINiHmsBONPUbJkjwqHdC9C7FuJfIkQ/LpjOwBoEiW
-	 /J13dy8TzqcrkUFm8f0A5jtSwOHytaeyQNz7iIRlgNMcCgb9cc7Z44y52jBN44gSUeIRo
-	 IJ+FwRSbHzx8BeEsNFYkB7AoqwlatJF5kRKQp/X0Ye9bCCCRTyyZJYejAEfUc0glkI7BH
-	 MCkxk6GjnTve4veAHLnvZsXZOJbzpcNmUF/AlJEpl1eu9YJvHrMafxrlpOX0PQEt6mg==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Content-Transfer-Encoding:
+	 From:Mime-Version:Subject:Date:Message-Id:References:Cc:In-Reply-To:
+	 To:X-Mailer;
+	bh=+sdtuj2H5fEM/tU1uJhBHWtACZg9Ssk1WQ41y2/SPxk=;
+	b=VWhUVAmzZK3hl3oJ/+MUJ6RhjPq9+D3pb/Wnzzqq6yYx+cDdKhlUgQnYH8uekbBcGGIK
+	 fMd8dNqDwuQlpt0m6WCkl89XWwk7bFG4CPGPvRTndyId3DmC6eU3J35/0W2rz+6CrKFMS
+	 FU/F5Jf8JRioCQ5jm4OZ4xVtQvQW3pT/mieKNE9e4wVnsgXxxjyiGR6NBvjfuH5h9M2Ie
+	 fGWll+dITtZmrpP7D16B+tbMhwjb6xaxMPISlVzceZpne6b2XtcmRxTdnbMllKhlAiL1v
+	 8TsFGqLt+kXjblfC/gDk3TuaPoF+BsEWjk/mCRDPTZKzXoddeIwGziuifMT6XxHXjFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JuJuCzQg;
-	arc=none smtp.remote-ip=95.215.58.128
-Received: from mta1.migadu.com (out-128.mta1.migadu.com [95.215.58.128])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hxOa0J0M;
+	arc=none smtp.remote-ip=95.215.58.53
+Received: from mta1.migadu.com (out-53.mta1.migadu.com [95.215.58.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59F9F606A695
-	for <linux-integrity@vger.kernel.org>; Fri,  4 Dec 2026 18:34:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59F9F606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09718606A332
+	for <linux-integrity@vger.kernel.org>; Fri,  4 Dec 2026 18:51:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09718606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JuJuCzQg
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hxOa0J0M
 X-Envelope-To: linux-integrity@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=4SQijGedIXf/YGtPDDt3LIp+2SVTaMUCm8YCAD4SMV4=;
+DKIM-Signature: a=rsa-sha256; bh=PJNEmn32tA59nRqLOEdvZZrPudSNoM7wQov/sGO9vfc=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796409280; v=1; x=1797014080;
- b=JuJuCzQgKvzxcJAcYtreT/11OTnqbZU+GEq0jZnWZNSlzCJImdosmeXa/476QU+n7tPnqPpb
- 6Q8qkCfjwKeLJ6ir9s59Ca8BpB+tWUyPYKF8jUeGhBV46UlSX5f8wtn/24ge05YwV4Ip+QYVhte
- UDX0VFtSw9Wxp7WboL53ag1A=
+ t=1796410289; v=1; x=1797015089;
+ b=hxOa0J0MZdfVOrycJx0ejo7FK65c2WpCNsMdFG24lBzY6nUbzB2BLOH6lsSVvqxrBbJOazJn
+ UgwjJxVkncqKmnbXeTtiyCaXSlAjzW3iZEbEbPC4dnahPNUOwt0BSzuHH2+6/GQtPkhop2Q9mdu
+ X0GpXbdvcIcFKafxoleX2IjE=
 X-Envelope-To: linux-integrity@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c73395f64fd49c80;
-	Fri, 04 Dec 2026 18:34:38 +0000
-X-Mizu-Trace-ID: c73395f64fd49c80
+Received: by mta12.migadu.com with ESMTPS id c914a38758e8f9c5;
+	Fri, 04 Dec 2026 18:51:28 +0000
+X-Mizu-Trace-ID: c914a38758e8f9c5
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <9e0ef9cd-b180-44b2-b80c-045a028e0a8a@linux.dev>
-Date: Sat, 5 Dec 2026 00:04:21 +0530
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: Aditya Garg <aditya.garg@linux.dev>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -57,10 +58,11 @@ List-Subscribe: <mailto:linux-integrity+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Mime-Version: 1.0 (1.0)
+Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple machines
+Date: Sat, 5 Dec 2026 00:21:14 +0530
+Message-Id: <B6359248-87E3-41D7-81B0-668D3A7E859E@linux.dev>
+References: <axL1C-mnA4gNJNi6@ashevche-desk.local>
 Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
  Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
  Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
@@ -71,11 +73,12 @@ Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
  Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
  Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
  Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
- Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ David Lechner <dlechner@baylibre.com>,
+ =?utf-8?Q?Nuno_S=EF=BF=BD?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
+ Hans de Goede <hansg@kernel.org>,
+ =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
  Sebastian Reichel <sre@kernel.org>,
  Alexandre Belloni <alexandre.belloni@bootlin.com>,
  Wim Van Sebroeck <wim@linux-watchdog.org>,
@@ -92,61 +95,48 @@ Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
  platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
  linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
  linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org,
- Linus Torvalds <torvalds@linux-foundation.org>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-3-atharvatiwarilinuxdev@gmail.com>
- <axLL5X8wA-DULZgY@ashevche-desk.local>
- <70a1e05f-af45-46d0-ad03-8592e0ca0342@linux.dev>
- <axL3E7vRIqERv4J6@ashevche-desk.local>
-Content-Language: en-US
-From: Aditya Garg <aditya.garg@linux.dev>
-In-Reply-To: <axL3E7vRIqERv4J6@ashevche-desk.local>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+ linux-security-module@vger.kernel.org
+In-Reply-To: <axL1C-mnA4gNJNi6@ashevche-desk.local>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+X-Mailer: iPad Mail (24B156)
 
 
 
-On 04-Dec-26 10:53 PM, Andy Shevchenko wrote:
-> On Fri, Dec 04, 2026 at 08:22:52PM +0530, Aditya Garg wrote:
->> On 04-Dec-26 07:49 PM, Andy Shevchenko wrote:
->>> On Fri, Dec 04, 2026 at 08:12:42AM -0500, Atharva Tiwari wrote:
-> 
+> On 4 Dec 2026, at 10:45=E2=80=AFPM, Andy Shevchenko <andriy.shevchenko@int=
+el.com> wrote:
+>=20
+> =EF=BB=BFOn Fri, Dec 04, 2026 at 08:26:48PM +0530, Aditya Garg wrote:
+>>> On 04-Dec-26 07:38 PM, Andy Shevchenko wrote:
+>>> On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
+>=20
 > ...
-> 
->>>> +static const struct acpi_device_id apple_smc_acpi_ids[] = {
->>>> +	{"APP0001", 0},
->>>> +	{}
->>>> +};
->>>
->>> Where have you been last half a year?
->>
->> He is a new kernel dev. Not your fault for assuming he is a seasoned one.
-> 
-> Oh, sorry for that. Do you have any internal mailing list to discuss patches
-> before sending, or is it just this mailing list for the fully open discussion?
+>=20
+>>>> +    if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
+>>>> +            IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
+>>>> +        return -ENODEV;
+>>>=20
+>>> This is a hack. And it's even indented wrongly.
+>>=20
+>> Do you have a better idea to avoid using duplicate devices?
+>=20
+> The commit message is poorly written to advice anything.
+> It's unclear why we have duplicate drivers for the same ACPI HID to begin w=
+ith.
+> Can MAC case be enumerated differently? When the SMS driver is not compile=
+d
+> this one is still in use, why is it not a problem? So, there are many unas=
+wered
+> questions...
 
-There has been an internal discussion. Infact an RFC was also sent for this series.
-> 
->> Can the maintainers be friendly and point out code errors rather than the
->> RTFM thing for LKML as well? Or atleast point out some examples rather than
->> just ranting.
-> 
-> Sure. The C99 initialisers is a requirement nowadays for the ID tables.
-> As well as common style. I highly recommend to check with Git history
-> for each of the subsystem and check the last contributions. AI actually
-> may be helpful with collecting and summarising such an info.
-> 
-> The above should be
-> 
-> static const struct acpi_device_id apple_smc_acpi_ids[] = {
-> 	{ .id = "APP0001" },
-> 	{ }
-> };
+On Macs you can get battery and adapter stats using both ACPI and SMC. The S=
+MC reported values are more reliable so we developed a driver for that. But i=
+f we use that driver, Linux thinks there are 2 batteries, one from ACPI and o=
+ther from SMC. So we need to disable it from ACPI.
 
-Thank you very much for this. I appreciate it.
-> 
-> P.S. Sorry for my tone, I'm so grumpy on the later AI slop here and there,
-> especially when people do not read anything.
+One way is to simply check is the device is a Mac and disable ACPI permanent=
+ly. Other way is check if SMC is compiled or not. If not, fall back to ACPI s=
+o that we don't loose battery.
 
-I understand your feeling here. I myself am frustrated because of a pile load of slop PRs on my projects xD.
+I understand the issue with commit messages. The author's native language is=
+n't English so he is unable to communicate properly and thus is using AI to w=
+rite the messages. I'll try and help him here.=
