@@ -1,45 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400939;
-	b=cBQuGCqz1T/tQe5ebYS5Ei94MKUDAUqEBBbTarNZOevnPKI8yNocoRXJ8wICeDZEBegw
-	 lDzswwD/lI6G5ITaYa36Zd5kyJCnC5PjBvBhLHcRega3iOjrnmwTTmuh4tyA85C/xBXHG
-	 kL2NxabwYHL/5ZZuUKSid0GaeWA4Gjh7HbXGnMzNTe2UJxo6z3A4rdL5Se6p/pahFGnZ8
-	 1fiyoeZTNXYVVoSY6hKT2AlX0WLF8cvwoI20L5nRVxfnQflti1L556UtDJW4Ff/Z/XXIf
-	 T7BDFCcS6g+f3CSpWeow+ypFAn7vNYBzDfPGmE35KV9rcYAdI1kqAYEp8XmFLyioW6Q==
+	t=1796402755;
+	b=ZgAIPOzHEblaX3i78xVWkxmNo/y3P7DfOWLtfAR12R+GrmxizCZbvFe717vHQ/owPXsQ
+	 R3rStZ4bB6AAZTdlh0xMEwyv4BGl3/OKyO9KZp48bdkkJp2A4hCNWc4BhbE+HCHLz+QeN
+	 AiQ1Z2OPmNEDQ0GmE1U28TU3GLMqDQlInHRkqYPFm9Ex8UtNptpJVRkqWq2B5r3hgo4TL
+	 z9RJ49K9krleParliNKPTAyhT5w7txyYd9E/C1c0vcD6193dfEzOG3Oahi/XzZUP42pIm
+	 A9ccXW4ruoem/7g4oD9Q0OAsUzs1Pb9hnY9t0TI1DM8km1ZJkExM90fCDbNY8Gk6pgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400939;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=OKYf3xQVh9aYICRrxKSCBOwDIlVNTZ8HB3bfv+1kETQ=;
-	b=LY/EtgqWWzYScMdBzJX0kpAEbbrq49N4BKpxyJcTj9PG4qkW1DufqUq10Ayr9xWNIP1o
-	 9iKwWHiUz0gWQFeSUTZI2NclUnUGY3u9cMuuEr+PsA5CpRRAnRDJsqgVtqa9V0OzLN+Is
-	 H/J1OxV4crmpyiCb2Acfa435TcFZQXGQ9c/ccCu9UUAmkCbL+Qsn+yVsvUQMhGPksYVCh
-	 mdGDXSvkqa/YaEbV5dKIr120zF4rr9Pyh4f9HUhNCDNxjNxludufZfjcM03+4oiGf/J5w
-	 MmD74rZnKxe4NUjvNxPNDTMFTI27BfmuNEHOTiYSZZtXwGiNkQo0DFbXVPJBaCvzrlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402755;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=MW8qvPw9zl8vc+Pezycd3f9EIPvE653AK2g4Pmu6ZPA=;
+	b=tgqCZKaABsARqo7ZmmJcvgmg0egEZ7MClaWamljlxrbVG/6aO39i2UAKZNJOPTTTd3T7
+	 SR4OqXqYqnxX6jgb+MSRnfFfeqxpU5Dw/jcH4/q8/OlaIufnuorpmaxkjtJ8MIC3JgCXb
+	 28JxFCo1Z+VgB55h3QiM35P3a717N3fQEAvNcPAiuSV2v/tZFM5i8Hi6DChZIYzMHMk5E
+	 6gVfpgCPnqr1LSY3eoV7EfQyGoxTuMOYudg9CHtWY0YaBhiFPiWMnR7FtY6EWCXKJUL0X
+	 mbsUwnbOic8sQTtL/fRHvSPzRELF8Y6rS9uHLfP8HW1RJ7qmVb5M9OAmPaufNFAiWTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RjubOkPP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5TyWDZW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF380606A336;
-	Fri,  4 Dec 2026 16:15:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08D84606A322;
+	Fri,  4 Dec 2026 16:45:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RjubOkPP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F22741F00937;
-	Fri,  4 Dec 2026 16:15:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5TyWDZW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AFBD1F000C2;
+	Fri,  4 Dec 2026 16:45:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796400939;
-	bh=OKYf3xQVh9aYICRrxKSCBOwDIlVNTZ8HB3bfv+1kETQ=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=RjubOkPPRCCW8Or/Dba/mSTZzb/uCvY+Hqvjv2+j3FioKP8gETeDhY0l/PADPkH5W
-	 31vkUx7Sks74UiBlxBhQh6nRSMltf63KngEcgxQytKN2irGoywvzZReGkkb6l4RZt+
-	 7Aq5J/DfrwqKbRIK7TzjfyH4s54tXo1WWXz7RVqEKiSeEmNC0klz48KiTLSPgoBvGI
-	 59yuN0EYOv+wUtsfHTiaZM49ulTUUfOpCazPQtPzwA5+2R376VXaawcIjBfSyY5mY3
-	 a3zVpYRogivfmrGzgmx8qX7v98/eDPbD8FkZvq5gMw04wLcDVLgzB0J4p4CTK2T18W
-	 gJ7ph+nCTm19w==
-Content-Type: multipart/mixed; boundary="===============2554539164200704666=="
+	s=k20260515; t=1796402754;
+	bh=MW8qvPw9zl8vc+Pezycd3f9EIPvE653AK2g4Pmu6ZPA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=j5TyWDZWYLHELwIkHBCNBa4YYkd1SHW1mkA+ipGzs5votg/5OJO8kLKfaOj2vY0Ln
+	 3PCcqfNpm9vMhvdAjFJWcwn/YA7jeW/HlKFU8tGM11z4JDe99IihcOYg3daN96huAP
+	 EizPazCGI5dOHI5RjdKSq40VO9s+CWinw4FJCupHsNA7G5ifMxYWjya0hHu9IWBU3u
+	 IWPGXSc2NYf2JJ76hOXIcpv+iO+a3qFZLjLhS1SmZCiHKaDqvfo+gJxp52cHTAH9j3
+	 jF1+E8V3U5jtLtVX3paAPBQr3d5gdSOoFXWtelQpJ29o28zcJ2NxpgIV3qzEmHloij
+	 lSlAWSHaTs4zA==
+Message-ID: <a5825a4c-8a5a-46f8-b3be-1f59b35b416d@kernel.org>
+Date: Fri, 4 Dec 2026 17:45:41 +0100
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -49,100 +51,73 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <182aad0008425e31fe08c4e1f68117ac89af5ab75db88ed83148037b23bccc2f@mail.kernel.org>
-In-Reply-To: <20261204155438.1413411-4-a.s.protopopov@gmail.com>
-References: <20261204155438.1413411-4-a.s.protopopov@gmail.com>
-Subject: Re: [PATCH v2 bpf-next 3/6] bpf: Don't allow the IMA hash helpers on hooks with the inode locked
-From: bot+bpf-ci@kernel.org
-To: a.s.protopopov@gmail.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,kpsingh@kernel.org,matt@bobrowski.net,viro@zeniv.linux.org.uk,brauner@kernel.org,jack@suse.cz,zohar@linux.ibm.com,roberto.sassu@huawei.com,bpf@vger.kernel.org,linux-integrity@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-kernel@vger.kernel.org
-Cc: a.s.protopopov@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Fri,  4 Dec 2026 16:15:36 +0000 (UTC)
-
---===============2554539164200704666==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 01/14] treewide: Add backend for macsmc
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+ Aditya Garg <aditya.garg@linux.dev>, Bjorn Helgaas <bhelgaas@google.com>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+ Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
+ Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+ Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+ Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Sebastian Reichel <sre@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+ Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+ Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
+ asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+ linux-security-module@vger.kernel.org
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-2-atharvatiwarilinuxdev@gmail.com>
+Content-Language: en-US
+From: Sven Peter <sven@kernel.org>
+In-Reply-To: <20261204131619.5059-2-atharvatiwarilinuxdev@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-> bpf: Don't allow the IMA hash helpers on hooks with the inode locked
-
-TL;DR: Possible self-deadlock on iint->mutex remains: a sleepable file_open
-BPF LSM program calling the IMA hash helpers from IMA's own dentry_open() may
-block, and file_open isn't denied by this patch.
-
-> diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
-> --- a/kernel/bpf/bpf_lsm.c
-> +++ b/kernel/bpf/bpf_lsm.c
-
-[ ... ]
-
-> @@ -207,6 +207,7 @@ BTF_SET_END(bpf_ima_inode_hash_denied_hooks)
->  static bool bpf_ima_inode_hash_allowed(const struct bpf_prog *prog)
->  {
->  	return bpf_lsm_is_sleepable_hook(prog->aux->attach_btf_id) &&
-> +	       !bpf_lsm_has_d_inode_locked(prog) &&
->  	       !btf_id_set_contains(&bpf_ima_inode_hash_denied_hooks,
->  				    prog->aux->attach_btf_id);
->  }
-
-The commit message says inode_post_setxattr can wait for iint->mutex
-"which the task itself holds when IMA sets security.ima".  Is
-inode_post_setxattr the only hook where that self-deadlock can happen?
-
-While IMA holds iint->mutex in ima_update_xattr(), it calls
-ima_collect_measurement() before ima_fix_xattr(), and for a writer without
-FMODE_READ ima_calc_file_hash() opens a new file instance:
-
-    /* Open a new file instance in O_RDONLY if we cannot read */
-    if (!(file->f_mode & FMODE_READ)) {
-        ...
-        f = dentry_open(&file->f_path, flags, file->f_cred);
-
-dentry_open() reaches security_file_open() through vfs_open() and
-do_dentry_open(), which runs a sleepable BPF LSM program attached to
-file_open.  file_open is not in d_inode_locked_hooks and is not in
-bpf_ima_inode_hash_denied_hooks, so the helpers are still allowed there.
-
-The helper then reaches __ima_inode_hash():
-
-    iint = ima_iint_find(inode);
-    if (iint)
-        mutex_lock(&iint->mutex);
-
-which finds the iint whose mutex the task already holds:
-
-__fput()
-  security_file_release()
-    ima_file_free()
-      ima_check_last_writer()
-        mutex_lock(&iint->mutex)
-        ima_update_xattr()
-          ima_collect_measurement()
-            ima_calc_file_hash()
-              dentry_open()
-                do_dentry_open()
-                  security_file_open()
-                    bpf_lsm_file_open
-                      bpf_ima_file_hash()
-                        __ima_inode_hash()
-                          mutex_lock(&iint->mutex)
-
-The same can happen from process_measurement(), which holds iint->mutex
-and calls ima_collect_measurement(), for an O_WRONLY open matched by an
-appraise rule with no mask, such as the fowner=0 rule of
-ima_policy=appraise_tcb.  In that case the mutex stays held, so later opens
-of the file also block in process_measurement().
-
-file_open was already sleepable when 27672f0d280a added the helper, and
-the later commits in this series do not seem to cover it.
-
-Could the changelog or the deny logic deal with file_open as well, for
-example when the hook runs from IMA's own dentry_open() in
-ima_calc_file_hash()?
 
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+On 04.12.26 14:12, Atharva Tiwari wrote:
+> Split the Apple SMC driver into a common core and a backend
+> that handles the actual communication. The existing RTKit
+> code moves to its own backend, and nothing changes for
+> Apple Silicon.
+> 
+> This lets the same SMC drivers run on other kinds of
+> hardware, starting with Intel Macs, as a replacement for
+> applesmc.
+> 
+> Tested-by: Ihor Odainyi <pv4k@odayny.com>
+> Tested-by: Antoine Sidem <sidemantoine@gmail.com>
+> Tested-by: Aditya Garg <aditya.garg@linux.dev>
+> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+> ---
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47369735357
---===============2554539164200704666==--
+Why is this is a single patch? That makes review very hard and I'm 
+pretty sure there's no need for "treewide: " here. You probably want at 
+least few mfd patches that prepare the split, then one that moves the 
+rtkit stuff to soc/apple and then probably another patch to add the ACPI 
+specific stuff that's in this commit. And the gpio changes here probably 
+should be separate as well.
+
+
+Sven
+
