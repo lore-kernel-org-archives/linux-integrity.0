@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796441284;
-	b=JjJpI0a7t+SQImV6PBuoi4XrjXSJawTQMHKCWAG1u9hdkOOFhwaH66PAIDneL8Iq81m0
-	 GOCa9kEyPBZjitlT7t16aysf1IpM1Jnlrk6Im/u+Jw+ycMaXQD2pXCNFVtW0dBMIm4wto
-	 0QHG4nyUsxy5ZpW4WiHpdfSFw35OG9rjrgLZ7d39JowULCoOlNcHOrUx5Pt6gc71eavPg
-	 wHT8h31WJe+8OXNk5m8iJAli/kqXqK9w1dXLFIxQSu+slRgXdwrwT8toF4P824TEmsw3O
-	 Gs3M1S4WS5FEXlELVokk/wvcvEyp4fL6PsJ3tLKVUAHMp4/xVfK5xOsmj84Uosq21ng==
+	t=1796441295;
+	b=D/UgKMVA2DWN84XMzVKxkkVAwP+S+wLO5bG5+2wA2PkxQ0eCmS9ubdSFuHgnhnmBnYEJ
+	 QmJ6kKwg4HVEubquZ1GewhJfXr95AkLU7dexv2FwY8yNkZLCWeiKk0Bw56/cse2/Bfc3f
+	 w4sHzTBq1yAfJPuh4nbs4/FWQ8wt7Za5exoPdK7iGnEs3EZrXT9ErEMEcUTS6qFYah7n0
+	 NnvYcvsAVc3tnEDM7RXsEyNarXMd8dVtoKbOu2pWqg8AwzZ7iEugpgaE1pShSCwSrUNLh
+	 5LiKkXDg5FLzpcOqfUy4sVXoeKmFOgOsE9c7E+W6tN7DHGU1ARGU/eblPin5nxhy+Qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796441284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796441295;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ErhFcMe0IZT1GmTdDiVPKRqdj5C3oZvqqiCo/wSZRrE=;
-	b=ZTN+K8SlJG9aQdnB/1jsW4WmxezlWWbP5LOK3xU2O05bp32p0u3eRLyhRx6PgkS4HW8l
-	 MPGSovXrQD8rQFjq3rI6muD2fa6WcP/6GijkAU4KUGTMSC1TJ+lW7dUwn4h6pBgFlY7Jy
-	 wh9OhRAcMJJffOJB+PQ0NZVeETjBILE/ftLjC1GDMzDOEnW0A8Zyt+nmqAH+9+SZ/HDBY
-	 8O7rEmQJb+r/eIGRCXzUAVWjOJQ7Nu/rvyM9lV0e30F/2rHqDsT611lwC4ZVm7urhszaw
-	 utYKP8Z/zPRqF7qAuDiiNaIm/bE98X/xoBUXGdqqU7m/qGT2yKOLbtDfdRt5IojPspw==
+	bh=OvG6aeuAPeCHNkeM6ObdGBtVWUBOJ1LBv1yh0GFxyPo=;
+	b=kVPvCKvtZ9dOxlWRC9qsEWg93ByGeqXfF3q9kWBwrsmu4urKwnruu4GFRqpnlCYf2mRi
+	 NcbSg1cswZvDfbahr/Y6iLoC54fiB2k82hLTn4zZNF2LeCD2tMcqp9MJH1xAc0NRyZhln
+	 6+mYdMw35K14HlptiCW3LUYZdlnagehy65lqPvC/KQuWK9IjfjL5AzyF01H6rgFMuN3bo
+	 LId7zea7yZp1U8wv4LiKsmqSGEWOR3rr1QMO2WfVn8MTVCo6AFWaRP2YbnCE17WXXFDBV
+	 eLGxjpa0qGaKhuAYPhnfPsB8ndeM1FZ7K4SA2sUfcX62jvNrVOpfLBaLPsfcZ8Q0Tsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hy7oxP/7";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdNxOfWr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4BD50606A33A;
-	Sat,  5 Dec 2026 03:28:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9A19F606BA42;
+	Sat,  5 Dec 2026 03:28:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hy7oxP/7
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1E0021F00A15;
-	Sat,  5 Dec 2026 03:28:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdNxOfWr
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B98E51F00A13;
+	Sat,  5 Dec 2026 03:28:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796441283;
-	bh=ErhFcMe0IZT1GmTdDiVPKRqdj5C3oZvqqiCo/wSZRrE=;
+	s=k20260515; t=1796441295;
+	bh=OvG6aeuAPeCHNkeM6ObdGBtVWUBOJ1LBv1yh0GFxyPo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hy7oxP/7n/8v1htuRiE0g+rO1lolQLqeGUYsRTySnUpHdWZ4PmGNXjzWiJJL86IEw
-	 FEdvx5DBJVhlGh4FXYfVD1lueLlFoa3zgubDOt3JvCAvNXy31UeRUzi6q8ZURF8SM0
-	 smfC5SfXmf69J7LIH0YUEaIBGFPsyH48cZtXQj668PupCXDK2YtQtjFdBAJf1QSDqg
-	 4LbRIR2qAKqz0CDjU0qFWrsalT34Yk4K1nmXCOnGQE1yTkL9KQkNoM8YLwNbUn7XpC
-	 0QCGPl8M6v3utYg1xFe1QP/0y5cPiJ4Razhx0gqUW1jMaT+l8DRyNqPGy3U52Ze8ST
-	 YZ7IjbV1kZKhw==
+	b=WdNxOfWr9eOFlbp5RLf7Qc564gUvvRoy0ZC6YNz3xU/Qxmakpfe6KbSTN0jfzq+H2
+	 MJAWt2aLYzW6EvFToqO7L1uc89moA37IGN9lj2yIu0LqpeLKKL3D8Zj/vi+nDJqX1q
+	 gUTv/O1tIClIQRDHoI8YytE8xfTZg6xRd5WHDtfeF9zDLWgmsL8EZ2gDGpYtbnw4Zv
+	 jbN3S4Y6ZwyJIH3PKqJojIEWgMj87amFpGOe8h/+qNQ7NzCcSwZCdI/D39dbGlIF2C
+	 7ei6IppQs9cpCa0kkjxo/uBjgm6B0vWxwVv3tu+skGpWKYRq8xaS/F9wyoaTPvFbk3
+	 diRkxqsrsE9VQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v10 19/28] fs: Support FSCONFIG_SET_RUN in fsconfig()
-Date: Sat,  5 Dec 2026 05:26:24 +0200
-Message-ID: <20261205032633.1702772-20-jarkko@kernel.org>
+Subject: [RFC PATCH v10 22/28] security: Add run LSM hooks
+Date: Sat,  5 Dec 2026 05:26:27 +0200
+Message-ID: <20261205032633.1702772-23-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205032633.1702772-1-jarkko@kernel.org>
 References: <20261205032633.1702772-1-jarkko@kernel.org>
@@ -134,643 +134,363 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-fsopen() and fsmount() gate on CAP_SYS_ADMIN in the caller's current
-mount namespace and initialize filesystem contexts from current's user
-and network namespaces, preventing an unprivileged external manager from
-creating superblocks and detached mounts for an unentered run.
+Security modules need visibility into run creation, teardown,
+namespace sharing, process entry, and run-wide signal delivery so
+policies can attach per-run security state and mediate operations
+on run file descriptors.
 
-Add FSCONFIG_SET_RUN and the ->set_run() fs_context operation
-so callers holding CAP_SYS_ADMIN in the target run's user namespace
-can bind a newly opened fs_context to that run once before offering
-parameters. Gate run context binding on explicit FS_RUN_MOUNT
-opt-in (or FS_USERNS_DELEGATABLE), mark tmpfs, ramfs, and devpts with
-FS_RUN_MOUNT, refresh fc->cred when FSCONFIG_SET_RUN
-authorizes and initializes the context, and keep devpts pty_reserve
-restricted to host mounts.
+Add lbs_runfd and run->security blob management alongside
+security_runfd_alloc(), security_runfd_free(),
+security_runfd_share(), security_runfd_clone(), and
+security_runfd_kill().
 
-Co-developed-by: David Howells <dhowells@redhat.com>
-Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- Documentation/filesystems/mount_api.rst |  35 ++++++-
- fs/devpts/inode.c                       |   8 +-
- fs/filesystems.c                        |  15 +++
- fs/fs_context.c                         |  21 +++-
- fs/fsopen.c                             | 131 ++++++++++++++++++++++--
- fs/internal.h                           |   6 ++
- fs/namespace.c                          |  18 +++-
- fs/ramfs/inode.c                        |   2 +-
- include/linux/fs.h                      |   1 +
- include/linux/fs_context.h              |   6 ++
- include/uapi/linux/mount.h              |   1 +
- mm/shmem.c                              |   5 +-
- 12 files changed, 230 insertions(+), 19 deletions(-)
+ include/linux/lsm_hook_defs.h |  8 ++++
+ include/linux/lsm_hooks.h     |  3 ++
+ include/linux/runfd.h         |  3 ++
+ include/linux/security.h      | 37 ++++++++++++++++++
+ kernel/runfd.c                | 43 ++++++++++++++++-----
+ security/lsm_init.c           |  6 +++
+ security/security.c           | 72 +++++++++++++++++++++++++++++++++++
+ 7 files changed, 163 insertions(+), 9 deletions(-)
 
-diff --git a/Documentation/filesystems/mount_api.rst b/Documentation/filesystems/mount_api.rst
-index e8b94357b4df..3b597f727d23 100644
---- a/Documentation/filesystems/mount_api.rst
-+++ b/Documentation/filesystems/mount_api.rst
-@@ -80,6 +80,7 @@ context.  This is represented by the fs_context structure::
- 		unsigned int		sb_flags_mask;
- 		unsigned int		s_iflags;
- 		enum fs_context_purpose	purpose:8;
-+		bool			run_bound:1;
- 		...
- 	};
- 
-@@ -123,7 +124,8 @@ The fs_context fields are as follows:
-      There are a subset of the namespaces in use by the invoking process.  They
-      retain references on each namespace.  The subscribed namespaces may be
-      replaced by the filesystem to reflect other sources, such as the parent
--     mount superblock on an automount.
-+     mount superblock on an automount, or to the target run's
-+     namespaces when bound via FSCONFIG_SET_RUN.
- 
-    * ::
- 
-@@ -186,6 +188,15 @@ The fs_context fields are as follows:
- 	FS_CONTEXT_FOR_RECONFIGURE	Change an existing mount
- 	==========================	======================================
- 
-+   * ::
+diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
+index 005a350681c3..e2ec29671269 100644
+--- a/include/linux/lsm_hook_defs.h
++++ b/include/linux/lsm_hook_defs.h
+@@ -480,3 +480,11 @@ LSM_HOOK(int, 0, bdev_alloc_security, struct block_device *bdev)
+ LSM_HOOK(void, LSM_RET_VOID, bdev_free_security, struct block_device *bdev)
+ LSM_HOOK(int, 0, bdev_setintegrity, struct block_device *bdev,
+ 	 enum lsm_integrity_type type, const void *value, size_t size)
 +
-+       bool run_bound:1
-+
-+     Set when the filesystem context has been bound to a target run via
-+     FSCONFIG_SET_RUN.  Filesystems may inspect this flag (for example in
-+     ->init_fs_context() or ->parse_param()) to distinguish run-delegated
-+     mounts from host mounts.
-+
- The mount context is created by calling vfs_new_fs_context() or
- vfs_dup_fs_context() and is destroyed with put_fs_context().  Note that the
- structure is not refcounted.
-@@ -214,6 +225,8 @@ The filesystem context points to a table of operations::
- 		int (*parse_param)(struct fs_context *fc,
- 				   struct fs_parameter *param);
- 		int (*parse_monolithic)(struct fs_context *fc, void *data);
-+		int (*set_run)(struct fs_context *fc,
-+				   struct run *run);
- 		int (*get_tree)(struct fs_context *fc);
- 		int (*reconfigure)(struct fs_context *fc);
- 	};
-@@ -272,6 +285,26 @@ manage the filesystem context.  They are as follows:
-      finds it's the standard key-val list then it may pass it off to
-      generic_parse_monolithic().
- 
-+   * ::
-+
-+	int (*set_run)(struct fs_context *fc,
-+			   struct run *run);
-+
-+     Called by FSCONFIG_SET_RUN after updating fc->user_ns, fc->net_ns,
-+     and fc->cred, setting fc->run_bound, and re-running
-+     ->init_fs_context().  Filesystems opting into FS_RUN_MOUNT (or
-+     FS_USERNS_DELEGATABLE) that capture additional namespaces from current in
-+     ->init_fs_context() (such as PID or IPC namespaces) can implement this
-+     operation to rebind their private context to the target run's
-+     namespaces.  It may update fc->user_ns (for example to a shared
-+     namespace's owning user namespace), in which case the caller must hold
-+     CAP_SYS_ADMIN in fc->user_ns or the bind fails with -EPERM.  When
-+     ->set_run is NULL, fc->user_ns must equal run->user_ns after
-+     ->init_fs_context() or the bind fails with -EOPNOTSUPP.
-+
-+     On success it should return 0.  In the case of an error, it should return
-+     a negative error code and the context transitions to FS_CONTEXT_FAILED.
-+
-    * ::
- 
- 	int (*get_tree)(struct fs_context *fc);
-diff --git a/fs/devpts/inode.c b/fs/devpts/inode.c
-index bd1e8eb26edb..814eed794da7 100644
---- a/fs/devpts/inode.c
-+++ b/fs/devpts/inode.c
-@@ -231,10 +231,14 @@ static int devpts_parse_param(struct fs_context *fc, struct fs_parameter *param)
- 
- 	switch (opt) {
- 	case Opt_uid:
-+		if (!kuid_has_mapping(fc->user_ns, result.uid))
-+			return invalf(fc, "Invalid uid");
- 		opts->uid = result.uid;
- 		opts->setuid = 1;
- 		break;
- 	case Opt_gid:
-+		if (!kgid_has_mapping(fc->user_ns, result.gid))
-+			return invalf(fc, "Invalid gid");
- 		opts->gid = result.gid;
- 		opts->setgid = 1;
- 		break;
-@@ -434,6 +438,8 @@ static int devpts_init_fs_context(struct fs_context *fc)
- 	fsi->mount_opts.max     = NR_UNIX98_PTY_MAX;
- 
- 	if (fc->purpose == FS_CONTEXT_FOR_MOUNT &&
-+	    !fc->run_bound &&
-+	    fc->user_ns == &init_user_ns &&
- 	    current->nsproxy->mnt_ns == init_task.nsproxy->mnt_ns)
- 		fsi->mount_opts.reserve = true;
- 
-@@ -457,7 +463,7 @@ static struct file_system_type devpts_fs_type = {
- 	.init_fs_context = devpts_init_fs_context,
- 	.parameters	= devpts_param_specs,
- 	.kill_sb	= devpts_kill_sb,
--	.fs_flags	= FS_USERNS_MOUNT,
-+	.fs_flags	= FS_USERNS_MOUNT | FS_RUN_MOUNT,
++#ifdef CONFIG_RUNFD
++LSM_HOOK(int, 0, runfd_alloc, struct run *run, unsigned int flags)
++LSM_HOOK(void, LSM_RET_VOID, runfd_free, struct run *run)
++LSM_HOOK(int, 0, runfd_share, struct run *run, struct ns_common *ns)
++LSM_HOOK(int, 0, runfd_clone, struct run *run)
++LSM_HOOK(int, 0, runfd_kill, struct run *run, int sig)
++#endif /* CONFIG_RUNFD */
+diff --git a/include/linux/lsm_hooks.h b/include/linux/lsm_hooks.h
+index 13621e9e233e..b4134b5a6ac7 100644
+--- a/include/linux/lsm_hooks.h
++++ b/include/linux/lsm_hooks.h
+@@ -121,6 +121,9 @@ struct lsm_blob_sizes {
+ 	unsigned int lbs_bpf_map;
+ 	unsigned int lbs_bpf_prog;
+ 	unsigned int lbs_bpf_token;
++#ifdef CONFIG_RUNFD
++	unsigned int lbs_runfd;
++#endif
  };
  
  /*
-diff --git a/fs/filesystems.c b/fs/filesystems.c
-index 3083d904df9b..9429844bf6bf 100644
---- a/fs/filesystems.c
-+++ b/fs/filesystems.c
-@@ -18,6 +18,7 @@
- #include <linux/uaccess.h>
- #include <linux/fs_parser.h>
- #include <linux/rculist.h>
-+#include "internal.h"
+diff --git a/include/linux/runfd.h b/include/linux/runfd.h
+index 7ee0edf383b0..82c498ee65f1 100644
+--- a/include/linux/runfd.h
++++ b/include/linux/runfd.h
+@@ -64,6 +64,9 @@ enum runfd_state {
+ struct run {
+ 	refcount_t		usage;
+ 	int			exit_code;
++#ifdef CONFIG_SECURITY
++	void			*security;
++#endif
+ 	struct user_namespace	*user_ns;
+ 	struct nsproxy		*ns;
+ 	struct pid		*init_pid;
+diff --git a/include/linux/security.h b/include/linux/security.h
+index 9c8f8da83251..69d180c39c6a 100644
+--- a/include/linux/security.h
++++ b/include/linux/security.h
+@@ -84,6 +84,7 @@ struct audit_krule;
+ struct ns_common;
+ struct user_namespace;
+ struct timezone;
++struct run;
  
- /*
-  * Read-mostly filesystem drivers list.
-@@ -390,6 +391,20 @@ static struct file_system_type *__get_fs_type(const char *name, int len)
- 	return fs;
+ enum lsm_event {
+ 	LSM_POLICY_CHANGE,
+@@ -2471,4 +2472,40 @@ static inline void security_initramfs_populated(void)
  }
+ #endif /* CONFIG_SECURITY */
  
-+struct file_system_type *get_fs_type_noload(const char *name)
++#ifdef CONFIG_RUNFD
++#ifdef CONFIG_SECURITY
++int security_runfd_alloc(struct run *run, unsigned int flags);
++void security_runfd_free(struct run *run);
++int security_runfd_share(struct run *run, struct ns_common *ns);
++int security_runfd_clone(struct run *run);
++int security_runfd_kill(struct run *run, int sig);
++#else
++static inline int security_runfd_alloc(struct run *run,
++				       unsigned int flags)
 +{
-+	struct file_system_type *fs;
-+	const char *dot = strchr(name, '.');
-+	int len = dot ? dot - name : strlen(name);
-+
-+	fs = __get_fs_type(name, len);
-+	if (dot && fs && !(fs->fs_flags & FS_HAS_SUBTYPE)) {
-+		put_filesystem(fs);
-+		fs = NULL;
-+	}
-+	return fs;
-+}
-+
- struct file_system_type *get_fs_type(const char *name)
- {
- 	struct file_system_type *fs;
-diff --git a/fs/fs_context.c b/fs/fs_context.c
-index a50584df97be..cd004750b99c 100644
---- a/fs/fs_context.c
-+++ b/fs/fs_context.c
-@@ -249,6 +249,7 @@ EXPORT_SYMBOL(generic_parse_monolithic);
-  * @sb_flags: Filesystem/superblock flags (SB_*)
-  * @sb_flags_mask: Applicable members of @sb_flags
-  * @purpose: The purpose that this configuration shall be used for.
-+ * @init: Whether to initialise the filesystem context immediately.
-  *
-  * Open a filesystem and create a mount context.  The mount context is
-  * initialised with the supplied flags and, if a submount/automount from
-@@ -259,7 +260,8 @@ static struct fs_context *alloc_fs_context(struct file_system_type *fs_type,
- 				      struct dentry *reference,
- 				      unsigned int sb_flags,
- 				      unsigned int sb_flags_mask,
--				      enum fs_context_purpose purpose)
-+				      enum fs_context_purpose purpose,
-+				      bool init)
- {
- 	struct fs_context *fc;
- 	int ret = -ENOMEM;
-@@ -292,6 +294,9 @@ static struct fs_context *alloc_fs_context(struct file_system_type *fs_type,
- 		break;
- 	}
- 
-+	if (!init)
-+		return fc;
-+
- 	ret = fc->fs_type->init_fs_context(fc);
- 	if (ret < 0)
- 		goto err_fc;
-@@ -307,10 +312,16 @@ struct fs_context *fs_context_for_mount(struct file_system_type *fs_type,
- 					unsigned int sb_flags)
- {
- 	return alloc_fs_context(fs_type, NULL, sb_flags, 0,
--					FS_CONTEXT_FOR_MOUNT);
-+				FS_CONTEXT_FOR_MOUNT, true);
- }
- EXPORT_SYMBOL(fs_context_for_mount);
- 
-+struct fs_context *fs_context_for_unpriv_mount(struct file_system_type *fs_type)
-+{
-+	return alloc_fs_context(fs_type, NULL, 0, 0,
-+				FS_CONTEXT_FOR_MOUNT, false);
-+}
-+
- struct fs_context *fs_context_for_reconfigure(struct dentry *dentry,
- 					unsigned int sb_flags,
- 					unsigned int sb_flags_mask)
-@@ -320,7 +331,8 @@ struct fs_context *fs_context_for_reconfigure(struct dentry *dentry,
- 		return ERR_PTR(-EINVAL);
- 
- 	return alloc_fs_context(dentry->d_sb->s_type, dentry, sb_flags,
--				sb_flags_mask, FS_CONTEXT_FOR_RECONFIGURE);
-+				sb_flags_mask, FS_CONTEXT_FOR_RECONFIGURE,
-+				true);
- }
- 
- /**
-@@ -337,7 +349,8 @@ struct fs_context *fs_context_for_submount(struct file_system_type *type,
- 	struct fs_context *fc;
- 	int ret;
- 
--	fc = alloc_fs_context(type, reference, 0, 0, FS_CONTEXT_FOR_SUBMOUNT);
-+	fc = alloc_fs_context(type, reference, 0, 0, FS_CONTEXT_FOR_SUBMOUNT,
-+			      true);
- 	if (IS_ERR(fc))
- 		return fc;
- 
-diff --git a/fs/fsopen.c b/fs/fsopen.c
-index 70024870fefa..82351d6eabe0 100644
---- a/fs/fsopen.c
-+++ b/fs/fsopen.c
-@@ -13,9 +13,14 @@
- #include <linux/security.h>
- #include <linux/anon_inodes.h>
- #include <linux/namei.h>
-+#include <linux/capability.h>
-+#include <linux/runfd.h>
-+#include <linux/nsproxy.h>
-+#include <linux/user_namespace.h>
- #include <linux/file.h>
- #include <uapi/linux/mount.h>
- #include <linux/audit.h>
-+#include <net/net_namespace.h>
- #include "internal.h"
- #include "mount.h"
- 
-@@ -41,6 +46,84 @@ static inline const char *fetch_message_locked(struct fc_log *log, size_t len,
- 	return p;
- }
- 
-+/**
-+ * DOC: FSCONFIG_SET_RUN
-+ *
-+ * ``fsconfig(fsfd, FSCONFIG_SET_RUN, NULL, NULL, run_fd)`` binds a newly
-+ * opened ``FS_RUN_MOUNT`` or ``FS_USERNS_DELEGATABLE`` filesystem context
-+ * to ``run_fd`` once before parameters are supplied. Requires
-+ * ``CAP_SYS_ADMIN`` in the run's user namespace and binds the context to the
-+ * run's user, network, PID (``proc``), and IPC (``mqueue``) namespaces.
-+ */
-+static int fsconfig_set_run(struct fs_context *fc, struct fs_parameter *param)
-+{
-+	struct user_namespace *user_ns;
-+	struct net *net;
-+	struct run *c;
-+	int ret;
-+
-+	if (!runfd_is_file(param->file))
-+		return -EINVAL;
-+
-+	c = param->file->private_data;
-+	user_ns = c->user_ns;
-+	if (!ns_capable(user_ns, CAP_SYS_ADMIN))
-+		return -EPERM;
-+	if (!(fc->fs_type->fs_flags &
-+	      (FS_RUN_MOUNT | FS_USERNS_DELEGATABLE)))
-+		return -EOPNOTSUPP;
-+
-+	if (fc->need_free && fc->ops && fc->ops->free)
-+		fc->ops->free(fc);
-+	fc->need_free = false;
-+	fc->fs_private = NULL;
-+	fc->s_fs_info = NULL;
-+	fc->ops = NULL;
-+	fc->sb_flags = 0;
-+	fc->global = false;
-+	security_free_mnt_opts(&fc->security);
-+
-+	scoped_guard(spinlock, &c->lock)
-+		net = get_net(c->ns->net_ns);
-+	put_cred(fc->cred);
-+	fc->cred = get_current_cred();
-+	put_net(fc->net_ns);
-+	fc->net_ns = net;
-+	put_user_ns(fc->user_ns);
-+	fc->user_ns = get_user_ns(user_ns);
-+
-+	fc->run_bound = true;
-+	fc->run_mnt_id = c->ns->mnt_ns->ns.ns_id;
-+
-+	ret = fc->fs_type->init_fs_context(fc);
-+	if (ret < 0) {
-+		fc->run_bound = false;
-+		fc->phase = FS_CONTEXT_FAILED;
-+		return ret;
-+	}
-+	fc->need_free = true;
-+
-+	if (fc->ops->set_run) {
-+		ret = fc->ops->set_run(fc, c);
-+		if (ret < 0) {
-+			fc->run_bound = false;
-+			fc->phase = FS_CONTEXT_FAILED;
-+			return ret;
-+		}
-+		if (!ns_capable(fc->user_ns, CAP_SYS_ADMIN)) {
-+			fc->run_bound = false;
-+			fc->phase = FS_CONTEXT_FAILED;
-+			return -EPERM;
-+		}
-+	} else if (fc->user_ns != user_ns) {
-+		fc->run_bound = false;
-+		fc->phase = FS_CONTEXT_FAILED;
-+		return -EOPNOTSUPP;
-+	}
-+	fc->phase = FS_CONTEXT_CREATE_PARAMS;
 +	return 0;
 +}
 +
- /*
-  * Allow the user to read back any error, warning or informational messages.
-  * Only one message is returned for each read(2) call.
-@@ -123,9 +206,11 @@ SYSCALL_DEFINE2(fsopen, const char __user *, _fs_name, unsigned int, flags)
- 	struct file_system_type *fs_type;
- 	struct fs_context *fc;
- 	const char *fs_name;
-+	bool priv;
- 	int ret;
++static inline void security_runfd_free(struct run *run)
++{
++}
++
++static inline int security_runfd_share(struct run *run,
++				       struct ns_common *ns)
++{
++	return 0;
++}
++
++static inline int security_runfd_clone(struct run *run)
++{
++	return 0;
++}
++
++static inline int security_runfd_kill(struct run *run, int sig)
++{
++	return 0;
++}
++#endif /* CONFIG_SECURITY */
++#endif /* CONFIG_RUNFD */
++
+ #endif /* ! __LINUX_SECURITY_H */
+diff --git a/kernel/runfd.c b/kernel/runfd.c
+index 6296b2eab12f..843f7f52fa95 100644
+--- a/kernel/runfd.c
++++ b/kernel/runfd.c
+@@ -42,15 +42,13 @@
+ #include <linux/uts_namespace.h>
+ #include <net/net_namespace.h>
+ #include <linux/idr.h>
++#include <linux/security.h>
+ #include <uapi/linux/runfd.h>
  
--	if (!may_mount())
-+	priv = may_mount();
-+	if (!priv && !IS_ENABLED(CONFIG_RUNFD))
+ #include "exit.h"
+ 
+-void runfd_put(struct run *c)
++static void runfd_free(struct run *c)
+ {
+-	if (!c || !refcount_dec_and_test(&c->usage))
+-		return;
+-
+ 	if (c->ns)
+ 		put_nsproxy(c->ns);
+ 	if (c->init_pid)
+@@ -62,6 +60,15 @@ void runfd_put(struct run *c)
+ 	kfree(c);
+ }
+ 
++void runfd_put(struct run *c)
++{
++	if (!c || !refcount_dec_and_test(&c->usage))
++		return;
++
++	security_runfd_free(c);
++	runfd_free(c);
++}
++
+ static __poll_t runfd_poll(struct file *file, poll_table *wait)
+ {
+ 	struct run *run = file->private_data;
+@@ -144,6 +151,7 @@ static long runfd_share_nsfd(struct run *c, unsigned long arg)
+ 	struct ns_common *old_time_children = NULL;
+ 	struct ns_common *old_ns = NULL;
+ 	struct ns_common *ns;
++	int ret;
+ 
+ 	if (arg > INT_MAX)
+ 		return -EBADF;
+@@ -174,6 +182,10 @@ static long runfd_share_nsfd(struct run *c, unsigned long arg)
+ 	if (!runfd_may_use_ns(ns))
  		return -EPERM;
  
- 	if (flags & ~FSOPEN_CLOEXEC)
-@@ -137,17 +222,23 @@ SYSCALL_DEFINE2(fsopen, const char __user *, _fs_name, unsigned int, flags)
- 
- 	audit_log_fsopen(fs_name);
- 
--	fs_type = get_fs_type(fs_name);
-+	fs_type = priv ? get_fs_type(fs_name) : get_fs_type_noload(fs_name);
- 	kfree(fs_name);
- 	if (!fs_type)
--		return -ENODEV;
-+		return priv ? -ENODEV : -EPERM;
- 
--	fc = fs_context_for_mount(fs_type, 0);
-+	if (!priv && !(fs_type->fs_flags & FS_RUN_MOUNT)) {
-+		put_filesystem(fs_type);
-+		return -EPERM;
-+	}
++	ret = security_runfd_share(c, ns);
++	if (ret)
++		return ret;
 +
-+	fc = priv ? fs_context_for_mount(fs_type, 0) :
-+		    fs_context_for_unpriv_mount(fs_type);
- 	put_filesystem(fs_type);
- 	if (IS_ERR(fc))
- 		return PTR_ERR(fc);
- 
--	fc->phase = FS_CONTEXT_CREATE_PARAMS;
-+	fc->phase = priv ? FS_CONTEXT_CREATE_NS : FS_CONTEXT_AWAITING_NS;
- 
- 	ret = fscontext_alloc_log(fc);
- 	if (ret < 0)
-@@ -222,7 +313,8 @@ static int vfs_cmd_create(struct fs_context *fc, bool exclusive)
- 	struct super_block *sb;
- 	int ret;
- 
--	if (fc->phase != FS_CONTEXT_CREATE_PARAMS)
-+	if (fc->phase != FS_CONTEXT_CREATE_NS &&
-+	    fc->phase != FS_CONTEXT_CREATE_PARAMS)
- 		return -EBUSY;
- 
- 	if (!mount_capable(fc))
-@@ -291,6 +383,8 @@ static int vfs_fsconfig_locked(struct fs_context *fc, int cmd,
- 	ret = finish_clean_context(fc);
- 	if (ret)
- 		return ret;
-+	if (fc->phase == FS_CONTEXT_AWAITING_NS && cmd != FSCONFIG_SET_RUN)
-+		return -EPERM;
- 	switch (cmd) {
- 	case FSCONFIG_CMD_CREATE:
- 		return vfs_cmd_create(fc, false);
-@@ -298,9 +392,17 @@ static int vfs_fsconfig_locked(struct fs_context *fc, int cmd,
- 		return vfs_cmd_create(fc, true);
- 	case FSCONFIG_CMD_RECONFIGURE:
- 		return vfs_cmd_reconfigure(fc);
-+	case FSCONFIG_SET_RUN:
-+		if (fc->phase != FS_CONTEXT_AWAITING_NS &&
-+		    fc->phase != FS_CONTEXT_CREATE_NS)
-+			return -EBUSY;
-+		return fsconfig_set_run(fc, param);
-+
- 	default:
--		if (fc->phase != FS_CONTEXT_CREATE_PARAMS &&
--		    fc->phase != FS_CONTEXT_RECONF_PARAMS)
-+		if (fc->phase == FS_CONTEXT_CREATE_NS)
-+			fc->phase = FS_CONTEXT_CREATE_PARAMS;
-+		else if (fc->phase != FS_CONTEXT_CREATE_PARAMS &&
-+			 fc->phase != FS_CONTEXT_RECONF_PARAMS)
+ 	scoped_guard(spinlock, &c->lock) {
+ 		if (c->state != RUNFD_INIT)
  			return -EBUSY;
+@@ -322,6 +334,7 @@ int runfd_send_signal(struct file *file, int sig,
+ 	bool any_perm = false;
+ 	int other_err = 0;
+ 	struct pid *pid;
++	int ret;
+ 	int nr;
  
- 		return vfs_parse_fs_param(fc, param);
-@@ -390,6 +492,12 @@ SYSCALL_DEFINE5(fsconfig,
- 		if (!_key || _value || aux < 0)
- 			return -EINVAL;
- 		break;
-+	case FSCONFIG_SET_RUN:
-+		if (!IS_ENABLED(CONFIG_RUNFD))
-+			return -EOPNOTSUPP;
-+		if (_key || _value || aux < 0)
-+			return -EINVAL;
-+		break;
- 	case FSCONFIG_CMD_CREATE:
- 	case FSCONFIG_CMD_CREATE_EXCL:
- 	case FSCONFIG_CMD_RECONFIGURE:
-@@ -457,6 +565,12 @@ SYSCALL_DEFINE5(fsconfig,
- 			goto out_key;
- 		param.dirfd = aux;
- 		break;
-+	case FSCONFIG_SET_RUN:
-+		ret = -EBADF;
-+		param.file = fget(aux);
-+		if (!param.file)
-+			goto out_key;
-+		break;
- 	default:
- 		break;
+ 	if (info || flags || sig < 0 || !valid_signal(sig))
+@@ -331,6 +344,10 @@ int runfd_send_signal(struct file *file, int sig,
+ 	if (READ_ONCE(run->state) != RUNFD_RUNNING)
+ 		return -ESRCH;
+ 
++	ret = security_runfd_kill(run, sig);
++	if (ret)
++		return ret;
++
+ 	scoped_guard(rcu) {
+ 		read_lock(&tasklist_lock);
+ 		idr_for_each_entry(&pid_ns->idr, pid, nr) {
+@@ -494,20 +511,20 @@ static struct run *runfd_create(unsigned int flags)
+ 	user_ns = runfd_create_user_ns();
+ 	if (IS_ERR(user_ns)) {
+ 		ret = PTR_ERR(user_ns);
+-		goto err_put;
++		goto err_free;
  	}
-@@ -482,6 +596,7 @@ SYSCALL_DEFINE5(fsconfig,
- 			putname(param.name);
- 		break;
- 	case FSCONFIG_SET_FD:
-+	case FSCONFIG_SET_RUN:
- 		if (param.file)
- 			fput(param.file);
- 		break;
-diff --git a/fs/internal.h b/fs/internal.h
-index ee3f796241ac..c7b57263ac83 100644
---- a/fs/internal.h
-+++ b/fs/internal.h
-@@ -40,12 +40,18 @@ int __block_write_begin_int(struct folio *folio, loff_t pos, unsigned len,
-  */
- extern void __init chrdev_init(void);
+ 	c->user_ns = user_ns;
+ 	ns_ref_active_get(user_ns);
  
-+/*
-+ * filesystems.c
-+ */
-+struct file_system_type *get_fs_type_noload(const char *name);
+ 	if (!ns_capable(user_ns, CAP_SYS_ADMIN)) {
+ 		ret = -EPERM;
+-		goto err_put;
++		goto err_free;
+ 	}
+ 
+ 	ns = create_new_namespaces(clone_flags, current, user_ns, NULL);
+ 	if (IS_ERR(ns)) {
+ 		ret = PTR_ERR(ns);
+-		goto err_put;
++		goto err_free;
+ 	}
+ 
+ 	if (ns->time_ns != ns->time_ns_for_children) {
+@@ -518,10 +535,14 @@ static struct run *runfd_create(unsigned int flags)
+ 	c->ns = ns;
+ 	nsproxy_ns_active_get(ns);
+ 
++	ret = security_runfd_alloc(c, flags);
++	if (ret < 0)
++		goto err_free;
 +
- /*
-  * fs_context.c
-  */
- extern int parse_monolithic_mount_data(struct fs_context *, void *);
- extern void vfs_clean_context(struct fs_context *fc);
- extern int finish_clean_context(struct fs_context *fc);
-+struct fs_context *fs_context_for_unpriv_mount(struct file_system_type *fs_type);
+ 	return c;
  
- /*
-  * namei.c
-diff --git a/fs/namespace.c b/fs/namespace.c
-index ced125eff59b..f91b15d56a2f 100644
---- a/fs/namespace.c
-+++ b/fs/namespace.c
-@@ -4722,7 +4722,8 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
- 	    !ns_capable(current_user_ns(), CAP_SYS_ADMIN))
- 		return -EPERM;
+-err_put:
+-	runfd_put(c);
++err_free:
++	runfd_free(c);
+ 	return ERR_PTR(ret);
+ }
  
--	if (!(flags & FSMOUNT_NAMESPACE) && !may_mount())
-+	if (!(flags & FSMOUNT_NAMESPACE) && !IS_ENABLED(CONFIG_RUNFD) &&
-+	    !may_mount())
- 		return -EPERM;
- 
- 	if (attr_flags & ~FSMOUNT_VALID_FLAGS)
-@@ -4757,6 +4758,16 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
+@@ -682,6 +703,10 @@ int runfd_prepare_fork(struct kernel_clone_args *args)
  	if (ret)
- 		return ret;
+ 		goto err_forking;
  
-+	if (fc->run_bound) {
-+		if (flags & FSMOUNT_NAMESPACE)
-+			return -EINVAL;
-+		if (!ns_capable(fc->user_ns, CAP_SYS_ADMIN))
-+			return -EPERM;
-+	} else if (!(flags & FSMOUNT_NAMESPACE) &&
-+		   IS_ENABLED(CONFIG_RUNFD) && !may_mount()) {
-+		return -EPERM;
-+	}
++	ret = security_runfd_clone(run);
++	if (ret)
++		goto err_forking;
 +
- 	/* There must be a valid superblock or we can't mount it */
- 	ret = -EINVAL;
- 	if (!fc->root)
-@@ -4798,9 +4809,12 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
- 		return FD_ADD((flags & FSMOUNT_CLOEXEC) ? O_CLOEXEC : 0,
- 			      open_new_namespace(&new_path, MOUNT_COPY_NEW));
+ 	args->run_file = no_free_ptr(file);
+ 	args->run = run;
+ 	args->run_bootstrapping = bootstrapping;
+diff --git a/security/lsm_init.c b/security/lsm_init.c
+index 8d5ecea99c46..ec74af5c8652 100644
+--- a/security/lsm_init.c
++++ b/security/lsm_init.c
+@@ -316,6 +316,9 @@ static void __init lsm_prepare(struct lsm_info *lsm)
+ 	lsm_blob_size_update(&blobs->lbs_bpf_map, &blob_sizes.lbs_bpf_map);
+ 	lsm_blob_size_update(&blobs->lbs_bpf_prog, &blob_sizes.lbs_bpf_prog);
+ 	lsm_blob_size_update(&blobs->lbs_bpf_token, &blob_sizes.lbs_bpf_token);
++#ifdef CONFIG_RUNFD
++	lsm_blob_size_update(&blobs->lbs_runfd, &blob_sizes.lbs_runfd);
++#endif
+ }
  
--	ns = alloc_mnt_ns(current->nsproxy->mnt_ns->user_ns, true);
-+	ns = alloc_mnt_ns(fc->run_bound ? fc->user_ns :
-+			  current->nsproxy->mnt_ns->user_ns, true);
- 	if (IS_ERR(ns))
- 		return PTR_ERR(ns);
-+	if (fc->run_bound)
-+		ns->seq_origin = fc->run_mnt_id;
- 	mnt = real_mount(new_path.mnt);
- 	ns->root = mnt;
- 	ns->nr_mounts = 1;
-diff --git a/fs/ramfs/inode.c b/fs/ramfs/inode.c
-index ef91b933d4e6..4a3801b501e5 100644
---- a/fs/ramfs/inode.c
-+++ b/fs/ramfs/inode.c
-@@ -319,7 +319,7 @@ static struct file_system_type ramfs_fs_type = {
- 	.init_fs_context = ramfs_init_fs_context,
- 	.parameters	= ramfs_fs_parameters,
- 	.kill_sb	= ramfs_kill_sb,
--	.fs_flags	= FS_USERNS_MOUNT,
-+	.fs_flags	= FS_USERNS_MOUNT | FS_RUN_MOUNT,
- };
+ /**
+@@ -460,6 +463,9 @@ int __init security_init(void)
+ 		lsm_pr("blob(bpf_map) size %d\n", blob_sizes.lbs_bpf_map);
+ 		lsm_pr("blob(bpf_prog) size %d\n", blob_sizes.lbs_bpf_prog);
+ 		lsm_pr("blob(bpf_token) size %d\n", blob_sizes.lbs_bpf_token);
++#ifdef CONFIG_RUNFD
++		lsm_pr("blob(run) size %d\n", blob_sizes.lbs_runfd);
++#endif
+ 	}
  
- static int __init init_ramfs_fs(void)
-diff --git a/include/linux/fs.h b/include/linux/fs.h
-index 5b3a100aba77..91479495b49e 100644
---- a/include/linux/fs.h
-+++ b/include/linux/fs.h
-@@ -2306,6 +2306,7 @@ struct file_system_type {
- #define FS_USERNS_MOUNT_RESTRICTED 512	/* Restrict mount in userns if not already visible */
- #define FS_USERNS_DELEGATABLE	1024	/* Can be mounted inside userns from outside */
- #define FS_DISALLOW_NOTIFY	2048	/* No fsnotify marks on its objects */
-+#define FS_RUN_MOUNT	4096	/* Supports FSCONFIG_SET_RUN */
- #define FS_RENAME_DOES_D_MOVE	32768	/* FS will handle d_move() during rename() internally. */
- 	int (*init_fs_context)(struct fs_context *);
- 	const struct fs_parameter_spec *parameters;
-diff --git a/include/linux/fs_context.h b/include/linux/fs_context.h
-index d1727dffecc5..a015b0b24803 100644
---- a/include/linux/fs_context.h
-+++ b/include/linux/fs_context.h
-@@ -23,6 +23,7 @@ struct net;
- struct pid_namespace;
- struct super_block;
- struct user_namespace;
-+struct run;
- struct vfsmount;
- struct path;
+ 	if (blob_sizes.lbs_file)
+diff --git a/security/security.c b/security/security.c
+index c93c94103d2e..c8e47ac9ed39 100644
+--- a/security/security.c
++++ b/security/security.c
+@@ -30,6 +30,7 @@
+ #include <linux/overflow.h>
+ #include <linux/perf_event.h>
+ #include <linux/fs.h>
++#include <linux/runfd.h>
+ #include <net/flow.h>
+ #include <net/sock.h>
  
-@@ -36,6 +37,8 @@ enum fs_context_purpose {
-  * Userspace usage phase for fsopen/fspick.
-  */
- enum fs_context_phase {
-+	FS_CONTEXT_AWAITING_NS,		/* Unprivileged context awaiting target ns */
-+	FS_CONTEXT_CREATE_NS,		/* Set namespaces for sb creation */
- 	FS_CONTEXT_CREATE_PARAMS,	/* Loading params for sb creation */
- 	FS_CONTEXT_CREATING,		/* A superblock is being created */
- 	FS_CONTEXT_AWAITING_MOUNT,	/* Superblock created, awaiting fsmount() */
-@@ -101,6 +104,7 @@ struct fs_context {
- 	const char		*source;	/* The source name (eg. dev path) */
- 	void			*security;	/* LSM options */
- 	void			*s_fs_info;	/* Proposed s_fs_info */
-+	u64			run_mnt_id;	/* Target run mnt_ns ID */
- 	unsigned int		sb_flags;	/* Proposed superblock flags (SB_*) */
- 	unsigned int		sb_flags_mask;	/* Superblock flags that were changed */
- 	unsigned int		s_iflags;	/* OR'd with sb->s_iflags */
-@@ -110,6 +114,7 @@ struct fs_context {
- 	bool			global:1;	/* Goes into &init_user_ns */
- 	bool			oldapi:1;	/* Coming from mount(2) */
- 	bool			exclusive:1;    /* create new superblock, reject existing one */
-+	bool			run_bound:1;	/* Bound via FSCONFIG_SET_RUN */
- };
- 
- struct fs_context_operations {
-@@ -117,6 +122,7 @@ struct fs_context_operations {
- 	int (*dup)(struct fs_context *fc, struct fs_context *src_fc);
- 	int (*parse_param)(struct fs_context *fc, struct fs_parameter *param);
- 	int (*parse_monolithic)(struct fs_context *fc, void *data);
-+	int (*set_run)(struct fs_context *fc, struct run *run);
- 	int (*get_tree)(struct fs_context *fc);
- 	int (*reconfigure)(struct fs_context *fc);
- };
-diff --git a/include/uapi/linux/mount.h b/include/uapi/linux/mount.h
-index cb4f7175db02..8818559939af 100644
---- a/include/uapi/linux/mount.h
-+++ b/include/uapi/linux/mount.h
-@@ -107,6 +107,7 @@ enum fsconfig_command {
- 	FSCONFIG_CMD_CREATE	= 6,	/* Create new or reuse existing superblock */
- 	FSCONFIG_CMD_RECONFIGURE = 7,	/* Invoke superblock reconfiguration */
- 	FSCONFIG_CMD_CREATE_EXCL = 8,	/* Create new superblock, fail if reusing existing superblock */
-+	FSCONFIG_SET_RUN	= 9,	/* Set target run, supplied by fd */
- };
- 
- /*
-diff --git a/mm/shmem.c b/mm/shmem.c
-index a5713109c843..d511d0f35cc6 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -5632,7 +5632,8 @@ static struct file_system_type shmem_fs_type = {
- 	.parameters	= shmem_fs_parameters,
- #endif
- 	.kill_sb	= kill_anon_super,
--	.fs_flags	= FS_USERNS_MOUNT | FS_ALLOW_IDMAP | FS_MGTIME,
-+	.fs_flags	= FS_USERNS_MOUNT | FS_RUN_MOUNT |
-+			  FS_ALLOW_IDMAP | FS_MGTIME,
- };
- 
- #if defined(CONFIG_SYSFS) && defined(CONFIG_TMPFS)
-@@ -6061,7 +6062,7 @@ static struct file_system_type shmem_fs_type = {
- 	.init_fs_context = ramfs_init_fs_context,
- 	.parameters	= ramfs_fs_parameters,
- 	.kill_sb	= ramfs_kill_sb,
--	.fs_flags	= FS_USERNS_MOUNT,
-+	.fs_flags	= FS_USERNS_MOUNT | FS_RUN_MOUNT,
- };
- 
- void __init shmem_init(void)
+@@ -5804,3 +5805,74 @@ void security_initramfs_populated(void)
+ {
+ 	call_void_hook(initramfs_populated);
+ }
++
++#ifdef CONFIG_RUNFD
++/**
++ * security_runfd_alloc() - Allocate LSM blob and check run creation
++ * @run: the new run
++ * @flags: creation flags passed to runfd()
++ *
++ * Return: 0 on success, negative error code on failure.
++ */
++int security_runfd_alloc(struct run *run, unsigned int flags)
++{
++	int rc;
++
++	rc = lsm_blob_alloc(&run->security, blob_sizes.lbs_runfd,
++			    GFP_KERNEL);
++	if (unlikely(rc))
++		return rc;
++
++	rc = call_int_hook(runfd_alloc, run, flags);
++	if (unlikely(rc))
++		security_runfd_free(run);
++
++	return rc;
++}
++
++/**
++ * security_runfd_free() - Release LSM blob from @run
++ * @run: the run being freed
++ */
++void security_runfd_free(struct run *run)
++{
++	call_void_hook(runfd_free, run);
++	kfree(run->security);
++	run->security = NULL;
++}
++
++/**
++ * security_runfd_share() - Check permission to share @ns into @run
++ * @run: the target run
++ * @ns: the namespace being shared
++ *
++ * Return: 0 if permission is granted, negative error code on failure.
++ */
++int security_runfd_share(struct run *run, struct ns_common *ns)
++{
++	return call_int_hook(runfd_share, run, ns);
++}
++
++/**
++ * security_runfd_clone() - Check permission to spawn into @run
++ * @run: the target run
++ *
++ * Return: 0 if permission is granted, negative error code on failure.
++ */
++int security_runfd_clone(struct run *run)
++{
++	return call_int_hook(runfd_clone, run);
++}
++
++/**
++ * security_runfd_kill() - Check permission to signal @run
++ * @run: the target run
++ * @sig: signal number (or 0 for permission probe)
++ *
++ * Return: 0 if permission is granted, negative error code on failure.
++ */
++int security_runfd_kill(struct run *run, int sig)
++{
++	return call_int_hook(runfd_kill, run, sig);
++}
++#endif /* CONFIG_RUNFD */
 -- 
 2.47.3
 
