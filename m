@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796441303;
-	b=e+nxhgKeNn0UPjBaJYvL8CAayTw+kK9buxLvZEQ6znGyngB/xBHVUdHL+DNMjRWdTClG
-	 OoYR1sSi/a90zJ2oZQR/eUQ5t2WzZo8U6eVxPissQb/f82PUJxYSCsNCSr8GwTatLB1Ta
-	 itEkdDVg6wsPmcQskKGunntFMHwCsZ7EbBnZBrCKQqXSHkLYb1F+G6b5vqr7n8gbGom2x
-	 TaqSvqGI0pmTZg3FBV6AU1TfHZmfQtrKu/SgmcvViVbuXBJ7KNH8Z4RHBkzmhmjnahjQt
-	 5BgbfIsg3jkN5v9roaEHQRACA9cOXVsj6hLduTWNFSxSimRc+AeGBLQO+kGBR5BQ7rg==
+	t=1796441311;
+	b=bybja+ERzfpUVkwFTspHDfTPV/u56VG03obMtKISL4wVCO0YrcmT5oGLYpO9dy9+VGRe
+	 BTJZdPf9roLPq1Pfy657qQES5ITC6vcoZoVgONh/LgXMhJJy+YhY1mL9bJZlXVBe0zxU2
+	 CLGo7ZSnmTtqB9xQVoPOFM074NtYHJXvsaMxsUCFnpuUneM6rKb3toLBVX96znzFHuZ7B
+	 2RbEZCtvXVFfl2vy8hDdfMgmo5J2MiXC5MaA+ahUDfJDrNkAcXg/ErpuK1HW4nZ49gLxB
+	 LEkMaeSpKSiCK6RLMysb5ik+LjjW/TYE42Vzrqbd/aog/Sqo0pt+BlpB1Dbi9KvT1YA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796441303;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796441311;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=+V6NMWxc0Hfo1mLlg/ql1+ZNVT1cQJYCnKXGuNsyi0I=;
-	b=lth1FsKH30FFUPhhzh7TvV+FrKoaUh1GwjPpnySfPlcnclnr1MHckdbqHr2UJXIqX/lL
-	 tWZtXrpCTM+hBbtQTmTAtbK4TaW/jL4s00GTH43TRmXnD/F/3T9+/B7slFzGhC0pnS8Ns
-	 aOIgW2nuO2F6sj8l7MX1Yx5hEesrUZ7xQrCdgSQV1kajDC4NOG1f30j5RPY+2bOBgLbjq
-	 fwFSJYx9GPGTbqFpW+DyhC7zFMHzYeAYipB0ec7Ee8qcVTSdCxdrtefxEnhI7KsfUkasy
-	 qBpImbgMQ2jyjaEdJDGlR0qcF/cX//aEfwXo/Fx+4AzlWAJLvMp7Se6lQ80pZ5/iplQ==
+	bh=JcpHI7PZoWHcyw+LnyRq4uP07RBHSMOUQb8D6tVTY4c=;
+	b=UDbzZdtsbn0otOgJBjT4DJG9lO7q6TgM3urIdV/m5EsZQSgS8yuheRzkxbOK19LFPjpK
+	 hVhnret4OVqVGxnOyMHbJ93nlTVWiu22BMsivc9aOYcYOrHRgJEwfFsRfbZm12o+aDcEn
+	 tvEEBJMTSPViicom+bLJr97/j3frjd2chQufPpzGCRVlYXNsoK9cHbJC8V/hg/Wr2kJW0
+	 9JK1t1oPtP6Xql3h0yFnPOSrAHSmTD8O4ui/tfY+i9V6YPnA6LLfOaKFlm5C3P6M88nTu
+	 b8XmX+GRIB/jmXtPEzsi7tcAQsEn224fAE0k9+Bd5V00FXEIW/r/Y9jcb5/f8HghAhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nXSUU0M+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cndnsPAQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 67EC2606A6A9;
-	Sat,  5 Dec 2026 03:28:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3E028606C29D;
+	Sat,  5 Dec 2026 03:28:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nXSUU0M+
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 864F81F00A07;
-	Sat,  5 Dec 2026 03:28:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cndnsPAQ
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 49A361F00A12;
+	Sat,  5 Dec 2026 03:28:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796441303;
-	bh=+V6NMWxc0Hfo1mLlg/ql1+ZNVT1cQJYCnKXGuNsyi0I=;
+	s=k20260515; t=1796441311;
+	bh=JcpHI7PZoWHcyw+LnyRq4uP07RBHSMOUQb8D6tVTY4c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nXSUU0M+OY4jzN3ZzT/1oyMWMFmYIPTe77j9Q5IOnbxI6TNo9IB+FdATdQS8Tq/Sc
-	 eZV5cyJIi+I/nLgca67NvG8ZRZXDtwJV+edMYJOCztsZs5dOMsW61ivgHRNbdPuZ57
-	 AQyFu83Zl/xntx9Qbd0jEQQTmiSm0PlW6SAdnGv8iVdTbJ+4wlYGXi6kyTGutD943K
-	 p9gLAuHlhf2FOjm8lspcpbndKGh9QV/WbHfTXrghBYLzl3r5wy1WvrLX3Fu8I0vWCd
-	 ppTjabOdYFxMVT8xAES2kw/E8YCi5eI69qOqpMmCIJh4wKBuVdWBsLf7fZfAyCRib9
-	 GhG4QX4YNUvuw==
+	b=cndnsPAQYKVGgRqfNAzEgG4gBMXtHAs3um7zuem46tOn0Z8E6JZY7xNNjb3kz+G19
+	 gwBDdB15I6QTUqb9wiNT/gkn0bd5v5ApdYFIY6vUnzWoaQAD+6lYJpVZSGoS5lRWhR
+	 qTKb6YFjMKrdBQ+/Y+lmR8Ad/UiB3lJZxXUSvXo9A1TItYl3z8+A4fhAyTgDtKPSQv
+	 eK9pknKXZhVpoHRpnHN5aepq7h3WoKRDdr5vg5Oc2Tk6ZmErjPx2kj1dtVeZ4gbdc7
+	 quLOyZhEvkSd0H4D80meOAiZUDitVz6TbcP8CLj1vBoApAoeIVk47Hf9guxtnuARIQ
+	 4lal+udEJ+NpA==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v10 24/28] bpf: Register run LSM hooks
-Date: Sat,  5 Dec 2026 05:26:29 +0200
-Message-ID: <20261205032633.1702772-25-jarkko@kernel.org>
+Subject: [RFC PATCH v10 26/28] ioctl: Register the runfd ioctl range
+Date: Sat,  5 Dec 2026 05:26:31 +0200
+Message-ID: <20261205032633.1702772-27-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205032633.1702772-1-jarkko@kernel.org>
 References: <20261205032633.1702772-1-jarkko@kernel.org>
@@ -134,56 +134,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-BPF LSM programs need sleepable and untrusted hook classifications for
-the run LSM hooks in order to attach policies to run
-allocation, namespace sharing, cloning, signaling, and release.
-
-Register bpf_lsm_runfd_alloc, bpf_lsm_runfd_share,
-bpf_lsm_runfd_clone, and bpf_lsm_runfd_kill in
-sleepable_lsm_hooks, and bpf_lsm_runfd_alloc and
-bpf_lsm_runfd_free in untrusted_lsm_hooks under CONFIG_RUNFD.
+Reserve ioctl magic 0xB9, sequence numbers 0x00 through 0x0F, for
+RUNFS_GET_NFSD and RUNFS_SHARE_NFSD.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- kernel/bpf/bpf_lsm.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ Documentation/userspace-api/ioctl/ioctl-number.rst | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
-index ae23511fd811..f41cebc1af4a 100644
---- a/kernel/bpf/bpf_lsm.c
-+++ b/kernel/bpf/bpf_lsm.c
-@@ -16,6 +16,7 @@
- #include <linux/btf_ids.h>
- #include <linux/ima.h>
- #include <linux/bpf-cgroup.h>
-+#include <linux/runfd.h>
- 
- /* For every LSM hook that allows attachment of BPF programs, declare a nop
-  * function where a BPF program can be attached. Notably, we qualify each with
-@@ -404,6 +405,12 @@ BTF_ID(func, bpf_lsm_task_setscheduler)
- BTF_ID(func, bpf_lsm_userns_create)
- BTF_ID(func, bpf_lsm_bdev_alloc_security)
- BTF_ID(func, bpf_lsm_bdev_setintegrity)
-+#ifdef CONFIG_RUNFD
-+BTF_ID(func, bpf_lsm_runfd_alloc)
-+BTF_ID(func, bpf_lsm_runfd_share)
-+BTF_ID(func, bpf_lsm_runfd_clone)
-+BTF_ID(func, bpf_lsm_runfd_kill)
-+#endif /* CONFIG_RUNFD */
- BTF_SET_END(sleepable_lsm_hooks)
- 
- BTF_SET_START(untrusted_lsm_hooks)
-@@ -422,6 +429,10 @@ BTF_ID(func, bpf_lsm_sk_free_security)
- BTF_ID(func, bpf_lsm_task_free)
- BTF_ID(func, bpf_lsm_bdev_alloc_security)
- BTF_ID(func, bpf_lsm_bdev_free_security)
-+#ifdef CONFIG_RUNFD
-+BTF_ID(func, bpf_lsm_runfd_alloc)
-+BTF_ID(func, bpf_lsm_runfd_free)
-+#endif /* CONFIG_RUNFD */
- BTF_SET_END(untrusted_lsm_hooks)
- 
- bool bpf_lsm_is_sleepable_hook(u32 btf_id)
+diff --git a/Documentation/userspace-api/ioctl/ioctl-number.rst b/Documentation/userspace-api/ioctl/ioctl-number.rst
+index dbe462040999..ee1f8cd048c2 100644
+--- a/Documentation/userspace-api/ioctl/ioctl-number.rst
++++ b/Documentation/userspace-api/ioctl/ioctl-number.rst
+@@ -385,6 +385,7 @@ Code  Seq#    Include File                                             Comments
+ 0xB8  01-02  uapi/misc/mrvl_cn10k_dpi.h                                Marvell CN10K DPI driver
+ 0xB8  all    uapi/linux/mshv.h                                         Microsoft Hyper-V /dev/mshv driver
+                                                                        <mailto:linux-hyperv@vger.kernel.org>
++0xB9  00-0F  uapi/linux/runfd.h                                       runfd uAPI
+ 0xBA  00-0F  uapi/linux/liveupdate.h                                   Pasha Tatashin
+                                                                        <mailto:pasha.tatashin@soleen.com>
+ 0xC0  00-0F  linux/usb/iowarrior.h
 -- 
 2.47.3
 
