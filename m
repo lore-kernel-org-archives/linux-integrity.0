@@ -1,114 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796674378;
-	b=3Oaud5+hoKI+t0KPVFGti19Fj669beDz6c0VtGXxq1QONNx0/Y9gX7QCa0WjHaWH3DxQ
-	 kGgQrSpl6WAbKD8ZZ7GQXG868ld6MTN+dp1M1sbrhvZlejIbNL8KovOg++vYqkl1dHuji
-	 C8GX9eEX5DDYvN1fbtyblSYRFhcCf0EsNWaTZrClMKTRdUVOLWAydh0o9Y2nbCaSyvhBD
-	 Q5nV+B6sol08x7nlWjhlYZiGFH15FGZ1lhP02GRTWADTjXO/RWqbg+YMXTBReQawIMtax
-	 UrqSMhlWAWGV0pMrwgHofNcxXdqEVsuS2HnJYINw+NaGMHIAvZV6ngvt029L9Zfk+7g==
+	t=1796679072;
+	b=w1lKolM3Rwwj2vo5DKmuhQAPh09S7LpSx82O2Sm/EkYD6HaoShnPWbgVaJ2JD9cJM03N
+	 VHGRIrqCzeVpzBIhrCioYK2jmkLojQGaviUPXVAroTr6fTE8hquQL8IuSxdp1+pAXU0Mk
+	 atS4o7HKOFDSoSU/V3vSMo38ppbInuSOKgnIa2NiW4/Xpe+g4elZQxpUHKjN00QZT49x9
+	 z2IgfduXOEsExs8Nnbqhc9yVG2l0Vi64Zo2eqexlzKP6QcSJSx28c/S98BvWXaxbh+/XM
+	 ws+ogebBEkLOYR4ZbvkveHxAaBAwt+cG25brKTQp4wpQKKMQjSfD5I8BF6VG/VSv24Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674378;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XlduEcFVnPbufLkYwmMMbhID2D62pVcqNULRmgVTafM=;
-	b=aHxQTrxBlg1wz3ZJOEcu9GzqVShZujmpU2FM5Oegm3+qO7LWjfmtpGtE5NEzoTt/swf2
-	 7FUV3F+D0EfdgH4t4i7CFKMN7yi0uthcUDpH2UtLbxGTtraDRUSSfCYyohcMamDRjr9Oh
-	 gQwe1zqW5aAXtZGl0YjqDZ3D78WGlOLG8PKRMSY/U8X90Xh5Ju3AOeF41YKpFCVopZw9g
-	 YSCujQvWCZpQFanuzNToLvriSEkQiyfFPW2PkJbIkCOfkff7iKXocOpoz5/dnHiC82OhE
-	 BGd73MYyi9lDlx0m38oJv9LLbvZ1Y8SNbbfeV87tytOaBLe2kC8hwCM2NOpil4JPpKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679072;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Mime-Version:Content-Type:
+	 Date:Message-Id:From:To:Subject:Cc:References:In-Reply-To:
+	 X-Scanned-By;
+	bh=pyz/6LtVXKlr9a8y6cJXQ97xxKeBLYNt/uur4yDC4cQ=;
+	b=Z+UaDMU7RFhMtICnV+YI40DD/EcOtfdbjVGVaOpnDqxm9127d+D4ZuD0CPiJwhRtdBgf
+	 FwVAC0DbaJ/Z8BsF1kCAZq6u6y1jN4patQG6AruT2fEDK1KwuvzbQLOv2WmO409ek8Km/
+	 FfvK77q2zAAMl9R1WlGYS6fqAzmUnWu+5ykWtA39Yp0YsmzU7JQXQqUtJ/c+7TFnFno7i
+	 RwXVkXLcooMgpaBzPrr5e3L62nKyIsfttBzgJVLxCDWZocxgZbzFdcnqcar1DhdqOAMeS
+	 Iuybw6MTlbHXt2hw2M/I2L6pC30lt4hgasQYnuM1FVS2BrrFvnYixd3y9E9AYm6TKgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KU2V1fpt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AUYkiKun;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DBB90606A31C;
-	Mon,  7 Dec 2026 20:12:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DFFD606A335
+	for <linux-integrity@vger.kernel.org>; Mon,  7 Dec 2026 21:31:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DFFD606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KU2V1fpt
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DE1221F00936;
-	Mon,  7 Dec 2026 20:12:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796674378;
-	bh=XlduEcFVnPbufLkYwmMMbhID2D62pVcqNULRmgVTafM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KU2V1fpt8ugaKHRKpOJUcNNKfsXGXeFYQcXloPe7Zsv5i7/FydQDUKrDm+1E8BbnR
-	 lNj+aLNITKN/GrUk8YnGOo2kLQZ6gmJO62mpjVHXaFAs6Pohs1Z3ShK277Z8tw/4k/
-	 PWQu6xddWQnRRe2aFeqO+3e7Cn52NKYF+/QeNbDMyu0RD4BBGW+j81DCY7YkqUdviw
-	 4fZWvzNuJLP05GqzsWsA9fSSda/bWIadduTaWpIfjUQ2QalN6HJ7JXUwXLU2/Yhrwt
-	 G91/Yg8u3xXDDKbOtTT9+wQV9b0g5+TVN9wxYHT/qKlykt/4wdr9Fv6OCo2G04V32Y
-	 Psc3KoEtXwxwA==
-Date: Mon, 7 Dec 2026 22:12:54 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v11 21/29] fork: Support CLONE_INTO_RUNFD in clone3()
-Message-ID: <axcTRvhNbcwpRFoN@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-22-jarkko@kernel.org>
- <axcSYFV-Cjia8tPy@kernel.org>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AUYkiKun
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796679070;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pyz/6LtVXKlr9a8y6cJXQ97xxKeBLYNt/uur4yDC4cQ=;
+	b=AUYkiKunxkg3hx5oKPA6nxN8AkMCiJSKnv4VKqSsmfQ8Ugx7z32to9FYSzs+wasqSawhip
+	DocKV/NXLJh1bixhIE2M2PzdZUj8xun3LVg+2vjm6nTKXurRoAnLWL3FoOFknkKIP+Toep
+	Uom9Tcxywn4EKiPURDixIklkC2pQi50=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-556-o-fRxVzaP-K4kzyvzhFwhw-1; Mon,
+ 7 Dec 2026 21:31:04 +0000
+X-MC-Unique: o-fRxVzaP-K4kzyvzhFwhw-1
+X-Mimecast-MFC-AGG-ID: o-fRxVzaP-K4kzyvzhFwhw_1796679063
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A2EF1193F077;
+	Mon,  7 Dec 2026 21:31:02 +0000 (UTC)
+Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id E9C59300039A;
+	Mon,  7 Dec 2026 21:31:01 +0000 (UTC)
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -117,80 +67,253 @@ List-Subscribe: <mailto:linux-integrity+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axcSYFV-Cjia8tPy@kernel.org>
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=cf0193eff70fdbcde7b5dd2a53db8a2e5fbeca143f5b4d2d703d2e79677a;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Mon, 07 Dec 2026 18:31:00 -0300
+Message-Id: <DNETKLTF7K1T.17L08VPJ14O3G@redhat.com>
+From: "Bruno Meneguele" <bmeneg@redhat.com>
+To: "Mimi Zohar" <zohar@linux.ibm.com>, <linux-integrity@vger.kernel.org>
+Subject: Re: [RFC PATCH 5/8] ima: record data-signing algorithms by name in
+ 'd-modsig'
+Cc: <linux-kernel@vger.kernel.org>, <keyrings@vger.kernel.org>,
+ <roberto.sassu@huawei.com>, <dhowells@redhat.com>, <bauerman@linux.ibm.com>
+References: <20261127025912.1383750-1-bmeneg@redhat.com>
+ <20261127025912.1383750-6-bmeneg@redhat.com>
+ <5fa765fb2576f4e06195f888c86afe226d103582.camel@linux.ibm.com>
+In-Reply-To: <5fa765fb2576f4e06195f888c86afe226d103582.camel@linux.ibm.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-On Mon, Dec 07, 2026 at 10:09:09PM +0200, Jarkko Sakkinen wrote:
-> On Mon, Dec 07, 2026 at 06:40:34AM +0200, Jarkko Sakkinen wrote:
-> > Multithreaded userspace daemons cannot call setns(CLONE_NEWUSER) or
-> > safely mutate process-wide filesystem state in place before spawning a
-> > child into a target namespace set.
-> > 
-> > Add CLONE_INTO_RUNFD and struct clone_args.runfd
-> > (CLONE_ARGS_SIZE_VER3) to spawn a child process directly into a run
-> > whose root mount has been installed. Transition the run from
-> > RUNFD_NEW through RUNFD_STARTING to RUNFD_RUNNING for the first
-> > process so it becomes PID 1, serialize concurrent entrants on waitq
-> > until bootstrap resolves, and admit subsequent callers into the running
-> > PID namespace until teardown begins.
-> > 
-> > Derive child credentials from current, require CAP_SYS_ADMIN and
-> > CAP_SYS_CHROOT in the target user namespace and an ancestor active PID
-> > namespace, preserve caller umask, reset dumpability when exec_state
-> > originates outside the target user namespace, commit time namespace vvar
-> > mappings after copy_process() succeeds, and look up the live mount
-> > namespace root. Call security_namespace_use() for each namespace of
-> > the run that current is not a member of. Restrict companion flags to
-> > CLONE_VFORK, CLONE_PIDFD, CLONE_PIDFD_AUTOKILL, CLONE_AUTOREAP,
-> > CLONE_CLEAR_SIGHAND, CLONE_INTO_CGROUP, and CLONE_NNP.
-> > 
-> > Keep the post-allocation PIDNS_ADDING check under tasklist_lock: a
-> > teardown scan between PID allocation and publication can miss the
-> > child. For forks that cross into a different PID namespace, also
-> > check the ancestors because the caller may not be visible to the scan.
-> > For same-namespace forks, rely on fatal_signal_pending() for ancestor
-> > teardown as before. Reuse the ancestor check in runfd.
-> > 
-> > Co-developed-by: David Howells <dhowells@redhat.com>
-> > Signed-off-by: David Howells <dhowells@redhat.com>
-> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> 
-> My current standing with clone3() is that it depends:
-> 
-> 1. If a container is a task_struct with extra jingles attached, clone3()
->    is actually by force majeure way to go. In the case runfd(), there
->    is nothing but task_struct's. Some of them are pinned with runs
->    but they are still task_structs.
-> 2. If a container is an object that is not a transmutation of a
->    task_struct i.e. but instead a parallel entity, using clone3()
->    is by force majeure forbidden. Then it absolutely makes sense
->    to have something PIDNS_EMPTY.
-> 
-> What is quite interesting neutral observation about Cells and runfd()
-> and somehow intriguing is that they are completely disjoint. I.e.  you
-> can have both features in the same kernel image without them fighting
-> with each other (tested with few minor tweaks). It's just fascinating
-> how you can end up from so completely different angles to two different
-> features aiming the similar goals with no much at all intersection.
-> 
-> Considering just how complex both are, I just think what are the odds
-> of this happening but that's how it is. There goes my lottery...
-> Anyway, for what it is worth you could have them as independent
-> defence layers too.
-> 
-> That proves at least the claim I originally had i.e., that I'm not
-> doing the same thing as Cells BUT without weighting over another.
-> This is actually really favoring property for both patch sets.
-> 
-> I.e., just formally speaking, I've not formally stepped over anyone's
-> toes ;-) I've done zero lines of code of that. Weird.
+--cf0193eff70fdbcde7b5dd2a53db8a2e5fbeca143f5b4d2d703d2e79677a
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8; format=Flowed
 
-And for this reason I can also say that I'm eagerly waiting for new
-Cells series and can help on making it better because these are not
-formally competing features.
+On Mon Dec 7, 2026 at 12:03 PM -03, Mimi Zohar wrote:
+> Hi Bruno,
+>
+> On Thu, 2026-11-26 at 23:59 -0300, Bruno Meneguele wrote:
+>> A signer whose algorithm signs the data directly (eg. ML-DSA) has no
+>> content digest unless it carries authenticated attributes. With
+>> authenticated attributes, which sign-file uses for ML-DSA when built
+>> against OpenSSL 3.x, 'd-modsig' holds the messageDigest attribute, while
+>> the signature covers the attributes and not that digest.
+>
+> The signature covers the attributes, and messageDigest is one of them. A
+> verifier with d-modsig and modsig can check that the attribute matches d-=
+modsig
+> and that the signature covers the attributes.  That is the same as sigv3,=
+ where
+> the signature covers a structure containing the hash, and the hash is in =
+the
+> template.
+>
 
-It's benefical to pursue these orthogonal ideas further.
+Read my comment below.
 
-Br, Jarkko
+>> Record such a signer by the name of its signature algorithm instead of a
+>> hash algorithm, with an empty digest (e.g. "mldsa65:" '\0'), with or
+>> without authenticated attributes. A verifier needs to traverse the 'mods=
+ig'
+>> field to find out authattr's presence. Signers that sign a digest are
+>> recorded as before.
+>>
+>> Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
+>> ---
+>>  Documentation/security/IMA-templates.rst  |   4 +-
+>>  security/integrity/ima/ima_template_lib.c | 113 ++++++++++++++--------
+>>  2 files changed, 75 insertions(+), 42 deletions(-)
+>>
+>> diff --git a/Documentation/security/IMA-templates.rst b/Documentation/se=
+curity/IMA-templates.rst
+>> index 15b4add314fc..4ec0440b27f1 100644
+>> --- a/Documentation/security/IMA-templates.rst
+>> +++ b/Documentation/security/IMA-templates.rst
+>> @@ -69,7 +69,9 @@ descriptors by adding their identifier to the format s=
+tring
+>>     algorithm (field format: <hash algo>:digest);
+>>   - 'd-ngv2': same as d-ng, but prefixed with the "ima" or "verity" dige=
+st type
+>>     (field format: <digest type>:<hash algo>:digest);
+>> - - 'd-modsig': the digest of the event without the appended modsig;
+>> + - 'd-modsig': the digest of the event without the appended modsig or a=
+ signature
+>> +   algorithm name followed by an empty digest (<signing algo>: \0) when=
+ direct data
+>> +   algorithms are used, e.g. ML-DSA;
+>>   - 'n-ng': the name of the event, without size limitations;
+>>   - 'sig': the file signature, based on either the file's/fsverity's dig=
+est[1],
+>>     or the EVM portable signature, if 'security.ima' contains a file has=
+h.
+>> diff --git a/security/integrity/ima/ima_template_lib.c b/security/integr=
+ity/ima/ima_template_lib.c
+>> index 0609a8f7a127..a2aeaae83065 100644
+>> --- a/security/integrity/ima/ima_template_lib.c
+>> +++ b/security/integrity/ima/ima_template_lib.c
+>> @@ -286,24 +286,27 @@ int ima_parse_buf(void *bufstartp, void *bufendp, =
+void **bufcurp,
+>>  	return 0;
+>>  }
+>>
+>> +/*
+>> + * digest formats:
+>> + *  - DATA_FMT_DIGEST: digest
+>> + *  - DATA_FMT_DIGEST_WITH_ALGO: <hash algo> + ':' + '\0' + digest,
+>> + *  - DATA_FMT_DIGEST_WITH_TYPE_AND_ALGO:
+>> + *	<digest type> + ':' + <hash algo> + ':' + '\0' + digest,
+>> + *
+>> + *    where 'DATA_FMT_DIGEST' is the original digest format ('d')
+>> + *      with a hash size limitation of 20 bytes,
+>> + *    where <digest type> is either "ima" or "verity",
+>> + *    where <hash algo> is the hash_algo_name[] string.
+>> + */
+>> +#define IMA_MAX_DIGEST_ENTRY_SIZE (DIGEST_TYPE_NAME_LEN_MAX + \
+>> +				   CRYPTO_MAX_ALG_NAME + 2 + \
+>> +				   IMA_MAX_DIGEST_SIZE)
+>> +
+>>  static int ima_eventdigest_init_common(const u8 *digest, u32 digestsize=
+,
+>>  				       u8 digest_type, u8 hash_algo,
+>>  				       struct ima_field_data *field_data)
+>>  {
+>> -	/*
+>> -	 * digest formats:
+>> -	 *  - DATA_FMT_DIGEST: digest
+>> -	 *  - DATA_FMT_DIGEST_WITH_ALGO: <hash algo> + ':' + '\0' + digest,
+>> -	 *  - DATA_FMT_DIGEST_WITH_TYPE_AND_ALGO:
+>> -	 *	<digest type> + ':' + <hash algo> + ':' + '\0' + digest,
+>> -	 *
+>> -	 *    where 'DATA_FMT_DIGEST' is the original digest format ('d')
+>> -	 *      with a hash size limitation of 20 bytes,
+>> -	 *    where <digest type> is either "ima" or "verity",
+>> -	 *    where <hash algo> is the hash_algo_name[] string.
+>> -	 */
+>> -	u8 buffer[DIGEST_TYPE_NAME_LEN_MAX + CRYPTO_MAX_ALG_NAME + 2 +
+>> -		IMA_MAX_DIGEST_SIZE] =3D { 0 };
+>> +	u8 buffer[IMA_MAX_DIGEST_ENTRY_SIZE] =3D { 0 };
+>>  	enum data_formats fmt =3D DATA_FMT_DIGEST;
+>>  	u32 offset =3D 0;
+>>
+>> @@ -451,6 +454,44 @@ int ima_eventdigest_ngv2_init(struct ima_event_data=
+ *event_data,
+>>  					   field_data);
+>>  }
+>>
+>> +/*
+>> + * ima_modsig_digest_entry - encode the content digest of one modsig si=
+gner
+>> + * @modsig: the appended signature
+>> + * @index: zero-based index of the signer
+>> + * @entry: output buffer
+>> + *
+>> + * The entry has the DATA_FMT_DIGEST_WITH_ALGO format. A signer whose a=
+lgorithm
+>> + * signs the data directly (eg. ML-DSA) is recorded by the name of that
+>> + * algorithm instead, with empty digest (eg. "mldsa65:"), regardless of
+>> + * authenticated attributes being present or not.
+>> + *
+>> + * Return: the entry length on success, a negative error code otherwise=
+.
+>> + */
+>> +static int ima_modsig_digest_entry(const struct modsig *modsig,
+>> +				   unsigned int index, u8 *entry)
+>> +{
+>> +	const char *sig_algo;
+>> +	enum hash_algo algo;
+>> +	const u8 *digest;
+>> +	u32 size;
+>> +	int len, rc;
+>> +
+>> +	rc =3D ima_get_modsig_digest(modsig, index, &algo, &digest, &size,
+>> +				   &sig_algo);
+>> +	if (rc)
+>> +		return rc;
+>> +
+>> +	if (sig_algo)
+>> +		return sprintf(entry, "%s:", sig_algo) + 1;
+>> +
+>> +	if (algo >=3D HASH_ALGO__LAST || !size || size > IMA_MAX_DIGEST_SIZE)
+>> +		return -EINVAL;
+>
+> Please test the digest first, so that a signer with authenticated
+> attributes is recorded as <hash algo>:<digest>.  The signature algorithm
+> name would be used only when there is no digest.
+>
+
+My goal was to keep what verifiers can rely on today: a d-modsig value that=
+ can
+be matched directly against the modsig's signature block.
+
+With direct data algorithms, the signature covers the whole AuthAttrs block=
+, not
+messageDigest alone, so a verifier checking the signature has to use that b=
+lock
+anyway and messageDigest in d-modsig doesn't really help much. Verifiers th=
+at
+today rely on a "sha512:<digest>" value as the signed content hash would ha=
+ve to
+start looking at modsig first.
+
+In other words, with this patch as-is, "<hash_algo>:<digest>" always means =
+the
+signature covers that digest, while "<sig_algo>:" means the verifier needs =
+to do
+additional work with the modsig field. Recording messageDigest makes
+"<hash_algo>:<digest>" mean either one, depending on the signer's algorithm=
+ and
+the OpenSSL version used with sign-file.
+
+That said, I see the parallel with sigv3 and if you prefer d-modsig to alwa=
+ys
+hold the content digest when there is one, I'm fine changing it, and I'll a=
+dd to
+IMA-templates doc that the signature may cover it through the authenticated
+attributes.
+
+> Nit: scnprintf() with the buffer size would be safer than sprintf().
+>
+
+Good point. I'm going to change it on v2.
+
+> thanks,
+>
+> Mimi
+>
+>> +
+>> +	len =3D sprintf(entry, "%s:", hash_algo_name[algo]) + 1;
+>> +	memcpy(entry + len, digest, size);
+>> +	return len + size;
+>> +}
+>> +
+>>  /*
+>>   * This function writes the digest of the file which is expected to mat=
+ch the
+>>   * digest contained in the file's appended signature.
+
+
+
+
+
+--
+Bruno Meneguele
+PGP Key: http://bmeneg.com/pubkey.txt
+
+
+--cf0193eff70fdbcde7b5dd2a53db8a2e5fbeca143f5b4d2d703d2e79677a
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQFGBAABCgAwFiEEdWo6nTbnZdbDmXutYdRkFR+RokMFAmsXJZQSHGJtZW5lZ0By
+ZWRoYXQuY29tAAoJEGHUZBUfkaJDg3cH/RSIbNAA273FGEsFdzafZU1bacfCqstk
+hD/5dNNsTpE2IgyMVlc5JIdIYrtTuunyYJwppMTjdnocMZanL7tAbasa7faJ6x7F
++lXtSIagzm/aditeZv6dmtVIFql6D+x5fnrECGNjQ+qXjvz4VVTOC16VqoTar2Sj
+iitZf+GNnZQt092EWSeMMCQDp02I/ZgsEfPFHJWbDFa/FEZWk/Q2wNNoFANV3hta
+8rFSHyIs2wPbT4OOaKWTvDWgKQNkOo26Q2om1tWifNhQQnzC9OxWiO1sj7kGo8dv
+l5O3EWr1XiJPuh3r1GXmY6YupMMqYBFzS5LDFc10dMfKafsA3zCm5w0=
+=6U/L
+-----END PGP SIGNATURE-----
+
+--cf0193eff70fdbcde7b5dd2a53db8a2e5fbeca143f5b4d2d703d2e79677a--
+
