@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796661409;
-	b=MlFEX7yT60iAdX2nKO25gI/9Fl8OD7Yr+ga3AerRTrpuQu/aA4TSB22q8tAJ9dQKZDVU
-	 vIDGa/lws5TnsWfpbWdHYAJ8AI6iyiFPIs11P5ZueKYTVyn+Iw/r3MAjEyFb7b5FqnKXp
-	 1fP3BjQ6vylHUGdHqj8orRm5o5IThB8Qe7laDrsuMaF89bnR4UwZsl5ku9Kj22XjiJiAD
-	 nHMnmJQRkaApVy/irTiOdyrzWd81fHnmFuqvbNBdSmdxcNU2fAdeD4oymsqRIArhjG8xC
-	 PyXRGlMyh45kBTmkn0o0GjWOWYJ9nVrxJFJDRjoR4sLOqR+hJtUFSCyHqVmU6yfVhBw==
+	t=1796661416;
+	b=lo22vN8hJMF31/wbfUC6LY/9ivE7J+ft5XHoYMCJ9R8NURAG5ezWyF7xQUTTyNecYgZZ
+	 n4+iZ35Hskp8StpiXVAXTD48EUneSpXPw3fRKbqsxLDknQYNjyxdqLZgcKH1Go5uURX8C
+	 K/wWx23OLf4hh/JSONl//HDuzrOnQda+687UbTz59knULAA68BFoM1tXEnGKpP7RhWpZs
+	 nNtSl542W/TyGmQ/nGPj4o7hH698mgs7BKj+Et7ZE1BRXq5PuOL3LiuQ38B7vhbghcIYL
+	 GbrznyqtL9z1OM1HysMzkojMWrnUUbqevUfN5iTNvuoswlWpPu4jB2gy0I3dIJ4hBhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796661409;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796661416;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=cFEAE3jzDzgFJbeUg/FpKNQhYv609Y1+5rPiAAQSF9s=;
-	b=FdKcSXYuqUUC/pOvLNOB3oCxY19lg5augGYUJ23TatsGpiWkCLOAHebO15aPQTwXzme1
-	 TrSGrERF60uWLmfv1Y4wCiE36sLXR87Kzrr/BTgQ0Zs3zJNoNM0WCV4nGFKbS31/6LdmM
-	 dWmrOL3gzX394GM/XitWdJQNy/xjufaeptk3e0nF6SD6m2+rgROBbRt7UI8b0gJB77zFX
-	 jTqbgB2eolGe1bVQxjYXNSzt/DON9qLTQOTpGaX/LNg6pV5l0hLZpBY1cG9bW0OCXBkwI
-	 h/cGG0P1oGsCGVbgSgKVE4lGrmjeemahmqiHXYGJpI3nxjYRG6Uq2q5Dnz8b1P0EN6g==
+	bh=gQGU9wbIoh5iJH7noQprrsWmFqYynuwh+wo7z4CUPFE=;
+	b=bysiDTh2H4kgE60HKOKAb+R4mrjOHrKG8FTlmiQvbc54HwR4hdgXq9U1eGkLyEwb9026
+	 mSgvr7X1FIpzUSKKK+CejWS0sGSec6KRqxw8KhC4R/pwHCZewyxVUbFXZi9vui+JZkW7G
+	 COfPGkbjnyIcdBfVcFEOZZ6FLmn6GgwDXQYjMLiwECKP+bDBazfm853vqjjwYnl8G2P3D
+	 tRKxFU1ZmTsskxu1Vv/l7TkrrnBlDuVWsZ3J6BDpKVFnqso/9kwX6OKa/Tt+I5RZqGiTu
+	 ZrAqBRLbDE3XDy4bNBtFEMlihQmtXQQuIn5ddhT462Vj27HrorSaPdCQgI4tRgm+qGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1XVxhod;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J00hc97z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 6116D606A31D;
-	Mon,  7 Dec 2026 16:36:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7D26E606A31F;
+	Mon,  7 Dec 2026 16:36:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1XVxhod
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 710031F0093B;
-	Mon,  7 Dec 2026 16:36:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J00hc97z
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C334D1F00A11;
+	Mon,  7 Dec 2026 16:36:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661409;
-	bh=cFEAE3jzDzgFJbeUg/FpKNQhYv609Y1+5rPiAAQSF9s=;
+	s=k20260515; t=1796661416;
+	bh=gQGU9wbIoh5iJH7noQprrsWmFqYynuwh+wo7z4CUPFE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y1XVxhodezUIyIimgdKsjtNPtHwEiw+4JUReFcq/vttv6FLVatu2DCrGmBnNZ0mzw
-	 aWdVcqZcmb/U8/XblfXLTTJ8+kVhI80mMBgwV9hwUr0Yt4YMIYQdPRmebbb0Bf3uAy
-	 SrF72EfE1RpxHkTfo7yWbTt8h9zkyjEN2obKUfvKEdM9zJagH5VAz9bsDqmmrimhSS
-	 nuVU4G8e3PJ03uNr3sZ5Y5zHiu0WapEwWoJE3ExZ60x5Uu3XOm7M18knpaD4b+PFdP
-	 mAx4VnIhoE7SgoJxOG393gUMl2yYlW/aSgTSfIVGPVkl71NlnpEVHjTfUwhkuDwVR9
-	 KvWarbr59abmg==
+	b=J00hc97zwKVrq5KQLxwBFnzYN0U+XWRvWBWp+g5lCe3UjyRJ5E7DDaGa7cvq2rm/D
+	 IZudNpxU4aqgwsnrrWil/BaLwQ0kiWHSPvaufPxoxMqLDKQveZlR2ZZU00edv6w1Xm
+	 +rYNBqDLVVohHb3lnL7iFcDqlg9dQ8DiOspD7JuoschzmSk71HwZR97ZxO9VgF9liw
+	 0++pJa6sWQTSe6ro5D2ie4mV05KYGIQjRZkveBxIirSHCJtkF6Zc7I2gK/jq2A64RC
+	 kczuDcfbuZeWtExI9G0wKgPAkyxmIrNzEOJbQbddBfJGxGRohqhxYvXw5nLusTZZzT
+	 VztsNoet/XzhA==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -73,9 +73,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Tamir Duberstein <tamird@kernel.org>,
 	Trevor Gross <tmgross@umich.edu>
-Subject: [PATCH 10/14] KEYS: trusted: Resolve TPMKey hierarchy parents
-Date: Mon,  7 Dec 2026 18:35:50 +0200
-Message-ID: <20261207163555.1045690-11-jarkko@kernel.org>
+Subject: [PATCH 12/14] KEYS: trusted: Verify embedded TPMKey policies
+Date: Mon,  7 Dec 2026 18:35:52 +0200
+Message-ID: <20261207163555.1045690-13-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207163555.1045690-1-jarkko@kernel.org>
 References: <20261207163555.1045690-1-jarkko@kernel.org>
@@ -90,340 +90,312 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A sealed TPMKey can name a hierarchy rather than a loaded parent. Create
-the H-2 primary for owner, endorsement and platform parents and flush it
-after use. Recognize optional TPMKey fields and reject unsupported
-authorization forms without trying the legacy blob decoder.
+TPMKey can carry a sequence of TPM commands alongside the sealed object.
 
-Parent resolution is derived from github.com/jarkkojs/tpm2-library Rust
-crates.
+Parse at most eight supported commands, validate their operands and
+check the computed SHA-256 policy digest against the public area before
+allowing the sequence to be replayed.
+
+Derived from github.com/jarkkojs/tpm2-library Rust crates.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- include/linux/tpm_command.h               |   3 +
- security/keys/trusted-keys/tpm2key.asn1   |  19 +++
- security/keys/trusted-keys/trusted_tpm2.c | 138 +++++++++++++++++++---
- 3 files changed, 145 insertions(+), 15 deletions(-)
+ include/linux/tpm_command.h               |   6 +
+ security/keys/trusted-keys/tpm2key.asn1   |   6 +-
+ security/keys/trusted-keys/trusted_tpm2.c | 199 ++++++++++++++++++++--
+ 3 files changed, 198 insertions(+), 13 deletions(-)
 
 diff --git a/include/linux/tpm_command.h b/include/linux/tpm_command.h
-index fc446a1282e2..893093d1c9ac 100644
+index 893093d1c9ac..4a918ec8c80d 100644
 --- a/include/linux/tpm_command.h
 +++ b/include/linux/tpm_command.h
-@@ -265,8 +265,11 @@ enum tpm2_cc_attrs {
+@@ -229,15 +229,21 @@ enum tpm2_command_codes {
+ 	TPM2_CC_CONTEXT_LOAD		= 0x0161,
+ 	TPM2_CC_CONTEXT_SAVE		= 0x0162,
+ 	TPM2_CC_FLUSH_CONTEXT		= 0x0165,
++	TPM2_CC_POLICY_AUTH_VALUE	= 0x016B,
++	TPM2_CC_POLICY_COMMAND_CODE	= 0x016C,
++	TPM2_CC_POLICY_COUNTER_TIMER	= 0x016D,
++	TPM2_CC_POLICY_LOCALITY		= 0x016F,
+ 	TPM2_CC_READ_PUBLIC		= 0x0173,
+ 	TPM2_CC_START_AUTH_SESS		= 0x0176,
+ 	TPM2_CC_VERIFY_SIGNATURE	= 0x0177,
+ 	TPM2_CC_GET_CAPABILITY		= 0x017A,
+ 	TPM2_CC_GET_RANDOM		= 0x017B,
+ 	TPM2_CC_PCR_READ		= 0x017E,
++	TPM2_CC_POLICY_PCR		= 0x017F,
+ 	TPM2_CC_PCR_EXTEND		= 0x0182,
+ 	TPM2_CC_EVENT_SEQUENCE_COMPLETE	= 0x0185,
+ 	TPM2_CC_HASH_SEQUENCE_START	= 0x0186,
++	TPM2_CC_POLICY_PASSWORD		= 0x018C,
+ 	TPM2_CC_CREATE_LOADED		= 0x0191,
+ 	TPM2_CC_LAST			= 0x0193, /* Spec 1.36 */
  };
- 
- enum tpm2_permanent_handles {
-+	TPM2_RH_OWNER		= 0x40000001,
- 	TPM2_RH_NULL		= 0x40000007,
- 	TPM2_RS_PW		= 0x40000009,
-+	TPM2_RH_ENDORSEMENT	= 0x4000000B,
-+	TPM2_RH_PLATFORM	= 0x4000000C,
- };
- 
- /* Most Significant Octet for key types  */
 diff --git a/security/keys/trusted-keys/tpm2key.asn1 b/security/keys/trusted-keys/tpm2key.asn1
-index f57f869ad600..d15dfcf593a5 100644
+index d15dfcf593a5..16d7f1f871ef 100644
 --- a/security/keys/trusted-keys/tpm2key.asn1
 +++ b/security/keys/trusted-keys/tpm2key.asn1
-@@ -5,7 +5,26 @@
- TPMKey ::= SEQUENCE {
- 	type		OBJECT IDENTIFIER ({tpm2_key_type}),
- 	emptyAuth	[0] EXPLICIT BOOLEAN OPTIONAL,
-+	policy		[1] EXPLICIT TPMPolicySequence OPTIONAL,
-+	secret		[2] EXPLICIT OCTET STRING OPTIONAL ({tpm2_key_secret}),
-+	authPolicy	[3] EXPLICIT TPMAuthPolicySequence OPTIONAL,
-+	description	[4] EXPLICIT UTF8String OPTIONAL,
-+	rsaParent	[5] EXPLICIT BOOLEAN OPTIONAL ({tpm2_key_rsa_parent}),
- 	parent		INTEGER ({tpm2_key_parent}),
- 	pubkey		OCTET STRING ({tpm2_key_pub}),
+@@ -15,11 +15,11 @@ TPMKey ::= SEQUENCE {
  	privkey		OCTET STRING ({tpm2_key_priv})
  	}
-+
-+TPMPolicySequence ::= SEQUENCE OF TPMPolicy ({tpm2_key_policy})
-+
-+TPMPolicy ::= SEQUENCE {
-+	commandCode	[0] EXPLICIT INTEGER,
-+	commandPolicy	[1] EXPLICIT OCTET STRING
-+	}
-+
-+TPMAuthPolicySequence ::= SEQUENCE OF TPMAuthPolicy ({tpm2_key_auth_policy})
-+
-+TPMAuthPolicy ::= SEQUENCE {
-+	name		[0] EXPLICIT UTF8String OPTIONAL,
-+	policy		[1] EXPLICIT TPMPolicySequence
-+	}
+ 
+-TPMPolicySequence ::= SEQUENCE OF TPMPolicy ({tpm2_key_policy})
++TPMPolicySequence ::= SEQUENCE OF TPMPolicy
+ 
+ TPMPolicy ::= SEQUENCE {
+-	commandCode	[0] EXPLICIT INTEGER,
+-	commandPolicy	[1] EXPLICIT OCTET STRING
++	commandCode	[0] EXPLICIT INTEGER ({tpm2_key_policy_code}),
++	commandPolicy	[1] EXPLICIT OCTET STRING ({tpm2_key_policy_params})
+ 	}
+ 
+ TPMAuthPolicySequence ::= SEQUENCE OF TPMAuthPolicy ({tpm2_key_auth_policy})
 diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
-index 6b4cd07176cb..95d9a1cd52de 100644
+index a8bcb40bd50e..fae89855e7a3 100644
 --- a/security/keys/trusted-keys/trusted_tpm2.c
 +++ b/security/keys/trusted-keys/trusted_tpm2.c
-@@ -101,6 +101,7 @@ struct tpm2_key_context {
+@@ -14,6 +14,8 @@
+ #include <keys/trusted_tpm.h>
+ 
+ #include <linux/unaligned.h>
++#include <crypto/sha2.h>
++#include <crypto/utils.h>
+ 
+ #include "tpm2key.asn1.h"
+ 
+@@ -95,33 +97,182 @@ static int tpm2_key_encode(struct trusted_key_payload *payload,
+ 	return work1 - payload->blob;
+ }
+ 
++#define TPM2_MAX_POLICY_COMMANDS	8
++#define TPM2_MAX_POLICY_PCR_BANKS	16
++#define TPM2_MAX_POLICY_PCR_SELECT	4
++
++enum tpm2_policy_auth_mode {
++	TPM2_POLICY_AUTH_NONE,
++	TPM2_POLICY_AUTH_VALUE,
++	TPM2_POLICY_AUTH_PASSWORD,
++};
++
++struct tpm2_policy_cmd {
++	u32 code;
++	u16 len;
++	const u8 *params;
++};
++
++struct tpm2_policy {
++	unsigned int count;
++	enum tpm2_policy_auth_mode auth_mode;
++	struct tpm2_policy_cmd cmds[TPM2_MAX_POLICY_COMMANDS];
++};
+ struct tpm2_key_context {
+ 	u32 parent;
+ 	const u8 *pub;
  	u32 pub_len;
  	const u8 *priv;
  	u32 priv_len;
-+	bool has_policy;
+-	bool has_policy;
++	struct tpm2_policy *policy;
  };
  
++static int tpm2_policy_hash_pcr(struct sha256_ctx *hash, const u8 *params,
++				size_t len)
++{
++	const size_t sel_offset = sizeof(u16) + SHA256_DIGEST_SIZE;
++	size_t offset = sel_offset + sizeof(u32);
++	u32 count;
++	u8 size;
++
++	if (len < offset || get_unaligned_be16(params) != SHA256_DIGEST_SIZE)
++		return -EINVAL;
++
++	count = get_unaligned_be32(params + sel_offset);
++	if (!count || count > TPM2_MAX_POLICY_PCR_BANKS)
++		return -EINVAL;
++
++	while (count--) {
++		if (len - offset < sizeof(u16) + sizeof(u8))
++			return -EINVAL;
++		offset += sizeof(u16);
++		size = params[offset++];
++		if (size > TPM2_MAX_POLICY_PCR_SELECT || size > len - offset)
++			return -EINVAL;
++		offset += size;
++	}
++	if (offset != len)
++		return -EINVAL;
++
++	/* PolicyPCR hashes the selection before the digest, unlike the wire. */
++	sha256_update(hash, params + sel_offset, len - sel_offset);
++	sha256_update(hash, params + sizeof(u16), SHA256_DIGEST_SIZE);
++	return 0;
++}
++
++static int tpm2_policy_step(struct tpm2_policy *policy,
++			    const struct tpm2_policy_cmd *cmd, u8 *digest)
++{
++	const u8 *params = cmd->params;
++	__be32 code = cpu_to_be32(cmd->code);
++	struct sha256_ctx hash;
++	u8 args[SHA256_DIGEST_SIZE];
++	int rc;
++
++	if (cmd->code == TPM2_CC_POLICY_PASSWORD)
++		code = cpu_to_be32(TPM2_CC_POLICY_AUTH_VALUE);
++
++	sha256_init(&hash);
++	sha256_update(&hash, digest, SHA256_DIGEST_SIZE);
++	sha256_update(&hash, (u8 *)&code, sizeof(code));
++
++	switch (cmd->code) {
++	case TPM2_CC_POLICY_PCR:
++		rc = tpm2_policy_hash_pcr(&hash, params, cmd->len);
++		if (rc)
++			return rc;
++		break;
++	case TPM2_CC_POLICY_COMMAND_CODE:
++		if (cmd->len != sizeof(u32))
++			return -EINVAL;
++		sha256_update(&hash, params, cmd->len);
++		break;
++	case TPM2_CC_POLICY_LOCALITY:
++		if (cmd->len != sizeof(u8) || !*params)
++			return -EINVAL;
++		sha256_update(&hash, params, cmd->len);
++		break;
++	case TPM2_CC_POLICY_COUNTER_TIMER:
++		if (cmd->len < 3 * sizeof(u16) ||
++		    get_unaligned_be16(params) != cmd->len - 3 * sizeof(u16))
++			return -EINVAL;
++		sha256(params + sizeof(u16), cmd->len - sizeof(u16), args);
++		sha256_update(&hash, args, sizeof(args));
++		break;
++	case TPM2_CC_POLICY_AUTH_VALUE:
++		if (cmd->len)
++			return -EINVAL;
++		policy->auth_mode = TPM2_POLICY_AUTH_VALUE;
++		break;
++	case TPM2_CC_POLICY_PASSWORD:
++		if (cmd->len)
++			return -EINVAL;
++		if (IS_ENABLED(CONFIG_TCG_TPM2_HMAC))
++			return -EOPNOTSUPP;
++		policy->auth_mode = TPM2_POLICY_AUTH_PASSWORD;
++		break;
++	default:
++		return -EOPNOTSUPP;
++	}
++
++	sha256_final(&hash, digest);
++	return 0;
++}
++
++static int tpm2_policy_verify(const struct tpm2_key_context *ctx)
++{
++	/* TPM2B size, type, nameAlg, objectAttributes, authPolicy size. */
++	const size_t auth_policy_offset = 4 * sizeof(u16) + sizeof(u32);
++	struct tpm2_policy *policy = ctx->policy;
++	u8 digest[SHA256_DIGEST_SIZE] = {};
++	unsigned int i;
++	int rc;
++
++	if (ctx->pub_len < auth_policy_offset || ctx->priv_len < sizeof(u16) ||
++	    get_unaligned_be16(ctx->pub) != ctx->pub_len - sizeof(u16) ||
++	    get_unaligned_be16(ctx->priv) != ctx->priv_len - sizeof(u16))
++		return -EINVAL;
++	if (get_unaligned_be16(ctx->pub + 2 * sizeof(u16)) != TPM_ALG_SHA256)
++		return -EOPNOTSUPP;
++	if (get_unaligned_be16(ctx->pub + auth_policy_offset - sizeof(u16)) !=
++	    sizeof(digest) || ctx->pub_len < auth_policy_offset + sizeof(digest))
++		return -EINVAL;
++
++	for (i = 0; i < policy->count; i++) {
++		rc = tpm2_policy_step(policy, &policy->cmds[i], digest);
++		if (rc)
++			return rc;
++	}
++
++	if (crypto_memneq(digest, ctx->pub + auth_policy_offset, sizeof(digest)))
++		return -EINVAL;
++
++	return 0;
++}
++
  static int tpm2_key_decode(struct trusted_key_payload *payload,
-@@ -119,6 +120,9 @@ static int tpm2_key_decode(struct trusted_key_payload *payload,
+ 			   struct trusted_key_options *options,
+ 			   u8 **buf, unsigned int *blob_len)
+ {
+ 	struct trusted_key_tpm *private = options->private;
+-	int ret;
+-	struct tpm2_key_context ctx;
++	struct tpm2_policy policy = {};
++	struct tpm2_key_context ctx = { .policy = &policy };
+ 	u8 *blob;
+-
+-	memset(&ctx, 0, sizeof(ctx));
++	int ret;
+ 
+ 	ret = asn1_ber_decoder(&tpm2key_decoder, &ctx, payload->blob,
+ 			       payload->blob_len);
  	if (ret < 0)
  		return ret;
  
-+	if (ctx.has_policy)
-+		return -EOPNOTSUPP;
-+
+-	if (ctx.has_policy)
++	if (policy.count) {
++		if (private->policyhandle)
++			return -EINVAL;
++		ret = tpm2_policy_verify(&ctx);
++		if (ret)
++			return ret;
+ 		return -EOPNOTSUPP;
++	}
+ 
  	if (ctx.priv_len + ctx.pub_len > MAX_BLOB_SIZE)
  		return -EINVAL;
- 
-@@ -138,13 +142,58 @@ static int tpm2_key_decode(struct trusted_key_payload *payload,
+@@ -142,13 +293,41 @@ static int tpm2_key_decode(struct trusted_key_payload *payload,
  	return 0;
  }
  
-+int tpm2_key_policy(void *context, size_t hdrlen,
-+		    unsigned char tag,
-+		    const void *value, size_t vlen)
-+{
-+	struct tpm2_key_context *ctx = context;
-+
-+	ctx->has_policy = true;
-+	return 0;
-+}
-+
-+int tpm2_key_secret(void *context, size_t hdrlen,
-+		    unsigned char tag,
-+		    const void *value, size_t vlen)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+int tpm2_key_auth_policy(void *context, size_t hdrlen,
-+			 unsigned char tag,
+-int tpm2_key_policy(void *context, size_t hdrlen,
+-		    unsigned char tag,
+-		    const void *value, size_t vlen)
++int tpm2_key_policy_code(void *context, size_t hdrlen, unsigned char tag,
 +			 const void *value, size_t vlen)
 +{
-+	return -EOPNOTSUPP;
-+}
-+
-+int tpm2_key_rsa_parent(void *context, size_t hdrlen,
-+			unsigned char tag,
-+			const void *value, size_t vlen)
-+{
++	struct tpm2_key_context *ctx = context;
++	struct tpm2_policy *policy = ctx->policy;
 +	const u8 *v = value;
++	u32 code = 0;
++	size_t i;
 +
-+	if (vlen != 1)
-+		return -EBADMSG;
-+	if (*v)
-+		return -EOPNOTSUPP;
++	if (policy->count >= ARRAY_SIZE(policy->cmds))
++		return -E2BIG;
++	if (!vlen || vlen > sizeof(code) || (v[0] & 0x80) ||
++	    (vlen > 1 && !v[0] && !(v[1] & 0x80)))
++		return -EINVAL;
 +
++	for (i = 0; i < vlen; i++)
++		code = (code << 8) | v[i];
++
++	policy->cmds[policy->count].code = code;
 +	return 0;
 +}
 +
- int tpm2_key_parent(void *context, size_t hdrlen,
- 		  unsigned char tag,
- 		  const void *value, size_t vlen)
++int tpm2_key_policy_params(void *context, size_t hdrlen, unsigned char tag,
++			   const void *value, size_t vlen)
  {
  	struct tpm2_key_context *ctx = context;
- 	const u8 *v = value;
--	int i;
-+	size_t i;
-+
-+	if (vlen > 1 && v[0] == 0) {
-+		v++;
-+		vlen--;
-+	}
-+	if (!vlen || vlen > sizeof(u32))
-+		return -EBADMSG;
++	struct tpm2_policy *policy = ctx->policy;
++	struct tpm2_policy_cmd *cmd = &policy->cmds[policy->count];
  
- 	ctx->parent = 0;
- 	for (i = 0; i < vlen; i++) {
-@@ -197,6 +246,45 @@ int tpm2_key_priv(void *context, size_t hdrlen,
+-	ctx->has_policy = true;
++	/* The preceding commandCode action caps the number of entries. */
++	if (vlen > MAX_BLOB_SIZE)
++		return -E2BIG;
++	cmd->params = value;
++	cmd->len = vlen;
++	policy->count++;
  	return 0;
- }
- 
-+/**
-+ * tpm2_load_parent() - Resolve a parent handle for TPM 2.0 child operations
-+ *
-+ * @chip:	TPM chip to use
-+ * @parent:	persistent/volatile object handle or hierarchy handle
-+ * @handle:	returned usable parent handle
-+ * @name:	buffer populated with the parent handle name
-+ * @name_size:	returned byte length of @name
-+ *
-+ * Return: 1 if a temporary primary was created, 0 if an existing parent was
-+ * used, or -errno on failure.
-+ */
-+static int tpm2_load_parent(struct tpm_chip *chip, u32 parent, u32 *handle,
-+			    u8 *name, u16 *name_size)
-+{
-+	int rc;
-+
-+	if (tpm2_handle_mso(parent) != TPM2_MSO_PERMANENT) {
-+		*handle = parent;
-+		rc = tpm2_read_public(chip, parent, name);
-+		if (rc < 0)
-+			return rc;
-+		*name_size = rc;
-+		return 0;
-+	}
-+
-+	if (parent != TPM2_RH_OWNER &&
-+	    parent != TPM2_RH_ENDORSEMENT &&
-+	    parent != TPM2_RH_PLATFORM)
-+		return -EINVAL;
-+
-+	rc = tpm2_create_primary(chip, parent, handle, name);
-+	if (rc)
-+		return tpm_ret_to_err(rc);
-+
-+	*name_size = TPM2_NULL_NAME_SIZE;
-+	return 1;
-+}
-+
- /**
-  * tpm2_seal_trusted() - seal the payload of a trusted key
-  *
-@@ -216,6 +304,8 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
- 	struct tpm_buf *buf __free(kfree) = NULL;
- 	struct tpm_buf *sized __free(kfree) = NULL;
- 	u16 parent_name_size;
-+	u32 parent_handle;
-+	bool flush_parent;
- 	int blob_len = 0;
- 	u32 size;
- 	int hash;
-@@ -233,21 +323,22 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
- 	if (rc)
- 		return rc;
- 
--	rc = tpm2_read_public(chip, private->keyhandle, parent_name);
-+	rc = tpm2_load_parent(chip, private->keyhandle, &parent_handle,
-+			      parent_name, &parent_name_size);
- 	if (rc < 0)
- 		goto out_put;
- 
--	parent_name_size = rc;
-+	flush_parent = rc > 0;
- 
- 	rc = tpm2_start_auth_session(chip);
- 	if (rc)
--		goto out_put;
-+		goto out_parent;
- 
- 	buf = kzalloc(TPM_BUFSIZE, GFP_KERNEL);
- 	if (!buf) {
- 		rc = -ENOMEM;
- 		tpm2_end_auth_session(chip);
--		goto out_put;
-+		goto out_parent;
- 	}
- 
- 	tpm_buf_init(buf, TPM_BUFSIZE);
-@@ -257,12 +348,12 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
- 	if (!sized) {
- 		rc = -ENOMEM;
- 		tpm2_end_auth_session(chip);
--		goto out_put;
-+		goto out_parent;
- 	}
- 
- 	tpm_buf_init_sized(sized, TPM_BUFSIZE);
- 
--	rc = tpm_buf_append_name(chip, buf, private->keyhandle, parent_name,
-+	rc = tpm_buf_append_name(chip, buf, parent_handle, parent_name,
- 				 parent_name_size);
- 	if (rc)
- 		goto out;
-@@ -342,6 +433,9 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
- 	if (!rc)
- 		payload->blob_len = blob_len;
- 
-+out_parent:
-+	if (flush_parent)
-+		tpm2_flush_context(chip, parent_handle);
- out_put:
- 	tpm_put_ops(chip);
- 	return tpm_ret_to_err(rc);
-@@ -373,12 +467,19 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
- 	unsigned int private_len;
- 	unsigned int public_len;
- 	unsigned int blob_len;
-+	u32 parent_handle;
-+	bool flush_parent;
- 	u8 *blob, *pub;
- 	int rc;
- 	u32 attrs;
- 
- 	rc = tpm2_key_decode(payload, options, &blob, &blob_len);
- 	if (rc) {
-+		if (rc != -EBADMSG ||
-+		    (payload->blob_len &&
-+		     payload->blob[0] == (ASN1_CONS_BIT | ASN1_SEQ)))
-+			return rc;
-+
- 		/* old form */
- 		blob = payload->blob;
- 		blob_len = payload->blob_len;
-@@ -423,29 +524,31 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
- 	if (blob_len > payload->blob_len)
- 		return -E2BIG;
- 
--	rc = tpm2_read_public(chip, private->keyhandle, parent_name);
-+	rc = tpm2_load_parent(chip, private->keyhandle, &parent_handle,
-+			      parent_name, &parent_name_size);
- 	if (rc < 0)
- 		return rc;
- 
--	parent_name_size = rc;
-+	flush_parent = rc > 0;
- 
- 	rc = tpm2_start_auth_session(chip);
- 	if (rc)
--		return rc;
-+		goto out;
- 
- 	buf = kzalloc(TPM_BUFSIZE, GFP_KERNEL);
- 	if (!buf) {
- 		tpm2_end_auth_session(chip);
--		return -ENOMEM;
-+		rc = -ENOMEM;
-+		goto out;
- 	}
- 
- 	tpm_buf_init(buf, TPM_BUFSIZE);
- 	tpm_buf_reset(buf, TPM2_ST_SESSIONS, TPM2_CC_LOAD);
- 
--	rc = tpm_buf_append_name(chip, buf, private->keyhandle, parent_name,
-+	rc = tpm_buf_append_name(chip, buf, parent_handle, parent_name,
- 				 parent_name_size);
- 	if (rc)
--		return rc;
-+		goto out;
- 
- 	tpm_buf_append_hmac_session(chip, buf, 0, private->keyauth,
- 				    TPM_DIGEST_SIZE);
-@@ -454,12 +557,13 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
- 
- 	if (buf->flags & TPM_BUF_INVALID) {
- 		tpm2_end_auth_session(chip);
--		return -E2BIG;
-+		rc = -E2BIG;
-+		goto out;
- 	}
- 
- 	rc = tpm_buf_fill_hmac_session(chip, buf);
- 	if (rc)
--		return rc;
-+		goto out;
- 
- 	rc = tpm_transmit_cmd(chip, buf, 4, "loading blob");
- 	rc = tpm_buf_check_hmac_response(chip, buf, rc);
-@@ -467,6 +571,10 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
- 		*blob_handle = be32_to_cpup(
- 			(__be32 *)&buf->data[TPM_HEADER_SIZE]);
- 
-+out:
-+	if (flush_parent)
-+		tpm2_flush_context(chip, parent_handle);
-+
- 	return tpm_ret_to_err(rc);
  }
  
 -- 
