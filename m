@@ -1,94 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681590;
-	b=OcEdXqj7k1rtQ4GNvnlWOSN+d/CjXgErZvYAaF8iMtSZCgezA9qZBcfFStnheLYDsx0a
-	 S5UYR7D1OjuwzzYIKE7A14aYelTR5i6tyj8hHgb8jmwsG2GnZHSsZJr1BUKSwYF4xSoy7
-	 1VBKB6yeyCdL1e907xSg1N+EcaEW+YOb/BJzDivUbni319nrJYsohBdS+j+8kcKJXXp6L
-	 TIpU0rsmLd5whCxR8lBTyKIKh+BGQZAVd5+BB7XOVGr+3f6nRkb8Bos0cU0BeyxnKv6uN
-	 qbL133gb10NIjF5GQCKeWGZK0WZiAoEiNpGiiHqhmxQtPy2p1KzZxTC5x4WLpQ9kANA==
+	t=1796681608;
+	b=j0fBKXeWfAp6VgfYjS9Tdo0gMmvMiHEzK5cGlWSzQlvFUa72W8UKyhLUPvYye/j5UwAB
+	 nKfoqDTzVR4gqpEJitOqYi2hWe9FJCsXsQSK6z13ZVu3V+PfVVGQhRkUVJbBkGpyLWv3h
+	 0DnYloz6LuTTjw2le7MyoBkCXuDelM1LzsssZyebi+7Tl8KPOQC6ajVdkoPo/pQZrHJZO
+	 1Ni7YutVWcj0OJi/zq+AckDbo4KNbfxKMvLMPZF/4rbWEUjHMvGPK+kOakqVl3BhU9rnD
+	 aQVq+0qGuZ+26ANYw7wrkl0WA6QKERmDYjHqW3+CWIXvbILVFkDI9sQ2alhKVIo96EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681590;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=HlpDI3vOQ+hIVTrUKPMQgXUaRW6p2orhhsJyKg/5h7Q=;
-	b=yiOBACokX3fgvj+bBZMEkYPLCPm0b0K+LdMiEFDbA/UmKpZ3vntSCSKbUxgRolZW4jDk
-	 Ipkk3kB3EzjWOD1EJkOfwojsRWYGOYvyqWjcZqaxAb664u1gDnqKGLtB4qsdkMmdJYsDb
-	 r61OThxoaTn6wrb9c2KOKCsCB9ToCKZIX7lzkhBBWk/DsvRSQEG3XJGdP+JmXVzrMKiOB
-	 iT5d2iV9tR1bzQnBQGzB+WUvLSLsHnCyRwlnd2clvcn7l4mVzGS90aox0XpT0HE3+JgDz
-	 SNkTQnt7NpRe6x75yBEo0yCC21Rtj7fzYuTrnXa+YyplRMyz2gDG4RJk4HPOs0aBn4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681608;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=WBqZoyM0g+AJJSLnGJwi/i6MFnRM/cZOuxCZYfuXyNc=;
+	b=LQDnqHgU8v2Abw27FpXguayF/8qyTzpj2L5IY0R7deqBHZx4RkGd9Yf6EViI5TlWuoyJ
+	 adju73gcv6OflSX9YtqOLOM4vOkp7v2/zXb4x9n6P65PRsvbNcCMDx4hYO+qe9oPJWgSU
+	 HzlWSnmtKhPThUeWzUFBKrVsgZ/j5VksrLpqf1uQTvmVQtNi72vVh4YHkYRrgfQl1tLaU
+	 dTXuv+dko85MLF1noVkjlprOFGfvdWzTC/bvhV/cVTEa8SfK9oUD9fGn7YASWBvPvdz9X
+	 qWQ+VYjOsbskgPRvuU3BZl+NbcbJTCITxgbOIo/wwndVi2NTUF7AF7d6sdKJ4rzTjsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=l4yd1Lm3;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WctaR4Lu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A527C606A334;
-	Mon,  7 Dec 2026 22:13:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A527C606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 01628606A31D;
+	Mon,  7 Dec 2026 22:13:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=l4yd1Lm3
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JV0UR3015997;
-	Mon, 7 Dec 2026 22:12:46 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=HlpDI3
-	vOQ+hIVTrUKPMQgXUaRW6p2orhhsJyKg/5h7Q=; b=l4yd1Lm3m8kFJ3Od2YmjaJ
-	l+fzvRjdWdgq4duuHd1nyO5IeNmtlLoJDwGFWjKrfaOIY4GLFbRikeahlY+kq97O
-	pCHfBP2GnYAtbNthEj4HO5bjXbT82oX7fSZggAC3feq0IRe3H413DMCtHy9Xvp8D
-	9Wt6S0bOv9Sa+x/l8jCQ0uzTZ1psLm5oSBC3DKJlpi5BKVSxCCTlRXeICQeEX6gI
-	hst6hulKN/xIRj/LN1kwOCi01ZjjI/ZO+xngCDvOSiDrN6naXcpF3f8uzns77iyM
-	DIS50UXJeiDEux79olHgFx1fNkACAwI0sPDHfWYSLlVNJOJxIsm/sq6hPyjur4UA
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jc92cay8a-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 22:12:46 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7LbqOU3029576;
-	Mon, 7 Dec 2026 22:12:45 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcymxqrfs-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 22:12:45 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7MCiY48979370
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 22:12:44 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 5FA5658064;
-	Mon,  7 Dec 2026 22:12:44 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id BBF3E5805A;
-	Mon,  7 Dec 2026 22:12:43 +0000 (GMT)
-Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.61.17.198])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon,  7 Dec 2026 22:12:43 +0000 (GMT)
-Message-ID: <eb6209c23ee1b127b17901f53884ffe901bb1e7a.camel@linux.ibm.com>
-Subject: Re: [RFC PATCH 5/8] ima: record data-signing algorithms by name in
- 'd-modsig'
-From: Mimi Zohar <zohar@linux.ibm.com>
-To: Bruno Meneguele <bmeneg@redhat.com>, linux-integrity@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, keyrings@vger.kernel.org,
-        roberto.sassu@huawei.com, dhowells@redhat.com, bauerman@linux.ibm.com
-In-Reply-To: <DNETKLTF7K1T.17L08VPJ14O3G@redhat.com>
-References: <20261127025912.1383750-1-bmeneg@redhat.com>
-	 <20261127025912.1383750-6-bmeneg@redhat.com>
-	 <5fa765fb2576f4e06195f888c86afe226d103582.camel@linux.ibm.com>
-	 <DNETKLTF7K1T.17L08VPJ14O3G@redhat.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 17:12:43 -0500
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WctaR4Lu
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id F0C441F00936;
+	Mon,  7 Dec 2026 22:13:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796681607;
+	bh=WBqZoyM0g+AJJSLnGJwi/i6MFnRM/cZOuxCZYfuXyNc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WctaR4Luj1yXkc8RZRsarlzLR7SpOgaVFmzSy4JM5hPbFs3Ec0lY+Of8vToZDfGwe
+	 uSYONViIPua+UNVTa0cX44Dok8DSmH1Iea5p2++sxACupYscA91wMuXR/Nlf7RqE5n
+	 TVC/T7kNcAtXitEdWUWu7uvN/IQoP/QEOuYk2HsrE1WQCYynyL9882GaHmgjWAlTjR
+	 a5r8c/40Yo5nId6cuAYYhFW9244DYlIU+UHkxWb59MVs629HGnDFPdUYpJj6BoERKZ
+	 3P+21r7oOzS1FTxK4gFRr5GlIPNmqC5afEdmuDQOGGCzFLSjFYEAhDl7v3dPEkViMH
+	 Vl371+S0iidAA==
+Date: Tue, 8 Dec 2026 00:13:23 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Mario Limonciello <mario.limonciello@amd.com>
+Cc: Nasrollah Hilmi <nasrollah.hilmi@gmail.com>,
+	linux-integrity@vger.kernel.org, Peter Huewe <peterhuewe@gmx.de>,
+	Jason Gunthorpe <jgg@ziepe.ca>, linux-acpi@vger.kernel.org
+Subject: Re: [BUG] tpm_crb: 500 ms delay per TPM2 command on HP OMEN
+ 15-en1xxx (board 88D1, BIOS F.30) due to broken ACPI STRT _DSM
+Message-ID: <axcvg2JTSQShx2pZ@kernel.org>
+References: <CAPuGFs2V=0hS8RugLFDxtBV4+cneaki3ph9GObwhr1RjhDyWJA@mail.gmail.com>
+ <2ee33c62-5767-4a21-9c83-fd64a671ce00@amd.com>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -98,139 +60,317 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
-X-TM-AS-GCONF: 00
-X-Authority-Analysis: v=2.4 cv=eYao7LEH c=1 sm=1 tr=0 ts=6b172f5e cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=e5_un94kkh0ag6WtW_8A:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: qWFCRgWOzFNTDCjPZ4z02iekKPdX0jVD
-X-Proofpoint-GUID: qWFCRgWOzFNTDCjPZ4z02iekKPdX0jVD
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA3NyBTYWx0ZWRfX2KRoA6h4oPNW
- x7okAZJ+0LTNC2o3BXbpA3HFdAZcfNVSd3Ay2DLGd3b+d1QiFlZvQMPgGx60c8uny+YqEeI2Wn0
- Big8OLgIctN66J0csTvJIQevt2/qBpw=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA3NyBTYWx0ZWRfX8h+t+HdtOACL
- 4G9OeJI35WIYM8sBkliiiLhI1oowppxywYn7Oecd4CYxd8xGbZHKcgbEPnc8spcZm2AaoOYA+bd
- r6b5Crz56nwHsGs5VQalrUdhzNeOnGI448hG2651ptECP5pYmoa6REkNdz8byasLMNQ9F0asP9P
- R6kbU6DSMgu1m1D2bKG7KU+Wz6Y9/2gWKmnOVqz9A+HkIuIe4c4uzfB15xSE2R/z5+8KehpIxXU
- kN/7hF0JOk8G5bz+GN7/C8zVF0f0lI0b0UklHZ1fcQBKwf8OMm/pfSKGBqUNVRCJbnPZfALmxeQ
- K6DsDpJPwPlW++i+f1rcQ8+nl6OINRU95VDlzbKQtaMH5hcxXamDyZ+vvParlZhe5aAk6AmBYA1
- u0sP2lwiPb8jQ44/nLRmnuX8VxvsUVK36u/OMYOzUtTAPFG+u46C+4JDY1Y9UzAwF2jm78PRnJj
- yCglW3Bq/HKyA00vrIw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0 adultscore=0
- clxscore=1015 spamscore=0 phishscore=0 priorityscore=1501 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070077
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <2ee33c62-5767-4a21-9c83-fd64a671ce00@amd.com>
 
-On Mon, 2026-12-07 at 18:31 -0300, Bruno Meneguele wrote:
-> On Mon Dec 7, 2026 at 12:03 PM -03, Mimi Zohar wrote:
-[...]
+On Mon, Dec 07, 2026 at 03:52:06PM -0600, Mario Limonciello wrote:
+> 
+> 
+> On 12/7/26 15:32, Nasrollah Hilmi wrote:
+> > Hello,
+> > 
+> > I am reporting a firmware/driver interaction bug affecting the AMD fTPM
+> > on the HP OMEN Laptop 15-en1xxx (motherboard 88D1, AMI BIOS F.30) across
+> > Linux distributions, where every single TPM 2.0 command incurs an
+> > unconditional ~506-508 ms delay on Linux (adding ~56 seconds to boot and
+> > ~9 seconds to shutdown), while working normally on Windows.
+> > 
+> > Hardware / System Info
+> > ----------------------
+> > - System Vendor:  HP
+> > - Product Name:   OMEN Laptop 15-en1xxx
+> > - Product Family: 103C_5335KV HP OMEN
+> > - Product SKU:    3B7M9EA#ABE
+> > - Board Vendor:   HP
+> > - Board Name:     88D1 (version 75.75)
+> > - BIOS Vendor:    AMI
+> > - BIOS Version:   F.30 (10/21/2025)
+> > - CPU:            AMD Ryzen 7 5800H with Radeon Graphics (family 0x19,
+> > model 0x50, stepping 0x0)
+> > - Kernel tested:  7.3.6-11-omarchy (also reproduced across multiple
+> > other Linux distros/kernels)
+> > - ACPI TPM2:      ACPI: TPM2 0x00000000B69D5000 00004C (v04 HPQOEM
+> > 88D1 00000001 HP 00000000)
+> > - ACPI Device:    \_SB_.TPM_ (_HID: MSFT0101, _UID: 1, driver: tpm_crb_acpi)
+> > 
+> > Symptoms
+> > --------
+> > With fTPM enabled in BIOS, tpm_crb_acpi probes with no errors or warnings
+> > (only the expected AMD hwrng quirk: `tpm_crb_acpi MSFT0101:00:
+> > Disabling hwrng`).
+> > However, every single TPM2 command (GetCapability, SelfTest, PCR_Read,
+> > PCR_Extend, NV_ReadPublic, FlushContext, etc.) takes ~506-508 ms:
+> > 
+> >    - tpm_crb_acpi probe (4 cmds):             2.018 s  (~504 ms/cmd)
+> >    - IMA boot aggregate (11 cmds):            5.566 s  (~506 ms/cmd)
+> >    - systemd-pcrmachine + tpm2-setup-early:  20.213 s
+> >    - systemd-pcrproduct + tpm2-setup:        14.728 s
+> >    - systemd-pcrphase-sysinit (9 cmds):       4.565 s  (~507 ms/cmd)
+> >    - systemd-pcrphase (9 cmds):               4.564 s  (~507 ms/cmd)
+> >    - systemd-pcrlogin@1000 (8 cmds):          4.064 s  (~508 ms/cmd)
+> >    - Shutdown systemd-pcrphase (18 cmds):     9.127 s  (~507 ms/cmd)
+> > 
+> > Total boot time exceeds 70 seconds (vs. ~3.6 s userspace boot without
+> > the delay).
+> > 
+> > Root Cause (Decompiled DSDT)
+> > ----------------------------
+> > Disassembling the HP DSDT (`HPQOEM 88D1`, rev 2) with `iasl -d` reveals
+> > a firmware bug in `\_SB_.TPM_.STRT`, which is invoked by `\_SB_.TPM_._DSM`
+> > for TCG TPM 2.0 ACPI Start Method UUID `6bbf6cab-5463-4714-b7cd-f0203c0368d4`
+> > (`crb_acpi_start_guid`):
+> > 
+> > 1. At root scope (line 143):
+> >         Name (FIRT, One)
+> > 
+> > 2. Inside `\_SB_.TPM_.STRT` (lines 5935-5994):
+> >         Method (STRT, 3, Serialized)
+> >         {
+> >             If ((FIRT == One))
+> >             {
+> >                 Sleep (0xFA)
+> >                 Sleep (0xFA)
+> >             }
+> > 
+> >             OperationRegion (TPMR, SystemMemory, FTPM, 0x1000)
+> >             Field (TPMR, AnyAcc, NoLock, Preserve)
+> >             {
+> >                 Offset (0x04),
+> >                 FERR,   32,
+> >                 Offset (0x0C),
+> >                 BEGN,   32
+> >             }
+> > 
+> >             Name (TIMR, Zero)
+> >             If ((ToInteger (Arg0) != Zero)){}
+> >             Switch (ToInteger (Arg1))
+> >             {
+> >                 Case (Zero)
+> >                 {
+> >                     Return (Buffer (One) { 0x03 })
+> >                 }
+> >                 Case (One)
+> >                 {
+> >                     TIMR = Zero
+> >                     If ((AMDT == One))
+> >                     {
+> >                         While (((BEGN == One) && (TIMR < 0x0200)))
+> >                         {
+> >                             If ((BEGN == One))
+> >                             {
+> >                                 Sleep (One)
+> >                                 TIMR++
+> >                             }
+> >                         }
+> >                     }
+> >                     ...
+> >                     Return (Zero)
+> >                 }
+> >             }
+> >             Return (One)
+> >         }
+> > 
+> > 3. Inside `SWAK` and `OWAK` (both called during `_WAK` on S3/S4 resume):
+> >         Method (SWAK, 1, NotSerialized) { FIRT = Zero; ... }
+> >         Method (OWAK, 1, Serialized)    { FIRT = One;  ... }
+> > 
+> > Two firmware bugs combine here:
+> > - `STRT` sleeps `2 * 250 ms = 500 ms` whenever `FIRT == One`, and NEVER
+> >    resets `FIRT = Zero`.
+> > - Even after S3/S4 suspend/resume, `_WAK` runs `SWAK` (`FIRT = Zero`)
+> >    followed by `WAK_ -> OWAK` (`FIRT = One`), leaving `FIRT` permanently
+> >    stuck at `One`.
+> > 
+> > Because `crb_send()` in `drivers/char/tpm/tpm_crb.c` calls
+> > `crb_do_acpi_start()` on every TPM command when `priv->sm` is
+> > `ACPI_TPM2_COMMAND_BUFFER_WITH_START_METHOD` (8) or
+> > `ACPI_TPM2_START_METHOD` (2),
+> > every TPM2 command hits the unconditional 500 ms sleep (~506-508 ms with
+> > timer slack).
+> > 
+> > Note that in the `AMDT == One` path of `STRT`, the ACPI Start method
+> > does not even trigger command execution: `crb_send()` has already
+> > written `CRB_START_INVOKE` (1) to `ctrl_start` (`BEGN`), and `STRT` only
+> > polls `BEGN` waiting for completion—which `tpm_transmit()` already does
+> > via `crb_status()`.
+> > 
+> > Verification
+> > ------------
+> > Loading an initrd ACPI SSDT override that clears `\FIRT = Zero` at early
+> > boot (and in `\_SB_.TPM_._PS0` on resume) completely eliminates the
+> > delay:
+> > 
+> >    Metric                                    Before     After
+> >    ----------------------------------------  ---------  --------
+> >    tpm_crb_acpi probe                        2018 ms     ~10 ms
+> >    IMA boot aggregate (11 cmds)              5566 ms      17 ms
+> >    systemd-pcrmachine + tpm2-setup-early    20213 ms      83 ms
+> >    systemd-pcrproduct + tpm2-setup          14728 ms      59 ms
+> >    systemd-pcrphase-sysinit                  4565 ms      34 ms
+> >    systemd-pcrlogin@1000                     4064 ms      52 ms
+> >    24x /sys/class/tpm/tpm0/pcr-sha256/*    ~12168 ms     45.8 ms (1.91
+> > ms/cmd avg)
+> > 
+> > Userspace boot time dropped from >50 s to 3.61 s with TPM 2.0 active.
+> > 
+> > Suggested Kernel Fix
+> > --------------------
+> > An initrd ACPI SSDT works as a local workaround, but is blocked when
+> > UEFI Secure Boot kernel lockdown (`CONFIG_LOCK_DOWN_IN_EFI_SECURE_BOOT`)
+> > is enabled.
+> > 
+> > In `drivers/char/tpm/tpm_crb.c`, a DMI quirk (matching `DMI_SYS_VENDOR`
+> > "HP" and `DMI_BOARD_NAME` "88D1", or more generally checking whether
+> > skipping `crb_do_acpi_start()` is appropriate on affected AMD fTPM
+> > platforms reporting `ACPI_TPM2_COMMAND_BUFFER_WITH_START_METHOD`) that
+> > skips calling `crb_do_acpi_start()` in `crb_send()` — while preserving
+> > `tpm_crb_has_idle()` behavior so `crb_cmd_ready`/`crb_go_idle` are not
+> > unexpectedly enabled — would fix this permanently across all Linux
+> > distributions and under Secure Boot lockdown.
+> > 
+> > I am happy to provide full `acpidump` / `TPM2` table dumps,
+> > `tpm2_getcap properties-fixed` output, or test any proposed kernel patch
+> > on this hardware.
+> > 
+> > Best regards,
+> > Nasrollah Hilmi
+> > 
+> > TPM2 ACPI table (hex):
+> >   54 50 4d 32 4c 00 00 00 04 08 48 50 51 4f 45 4d
+> >   38 38 44 31 20 20 20 20 01 00 00 00 48 50 20 20
+> >   00 00 00 00 00 00 00 00 10 05 21 fd 00 00 00 00
+> >   02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+> >   00 00 01 00 00 c0 d1 b6 00 00 00 00
+> > 
+> > tpm2_getcap properties-fixed:
+> > TPM2_PT_MANUFACTURER:
+> >    raw: 0x414D4400
+> > --
+> > TPM2_PT_VENDOR_STRING_1:
+> >    raw: 0x414D4400
+> > --
+> > TPM2_PT_VENDOR_STRING_2:
+> >    raw: 0x0
+> > --
+> > TPM2_PT_VENDOR_STRING_3:
+> >    raw: 0x0
+> > --
+> > TPM2_PT_VENDOR_STRING_4:
+> >    raw: 0x0
+> > --
+> > TPM2_PT_FIRMWARE_VERSION_1:
+> >    raw: 0x3005D
+> > TPM2_PT_FIRMWARE_VERSION_2:
+> >    raw: 0x20005
+> 
+> Can you please open up a kernel bugzilla and attach full acpidump.
+> 
+> Also; please have a try with this debugging patch.  I'm not sure we really
+> want to do this, but it would be good to confirm your purported root cause.
+> 
+> Thanks,
 
-> > > @@ -451,6 +454,44 @@ int ima_eventdigest_ngv2_init(struct ima_event_d=
-ata *event_data,
-> > >  =09=09=09=09=09   field_data);
-> > >  }
-> > >=20
-> > > +/*
-> > > + * ima_modsig_digest_entry - encode the content digest of one modsig=
- signer
-> > > + * @modsig: the appended signature
-> > > + * @index: zero-based index of the signer
-> > > + * @entry: output buffer
-> > > + *
-> > > + * The entry has the DATA_FMT_DIGEST_WITH_ALGO format. A signer whos=
-e algorithm
-> > > + * signs the data directly (eg. ML-DSA) is recorded by the name of t=
-hat
-> > > + * algorithm instead, with empty digest (eg. "mldsa65:"), regardless=
- of
-> > > + * authenticated attributes being present or not.
-> > > + *
-> > > + * Return: the entry length on success, a negative error code otherw=
-ise.
-> > > + */
-> > > +static int ima_modsig_digest_entry(const struct modsig *modsig,
-> > > +=09=09=09=09   unsigned int index, u8 *entry)
-> > > +{
-> > > +=09const char *sig_algo;
-> > > +=09enum hash_algo algo;
-> > > +=09const u8 *digest;
-> > > +=09u32 size;
-> > > +=09int len, rc;
-> > > +
-> > > +=09rc =3D ima_get_modsig_digest(modsig, index, &algo, &digest, &size=
-,
-> > > +=09=09=09=09   &sig_algo);
-> > > +=09if (rc)
-> > > +=09=09return rc;
-> > > +
-> > > +=09if (sig_algo)
-> > > +=09=09return sprintf(entry, "%s:", sig_algo) + 1;
-> > > +
-> > > +=09if (algo >=3D HASH_ALGO__LAST || !size || size > IMA_MAX_DIGEST_S=
-IZE)
-> > > +=09=09return -EINVAL;
-> >=20
-> > Please test the digest first, so that a signer with authenticated
-> > attributes is recorded as <hash algo>:<digest>.  The signature algorith=
-m
-> > name would be used only when there is no digest.
-> >=20
->=20
-> My goal was to keep what verifiers can rely on today: a d-modsig value th=
-at can
-> be matched directly against the modsig's signature block.
->=20
-> With direct data algorithms, the signature covers the whole AuthAttrs blo=
-ck, not
-> messageDigest alone, so a verifier checking the signature has to use that=
- block
-> anyway and messageDigest in d-modsig doesn't really help much. Verifiers =
-that
-> today rely on a "sha512:<digest>" value as the signed content hash would =
-have to
-> start looking at modsig first.
->=20
-> In other words, with this patch as-is, "<hash_algo>:<digest>" always mean=
-s the
-> signature covers that digest, while "<sig_algo>:" means the verifier need=
-s to do
-> additional work with the modsig field. Recording messageDigest makes
-> "<hash_algo>:<digest>" mean either one, depending on the signer's algorit=
-hm and
-> the OpenSSL version used with sign-file.
->=20
-> That said, I see the parallel with sigv3 and if you prefer d-modsig to al=
-ways
-> hold the content digest when there is one, I'm fine changing it, and I'll=
- add to
-> IMA-templates doc that the signature may cover it through the authenticat=
-ed
-> attributes.
+> From a974176207c04c060035de1fdc8df34728d705fb Mon Sep 17 00:00:00 2001
+> From: Mario Limonciello <mario.limonciello@amd.com>
+> Date: Mon, 7 Dec 2026 15:49:41 -0600
+> Subject: [PATCH] tpm_crb: Skip the redundant ACPI start method on AMD fTPMs
+> 
+> For MSFT0101 devices crb_send() already writes CRB_START_INVOKE to
+> ctrl_start itself, and then additionally evaluates the ACPI start _DSM
+> when the TPM2 table advertises ACPI_TPM2_START_METHOD. On AMD fTPMs the
+> firmware's start method does not trigger anything; it at most polls the
+> same ctrl_start register that tpm_transmit() already polls for
+> completion.
+> 
+> Some firmware makes that call expensive. On an HP OMEN 15-en1xxx
+> (board 88D1, BIOS F.30) the method sleeps 2 x 250ms whenever a global
+> flag is set, which is never cleared, so every TPM command takes about
+> 500ms. A boot issues dozens of commands, adding roughly a minute to
+> boot and several seconds to shutdown. Overriding the table with an
+> SSDT is not an option with Secure Boot lockdown.
+> 
+> Other AMD firmware confirms the method is not needed: an Insyde-based
+> Ryzen 7640U platform reports start method 2 and its start _DSM merely
+> returns success, while the TPM works with only the direct CRB start.
+> 
+> Skip the ACPI start on AMD CPUs for MSFT0101 devices that report
+> ACPI_TPM2_START_METHOD. The decision is made once at probe time and
+> covers both crb_send() and crb_cancel().
+> 
+> Reported-by: Nasrollah Hilmi <nasrollah.hilmi@gmail.com>
+> Cc: Jarkko Sakkinen <jarkko@kernel.org>
+> Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+> ---
+>  drivers/char/tpm/tpm_crb.c | 24 ++++++++++++++++++++++++
+>  1 file changed, 24 insertions(+)
+> 
+> diff --git a/drivers/char/tpm/tpm_crb.c b/drivers/char/tpm/tpm_crb.c
+> index 46cd753c0cab3..6cb8dea3a2340 100644
+> --- a/drivers/char/tpm/tpm_crb.c
+> +++ b/drivers/char/tpm/tpm_crb.c
+> @@ -104,6 +104,7 @@ struct crb_priv {
+>  	u32 __iomem *pluton_reply_addr;
+>  	u8 ffa_flags;
+>  	u8 ffa_attributes;
+> +	bool skip_acpi_start;
+>  };
+>  
+>  struct tpm2_crb_smc {
+> @@ -395,11 +396,33 @@ static int crb_recv(struct tpm_chip *chip, u8 *buf, size_t count)
+>  	return expected;
+>  }
+>  
+> +/*
+> + * On AMD fTPMs (MSFT0101) the CRB start register is always written directly
+> + * by crb_send(), and the firmware's ACPI start method only polls that same
+> + * register for completion, which tpm_transmit() does anyway. Some firmware
+> + * additionally sleeps unconditionally in the method, costing ~500ms per
+> + * command. Don't call it there.
+> + */
 
-'d-modsig' is documented as the digest of the file without the appended mod=
-sig,
-and it's what a verifier uses to validate the appended signature from the
-measurement list, since 'd-ng' includes the signature.  With authenticated
-attributes, the digest contained in the modsig is the messageDigest attribu=
-te,
-so that is what 'd-modsig' should hold.  A verifier can then check that it
-matches the attribute and that the signature covers the attributes.  It is =
-also
-the hash that 8/8 checks against the blacklist, so the value measured shoul=
-d be
-the one that gets blacklisted.
+Could be shorter. E.g., even if the last sentence did not exist, we
+still would get this. Trim this paragraph a bit overall, if by any means
+possible.
 
-Yes, please record the digest whenever there is one, and document in IMA-
-templates.rst that the signature may cover it through the authenticated
-attributes.
+> +static bool crb_skip_acpi_start(struct crb_priv *priv)
+> +{
+> +#ifdef CONFIG_X86
+> +	return boot_cpu_data.x86_vendor == X86_VENDOR_AMD &&
+> +	       !strcmp(priv->hid, "MSFT0101") &&
+> +	       priv->sm == ACPI_TPM2_START_METHOD;
+> +#else
+> +	return false;
+> +#endif
+> +}
+> +
+>  static int crb_do_acpi_start(struct tpm_chip *chip)
+>  {
+> +	struct crb_priv *priv = dev_get_drvdata(&chip->dev);
+>  	union acpi_object *obj;
+>  	int rc;
+>  
+> +	if (priv->skip_acpi_start)
+> +		return 0;
+> +
+>  	obj = acpi_evaluate_dsm(chip->acpi_dev_handle,
+>  				&crb_acpi_start_guid,
+>  				CRB_ACPI_START_REVISION_ID,
+> @@ -872,6 +895,7 @@ static int crb_acpi_probe(struct platform_device *pdev)
+>  
+>  	priv->sm = sm;
+>  	priv->hid = acpi_device_hid(device);
+> +	priv->skip_acpi_start = crb_skip_acpi_start(priv);
+>  
+>  	rc = crb_map_io(dev, priv, buf);
+>  	if (rc)
+> -- 
+> 2.43.0
+> 
 
-thanks,
+With a quick skim looks ok'ish. Just pre-approving in the sense that if
+this turns out to be a resolving fix, then sending this won't completely
+overturn the implementation.
 
-Mimi
->=20
+Br, Jarkko
