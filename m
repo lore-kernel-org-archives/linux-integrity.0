@@ -1,73 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660685;
-	b=eLPfpIZxggkS2E4e9kzwK0TQQ+Bt0nShLvl+QzsyQhr/WoP6HwsDzzfqrL5mnJMlewHQ
-	 jF4ST1bAUcXrUiqwL9bpbe7ei7HzLiGHbgg14+nKJfIx1NhdM9lKCJzQVQeUgMt7lIrt2
-	 zOcobXLti5iRfpESu8GquwRRwk5DkaWL0hgRSEdZNYc08/SpDFN9BljsEossBDUj7qy68
-	 7LxMliby0vtBPisxjQBPHhU9yFzlZnmT1LmojRX3hstkodyB2vGyNJ5sezI8gWVrB1rix
-	 89+hGP7nVIthN3yhxqC64XScoEmXDt6zZNPu0P45/R9J5AZ4iokZzZCHX73szoYGQGg==
+	t=1796660919;
+	b=iY5AWP+VUJeQzQeJ+79EeIHlHrKXkKsn+QkGIsV191G4ysMGfmC/1XnLzlAJbXuFqxsh
+	 VKBsU9Z6H66BD7dUNN8I2vWQrB9ymPIoO41CiBWnCdr2SRTZ9+NuzgoEfw/fO7ya6bGKm
+	 Xa4r5kJ7L2nmsS0yxk1MQ5i7kG0jXFOQAGr/MY83sXglD0hdARvLM7ZVky9Oc3MBBOAKa
+	 uAhbDp3ZINVSXW0MXGsi0jMlT/HXO6cr+pVY7ev5TmrkUkPkvV5yYyb1gwekdiJzrX0h6
+	 XrqeaR51qY5WdMLveDtkLQoDJu0oSZDToMFc5bdYQiC7yzWkZh97ex/0cP+RRqG+jog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660685;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=rcejy2A7eS7PzE8sKP2cxT77YnZUnl9qmhco2Logln0=;
-	b=qg4nquCyp6uVileIXPaRWYH7VHq4zrgNxBjC4n+GHO22Mm5DOTnHUsXlJwZuH0qyVcfR
-	 Yx8+XD5dBDzP1OIROJ01CaHUUPWmoxuTX2ReAxHXfF14qbOzMKvk/nJTJnDrtPd62eCwd
-	 p5qGd9IW49+gyE1FjIHM0xykxiW8UbZRXBfpnM7gbBlzeT7m7yR6eNvzNoIPDiB0fAgEs
-	 mnD4gNhB6FQ3p/EONqYR/BrX5RrI3S1++VoVLjtevyPp8e9Y4B9yp934yCLWq05Z3mGHH
-	 b0+IMG/5Z7tfgxKm936pOURJz0jwtgH1noNr9+u/Vh3l4AvtnmKd2t3+F0dhH5pdgzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660919;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=5zG+V4hb+gieeFLJoF2Ivvktrm8LIx0otURQCgDogX8=;
+	b=pVTCdk8Ogzs85HqAd0Enku9OosoRjqpQuHtCv92PWrpUnhZE4mreaQY6+0djt/Lw00NL
+	 fUg4gWriN4WsAQymhDf3w8Bk/pX54kA7w8owv+J76MW/0Nf/SfCKnCkhTqJ22azbvtC2E
+	 anXiu9QvArSydhht2wnjUqEzm3Jk2MX1r7L4YmQ9b4owDCc5/bIRQcX7NgqxE8K1s1TWc
+	 aoEPY0dlG/ZYh2mSeQVi+WydeqB0cVSC7b3OyhsfnjCP+I12o5pCizYtwR8MLYZOm4NY5
+	 ifiTo4DDmxibNEh5rGUMwMz4fEN0ruqxVcy2zDRjD30ZLg7j5/pVP5GYU+QEAqFYSYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jUsSXhgw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FSQaki6z;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 764AA606A31F;
-	Mon,  7 Dec 2026 16:24:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA4A606A31D;
+	Mon,  7 Dec 2026 16:28:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AA4A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jUsSXhgw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A22001F00A07;
-	Mon,  7 Dec 2026 16:24:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796660685;
-	bh=rcejy2A7eS7PzE8sKP2cxT77YnZUnl9qmhco2Logln0=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=jUsSXhgwzkeL5fbqL15F2heOOWfVoTE+YSrKPtiM2S9pJKLfCAXXEmZVzOcN82ux3
-	 ZAp7hsB9oODwM2VpKvYChyZCAMg99ucw0H9E3e0GjT1k64DZNPny0MxXSg/l5iY/IK
-	 wRqnAnhc74B4GykMbvE/i9kO1xsWhKOUOTH+CgYlxEcjo9yDbXZWc8LOjDLdszr1X6
-	 J0Ncb5/npFeadXfTVlp2vyaerPP04u/LyBjAEULocOqDYG6B8+NnQv332sW+l1O5Qq
-	 xq5IgiIq1KGcZV2+nz73tH1hDh65AHFL30pZmThNeKHgSzw1yGP+z/ixBAPHS7Sq5j
-	 l91Wk7GdRdXzQ==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 19C18198004A;
-	Mon,  7 Dec 2026 11:24:42 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 11:24:42 -0500
-X-ME-Sender: <xms:xd0Wa_cEW3JgaJSRdI7NLLplZf8-Jga0bC3_oGZqqvWpI2RekTwNpg>
-    <xme:xd0WawDbeRjyoz-ry3l08HZvyeNh32mIOoi69723fTuUJ33OyCUVytewoyEEIjKk7
-    ULM19bh0mEwcsT_ai8813C-PkMyfb-heYIskPmjHWL93sO5UzTXP46W>
-X-ME-Proxy-Cause: dmFkZTFfhFdn+foDq7387+KR4SrMFW2B52rVQ4EJJsrmUIf/jcCOxaXzM83VPS3Qjwm8Yx
-    Y4EY9+imCRq6oT6A6mi6xb07aqMZae/Gmq3lW8kyUABtk9zfSzL2886rTc4jiRL7V4umSS
-    3d7P9x1+ESTj5FOF1DhDtKydeIIE8+tWnzcIi2kIPVOTSG5vskDgm3JMtkfci+cHWQ7iSw
-    qNMT5novh1kixQHZTVC+J6FOZ8TUbIumvN/2VkaEQ66j+fjkpHrc3jOTa2lP69T1GcqkRW
-    wbpFWz7cRMCU/3Qq7Lo/VVu4zzTQ8fd9KDvT8iRIjE9vrtELXq8+dXcdXTqy9yC8ZkjVGc
-    Jkpv3BhhfnGjEVxzaEtQJFBxfj/fxPiNnvVJ5CwYWx7V7gWRBPBB+gleK7k+OOIuXo1luD
-    puR2Zx26nuw7af+hPFOvJDIfhxSYibY0S+uUctVzUV8mevdSgK+39Eg26IKnGJ0i993ffT
-    2H5zfyw0YlV+CQNElQFu5d1ddziN/hQZyUJqeGKzgmz63d516iLic3sgWLne78St88GQny
-    fvBLgRO7bs8+PqBmo45xgsBK9vC0q3iUDINQkZnBW2wntD5KPQ/vWQXekyCHtegosUMazA
-    9rY8VoKYKq9UZD+zDMJwk8wjDqklvO5hX4C+VMJlXCqkff6NmbhAwhg3YRhw
-X-ME-Proxy: <xmx:yt0Wa2ywTvOvhrWwgvuc6nfq6K3RRoChl1FnQOMyeT-opob081OG_g>
-    <xmx:yt0Wa3Y8NiCmt1QqSjVSGxXl4fMDZBn7D7sjQYVr9CRwp2DriotCeQ>
-    <xmx:yt0Wa_nL4tFI7-q2H4-SVYSC3rcUafoPaom-Vkp5nO3v2fuGcvEIww>
-    <xmx:yt0Wa0FwDBaz4lyz02_WivxfKjgLLcVd2J1PwBZWZr0iIRbfLLgWyg>
-    <xmx:yt0Wa-iENadYO7_7vdWd_ORwa0qxlTj2qZCaqSPCWvtoibcjXm82EDlB>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 7C589F80093; Mon,  7 Dec 2026 11:24:37 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FSQaki6z
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7FUitJ2537201;
+	Mon, 7 Dec 2026 16:28:28 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=5zG+V4
+	hb+gieeFLJoF2Ivvktrm8LIx0otURQCgDogX8=; b=FSQaki6zMAxKwtYVl/dqJu
+	m34upsR7RAScK63vMj7QZhJGh6xGSi/4TIBY9Hi5K1bWe8IOJaRDzBXzrJ0UjuqZ
+	n4dyPLVcIke3d2lDykv81k5T4tII303AHfvINR73tqhrY/O4Y2sf12qxHl0UHlo7
+	eKTXiSdT++75eS4hnkpU7RmqrGR3XepBSeSfMi9ARchT+gNk9rMNqvNCAEFSEFnu
+	GwIam3ZHMKJ15yMygLfMGWb2jwvcA2lbk0Zig32gQqeZJ+/ocVmPbzqHcSj3XE8/
+	qeyEZG7heqTrq4BJws7kmvZfveFzDtbbceNl2qGGVcl6K3CIAzGQUVBfMr6Y9yKA
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca8s1n5m-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 16:28:27 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7FYIZt2618802;
+	Mon, 7 Dec 2026 16:28:27 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcvxpp5ah-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 16:28:27 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7GSQCt19596002
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 7 Dec 2026 16:28:26 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 62DA65805A;
+	Mon,  7 Dec 2026 16:28:26 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9F05558054;
+	Mon,  7 Dec 2026 16:28:25 +0000 (GMT)
+Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.61.91.14])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Mon,  7 Dec 2026 16:28:25 +0000 (GMT)
+Message-ID: <1cec199334d7e74cb8bfea78807a645c71275a20.camel@linux.ibm.com>
+Subject: Re: [RFC PATCH 8/8] ima: check the digest of every modsig signer
+ against the blacklist
+From: Mimi Zohar <zohar@linux.ibm.com>
+To: Bruno Meneguele <bmeneg@redhat.com>, linux-integrity@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, keyrings@vger.kernel.org,
+        roberto.sassu@huawei.com, dhowells@redhat.com, bauerman@linux.ibm.com
+In-Reply-To: <20261127025912.1383750-9-bmeneg@redhat.com>
+References: <20261127025912.1383750-1-bmeneg@redhat.com>
+	 <20261127025912.1383750-9-bmeneg@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 11:28:25 -0500
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -77,76 +96,47 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 07 Dec 2026 17:24:17 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Jason Gunthorpe" <jgg@nvidia.com>,
- "Jonathan Cameron" <jonathan.cameron@oss.qualcomm.com>
-Cc: "Alexandre Ghiti" <alex@ghiti.fr>, "Albert Ou" <aou@eecs.berkeley.edu>,
- "Catalin Marinas" <catalin.marinas@arm.com>,
- "Jonathan Corbet" <corbet@lwn.net>,
- "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
- "Justin Stitt" <justinstitt@google.com>,
- linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org,
- linux-efi@vger.kernel.org, linux-riscv@lists.infradead.org,
- llvm@lists.linux.dev, "Mark Rutland" <mark.rutland@arm.com>,
- "Bill Wendling" <morbo@google.com>, "Nathan Chancellor" <nathan@kernel.org>,
- "Nick Desaulniers" <ndesaulniers@google.com>,
- "Palmer Dabbelt" <palmer@dabbelt.com>, "Paul Walmsley" <pjw@kernel.org>,
- "Randy Dunlap" <rdunlap@infradead.org>,
- "Shuah Khan" <skhan@linuxfoundation.org>, "Will Deacon" <will@kernel.org>,
- linux-integrity@vger.kernel.org, patches@lists.linux.dev,
- =?UTF-8?Q?Piotr_Kr=C3=B3l?= <piotr.krol@3mdeb.com>,
- "Ross Philipson" <ross.philipson@gmail.com>
-Message-Id: <063dcdd0-8fec-49e6-b466-4b62532fca37@app.fastmail.com>
-In-Reply-To: <20261207143130.GA17448@nvidia.com>
-References: <0-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
- <2-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
- <20261202114138.000076af@oss.qualcomm.com>
- <20261207143130.GA17448@nvidia.com>
-Subject: Re: [PATCH v3 02/11] efi/libstub: Use free_addr/size as the arg to
- handle_kernel_image
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=KqjYSmWN c=1 sm=1 tr=0 ts=6b16deab cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=6UwJnhgSJ6NV1iK7:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22
+ a=20KFwNOVAAAA:8 a=5Hyw7Bh4U64kzcuag5IA:9 a=QEXdDO2ut3YA:10 a=zgiPjhLxNE0A:10
+ a=ZXulRonScM0A:10
+X-Proofpoint-GUID: ChAMyjlNDT-TbRxRw3oBgDbkSxfN1udp
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA1MyBTYWx0ZWRfX3VqFXg87m04b
+ YQ2OYpmuM6ZLn1IRPE7l5eZngcoA0PmWOZX6A8/S9j7nkh28Lw5cK0QWmYFRPsFqoMzJSqqrRYS
+ lTdgLJ1dzOWHO8B8ZeLgI2kk7nexaHmCCpMSTk1bXPhirY+3bBhEAjZNFn4B8PEvqSXB+zdTryQ
+ ACjiRrn0s3MgObHf6ZgFn6QTUZbjKFUXsijieO1whnCYG4DCzyMv5sSk2Gyltxyx76V/iETuejO
+ sPkeRKvNQut3YSjHpAgsccDoGP/BQ9fcqgS32RxPL7oaMI/wX9hg/17UmAbjwytrD1ObEzm5+ta
+ 8jC3mjwpO/4aBvKKlAKs10aWeNKy23MsFQMSaUSuDtYL16mB1p5T49uHRuhwBJdoungAxZqmdvI
+ 0AUYsWRRdedtanERwu1x67+bRxbEcn9nHhvO/QRm2DjIUDBbuIvAZf8gqlHolN7iEzBw/Q+sKlL
+ y4ftBWA2DKrCJll7UBQ==
+X-Proofpoint-ORIG-GUID: ChAMyjlNDT-TbRxRw3oBgDbkSxfN1udp
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA1MyBTYWx0ZWRfX05sJTygXLzMo
+ P71qXeXHrr961U9fMq34N7k8BSjdtmEN2H4k337JhlA4GoTlnipEZGznm7ucYZQeKgbLLACNc8B
+ D7+AeJ3TNmlTpm3/ltYU2S23vWgij0I=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-07_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 suspectscore=0 clxscore=1015 spamscore=0 malwarescore=0
+ bulkscore=0 lowpriorityscore=0 phishscore=0 priorityscore=1501
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612070053
 
+On Thu, 2026-11-26 at 23:59 -0300, Bruno Meneguele wrote:
+> When checking the binary blacklist, traverse every signer content digest
+> appended to the file. If one digest fails (-EPERM), the content is deemed
+> blocked.
+>=20
+> Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
 
+Thanks, Bruno.  It would be worthwhile to mention here in the patch descrip=
+tion
+that signatures based on pure ML-DSA without authenticated attributes are
+skipped, at least for now.
 
-On Mon, 7 Dec 2026, at 15:31, Jason Gunthorpe wrote:
-> On Wed, Dec 02, 2026 at 11:41:38AM -0800, Jonathan Cameron wrote:
->> > +static void efi_kaslr_copy_kernel(unsigned long image_addr,
->> > +				  unsigned long *free_addr,
->> > +				  unsigned long *free_size,
->> > +				  const struct efi_image_info **image_info)
->> > +{
->> > +	unsigned long kernel_base	= efistub_kernel_base(*image_info);
->> > +	unsigned long kernel_size	= efistub_kernel_size(*image_info);
->> > +	unsigned long kernel_codesize	= efistub_kernel_codesize(*image_info);
->> > +	unsigned long kernel_memsize	= efistub_kernel_memsize(*image_info);
->> > +
->> > +	memcpy((void *)image_addr, (void *)kernel_base, kernel_size);
->> > +	*free_addr = image_addr;
->> > +	*free_size = kernel_memsize;
->> 
->> This feels like it's in slightly the wrong place.  The allocation
->> was what made these necessary to free not the copy.
->
-> I put it here to avoid duplication, the copy is mandatory because of
-> the allocation, and image_addr/kernel_allocsize is always the size of
-> the allocation.
->
-> Probably the function name is just misleading, I called it copy_kernel
-> but it is really 'finish full allocation'
->
->> Could we set those two just before calling this copy function?
->> Means duplicating these two lines which isn't ideal.
->
-> Yes, and yes.
->
-> I'd rather leave it than duplicate
->
-
-For the next round, can we drop the logic that attempts to keep the Image
-in place and allocate adjacent memory, and just relocate it in that case?
-
-We can always bring it back later, but it is creating a mess in this area
-that I would prefer to avoid if we can.
-
+Mimi
