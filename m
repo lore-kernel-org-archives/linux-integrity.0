@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618497;
-	b=FYWxiSuTJ275IOAu+E1tcivN9ybJSNrvkdbLIJx+xgwQW23qVo2O2VN2Ln4HWQ9bWBnJ
-	 2TPalWj0O0RK0zo8KPIgZDPJx30FCV/oC71G3XS8zKhdDwjh907FbxZDjDsAA63bBOCQf
-	 nneyiwXFegMiSCW0NCgYYhbOS4VnwktD+e49UMf4JC0gQmicWWdk9QPoA6Rn8p/3u4yWN
-	 ZuM+GZuZmbVHJms4IXD8U5LaEdObTg5It99Q05fBLLr0UrfI3sYw6ZQjhqyp05xjB8uhw
-	 XAz6tcUKgWyS91GO9RchnyO/cFaymFegJLrgncDKEm4jKb0ebuG6PFNM3IMEUgoha1Q==
+	t=1796618504;
+	b=v4wyfmJ13NlrX5RXZRIM84NzsFthn1YTwNcGERwJQ0IgaxIXLoM4N1Rj+AWr6Ac/w/JF
+	 bFTMLUmf+sQdfrKu75LRgEV/N0/AKQDz1GYdz76zF6ZJhh9n6IgDpv5nOzBCKHBAXznu3
+	 vKw7l6T1Lm1xIprwrRostTPRgVP5GXERKQwyzH3QcN5bKKf7LdurE1Vv8je22llXEe0DI
+	 at86+diybgYontMkDahFOs8smcbnx20KwPdhSOIXYOIM9/gC2XyUcMST77vyNtPeIGKuE
+	 IOaO6Tw8PMNKIDZ99vlL2yaTknEds6GN1mJJeTd5g5bLsgV7D3KHpJnSU/NmAZfARrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618497;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618504;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=+ss1/DWbAJodKqfeeF1N8miwHGXM5BQntqHpWL4pIlo=;
-	b=fanckNQVQuiqfB7of2dXvVN+snEDKxxgV4Gn4p+RhV0IF+6ah4YxPUbrHy8ld07Cbghv
-	 eRcOMn5d4jDzHXEEnNOt/zxpzJ968nKGJ/lA4IooAHEg5s65wfja//AvisS8XYagV9yzN
-	 CaOtKjGBuONGpp4G+8rE/vsYxezkeN0e5hBdldhQrR2xlHv60yxPgHuVF0jawchmx8XLL
-	 /Ahh6NMQXlugUvnKdIZTfEX4lpL8PQA4aApnyRdHvMY9ZoNlT7TvAmjsMm+SShKsHLn+E
-	 XkbLaSvp1H498MqdmyEManWU3g3JXEajjWNw6oa+30/Qf6q2WjrhK79za/1UA4L1Tug==
+	bh=JGcAxv3B4Ukf6aB19bcdEvZ73nOfYRZM6r8gQKkn178=;
+	b=Tz2K+bHkvYklOaJ0TTM8l52tVLty2k6z9Mw6HO7LhGjDo2mf2U95gvy+pyDYs6NMrNyk
+	 cuJzKeUcnXMJ8Qz5O8sZ3nBupguVLexdjgPhPQxClobB2N+U6HAMdVCAvOCpq9s7h4xdC
+	 rWteXOfG9LYqng9fhiaOGpb18R9y690ZlNo3LmuPkdAviaTUoY+oBAmjSdk3fPYJ5LICu
+	 nuPrM0p1KQF3aT92HXbIalqT37SAS/nu4ZOTE5vOKsyqNemkvZih94JHOF5YaTOkGGT7/
+	 lQyoijm4MD1wf6u4/D6X8pUzfRxhVRyEkt9K6UGLHr/C851BlRPDwVlWos/pb8vmMtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lR42ijoz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkChCLcK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E4103606A699;
-	Mon,  7 Dec 2026 04:41:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3E7C5606A6B0;
+	Mon,  7 Dec 2026 04:41:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lR42ijoz
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A58121F00A21;
-	Mon,  7 Dec 2026 04:41:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkChCLcK
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 684AE1F0093B;
+	Mon,  7 Dec 2026 04:41:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796618496;
-	bh=+ss1/DWbAJodKqfeeF1N8miwHGXM5BQntqHpWL4pIlo=;
+	s=k20260515; t=1796618504;
+	bh=JGcAxv3B4Ukf6aB19bcdEvZ73nOfYRZM6r8gQKkn178=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lR42ijoz6e7NNg/fCc1fl/VxprO/p45VwITtLY8dF0tXJ4GS8kGMrqOFbYRe0OYR6
-	 EVPPb0187880Npbftq6L+tw5BLmjf/4zKuE8q0hGpjM1z6S1U5NFOxpAszc/6QNIKz
-	 9lzSzVsbq7o1qeb/68ZNuTcCwhNPw0+ik4rCpJoryt/fHRyGFda0AjJdkT9wUr77U4
-	 nW2MURr0WLfHIWCuQrPMWL6NRb0Ml+ppLxlA4LIbCTdmmJUtwqdYzWT90VRtXCvrA9
-	 EwS1N8SbTi2FH564/kvOnmFjLV32i0fh+UgCiRe3ZuzltjEh/bQzykk91djYUGSf03
-	 6sFqI0wjvicKA==
+	b=SkChCLcK97++shvSZMO/3aWW+rjzgCnbiFs5RmRJhyEd67DdJMDOGM9v/1c/pxeCn
+	 nQ3FMKGnfx2Uvu14oGnudcq/OkJ91DDHxMEBG4ZFQDCh8BLDX1JrXJBSRiJIuoL7TT
+	 ld1Jx2SKfaedMrqOzRvDAEsD8qB7seUv15Rdlst9ctgwoxhGrVfe2gsp+8JLGbyhHe
+	 CPk/L6E09kjsz+ZCQz5VDlHJUB2WRLjH1jV/eYTLHobm8mO+p4HxG6Gr1pUwAKtqrq
+	 WpeCR6q1WK7X7U0tzBAFKVFQmN0eyh+l8jTXWACzZJIe0XWdRs0HPeFYy49AnjgvED
+	 xvrfEn/vSKAcw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v11 10/29] nsproxy: Expose create_new_namespaces()
-Date: Mon,  7 Dec 2026 06:40:23 +0200
-Message-ID: <20261207044042.3902629-11-jarkko@kernel.org>
+Subject: [RFC PATCH v11 12/29] landlock: Use the common namespace use hook
+Date: Mon,  7 Dec 2026 06:40:25 +0200
+Message-ID: <20261207044042.3902629-13-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207044042.3902629-1-jarkko@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
@@ -134,60 +134,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-create_new_namespaces() is currently static to kernel/nsproxy.c,
-preventing callers outside kernel/nsproxy.c from constructing a child
-nsproxy without mutating a task.
+Landlock checks namespace use in namespace_install, which covers only
+setns(). Move the check to namespace_use so it covers every path that
+uses an existing namespace.
 
-Expose create_new_namespaces() in <linux/nsproxy.h> so runfd()
-can allocate a detached namespace set from current.
-
-Co-developed-by: David Howells <dhowells@redhat.com>
-Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- include/linux/nsproxy.h | 4 ++++
- kernel/nsproxy.c        | 6 +++---
- 2 files changed, 7 insertions(+), 3 deletions(-)
+ security/landlock/ns.c                     | 14 +++++---------
+ tools/testing/selftests/landlock/ns_test.c |  7 +++----
+ 2 files changed, 8 insertions(+), 13 deletions(-)
 
-diff --git a/include/linux/nsproxy.h b/include/linux/nsproxy.h
-index dc2447f5f092..d611c40cb4ce 100644
---- a/include/linux/nsproxy.h
-+++ b/include/linux/nsproxy.h
-@@ -12,6 +12,7 @@ struct ipc_namespace;
- struct pid_namespace;
- struct cgroup_namespace;
- struct fs_struct;
-+struct user_namespace;
+diff --git a/security/landlock/ns.c b/security/landlock/ns.c
+index 3d443599b16f..44999f21e163 100644
+--- a/security/landlock/ns.c
++++ b/security/landlock/ns.c
+@@ -11,7 +11,6 @@
+ #include <linux/lsm_hooks.h>
+ #include <linux/ns/ns_common_types.h>
+ #include <linux/ns_common.h>
+-#include <linux/nsproxy.h>
+ #include <uapi/linux/landlock.h>
+ 
+ #include "cred.h"
+@@ -92,11 +91,9 @@ static const struct access_masks ns_permission = {
+  * @ns: The namespace being allocated or installed.
+  * @request_type: Namespace operation reported on denial.
+  *
+- * Shared check for namespace_init (creation via clone(2), unshare(2),
+- * open_tree(2), or fsmount(2)) and namespace_install (use via setns(2)): denies
+- * when the namespace type is not in the domain's allowed set.  At allocation
+- * time @ns->ns_id is already set even though the namespace is not reachable
+- * from user space yet.
++ * Shared check for namespace creation and use. Denies when the namespace
++ * type is outside the domain's allowed set. At allocation time @ns->ns_id
++ * is already set even though the namespace is unreachable from user space.
+  *
+  * Return: 0 if allowed, -EPERM if denied.
+  */
+@@ -135,15 +132,14 @@ static int hook_namespace_init(struct ns_common *const ns)
+ 	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_CREATE);
+ }
+ 
+-static int hook_namespace_install(const struct nsset *const nsset,
+-				  struct ns_common *const ns)
++static int hook_namespace_use(struct ns_common *const ns)
+ {
+ 	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
+ }
+ 
+ static struct security_hook_list landlock_hooks[] __ro_after_init = {
+ 	LSM_HOOK_INIT(namespace_init, hook_namespace_init),
+-	LSM_HOOK_INIT(namespace_install, hook_namespace_install),
++	LSM_HOOK_INIT(namespace_use, hook_namespace_use),
+ };
+ 
+ __init void landlock_add_ns_hooks(void)
+diff --git a/tools/testing/selftests/landlock/ns_test.c b/tools/testing/selftests/landlock/ns_test.c
+index 52206ad94eca..8baced1cd794 100644
+--- a/tools/testing/selftests/landlock/ns_test.c
++++ b/tools/testing/selftests/landlock/ns_test.c
+@@ -768,10 +768,9 @@ TEST_F(ns_create, clone3)
+ }
  
  /*
-  * A structure to contain pointers to all per-process
-@@ -92,6 +93,9 @@ static inline struct cred *nsset_cred(struct nsset *set)
+- * setns exercises the namespace install path: validate_ns() ->
+- * security_namespace_install() -> hook_namespace_install().  This is a
+- * different LSM hook than creation, so it must be tested separately for each
+- * type.
++ * setns exercises the common namespace use hook via
++ * security_namespace_install().  This is a different LSM hook than creation,
++ * so it must be tested separately for each type.
   *
-  */
- 
-+struct nsproxy *create_new_namespaces(u64 flags, struct task_struct *tsk,
-+				      struct user_namespace *user_ns,
-+				      struct fs_struct *new_fs);
- int copy_namespaces(u64 flags, struct task_struct *tsk);
- void switch_cred_namespaces(const struct cred *old, const struct cred *new);
- void exit_nsproxy_namespaces(struct task_struct *tsk);
-diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
-index 2dcf105e8ee2..3c4161515c3c 100644
---- a/kernel/nsproxy.c
-+++ b/kernel/nsproxy.c
-@@ -85,9 +85,9 @@ void deactivate_nsproxy(struct nsproxy *ns)
-  * Return the newly created nsproxy.  Do not attach this to the task,
-  * leave it to the caller to do proper locking and attach it to task.
-  */
--static struct nsproxy *create_new_namespaces(u64 flags,
--	struct task_struct *tsk, struct user_namespace *user_ns,
--	struct fs_struct *new_fs)
-+struct nsproxy *create_new_namespaces(u64 flags, struct task_struct *tsk,
-+				      struct user_namespace *user_ns,
-+				      struct fs_struct *new_fs)
- {
- 	struct nsproxy *new_nsp;
- 	int err;
+  * Mount namespace setns requires both CAP_SYS_ADMIN and CAP_SYS_CHROOT (checked
+  * by mntns_install), so the allowed variant sets both.
 -- 
 2.47.3
 
