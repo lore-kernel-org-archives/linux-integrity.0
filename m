@@ -1,64 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670921;
-	b=Qe6Tv309Xk2OHvXFoarWgFN4mvaNgFNfgm8kShulzPSvOOE8NxnF9/FcEej2741skg0G
-	 HWJbv/3X3lOsfhgpv8E/wuKM3GK70wsj6sNn+EYvg13FQyNa3AtmRJTr7PyaWm+cH2rBM
-	 786ww0x5D8u4mmVf9E0I3uTVq0nDir9giiUiH9TI5U5iRUJPPpC2bsNDvocNL2sA57ucN
-	 XL+2b6ByzM5+385UWTWwCLPLEebG+8VOBqHYhjC9c8hqX7KBi6/HylELgtJ2eYD6c8Gvr
-	 vzknWzMTcLBvZwVoKe8U/22B2rkLbXEX4SSHPRpbKQn30fq6jHLyEamrR11J18PbNBA==
+	t=1796673136;
+	b=Qlp+IhKpvmmtT9VwXXgT3a6stNIWCshaPlcWCgBwxIvDJHyloHdbANrhdEf0JEe8lxPb
+	 bPVLk7ar2vVb93q131a3j+fE+foD2RRe2Z9NMJFa64Cz0dwAagR7LFnspQSuQQ2BTUfhZ
+	 SFciZ+OkvpOL43anaflkNZ4JZWgP4D6KQKi3GuO6ZlW+JvnkJz+uNqoTzsmd+iJRAB2yg
+	 ax0bw7YSVnTxTk1BiC9n7zgEderp6a+EDNEuehcz6rirxksSxa8A7+10e0AGo0Cp3mmuY
+	 d5mfgpHL3eiUloroGEvSk0g6RD3ctG0pAvunoTgtNCo1aqt5Gjl2wm+KNU0TWi8OFIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670921;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Mime-Version:Content-Type:
-	 Date:Message-Id:From:To:Subject:Cc:References:In-Reply-To:
-	 X-Scanned-By;
-	bh=s7cXZyTzrE5UbfxPn8dGB9tEmtWxGzt/mL/z/vNPHP8=;
-	b=H5tZl00797bG9pNKvg9RX8kJXZv3s8T2MJWr9fEat+le/XH9RoI6xCRcMDumQGOjR2vl
-	 5M0XR/KpT15zogTf/ydniJSLuaq9rQZTeCJBHQrf9JAuTt2MdoBkEVYP9qstrNTdKbtQA
-	 aUt6GniE9xWS6pSzjDGzswa8J24FnA83KERx1TxMzO7iIXSurbO4nq7cDDjnZXbxYTjZp
-	 VZXLsmn/dxKZkHFfAnbTPyA6JFiFnJ5qQ3xgwL2MJlusQjMWm2bOteGp/DHUWqRZR+AWU
-	 gLirbI6NVyxIua1+4bRTfPCj9UH6pyI0DwCoNrJB29nVJCRqcpvpOWOz0+69YisaERw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673136;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=SVOagT9TGplfRsc55hiIH3mGlsNJNM+9Y5ScFvkgQ7g=;
+	b=s+gGRox45mqUnzW0TSPKntOx/GkQ6XtciftRb5zXKf6UUgApKSuQQMRT9d5Y8Hzg3xkH
+	 5dcE/k/XO57YsAUAgd1Eaxw3fY2Vs0ruC13i0o+y9GvH11YXyAZjrdKFUNqUIHl0yugpD
+	 M7cmDGnlv7TtLWfLcK5vJIStQIb24olZtmJnQfZ5AMsTh92gHzEjZuxNpajuA9UCrukXh
+	 SLaxwyl/w7O4JNhyt998/3S47+D1e4oWGFHdAefdWWq/KPRvmqjWVYeJdZmPWn3pGvS5/
+	 bzP5YZ4hJ/afkS5ag9BwVWBSAaXjeLxa6XW4kDbum43Hfw9lmsiGnb6URwEoxolIAZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="ZlBJIc/F";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAjDzPPm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E226606A31D
-	for <linux-integrity@vger.kernel.org>; Mon,  7 Dec 2026 19:15:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E226606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EDB2B606A31C;
+	Mon,  7 Dec 2026 19:52:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZlBJIc/F
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796670919;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=s7cXZyTzrE5UbfxPn8dGB9tEmtWxGzt/mL/z/vNPHP8=;
-	b=ZlBJIc/Fy4MV+OcmsL5JsVZzFOBi5YFaHOOqhCrt67YjcedMjEuo//927NHiKYp5UdAPVc
-	OdFMBpccCTEi8lG6rid5tJVXBhp9UzxVIIinDDST0+CXy3vRbqnsvP4pohcoVw6BYSGc2l
-	LDZGpLshI43bdyQURsnjbnIOcV4o98I=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-494-rc64_aA2PG2mbCfFPBGXYw-1; Mon,
- 7 Dec 2026 19:15:17 +0000
-X-MC-Unique: rc64_aA2PG2mbCfFPBGXYw-1
-X-Mimecast-MFC-AGG-ID: rc64_aA2PG2mbCfFPBGXYw_1796670915
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 35C63195398E;
-	Mon,  7 Dec 2026 19:15:15 +0000 (UTC)
-Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 6B4E6300039F;
-	Mon,  7 Dec 2026 19:15:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAjDzPPm
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id CAD351F00936;
+	Mon,  7 Dec 2026 19:52:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796673135;
+	bh=SVOagT9TGplfRsc55hiIH3mGlsNJNM+9Y5ScFvkgQ7g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MAjDzPPm3k6e/vbsdItTUoSZgXKXpRCWKW0DbH4iXKgdIBLLhVywxQBdiPLzkm5Bd
+	 dieiNBy4LkREq+sUL5T0jO7+d0demwW54Gc3dJl/WrDFnIrEKWcnDHj7f31UORtKPT
+	 HlOvOG5Q34gjie1w9A93PZ4vkxRNrasu6UN9Vo5V1j7cXaf1gD0OI9hGx/PeLddV9N
+	 +vG9VrvXFaOl5kJc5cF4aufudQRFIwWeQD/ite4YrqXRkfeA6992TZmkNepuikPpXZ
+	 I82Kbh6QmO3FHsn+no/rrxUh63bJI8M+dhKOxzH+HSLdaww+oghE3RVJkLrzmxfite
+	 dhvXKklVNo9NA==
+Date: Mon, 7 Dec 2026 21:52:11 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v11 28/29] docs: Include runfd kernel-doc in the
+ userspace API manual
+Message-ID: <axcOa43CJu14IM6S@kernel.org>
+References: <20261207044042.3902629-1-jarkko@kernel.org>
+ <20261207044042.3902629-29-jarkko@kernel.org>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -67,168 +117,44 @@ List-Subscribe: <mailto:linux-integrity+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=c734bac70aac591bcec182469ff9b6da20a7c9715a5f5b1af48cc851b998;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Mon, 07 Dec 2026 16:15:12 -0300
-Message-Id: <DNEQOMVKHU9J.37F7A8L1H5C5M@redhat.com>
-From: "Bruno Meneguele" <bmeneg@redhat.com>
-To: "Mimi Zohar" <zohar@linux.ibm.com>, <linux-integrity@vger.kernel.org>
-Subject: Re: [RFC PATCH 2/8] pkcs7: return the content digest from
- pkcs7_get_digest()
-Cc: <linux-kernel@vger.kernel.org>, <keyrings@vger.kernel.org>,
- <roberto.sassu@huawei.com>, <dhowells@redhat.com>, "Eric Biggers"
- <ebiggers@kernel.org>, <bauerman@linux.ibm.com>, <stable@vger.kernel.org>,
- <linux-crypto@vger.kernel.org>
-References: <20261127025912.1383750-1-bmeneg@redhat.com>
- <20261127025912.1383750-3-bmeneg@redhat.com>
- <109e508c5f422be4bcfe976b305ba8bb04ce081c.camel@linux.ibm.com>
-In-Reply-To: <109e508c5f422be4bcfe976b305ba8bb04ce081c.camel@linux.ibm.com>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207044042.3902629-29-jarkko@kernel.org>
 
---c734bac70aac591bcec182469ff9b6da20a7c9715a5f5b1af48cc851b998
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8; format=Flowed
+On Mon, Dec 07, 2026 at 06:40:41AM +0200, Jarkko Sakkinen wrote:
+> Add a page that pulls in the existing runfd kernel-doc, describes how
+> NS_SET_IDMAP, FSCONFIG_SET_RUNFD and MOVE_MOUNT_T_MNTNS are used to set
+> up a run, and link it from the userspace API index.
+> 
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-On Mon Dec 7, 2026 at 12:02 PM -03, Mimi Zohar wrote:
-> [Cc: Eric Biggers, linux-crypto@vger.kernel.org]
->
-> On Thu, 2026-11-26 at 23:59 -0300, Bruno Meneguele wrote:
->> When generating an appended module signature with authenticated attribut=
-es,
->> allowed only for ML-DSA with OpenSSL v3.x, pkcs7_digest() stores the fil=
-e
->> content digest in sig->m and then check it against the messageDigest
->> attribute, later on it overwrites sig->m with a copy of the whole
->> attributes set, setting sig->m_size to its length and returning it to th=
-e
->> caller.
->>
->> As consequence, a caller like IMA always fails on its binary blacklist
->> check because it's, possibly, comparing a file digest (blacklisted diges=
-t)
->> against the authenticated attributes data (computed and stored at sig->m=
-).
->> On such case, return the messageDigest attribute instead.
->>
->> Fixes: f3eccecd782d ("pkcs7: Allow the signing algo to do whatever diges=
-tion it wants itself")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
->
-> Thanks, Bruno.  This is the right fix.  It parallels IMA sigv3, where the
-> signature covers a structure containing the hash algorithm and the file d=
-ata
-> hash, and IMA includes that hash in the measurement list.  Here the signa=
-ture
-> covers the authenticated attributes, and messageDigest, with sig->hash_al=
-go, is
-> the file data hash.  It belongs in the d-modsig template field, not only =
-in the
-> blacklist check.  More on that in 5/8.
->
-> Nits: "check" -> "checks", "As consequence" -> "As a consequence".  Also,=
- sign-
-> file only generates authenticated attributes for ML-DSA with OpenSSL < 4,=
- but
-> pkcs7_digest()'s handling of them isn't ML-DSA specific, so a short wordi=
-ng
-> change would avoid confusion.
->
-> This leaves pure ML-DSA, without authenticated attributes.  The signature=
- is
-> over the file data itself, so the PKCS#7 message contains no file data ha=
-sh, and
-> the parser sets hash_algo to "none".  As a result pkcs7_get_digest() has =
-no
-> digest to return, which IMA needs for both the blacklist check and the d-=
-modsig
-> template field.
->
+As the next step I will reintroduce kselftest because only now it is
+has an anchor, and I know how it should be in order to make any sense.
 
-I'm going to update the description to include the additional context.
+It'll be a model-based test with randomized runs and printed seed for
+replayability. I'll figure out a common sense model that intersects
+with the majority of the runfd.rst constraints.
 
->> ---
->>  crypto/asymmetric_keys/pkcs7_verify.c | 15 +++++++++++----
->>  1 file changed, 11 insertions(+), 4 deletions(-)
->>
->> diff --git a/crypto/asymmetric_keys/pkcs7_verify.c b/crypto/asymmetric_k=
-eys/pkcs7_verify.c
->> index 356570b6d6aa..db3f6d080ccf 100644
->> --- a/crypto/asymmetric_keys/pkcs7_verify.c
->> +++ b/crypto/asymmetric_keys/pkcs7_verify.c
->> @@ -155,15 +155,22 @@ int pkcs7_get_digest(struct pkcs7_message *pkcs7, =
-const u8 **buf, u32 *len,
->>  	ret =3D pkcs7_digest(pkcs7, sinfo);
->>  	if (ret)
->>  		return ret;
->> -	if (!sinfo->sig->m_free) {
->> +
->> +	/* 'm' holds the digest or a copy of authattr, if the algorithm signs
->> +	 * the data directly.
->> +	 */
->
-> This comment is confusing.  When there are authenticated attributes, sig-=
->m no
-> longer holds the file data hash, but the signed attributes. The file data=
- hash
-> is the messageDigest attribute, which is why it's returned directly.
->
-> Please update the comment.
->
+Then, idea of runfd() will have implementations:
 
-Sure.
+1. The kernel source code.
+2. The specification.
+3. The kselftest model.
 
->> +	if (sinfo->authattrs) {
->> +		*buf =3D sinfo->msgdigest;
->> +		*len =3D sinfo->msgdigest_len;
->> +	} else if (sinfo->sig->m_free) {
->> +		*buf =3D sinfo->sig->m;
->> +		*len =3D sinfo->sig->m_size;
->> +	} else {
->>  		pr_notice_once("%s: No digest available\n", __func__);
->>  		return -EINVAL; /* TODO: MLDSA doesn't necessarily calculate an
->>  				 * intermediate digest. */
->
-> Eric, David: could you explain what this TODO is intended to address?
->
->>  	}
->>
->> -	*buf =3D sinfo->sig->m;
->> -	*len =3D sinfo->sig->m_size;
->> -
->>  	i =3D match_string(hash_algo_name, HASH_ALGO__LAST,
->>  			 sinfo->sig->hash_algo);
->>  	if (i >=3D 0)
->
-> thanks,
->
-> Mimi
+The invariant is that they must be always in-sync while still being
+fully decoupled. Redundancy is good if it has a different viewpoint.
+They essentially give the rails for a long-term feature life-cycle.
 
+Right after this, I plan to wire and verify the following software
+packages:
 
+1. K3s: A VM test.
+2. bootc: A VM test in an installation use case.
+3. Chromium browser: A bare-metal test. Does not make sense to do all
+   the effort and not test Chromium properly.
 
+If any of the above packages hit the wall, there's no reason to continue
+this effort. Let's do the science lab and see how it goes.
 
-
---
-Bruno Meneguele
-PGP Key: http://bmeneg.com/pubkey.txt
-
-
---c734bac70aac591bcec182469ff9b6da20a7c9715a5f5b1af48cc851b998
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQFGBAABCgAwFiEEdWo6nTbnZdbDmXutYdRkFR+RokMFAmsXBcASHGJtZW5lZ0By
-ZWRoYXQuY29tAAoJEGHUZBUfkaJDQS4IALCTBj3hyQFGug/Vn1RWrnfAS0DI/hP1
-Lcih6bkPklm5JhPIcKDfLmu4sVq/di5dteJUvW6Ihi6GefANtFY1xgi5DUWJjn/J
-gziOO9oTg06Z1r2FrdW1mIKyxz0UikkkDIcjmZsfejb2GFveIGTYp7+DjKMsaSZ+
-ev9RepRydKE4UM2edwLr+Sazf0bA/ZhD5+eootKgd2Mk5DFyeObDnMr9DJimmktQ
-iUxJv+VjmrkM2jJ7fnQrIIuyfX/d2jN0S10HUj1G2f6ebBfCkbT56mfY0CKUmlbJ
-lEqllLcgTKXxslcPOxRaeR4EqX14A7lw2e4KINbcZMnStwDcxjF7vC4=
-=I9VU
------END PGP SIGNATURE-----
-
---c734bac70aac591bcec182469ff9b6da20a7c9715a5f5b1af48cc851b998--
-
+Br, Jarkko
