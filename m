@@ -1,100 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796685787;
-	b=gbawVCOzA4s7+mhpv25S1OgeONbZt3OV5c4P3M4X0ryFRfcGypWNqEwwBVqRhGe6BjcT
-	 4fxbpK+GNlgIaA3uJ7SWnbTK5hhz8xfmLDzbjs/FuR256cpCyueYt8cncC6g1xZBT45YU
-	 WhMZlwBuCi3iy60pDeHIlgAcF3B/XHrglmS2KeULCU4b1juG09LjqvNFtsNZSYzoUOZbc
-	 c1i/5L78xqoDFaFKbJJuvshqPgIWG1dGxlYLrbVDpyRPx78EMJIHJzpDB17QUAvL47/fJ
-	 kJdi+inFCDYEGq4NAeHOh8uQyVd+tEGu1B/EGBmTaTnQBAZ50h1lKO2qNaOySeJNgvg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685787;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=qeP96K6rBFQ+BIszCRtWmJgc1yIrNLZsyLuQBnpq93I=;
-	b=qmHAUBWz79gkWKPArJwRszkNbWbEdMKjWT102CsiTonF/X1jtvSokbdKylbPL2lbBX4z
-	 MRmLE3DVrGbwxcwZYlgAg25myX5+d9uOKtbQNY1qGBCqdtH83Zoq4LB8BWabV7XdRP42B
-	 I9Jsio2RBlw+sMLVEgv0o1xvCHGklZPa5RGZ1KLhu3y69BHgbwkfGbvJSvrP+SB7PD+vv
-	 VO3VAN49fqH7oXZyjHXOtUPntZHdzjf8rgTFicGVcmhcXZaNjwUxCr2A2XHvY6M/E2uF6
-	 dm9XDdhe5Dl+FMceIzR6D1vghFP6gK+WqyXGU+j8+L6ap7k2Fg6MsNYekgD21cZ+P8Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MFs+inHP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796686572;
+	b=rFjMyQSipzV/8CmWyY87KJKiINz0r1GdeHE13cIlDYlDYsFF6K++SfM7V8J7kQr5y9/C
+	 DcL4SHHuYVXj2lL0bBdU2yWnJ4YJ95TQdO1alsZkzhhXcdu7zw9Jt3PjlwtsgJcyC6LzE
+	 9z0kac2HpM2x+golsIJQwvjrPJ5qSOchwqje/ug82ZOWoFjN2mGCzPFMHsBB1Li6GFSwH
+	 6+oNmSt+fKjU4tNtbaXh7uJQzDJruJKZ4mdG7Rp6FZ7xmn0SW5Kdlq3l9rApUwfSBQSfT
+	 hqGD1hxE1PDXptLM9w6f5v9wwyb/KDMXBv2gye9Wr6IqYif7BVuXAXyfMewYjSVbhcA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796686572;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3eDhhJ/qHxkdQlA1zBRgbdnqGodd0W31PHr8hziWQ30=;
+	b=siE8BB/VlVG2fNd5q8CzWA7JFQypmMhty8SwEmO/wwnqq4PISP8DyIupEF3KdGU7z+3g
+	 BCxltt8SjEI9kztrAAEzrdAjMhTtLlqnvyG2ViiGP2JtbmB/H5HI7RZwXqb1YzocT30IT
+	 wJmseE6zVLUAvvwNW+fB9HYtLRu6WMUQfnUtUqWNSirHboXk/NrhVqEMlQ71Z5X+3qnxX
+	 yzfEK+wKqEJtV+O4uc0m+eLqd6lbI2aIQryjZ5LPs/m9Gr7J60/zDxxBcWbyhrIyYRfID
+	 GdhpimRZmUOMaZ7zdbWLpOyb1T6E1m4jVnU9lWBOMyI4SU16jABS823ROxjSVmdt8Sw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QaCYJnFM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9208D606A32D
-	for <linux-integrity@vger.kernel.org>; Mon,  7 Dec 2026 23:23:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9208D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A7735606A336;
+	Mon,  7 Dec 2026 23:36:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MFs+inHP
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-490b7266f7bso427050f8f.0
-        for <linux-integrity@vger.kernel.org>; Mon, 07 Dec 2026 15:23:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796685785; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ZCfUpoIPSs2i/XY5+5SoNfV+euIw/lCMMsH3s5IbBxxG3jaA+Vz7rZS4eeIH2+3rud
-         CS4Un2Wno5cFhTDHu0S6/69VD7vIjKPAAt/cF9mFp/6/RJ9ZQk9KYmtUCAFQUQWEJVfc
-         GqS4gCP7kwk6oT3CTm1fU+sayCx7VzVLDC7UhgvtMZBc1HDGcuByySHWmuS69MDM4Cvs
-         jUwlreRzyA8w/l+MCq7DCyszQs0Ay2lZz1UUI1DrLgYfdLLvakZtqakCXHi05zaXyj/Q
-         AoNKgc6HM+tW/1a4Abha3PWCFyCINFRLMXSU0DfcJAgxFBlhTFghE8tWINhBjxQR1+eE
-         0yHA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=qeP96K6rBFQ+BIszCRtWmJgc1yIrNLZsyLuQBnpq93I=;
-        fh=WzUpHPghRgK1zGVhsu3XuyXTtSisNPFbcJeerJqlSxo=;
-        b=eio9cZAwfR8PC9KETlxTwu8hK28f91EiBrlJbX40Lc753qMI+vSCb8WwbQZcc+tkvm
-         b5bJi10b5/hbWN/Hh6SUkyN2RSjEFCcFCrY1oDMsMQc4o7ZIBEtFpi+08hF+BZSZE3gD
-         z6/SeGVkFJviLVSlkb8IWf224EtHHAnXBxWYl3/XBbn/bEcFWq3uaZHKkqJsRrG6ylSj
-         AaBFss2MrwI6WFgI3IhxPMXZQfsnlazhMP0zEI5lrWFqDC5Loq+dSkuFaXXGzmv7B1uI
-         wXY2Ev9U0GZD5Cg6ZW9AOWr5ooBSCxIM++xVePWvjhQO4CT/RbYBn7gf+6FFwyMH1gg9
-         Hlgw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796685785; x=1797290585; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qeP96K6rBFQ+BIszCRtWmJgc1yIrNLZsyLuQBnpq93I=;
-        b=MFs+inHPurYrFUvZTS5qhsRH6PLYb/JmO2U2v17GdaP0Gn1RkG1AQh6hG9K/nyorYV
-         j/FIneoUZEw3WEQRIswXVNuZBwcCS5XTxh/TvIxogw1qT+Q63kORU9H3fZSaEriYaac6
-         IkjRxU3mWo2iihX7GcbFIZLK1d2ytGpfk10S4HN4JNeuGWJpH8G3XNUXxObMiO+6kXK3
-         UIqrvOg/se3VgcYx2j+xrqXNlKMk/LI5FXriFoMbEluW/6f+y1HN2dCj5RltTHRvB1xN
-         zhz+KjKvyoLl67pKh+eRPrRbZb2YgTZV3T5FQfFoDFpTg29znmYF2Y+iR2YbEMopbxGU
-         g5LA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796685785; x=1797290585;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qeP96K6rBFQ+BIszCRtWmJgc1yIrNLZsyLuQBnpq93I=;
-        b=vworK3s8t9HPUCdzDJAwjD914C7hQkUnoHmTbrS10ELittr9Rjwe7CDvFBhFkqi4wE
-         9Xv3S95535Q2JR9UynoL0EJV0GVCM2suizoLdwbbuZrryaVh0Z3n+UcZ625yhbxg4asa
-         P/l+hgUWQ1m3sWQ8EAsdgaH1H9M8ljg8oAGiRC0+x47J7dROqn1jq2P5isxL+BGcTVT9
-         LexdTvkUJDVeJfcAYfLMtjFUVRPZctQqTUteYdU+OnaqY9MJ94wV1u/33ar5E5DmNkEk
-         n9QBMCnjSymsykpTZKVXywtTBPsLErGKV5q6n4fZwrLlYVfodsSkK029Bd0FwZn+LeY0
-         +S1A==
-X-Forwarded-Encrypted: i=1; AL+hErFhbnfJEiow0diEdsKiAZNZrrRg2Ap96wYxYyXe2CJ01BgivO5nyayaVUCxFSf3S5Iptc6XFVklvFYYl3dxYBM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFtnMbo8Q1wy3G9x12lCLPU8AOp7sWv71NLXc8w1H9WQgVUhzGj
-	Ch3TkRRbS0X+UkW70HkIXXBSkeOUjhStmTSYrfoinXJuC8xvHAImgTXEFNurnz6gHpGDgn+yiSx
-	uR1PpYGUo+PT8eLMryYpqpZOK+12mmi0=
-X-Gm-Gg: AZFdTZd0ClEshz1eGYzicaSV+lMDK91C6+wLOfHozfluXyT6dLnqY+daY9rIg82NNIh
-	f0b3xsmvJH/+6t8r/dqF1ARQhSsqDjs3QbtJ1ypTcurrbIYVymu+j5fkkupHhx7i0/errv7OyJa
-	Bjr/t8+GniSfykBJgL10uNnWlhE7nz8IK6/9v6QiBP08sLDpv1dIrFI4Gl4tNRbbGfnjIVoiDrO
-	g4KxE3iC9Kt8OcxA0ZHshA6AkOa33EtRxfmi1R7dplccCyBj25bMMdccyQR8k/GugFUImV6HAfl
-	oKUWlKvXRXcBNeH/Ua1JOqayPV1A5/E20Ej4sIc52pyZ2ivJq3sHVI4xzSbr3nU+EjdRMyYPNv3
-	sU9uTYS7zAlK3XpLj4YMTL7z1nLXNiyQGl/8D
-X-Received: by 2002:a5d:5f89:0:b0:48e:5d5e:c27b with SMTP id
- ffacd0b85a97d-4d43007bb4emr18347796f8f.6.1796685784728; Mon, 07 Dec 2026
- 15:23:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QaCYJnFM
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D08F71F00A07;
+	Mon,  7 Dec 2026 23:36:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796686572;
+	bh=3eDhhJ/qHxkdQlA1zBRgbdnqGodd0W31PHr8hziWQ30=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QaCYJnFMiQyNWWj69fNPmVOJ/qY3LZHe8y8v/J0b8hgaiK2xVQt8Iw5q0b1ScDeQa
+	 Ein8S4Uho5oBBDB4jZ4uBbQP4GnduFo8TZHU3s9RAYUwva3I79tjMEPlBbHnTaTMnD
+	 2X6RmIWWF8BE8xWAlMx/dHxgNzbYY2XbWAhxnN01XxWWStREBlbSwrhG+jSb6BzK1b
+	 iXW9Cc8ZCmU7pV+rAIzlyfXof0qYr2Sac2fBnWjb65gj+w9dRcyoVwfDzvL8rbN7uW
+	 ypVYclxgJ9yc2lVaMBGian7H15IyqwwD2mJkddp3RCYwgyCcNO1O1g4Ci3q2fiDh5S
+	 bRa8BNa5xBX5g==
+Date: Tue, 8 Dec 2026 01:36:08 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v11 21/29] fork: Support CLONE_INTO_RUNFD in clone3()
+Message-ID: <axdC6M8UwEnO5HLN@kernel.org>
+References: <20261207044042.3902629-1-jarkko@kernel.org>
+ <20261207044042.3902629-22-jarkko@kernel.org>
+ <axcSYFV-Cjia8tPy@kernel.org>
+ <axcTRvhNbcwpRFoN@kernel.org>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -104,451 +119,127 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAPuGFs2V=0hS8RugLFDxtBV4+cneaki3ph9GObwhr1RjhDyWJA@mail.gmail.com>
- <2ee33c62-5767-4a21-9c83-fd64a671ce00@amd.com> <axcvg2JTSQShx2pZ@kernel.org>
- <1fb78539-2710-41fd-9252-a301f764b488@amd.com> <axczYAmJr6l-l50U@kernel.org>
-In-Reply-To: <axczYAmJr6l-l50U@kernel.org>
-From: Nasrollah Hilmi <nasrollah.hilmi@gmail.com>
-Date: Mon, 7 Dec 2026 23:22:52 +0000
-X-Gm-Features: Aa3M54oDzo4DumUtW5PHWrQ-FIVltTnIrXGumaZsVhTFrcPfmPImffzoKS50_bk
-Message-ID: <CAPuGFs06O_3-6QFBh1saD__1zHLPvaK5KFoaoViR9aRo8gKJoA@mail.gmail.com>
-Subject: Re: [BUG] tpm_crb: 500 ms delay per TPM2 command on HP OMEN 15-en1xxx
- (board 88D1, BIOS F.30) due to broken ACPI STRT _DSM
-To: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: Mario Limonciello <mario.limonciello@amd.com>, linux-integrity@vger.kernel.org, 
-	Peter Huewe <peterhuewe@gmx.de>, Jason Gunthorpe <jgg@ziepe.ca>, linux-acpi@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axcTRvhNbcwpRFoN@kernel.org>
 
-Hi Mario,
+On Mon, Dec 07, 2026 at 10:12:59PM +0200, Jarkko Sakkinen wrote:
+> On Mon, Dec 07, 2026 at 10:09:09PM +0200, Jarkko Sakkinen wrote:
+> > On Mon, Dec 07, 2026 at 06:40:34AM +0200, Jarkko Sakkinen wrote:
+> > > Multithreaded userspace daemons cannot call setns(CLONE_NEWUSER) or
+> > > safely mutate process-wide filesystem state in place before spawning a
+> > > child into a target namespace set.
+> > > 
+> > > Add CLONE_INTO_RUNFD and struct clone_args.runfd
+> > > (CLONE_ARGS_SIZE_VER3) to spawn a child process directly into a run
+> > > whose root mount has been installed. Transition the run from
+> > > RUNFD_NEW through RUNFD_STARTING to RUNFD_RUNNING for the first
+> > > process so it becomes PID 1, serialize concurrent entrants on waitq
+> > > until bootstrap resolves, and admit subsequent callers into the running
+> > > PID namespace until teardown begins.
+> > > 
+> > > Derive child credentials from current, require CAP_SYS_ADMIN and
+> > > CAP_SYS_CHROOT in the target user namespace and an ancestor active PID
+> > > namespace, preserve caller umask, reset dumpability when exec_state
+> > > originates outside the target user namespace, commit time namespace vvar
+> > > mappings after copy_process() succeeds, and look up the live mount
+> > > namespace root. Call security_namespace_use() for each namespace of
+> > > the run that current is not a member of. Restrict companion flags to
+> > > CLONE_VFORK, CLONE_PIDFD, CLONE_PIDFD_AUTOKILL, CLONE_AUTOREAP,
+> > > CLONE_CLEAR_SIGHAND, CLONE_INTO_CGROUP, and CLONE_NNP.
+> > > 
+> > > Keep the post-allocation PIDNS_ADDING check under tasklist_lock: a
+> > > teardown scan between PID allocation and publication can miss the
+> > > child. For forks that cross into a different PID namespace, also
+> > > check the ancestors because the caller may not be visible to the scan.
+> > > For same-namespace forks, rely on fatal_signal_pending() for ancestor
+> > > teardown as before. Reuse the ancestor check in runfd.
+> > > 
+> > > Co-developed-by: David Howells <dhowells@redhat.com>
+> > > Signed-off-by: David Howells <dhowells@redhat.com>
+> > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> > 
+> > My current standing with clone3() is that it depends:
+> > 
+> > 1. If a container is a task_struct with extra jingles attached, clone3()
+> >    is actually by force majeure way to go. In the case runfd(), there
+> >    is nothing but task_struct's. Some of them are pinned with runs
+> >    but they are still task_structs.
+> > 2. If a container is an object that is not a transmutation of a
+> >    task_struct i.e. but instead a parallel entity, using clone3()
+> >    is by force majeure forbidden. Then it absolutely makes sense
+> >    to have something PIDNS_EMPTY.
+> > 
+> > What is quite interesting neutral observation about Cells and runfd()
+> > and somehow intriguing is that they are completely disjoint. I.e.  you
+> > can have both features in the same kernel image without them fighting
+> > with each other (tested with few minor tweaks). It's just fascinating
+> > how you can end up from so completely different angles to two different
+> > features aiming the similar goals with no much at all intersection.
+> > 
+> > Considering just how complex both are, I just think what are the odds
+> > of this happening but that's how it is. There goes my lottery...
+> > Anyway, for what it is worth you could have them as independent
+> > defence layers too.
+> > 
+> > That proves at least the claim I originally had i.e., that I'm not
+> > doing the same thing as Cells BUT without weighting over another.
+> > This is actually really favoring property for both patch sets.
+> > 
+> > I.e., just formally speaking, I've not formally stepped over anyone's
+> > toes ;-) I've done zero lines of code of that. Weird.
+> 
+> And for this reason I can also say that I'm eagerly waiting for new
+> Cells series and can help on making it better because these are not
+> formally competing features.
+> 
+> It's benefical to pursue these orthogonal ideas further.
 
-Thanks for the quick reply and debugging patch! Sorry for the slight
-delay in getting back to you =E2=80=94 I got a bit carried away bragging to=
- my
-friends about contributing to upstream Linux :)
+I think I got one model think of this now.
 
-> Can you please open up a kernel bugzilla and attach full acpidump.
+runfd() is an isolated layer and after more deeply studying Cells,
+it is a migratable envelope.
 
-Done =E2=80=94 I opened Bugzilla #222400 and attached the full unmodified
-acpidump (TPM enabled, without any local ACPI SSDT override):
+The problems where Cells hits the wall are:
 
-  https://bugzilla.kernel.org/show_bug.cgi?id=3D222400
+1. It's a mixed bag. With a better scope everybody would get it,
+   and then it would makes sense.
+2. Because Cells tries to solve all container problems in a
+   single feature it is hard to migrate into, and will not fix
+   the threat scenarios associated with coding agents at scale.
 
-For completeness, the TPM2 table reports start_method =3D 2
-(ACPI_TPM2_START_METHOD) and AMD fTPM firmware version 3.93.2.5
-(TPM2_PT_FIRMWARE_VERSION_1=3D0x3005D, TPM2_PT_FIRMWARE_VERSION_2=3D0x20005=
-).
+By taking "isolation" and "migration" into disjoint pieces the
+role of Cells becomes quite obvious.
 
-> Also; please have a try with this debugging patch.  I'm not sure we
-> really want to do this, but it would be good to confirm your purported
-> root cause.
+Here's an imaginary example:
 
-I applied your patch on top of vanilla Linux 7.3.8 and booted it with
-NO ACPI SSDT override loaded (`7.3.8-tpmtest`). It cleanly confirms the
-root cause and eliminates the 500 ms/command delay completely, with zero
-errors or warnings from `tpm_crb_acpi`:
+	int cellfd = cell_create(-1, 0);
+	cell_configure(cellfd, CELL_SET_FD, "budget", cg_dfd, 0);
 
-  - tpm_crb_acpi probe:       2018 ms -> ~10 ms (completed at 0.865s)
-  - IMA boot aggregate (11x): 5566 ms -> 12.4 ms (0.9038s -> 0.9162s)
-  - 24x SHA-256 PCR reads (/sys/class/tpm/tpm0/pcr-sha256/*):
-      Before patch:          ~12168 ms (~507 ms/cmd)
-      With ACPI SSDT hack:     45.8 ms (1.91 ms/cmd avg)
-      With your patch:         30.9 ms (1.29 ms/cmd avg, min 0.95 ms,
-max 7.93 ms)
+	int run_app = runfd(0);
+	ioctl(userns_fd, NS_SET_IDMAP, &idmap);
 
-Userspace boot (`graphical.target`) finished in 2.68 s.
+	int run_sidecar = runfd(0);
+	ioctl(run_sidecar, RUNFD_SHARE_NSFD, netns_fd);
 
-Tested-by: Nasrollah Hilmi <nasrollah.hilmi@gmail.com>
+	cell_configure(cellfd, CELL_ADD_RUNFD, "app", run_app, 0);
+	cell_configure(cellfd, CELL_ADD_RUNFD, "sidecar", run_sidecar, 0);
+	cell_configure(cellfd, CELL_CMD_SEAL, NULL, 0, 0);
 
-Best regards,
-Nasrollah
+	struct clone_args args = {
+	    .flags  = CLONE_INTO_RUN | CLONE_CLEAR_SIGHAND,
+	    .run_fd = run_app,
+	};
+	pid_t init_pid = clone3(&args, sizeof(args));
 
-On Mon, Dec 7, 2026 at 10:29=E2=80=AFPM Jarkko Sakkinen <jarkko@kernel.org>=
- wrote:
->
-> On Mon, Dec 07, 2026 at 04:16:08PM -0600, Mario Limonciello wrote:
-> >
-> >
-> > On 12/7/26 16:13, Jarkko Sakkinen wrote:
-> > > On Mon, Dec 07, 2026 at 03:52:06PM -0600, Mario Limonciello wrote:
-> > > >
-> > > >
-> > > > On 12/7/26 15:32, Nasrollah Hilmi wrote:
-> > > > > Hello,
-> > > > >
-> > > > > I am reporting a firmware/driver interaction bug affecting the AM=
-D fTPM
-> > > > > on the HP OMEN Laptop 15-en1xxx (motherboard 88D1, AMI BIOS F.30)=
- across
-> > > > > Linux distributions, where every single TPM 2.0 command incurs an
-> > > > > unconditional ~506-508 ms delay on Linux (adding ~56 seconds to b=
-oot and
-> > > > > ~9 seconds to shutdown), while working normally on Windows.
-> > > > >
-> > > > > Hardware / System Info
-> > > > > ----------------------
-> > > > > - System Vendor:  HP
-> > > > > - Product Name:   OMEN Laptop 15-en1xxx
-> > > > > - Product Family: 103C_5335KV HP OMEN
-> > > > > - Product SKU:    3B7M9EA#ABE
-> > > > > - Board Vendor:   HP
-> > > > > - Board Name:     88D1 (version 75.75)
-> > > > > - BIOS Vendor:    AMI
-> > > > > - BIOS Version:   F.30 (10/21/2025)
-> > > > > - CPU:            AMD Ryzen 7 5800H with Radeon Graphics (family =
-0x19,
-> > > > > model 0x50, stepping 0x0)
-> > > > > - Kernel tested:  7.3.6-11-omarchy (also reproduced across multip=
-le
-> > > > > other Linux distros/kernels)
-> > > > > - ACPI TPM2:      ACPI: TPM2 0x00000000B69D5000 00004C (v04 HPQOE=
-M
-> > > > > 88D1 00000001 HP 00000000)
-> > > > > - ACPI Device:    \_SB_.TPM_ (_HID: MSFT0101, _UID: 1, driver: tp=
-m_crb_acpi)
-> > > > >
-> > > > > Symptoms
-> > > > > --------
-> > > > > With fTPM enabled in BIOS, tpm_crb_acpi probes with no errors or =
-warnings
-> > > > > (only the expected AMD hwrng quirk: `tpm_crb_acpi MSFT0101:00:
-> > > > > Disabling hwrng`).
-> > > > > However, every single TPM2 command (GetCapability, SelfTest, PCR_=
-Read,
-> > > > > PCR_Extend, NV_ReadPublic, FlushContext, etc.) takes ~506-508 ms:
-> > > > >
-> > > > >     - tpm_crb_acpi probe (4 cmds):             2.018 s  (~504 ms/=
-cmd)
-> > > > >     - IMA boot aggregate (11 cmds):            5.566 s  (~506 ms/=
-cmd)
-> > > > >     - systemd-pcrmachine + tpm2-setup-early:  20.213 s
-> > > > >     - systemd-pcrproduct + tpm2-setup:        14.728 s
-> > > > >     - systemd-pcrphase-sysinit (9 cmds):       4.565 s  (~507 ms/=
-cmd)
-> > > > >     - systemd-pcrphase (9 cmds):               4.564 s  (~507 ms/=
-cmd)
-> > > > >     - systemd-pcrlogin@1000 (8 cmds):          4.064 s  (~508 ms/=
-cmd)
-> > > > >     - Shutdown systemd-pcrphase (18 cmds):     9.127 s  (~507 ms/=
-cmd)
-> > > > >
-> > > > > Total boot time exceeds 70 seconds (vs. ~3.6 s userspace boot wit=
-hout
-> > > > > the delay).
-> > > > >
-> > > > > Root Cause (Decompiled DSDT)
-> > > > > ----------------------------
-> > > > > Disassembling the HP DSDT (`HPQOEM 88D1`, rev 2) with `iasl -d` r=
-eveals
-> > > > > a firmware bug in `\_SB_.TPM_.STRT`, which is invoked by `\_SB_.T=
-PM_._DSM`
-> > > > > for TCG TPM 2.0 ACPI Start Method UUID `6bbf6cab-5463-4714-b7cd-f=
-0203c0368d4`
-> > > > > (`crb_acpi_start_guid`):
-> > > > >
-> > > > > 1. At root scope (line 143):
-> > > > >          Name (FIRT, One)
-> > > > >
-> > > > > 2. Inside `\_SB_.TPM_.STRT` (lines 5935-5994):
-> > > > >          Method (STRT, 3, Serialized)
-> > > > >          {
-> > > > >              If ((FIRT =3D=3D One))
-> > > > >              {
-> > > > >                  Sleep (0xFA)
-> > > > >                  Sleep (0xFA)
-> > > > >              }
-> > > > >
-> > > > >              OperationRegion (TPMR, SystemMemory, FTPM, 0x1000)
-> > > > >              Field (TPMR, AnyAcc, NoLock, Preserve)
-> > > > >              {
-> > > > >                  Offset (0x04),
-> > > > >                  FERR,   32,
-> > > > >                  Offset (0x0C),
-> > > > >                  BEGN,   32
-> > > > >              }
-> > > > >
-> > > > >              Name (TIMR, Zero)
-> > > > >              If ((ToInteger (Arg0) !=3D Zero)){}
-> > > > >              Switch (ToInteger (Arg1))
-> > > > >              {
-> > > > >                  Case (Zero)
-> > > > >                  {
-> > > > >                      Return (Buffer (One) { 0x03 })
-> > > > >                  }
-> > > > >                  Case (One)
-> > > > >                  {
-> > > > >                      TIMR =3D Zero
-> > > > >                      If ((AMDT =3D=3D One))
-> > > > >                      {
-> > > > >                          While (((BEGN =3D=3D One) && (TIMR < 0x0=
-200)))
-> > > > >                          {
-> > > > >                              If ((BEGN =3D=3D One))
-> > > > >                              {
-> > > > >                                  Sleep (One)
-> > > > >                                  TIMR++
-> > > > >                              }
-> > > > >                          }
-> > > > >                      }
-> > > > >                      ...
-> > > > >                      Return (Zero)
-> > > > >                  }
-> > > > >              }
-> > > > >              Return (One)
-> > > > >          }
-> > > > >
-> > > > > 3. Inside `SWAK` and `OWAK` (both called during `_WAK` on S3/S4 r=
-esume):
-> > > > >          Method (SWAK, 1, NotSerialized) { FIRT =3D Zero; ... }
-> > > > >          Method (OWAK, 1, Serialized)    { FIRT =3D One;  ... }
-> > > > >
-> > > > > Two firmware bugs combine here:
-> > > > > - `STRT` sleeps `2 * 250 ms =3D 500 ms` whenever `FIRT =3D=3D One=
-`, and NEVER
-> > > > >     resets `FIRT =3D Zero`.
-> > > > > - Even after S3/S4 suspend/resume, `_WAK` runs `SWAK` (`FIRT =3D =
-Zero`)
-> > > > >     followed by `WAK_ -> OWAK` (`FIRT =3D One`), leaving `FIRT` p=
-ermanently
-> > > > >     stuck at `One`.
-> > > > >
-> > > > > Because `crb_send()` in `drivers/char/tpm/tpm_crb.c` calls
-> > > > > `crb_do_acpi_start()` on every TPM command when `priv->sm` is
-> > > > > `ACPI_TPM2_COMMAND_BUFFER_WITH_START_METHOD` (8) or
-> > > > > `ACPI_TPM2_START_METHOD` (2),
-> > > > > every TPM2 command hits the unconditional 500 ms sleep (~506-508 =
-ms with
-> > > > > timer slack).
-> > > > >
-> > > > > Note that in the `AMDT =3D=3D One` path of `STRT`, the ACPI Start=
- method
-> > > > > does not even trigger command execution: `crb_send()` has already
-> > > > > written `CRB_START_INVOKE` (1) to `ctrl_start` (`BEGN`), and `STR=
-T` only
-> > > > > polls `BEGN` waiting for completion=E2=80=94which `tpm_transmit()=
-` already does
-> > > > > via `crb_status()`.
-> > > > >
-> > > > > Verification
-> > > > > ------------
-> > > > > Loading an initrd ACPI SSDT override that clears `\FIRT =3D Zero`=
- at early
-> > > > > boot (and in `\_SB_.TPM_._PS0` on resume) completely eliminates t=
-he
-> > > > > delay:
-> > > > >
-> > > > >     Metric                                    Before     After
-> > > > >     ----------------------------------------  ---------  --------
-> > > > >     tpm_crb_acpi probe                        2018 ms     ~10 ms
-> > > > >     IMA boot aggregate (11 cmds)              5566 ms      17 ms
-> > > > >     systemd-pcrmachine + tpm2-setup-early    20213 ms      83 ms
-> > > > >     systemd-pcrproduct + tpm2-setup          14728 ms      59 ms
-> > > > >     systemd-pcrphase-sysinit                  4565 ms      34 ms
-> > > > >     systemd-pcrlogin@1000                     4064 ms      52 ms
-> > > > >     24x /sys/class/tpm/tpm0/pcr-sha256/*    ~12168 ms     45.8 ms=
- (1.91
-> > > > > ms/cmd avg)
-> > > > >
-> > > > > Userspace boot time dropped from >50 s to 3.61 s with TPM 2.0 act=
-ive.
-> > > > >
-> > > > > Suggested Kernel Fix
-> > > > > --------------------
-> > > > > An initrd ACPI SSDT works as a local workaround, but is blocked w=
-hen
-> > > > > UEFI Secure Boot kernel lockdown (`CONFIG_LOCK_DOWN_IN_EFI_SECURE=
-_BOOT`)
-> > > > > is enabled.
-> > > > >
-> > > > > In `drivers/char/tpm/tpm_crb.c`, a DMI quirk (matching `DMI_SYS_V=
-ENDOR`
-> > > > > "HP" and `DMI_BOARD_NAME` "88D1", or more generally checking whet=
-her
-> > > > > skipping `crb_do_acpi_start()` is appropriate on affected AMD fTP=
-M
-> > > > > platforms reporting `ACPI_TPM2_COMMAND_BUFFER_WITH_START_METHOD`)=
- that
-> > > > > skips calling `crb_do_acpi_start()` in `crb_send()` =E2=80=94 whi=
-le preserving
-> > > > > `tpm_crb_has_idle()` behavior so `crb_cmd_ready`/`crb_go_idle` ar=
-e not
-> > > > > unexpectedly enabled =E2=80=94 would fix this permanently across =
-all Linux
-> > > > > distributions and under Secure Boot lockdown.
-> > > > >
-> > > > > I am happy to provide full `acpidump` / `TPM2` table dumps,
-> > > > > `tpm2_getcap properties-fixed` output, or test any proposed kerne=
-l patch
-> > > > > on this hardware.
-> > > > >
-> > > > > Best regards,
-> > > > > Nasrollah Hilmi
-> > > > >
-> > > > > TPM2 ACPI table (hex):
-> > > > >    54 50 4d 32 4c 00 00 00 04 08 48 50 51 4f 45 4d
-> > > > >    38 38 44 31 20 20 20 20 01 00 00 00 48 50 20 20
-> > > > >    00 00 00 00 00 00 00 00 10 05 21 fd 00 00 00 00
-> > > > >    02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-> > > > >    00 00 01 00 00 c0 d1 b6 00 00 00 00
-> > > > >
-> > > > > tpm2_getcap properties-fixed:
-> > > > > TPM2_PT_MANUFACTURER:
-> > > > >     raw: 0x414D4400
-> > > > > --
-> > > > > TPM2_PT_VENDOR_STRING_1:
-> > > > >     raw: 0x414D4400
-> > > > > --
-> > > > > TPM2_PT_VENDOR_STRING_2:
-> > > > >     raw: 0x0
-> > > > > --
-> > > > > TPM2_PT_VENDOR_STRING_3:
-> > > > >     raw: 0x0
-> > > > > --
-> > > > > TPM2_PT_VENDOR_STRING_4:
-> > > > >     raw: 0x0
-> > > > > --
-> > > > > TPM2_PT_FIRMWARE_VERSION_1:
-> > > > >     raw: 0x3005D
-> > > > > TPM2_PT_FIRMWARE_VERSION_2:
-> > > > >     raw: 0x20005
-> > > >
-> > > > Can you please open up a kernel bugzilla and attach full acpidump.
-> > > >
-> > > > Also; please have a try with this debugging patch.  I'm not sure we=
- really
-> > > > want to do this, but it would be good to confirm your purported roo=
-t cause.
-> > > >
-> > > > Thanks,
-> > >
-> > > >  From a974176207c04c060035de1fdc8df34728d705fb Mon Sep 17 00:00:00 =
-2001
-> > > > From: Mario Limonciello <mario.limonciello@amd.com>
-> > > > Date: Mon, 7 Dec 2026 15:49:41 -0600
-> > > > Subject: [PATCH] tpm_crb: Skip the redundant ACPI start method on A=
-MD fTPMs
-> > > >
-> > > > For MSFT0101 devices crb_send() already writes CRB_START_INVOKE to
-> > > > ctrl_start itself, and then additionally evaluates the ACPI start _=
-DSM
-> > > > when the TPM2 table advertises ACPI_TPM2_START_METHOD. On AMD fTPMs=
- the
-> > > > firmware's start method does not trigger anything; it at most polls=
- the
-> > > > same ctrl_start register that tpm_transmit() already polls for
-> > > > completion.
-> > > >
-> > > > Some firmware makes that call expensive. On an HP OMEN 15-en1xxx
-> > > > (board 88D1, BIOS F.30) the method sleeps 2 x 250ms whenever a glob=
-al
-> > > > flag is set, which is never cleared, so every TPM command takes abo=
-ut
-> > > > 500ms. A boot issues dozens of commands, adding roughly a minute to
-> > > > boot and several seconds to shutdown. Overriding the table with an
-> > > > SSDT is not an option with Secure Boot lockdown.
-> > > >
-> > > > Other AMD firmware confirms the method is not needed: an Insyde-bas=
-ed
-> > > > Ryzen 7640U platform reports start method 2 and its start _DSM mere=
-ly
-> > > > returns success, while the TPM works with only the direct CRB start=
-.
-> > > >
-> > > > Skip the ACPI start on AMD CPUs for MSFT0101 devices that report
-> > > > ACPI_TPM2_START_METHOD. The decision is made once at probe time and
-> > > > covers both crb_send() and crb_cancel().
-> > > >
-> > > > Reported-by: Nasrollah Hilmi <nasrollah.hilmi@gmail.com>
-> > > > Cc: Jarkko Sakkinen <jarkko@kernel.org>
-> > > > Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
-> > > > ---
-> > > >   drivers/char/tpm/tpm_crb.c | 24 ++++++++++++++++++++++++
-> > > >   1 file changed, 24 insertions(+)
-> > > >
-> > > > diff --git a/drivers/char/tpm/tpm_crb.c b/drivers/char/tpm/tpm_crb.=
-c
-> > > > index 46cd753c0cab3..6cb8dea3a2340 100644
-> > > > --- a/drivers/char/tpm/tpm_crb.c
-> > > > +++ b/drivers/char/tpm/tpm_crb.c
-> > > > @@ -104,6 +104,7 @@ struct crb_priv {
-> > > >           u32 __iomem *pluton_reply_addr;
-> > > >           u8 ffa_flags;
-> > > >           u8 ffa_attributes;
-> > > > + bool skip_acpi_start;
-> > > >   };
-> > > >   struct tpm2_crb_smc {
-> > > > @@ -395,11 +396,33 @@ static int crb_recv(struct tpm_chip *chip, u8=
- *buf, size_t count)
-> > > >           return expected;
-> > > >   }
-> > > > +/*
-> > > > + * On AMD fTPMs (MSFT0101) the CRB start register is always writte=
-n directly
-> > > > + * by crb_send(), and the firmware's ACPI start method only polls =
-that same
-> > > > + * register for completion, which tpm_transmit() does anyway. Some=
- firmware
-> > > > + * additionally sleeps unconditionally in the method, costing ~500=
-ms per
-> > > > + * command. Don't call it there.
-> > > > + */
-> > >
-> > > Could be shorter. E.g., even if the last sentence did not exist, we
-> > > still would get this. Trim this paragraph a bit overall, if by any me=
-ans
-> > > possible.
-> > >
-> > > > +static bool crb_skip_acpi_start(struct crb_priv *priv)
-> > > > +{
-> > > > +#ifdef CONFIG_X86
-> > > > + return boot_cpu_data.x86_vendor =3D=3D X86_VENDOR_AMD &&
-> > > > +        !strcmp(priv->hid, "MSFT0101") &&
-> > > > +        priv->sm =3D=3D ACPI_TPM2_START_METHOD;
-> > > > +#else
-> > > > + return false;
-> > > > +#endif
-> > > > +}
-> > > > +
-> > > >   static int crb_do_acpi_start(struct tpm_chip *chip)
-> > > >   {
-> > > > + struct crb_priv *priv =3D dev_get_drvdata(&chip->dev);
-> > > >           union acpi_object *obj;
-> > > >           int rc;
-> > > > + if (priv->skip_acpi_start)
-> > > > +         return 0;
-> > > > +
-> > > >           obj =3D acpi_evaluate_dsm(chip->acpi_dev_handle,
-> > > >                                   &crb_acpi_start_guid,
-> > > >                                   CRB_ACPI_START_REVISION_ID,
-> > > > @@ -872,6 +895,7 @@ static int crb_acpi_probe(struct platform_devic=
-e *pdev)
-> > > >           priv->sm =3D sm;
-> > > >           priv->hid =3D acpi_device_hid(device);
-> > > > + priv->skip_acpi_start =3D crb_skip_acpi_start(priv);
-> > > >           rc =3D crb_map_io(dev, priv, buf);
-> > > >           if (rc)
-> > > > --
-> > > > 2.43.0
-> > > >
-> > >
-> > > With a quick skim looks ok'ish. Just pre-approving in the sense that =
-if
-> > > this turns out to be a resolving fix, then sending this won't complet=
-ely
-> > > overturn the implementation.
-> > >
-> >
-> > Thanks, yeah I didn't want to fight with the LLM too much on commentary
-> > detail while we're in a debugging phase.  The commit text is also quite
-> > heavy.
-> >
-> > If we do go forward with this approach I'll trim it all up.
->
-> Yeah that type of negation made me figure out the source. That's why I
-> thought it is better to give "this is ok" stamp ;-)
->
-> Everytime I've ended up using similar negation just by coincident, the
-> "fooler's syndrome" haunts me the whole day. This year feels living
-> in some kind of Claude haiku dystopia...
->
-> Br, Jarkko
+Please don't nitpick, I think it demonstrates the high-level idea
+reasonably well.
+
+This way we can (A) patch the Internet, and (B) by pratical means
+get everything that everybody wants in much more stable overall
+construction.
+
+I thought I was insane booting up kernel with with Cells + runfd()
+but this is what that experiment unpurged. I think this is progress.
+
+Br, Jarkko
