@@ -1,100 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655812;
-	b=W8htUK888ioS3H8JB/3+Z+B0v7SoDostk7QibmrEPpTUHKuryYcCshWxaMoOjYP5Z6S/
-	 lLJRbz89Kmp3h2aVRUCcU0IE6FZGw62K+ftHXwp2DwUVFlfVjwFxrDN7tS0IMnAoBU5N+
-	 GbdJoLc9RIbvLH9K0J+GjsgErp9BQHHO2UCD8t0OoTBTm9eK82kObQDBHLMd7l96xpEX2
-	 GIoWs0ZVpiPYL3pUBKwkiZIYs4WM9wDhdmxY99+e3G6KwEIeUpodxrws/qO3t1RL7DPcJ
-	 AG0qVwKyAYab2IMvnJsesSe1gRcDqoNqFmlEF6hvsaLeDsosf65ajDdLjad5zzot3mQ==
+	t=1796655852;
+	b=l+5qrgSLGd8rukbSk+u/pJ85usR1IDrcAms5HqRbwMputt+5s82a4lFwcH9mQBb5I0kN
+	 CrtAJrEgIAW8SG+y48Qo3twJUJwjeg6h+JOvkMDbNH4qSaTWnTJYZysm8WhixQfg71jut
+	 65AqkJ6RzT7+P7hXzXQlKiOigBs06OD8ggJNc/TdJFDS8sQsU6RDCHjyDqOmOK2IN1oLS
+	 UisxoxgcbCLRWnwW3Tj0VRRzy3GgY8mF1z+ew8tTqgOT0zmSkrH1CY5HUMpWe7KMl8jGq
+	 zqTc7UUHP3FUxcExb+nIgrRctbDez0R9hpqFUL+uFgaIVCylI28NzzmcEE5J7iJlYSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655812;
-	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=rzmdpnUvBfMzoPu6u8v2s0WimTYhzdvchrDUOFdttGY=;
-	b=3a6/m6q0Do851xD3uKkjDTBlX3qvoICofz3gPePUsj8EWwNVAvjNT39SRyEW8WtmImO3
-	 uXryZVFSR9QKEckcauHhgzS5BUjbxLtwMkHICYSMfhZmSwNlAiM8OENKQOskN3bZTNjWC
-	 kJ4N0kFeB9ykfJwfxfMksXESAOAY9Bwn3ZIC6dPiFwCaHDskat6N/8dM/E942yc8+Rd1Y
-	 wR/KcD+rLBVldwX81P7X4TosRxxYHdHlnq+0IOjwn2wY1niLylH/2QqhdNp2aQWClos1G
-	 o5OP+kwkw+ReAmvSXfQjs7lU7jqzks1x09hSgbSKpFq+t40mR0Pgyq9ebvRa2r8OEaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655852;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=ozj68TUmpC4UruHXyNK/jkINzcxUUjmEhsT/iEETBD8=;
+	b=eDPs6aU2BGNvuHf9P08drM4dIFxgizszgEH3zXH0qbBPaa8t0XrL9CzkAUlY/R22Ekth
+	 Sjlcr8osJXpYKlzUgwM1sA1Gi+0TuvnBpGnX1c6ky8E0YKso4rBFcFGXqj8HocTHLrz9r
+	 BRHcvAiyPnHt/8OSmVYmSaqwuc6oRqlNsvF4OvoSldAo6MQ0ToDp/daRngnClI4HwgFyP
+	 VcG+VVZfbVhmMWdf9Pnr84u8b2hyc9lKT2o2PosY4xLftixUxBloGm8kmJdTgJ4eGZyIN
+	 mRt10zV1U2mFWk0ejcp8QT/mbYE20gaNgHyX/iR6ofoU7xs4OCnMrWsGRau7IxvqjFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=14.137.139.46
-Received: from frasgout13.his.huawei.com (frasgout13.his.huawei.com [14.137.139.46])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UeUbVs0W;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2AB9606A6A2;
-	Mon,  7 Dec 2026 15:03:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2AB9606A6A2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.18.224.196])
-	by frasgout13.his.huawei.com (SkyGuard) with ESMTPS id 4jjlh31yC3zpTqJ;
-	Mon,  7 Dec 2026 23:02:27 +0800 (CST)
-Received: from mail02.huawei.com (unknown [7.182.16.218])
-	by mail.maildlp.com (Postfix) with ESMTP id 322D1404A2;
-	Mon,  7 Dec 2026 23:03:27 +0800 (CST)
-Received: from huaweicloud.com (unknown [10.204.63.22])
-	by dep2_app2 (Coremail) with UTF8SMTPA id 2hC2B0DGZWWRyhZrzwcDAA--.2506S3;
-	Mon, 07 Dec 2026 16:03:26 +0100 (CET)
-From: Roberto Sassu <roberto.sassu@huaweicloud.com>
-To: corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	viro@zeniv.linux.org.uk,
-	brauner@kernel.org,
-	jack@suse.cz,
-	mcgrof@kernel.org,
-	petr.pavlu@suse.com,
-	da.gomez@kernel.org,
-	samitolvanen@google.com,
-	atomlin@atomlin.com,
-	akpm@linux-foundation.org,
-	wufan@kernel.org,
-	paul@paul-moore.com,
-	jmorris@namei.org,
-	serge@hallyn.com,
-	stephen.smalley.work@gmail.com,
-	omosnacek@gmail.com,
-	mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com
-Cc: linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-api@vger.kernel.org,
-	linux-modules@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	selinux@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	bpf@vger.kernel.org,
-	zohar@linux.ibm.com,
-	dmitry.kasatkin@gmail.com,
-	eric.snowberg@oracle.com,
-	linux-integrity@vger.kernel.org,
-	pbrobinson@gmail.com,
-	zbyszek@in.waw.pl,
-	hch@lst.de,
-	mjg59@srcf.ucam.org,
-	pmatilai@redhat.com,
-	jannh@google.com,
-	dhowells@redhat.com,
-	jikos@kernel.org,
-	mkoutny@suse.com,
-	petr.vorel@gmail.com,
-	lennart@poettering.net,
-	kgold@linux.ibm.com,
-	linux@weissschuh.net,
-	Roberto Sassu <roberto.sassu@huawei.com>
-Subject: [PATCH v7 14/20] digest_cache: Optimize digest lookup for directory digest caches
-Date: Mon,  7 Dec 2026 15:53:16 +0100
-Message-ID: <20261207145329.405000-12-roberto.sassu@huaweicloud.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 455C6606A6A5;
+	Mon,  7 Dec 2026 15:04:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 455C6606A6A5
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UeUbVs0W
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AUKVU632854;
+	Mon, 7 Dec 2026 15:03:53 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=ozj68T
+	UmpC4UruHXyNK/jkINzcxUUjmEhsT/iEETBD8=; b=UeUbVs0WDaHlNiYuraop3E
+	svmBxMYiv1zJJL+zUNQVHLdl3YPijT1+855/iNRcT/m5GZFbXEvF69Ecju7wTVxQ
+	8icgOri9dLAYiD2dDYLW5QsdlEY9l4P2C8Qqt5f+dyKbfCJLUGs2Mheq2ivOb11Q
+	UYL3gQHWZg1AbWvJFuxxc8NOIS+Ul5qlkSIg+GOWyp1D8py4x07aCquvw4A4G9eb
+	E+ipgm/O8P0+j2gXXjaknPLUFL7dlzjjwMeeGhc7V+6Wme6wYCVZECQ0//ctXjQB
+	mGD262gEkEfy8k+sM5+6HkRpVycCA+DaC5/+i1yQUMvoxOyhMViKjmPz+e+OHH2A
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7ekr4-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 15:03:52 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7EBwbU3798825;
+	Mon, 7 Dec 2026 15:03:52 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwxk5rm9-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 15:03:52 +0000 (GMT)
+Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com [10.39.53.231])
+	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7F3qua32637610
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 7 Dec 2026 15:03:52 GMT
+Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 0F85658054;
+	Mon,  7 Dec 2026 15:03:52 +0000 (GMT)
+Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 3815A58045;
+	Mon,  7 Dec 2026 15:03:51 +0000 (GMT)
+Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.61.161.253])
+	by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Mon,  7 Dec 2026 15:03:51 +0000 (GMT)
+Message-ID: <5fa765fb2576f4e06195f888c86afe226d103582.camel@linux.ibm.com>
+Subject: Re: [RFC PATCH 5/8] ima: record data-signing algorithms by name in
+ 'd-modsig'
+From: Mimi Zohar <zohar@linux.ibm.com>
+To: Bruno Meneguele <bmeneg@redhat.com>, linux-integrity@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, keyrings@vger.kernel.org,
+        roberto.sassu@huawei.com, dhowells@redhat.com, bauerman@linux.ibm.com
+In-Reply-To: <20261127025912.1383750-6-bmeneg@redhat.com>
+References: <20261127025912.1383750-1-bmeneg@redhat.com>
+	 <20261127025912.1383750-6-bmeneg@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 10:03:50 -0500
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -104,481 +96,193 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:2hC2B0DGZWWRyhZrzwcDAA--.2506S3
-X-Coremail-Antispam: 1UD129KBjvAXoW3CF4fArWrJF48Cw45GF4Durg_yoW8ArW8Co
-	ZYyF4UAw18WFyUAF4DuFn7Aa45W34Fqw4xAr4kJFZ8Xa18XrWUA3ZrGF1DJFy3Jr18GrZ7
-	Aw1xJws8JFW8tr97n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UjIYCTnIWjp_UUUO07kC6x804xWl14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK
-	8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jr
-	4l82xGYIkIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Cr1j6rxdM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVCY1x0267AK
-	xVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ew
-	Av7VC0I7IYx2IY67AKxVWUAVWUtwAv7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY
-	6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14
-	v26rWY6Fy7MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8C
-	rVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWrXVW8Jr
-	1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7Cj
-	xVAFwI0_Cr1j6rxdMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxV
-	WxJVW8Jr1lIxAIcVC2z280aVCY1x0267AKxVW0oVCq3bIYCTnIWIevJa73UjIFyTuYvjxU
-	a8nYUUUUU
-X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAQAGDWsWKftc8gABsK
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0OSBTYWx0ZWRfXx2pysTllJqbc
+ YRDgZMJmOUIIu1GB2A4nr1WzdUfi8SWCK73E3nLuCUJBksU8TBK20yh8f/EtexIZx01PBfloTuW
+ pBaa6nN28m3K963ViGBgsOMfvZZj0jugW2JVybqkAZ+N2jAK1q7c8+H8oLFR2f5iUikUJclGcMk
+ gyjzRhs3i80qpeRV7NKDUmagkfCzIsOO4/+GuTsSbj/63rYwXnqs5u56wTWiXMi5/KRngmirQt5
+ MjNrM2GqrARfAvnzydaSsXFol1nluQlBxMqXNsSgZBJ/3jcyAhyyqX8X4UGnRprsCNCI0XZTBgZ
+ f6rwbO5yS59il/8nSLTWB7dUvRTp44Y3djTySE0VcH/J2oeK5IKZljkTwHdC/MQpMLKXs1fIb2K
+ OSFllC/vqeaADYmA0/T12Om10VACHH0xg4zOPvam0s+2rMRE5OLJvWbgWj+h8WGcVxBkhXu+lTW
+ Y2Ts9qaYjHSkIvFqUjA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0OSBTYWx0ZWRfX8fCYi00q0wet
+ jXJO3Qiacm5UuVXE916D/go8MTwEWogjSRmOAorV1LvswHbnUQ+twH60UB8RxQ8Kc26YzuEMS4x
+ Cym9eSx6MyMnrbZnmaD5YTWDLngOSK4=
+X-Proofpoint-GUID: ffjQlUI2MmY5lDLShk1qDZmhBcVtcNrN
+X-Proofpoint-ORIG-GUID: ffjQlUI2MmY5lDLShk1qDZmhBcVtcNrN
+X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b16cad9 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=20KFwNOVAAAA:8
+ a=A1xiSHVHB7TcZt2QtBkA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
+ priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070049
 
-From: Roberto Sassu <roberto.sassu@huawei.com>
+Hi Bruno,
 
-Linearly searching a digest in each digest cache pinned in the directory
-digest cache can be time consuming. In the worst case, it would be
-necessary to search in all digest caches before finding the digests.
+On Thu, 2026-11-26 at 23:59 -0300, Bruno Meneguele wrote:
+> A signer whose algorithm signs the data directly (eg. ML-DSA) has no
+> content digest unless it carries authenticated attributes. With
+> authenticated attributes, which sign-file uses for ML-DSA when built
+> against OpenSSL 3.x, 'd-modsig' holds the messageDigest attribute, while
+> the signature covers the attributes and not that digest.
 
-To mitigate such problem, introduce a new hash table for directory digest
-cache (dir_slots member of digest_cache), and fill it with the new
-digest_cache_entry_dir structures, containing the directory entry digest
-cache pointer, and indexed by the digest similarly to the file digest
-caches counterparts. The number of hash table slots can be defined in the
-kernel configuration with CONFIG_DIGEST_CACHE_DIR_SLOTS.
+The signature covers the attributes, and messageDigest is one of them. A
+verifier with d-modsig and modsig can check that the attribute matches d-mo=
+dsig
+and that the signature covers the attributes.  That is the same as sigv3, w=
+here
+the signature covers a structure containing the hash, and the hash is in th=
+e
+template.
 
-Introduce the digest_cache_dir_htable_init/add/lookup/free() helpers, to
-respectively initialize the directory digest cache hash table, add, lookup
-and free the digests and the hash table itself. Concurrent adds are
-protected with the digest cache spin lock, lookup is under RCU.
+> Record such a signer by the name of its signature algorithm instead of a
+> hash algorithm, with an empty digest (e.g. "mldsa65:" '\0'), with or
+> without authenticated attributes. A verifier needs to traverse the 'modsi=
+g'
+> field to find out authattr's presence. Signers that sign a digest are
+> recorded as before.
+>=20
+> Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
+> ---
+>  Documentation/security/IMA-templates.rst  |   4 +-
+>  security/integrity/ima/ima_template_lib.c | 113 ++++++++++++++--------
+>  2 files changed, 75 insertions(+), 42 deletions(-)
+>=20
+> diff --git a/Documentation/security/IMA-templates.rst b/Documentation/sec=
+urity/IMA-templates.rst
+> index 15b4add314fc..4ec0440b27f1 100644
+> --- a/Documentation/security/IMA-templates.rst
+> +++ b/Documentation/security/IMA-templates.rst
+> @@ -69,7 +69,9 @@ descriptors by adding their identifier to the format st=
+ring
+>     algorithm (field format: <hash algo>:digest);
+>   - 'd-ngv2': same as d-ng, but prefixed with the "ima" or "verity" diges=
+t type
+>     (field format: <digest type>:<hash algo>:digest);
+> - - 'd-modsig': the digest of the event without the appended modsig;
+> + - 'd-modsig': the digest of the event without the appended modsig or a =
+signature
+> +   algorithm name followed by an empty digest (<signing algo>: \0) when =
+direct data
+> +   algorithms are used, e.g. ML-DSA;
+>   - 'n-ng': the name of the event, without size limitations;
+>   - 'sig': the file signature, based on either the file's/fsverity's dige=
+st[1],
+>     or the EVM portable signature, if 'security.ima' contains a file hash=
+.
+> diff --git a/security/integrity/ima/ima_template_lib.c b/security/integri=
+ty/ima/ima_template_lib.c
+> index 0609a8f7a127..a2aeaae83065 100644
+> --- a/security/integrity/ima/ima_template_lib.c
+> +++ b/security/integrity/ima/ima_template_lib.c
+> @@ -286,24 +286,27 @@ int ima_parse_buf(void *bufstartp, void *bufendp, v=
+oid **bufcurp,
+>  =09return 0;
+>  }
+> =20
+> +/*
+> + * digest formats:
+> + *  - DATA_FMT_DIGEST: digest
+> + *  - DATA_FMT_DIGEST_WITH_ALGO: <hash algo> + ':' + '\0' + digest,
+> + *  - DATA_FMT_DIGEST_WITH_TYPE_AND_ALGO:
+> + *=09<digest type> + ':' + <hash algo> + ':' + '\0' + digest,
+> + *
+> + *    where 'DATA_FMT_DIGEST' is the original digest format ('d')
+> + *      with a hash size limitation of 20 bytes,
+> + *    where <digest type> is either "ima" or "verity",
+> + *    where <hash algo> is the hash_algo_name[] string.
+> + */
+> +#define IMA_MAX_DIGEST_ENTRY_SIZE (DIGEST_TYPE_NAME_LEN_MAX + \
+> +=09=09=09=09   CRYPTO_MAX_ALG_NAME + 2 + \
+> +=09=09=09=09   IMA_MAX_DIGEST_SIZE)
+> +
+>  static int ima_eventdigest_init_common(const u8 *digest, u32 digestsize,
+>  =09=09=09=09       u8 digest_type, u8 hash_algo,
+>  =09=09=09=09       struct ima_field_data *field_data)
+>  {
+> -=09/*
+> -=09 * digest formats:
+> -=09 *  - DATA_FMT_DIGEST: digest
+> -=09 *  - DATA_FMT_DIGEST_WITH_ALGO: <hash algo> + ':' + '\0' + digest,
+> -=09 *  - DATA_FMT_DIGEST_WITH_TYPE_AND_ALGO:
+> -=09 *=09<digest type> + ':' + <hash algo> + ':' + '\0' + digest,
+> -=09 *
+> -=09 *    where 'DATA_FMT_DIGEST' is the original digest format ('d')
+> -=09 *      with a hash size limitation of 20 bytes,
+> -=09 *    where <digest type> is either "ima" or "verity",
+> -=09 *    where <hash algo> is the hash_algo_name[] string.
+> -=09 */
+> -=09u8 buffer[DIGEST_TYPE_NAME_LEN_MAX + CRYPTO_MAX_ALG_NAME + 2 +
+> -=09=09IMA_MAX_DIGEST_SIZE] =3D { 0 };
+> +=09u8 buffer[IMA_MAX_DIGEST_ENTRY_SIZE] =3D { 0 };
+>  =09enum data_formats fmt =3D DATA_FMT_DIGEST;
+>  =09u32 offset =3D 0;
+> =20
+> @@ -451,6 +454,44 @@ int ima_eventdigest_ngv2_init(struct ima_event_data =
+*event_data,
+>  =09=09=09=09=09   field_data);
+>  }
+> =20
+> +/*
+> + * ima_modsig_digest_entry - encode the content digest of one modsig sig=
+ner
+> + * @modsig: the appended signature
+> + * @index: zero-based index of the signer
+> + * @entry: output buffer
+> + *
+> + * The entry has the DATA_FMT_DIGEST_WITH_ALGO format. A signer whose al=
+gorithm
+> + * signs the data directly (eg. ML-DSA) is recorded by the name of that
+> + * algorithm instead, with empty digest (eg. "mldsa65:"), regardless of
+> + * authenticated attributes being present or not.
+> + *
+> + * Return: the entry length on success, a negative error code otherwise.
+> + */
+> +static int ima_modsig_digest_entry(const struct modsig *modsig,
+> +=09=09=09=09   unsigned int index, u8 *entry)
+> +{
+> +=09const char *sig_algo;
+> +=09enum hash_algo algo;
+> +=09const u8 *digest;
+> +=09u32 size;
+> +=09int len, rc;
+> +
+> +=09rc =3D ima_get_modsig_digest(modsig, index, &algo, &digest, &size,
+> +=09=09=09=09   &sig_algo);
+> +=09if (rc)
+> +=09=09return rc;
+> +
+> +=09if (sig_algo)
+> +=09=09return sprintf(entry, "%s:", sig_algo) + 1;
+> +
+> +=09if (algo >=3D HASH_ALGO__LAST || !size || size > IMA_MAX_DIGEST_SIZE)
+> +=09=09return -EINVAL;
 
-Call digest_cache_dir_htable_add() in digest_cache_dir_entry_create() after
-pinning a directory entry digest cache, to index its digests in the
-directory digest cache, and store under the directory digest cache spinlock
-the current number of indexed directory entries in the directory entry
-itself. Set the number to INT_MAX on error, to force doing a digest lookup
-in the file digest cache.
+Please test the digest first, so that a signer with authenticated
+attributes is recorded as <hash algo>:<digest>.  The signature algorithm
+name would be used only when there is no digest.
 
-Incrementing dir_entries_added with release and reading it with acquire
-ensures that a lookup that observes the counter also observes all the
-digests added before it.
+Nit: scnprintf() with the buffer size would be safer than sprintf().
 
-Call digest_cache_dir_htable_lookup() in digest_cache_dir_lookup_digest()
-after having checked for the directory digest cache mismatch, and having
-acquired the current number of added directory entries digest caches in the
-directory digest cache hash table.
+thanks,
 
-If digest_cache_dir_htable_lookup() does not return a digest cache and the
-current number of directory entries is equal to the total number of
-entries (stored in the new dir_num_entries member of the digest cache,
-capped to INT_MAX - 1 and populated during the digest cache
-initialization), return from digest_cache_dir_lookup_digest() since there
-are no more directory entries to search.
+Mimi
 
-Otherwise, when scanning the linked list of directory entries, obtain under
-the directory digest cache spinlock the number of directory entries added
-to them after pinning the digest cache and indexing the file digest cache
-digests, and skip the directory entries with value lower and equal than the
-value obtained from the directory digest cache before the optimized lookup
-(because the digest of those entries was already searched).
-
-Signed-off-by: Roberto Sassu <roberto.sassu@huawei.com>
----
- fs/digest_cache/Kconfig    |  17 +++++
- fs/digest_cache/dir.c      |  69 ++++++++++++++++++--
- fs/digest_cache/htable.c   | 126 +++++++++++++++++++++++++++++++++++++
- fs/digest_cache/internal.h |  30 +++++++++
- fs/digest_cache/main.c     |   1 +
- 5 files changed, 237 insertions(+), 6 deletions(-)
-
-diff --git a/fs/digest_cache/Kconfig b/fs/digest_cache/Kconfig
-index 9fb9781a55ea..c044582e6479 100644
---- a/fs/digest_cache/Kconfig
-+++ b/fs/digest_cache/Kconfig
-@@ -50,3 +50,20 @@ config DIGEST_CACHE_TLV_PARSER
- 
- 	  The format is flexible enough to introduce more fields without
- 	  changing the TLV parser itself.
-+
-+config DIGEST_CACHE_DIR_SLOTS
-+	int "Number of hash table slots in a directory digest cache"
-+	range 1 65536
-+	default 16384
-+	help
-+	  Specify the number of hash table slots in the directory digest cache
-+	  hash table. This hash table indexes the directory entries digest
-+	  caches by the digests they hold.
-+
-+	  Values above 65536 are not in range, since the number of possible
-+	  slots derives from the first two bytes of the digest (set in
-+	  HASH_KEY_BYTES).
-+
-+	  The default of 16384 gives about 4 candidate digest caches per slot
-+	  with 65536 digests across the directory entries. Larger values trade
-+	  memory (8 bytes per slot) for shorter lookups.
-diff --git a/fs/digest_cache/dir.c b/fs/digest_cache/dir.c
-index 05c9ccf80902..a6ccc6b1a03a 100644
---- a/fs/digest_cache/dir.c
-+++ b/fs/digest_cache/dir.c
-@@ -51,6 +51,11 @@ static bool digest_cache_dir_iter(struct dir_context *__ctx, const char *name,
- 	if (d_type != DT_REG)
- 		return true;
- 
-+	if (ctx->digest_cache->dir_num_entries == INT_MAX - 1) {
-+		ctx->ret = -E2BIG;
-+		return false;
-+	}
-+
- 	new_entry = kmalloc(struct_size(new_entry, name, namelen + 1),
- 			    GFP_KERNEL);
- 	if (!new_entry) {
-@@ -62,6 +67,8 @@ static bool digest_cache_dir_iter(struct dir_context *__ctx, const char *name,
- 	new_entry->name[namelen] = '\0';
- 	new_entry->seq_num = UINT_MAX;
- 	new_entry->digest_cache = NULL;
-+	new_entry->cur_entries_added = 0;
-+	ctx->digest_cache->dir_num_entries++;
- 
- 	if (new_entry->name[0] < '0' || new_entry->name[0] > '9')
- 		goto out;
-@@ -114,6 +121,10 @@ int digest_cache_dir_add_entries(struct path *digest_list_path,
- 	};
- 	int ret;
- 
-+	ret = digest_cache_dir_htable_init(digest_cache);
-+	if (ret < 0)
-+		return ret;
-+
- 	dir_file = kernel_file_open(digest_list_path, O_RDONLY,
- 				    digest_cache_cred);
- 	if (IS_ERR(dir_file)) {
-@@ -148,7 +159,17 @@ int digest_cache_dir_add_entries(struct path *digest_list_path,
-  * digest cache. If pinning fails, it releases the reference returned by
-  * digest_cache_create().
-  *
-- * Return: The directory entry digest cache pointer on success, NULL otherwise.
-+ * Then, after pinning, this function calls digest_cache_dir_htable_add() to
-+ * associate the file digest cache digests to the respective file digest caches
-+ * in the directory digest cache hash table.
-+ *
-+ * Finally, it increases the number of directory entries added and stores the
-+ * number in the directory entry under the directory digest cache spinlock.
-+ * Incrementing the number of directory entries for which the digests were
-+ * indexed is done with release, to ensure that digest_cache_dir_lookup_digest()
-+ * sees the updated value before lookup.
-+ *
-+ * Return: A digest cache pointer on success, NULL otherwise.
-  */
- static struct digest_cache *
- digest_cache_dir_entry_create(struct file *file_user,
-@@ -157,6 +178,8 @@ digest_cache_dir_entry_create(struct file *file_user,
- 			      struct digest_cache_dir_entry *dir_entry)
- {
- 	struct digest_cache *cache, *entry_cache;
-+	unsigned int cur_added = INT_MAX;
-+	int ret;
- 
- 	cache = digest_cache_create(file_user, dir_path, dir_cache->path_str,
- 				    dir_entry->name, dir_cache->seq_num);
-@@ -177,6 +200,17 @@ digest_cache_dir_entry_create(struct file *file_user,
- 		return entry_cache;
- 	}
- 
-+	ret = digest_cache_dir_htable_add(dir_cache, cache);
-+
-+	spin_lock(&dir_cache->lock);
-+	if (!ret)
-+		/* Pairs with atomic_read_acquire() in dir lookup digest. */
-+		cur_added =
-+		  atomic_inc_return_release(&dir_cache->dir_entries_added);
-+
-+	dir_entry->cur_entries_added = cur_added;
-+	spin_unlock(&dir_cache->lock);
-+
- 	return cache;
- }
- 
-@@ -192,10 +226,16 @@ digest_cache_dir_entry_create(struct file *file_user,
-  * (to get the path structure for looking up the directory entries) and checks
-  * that the one passed to this function and the one obtained are the same.
-  *
-- * Then, it iterates over the linked list created by
-- * digest_cache_dir_add_entries(), obtains the digest cache of the
-- * others with digest_cache_dir_entry_create() if necessary, and searches the
-- * digest in them.
-+ * Then, this function calls digest_cache_dir_htable_lookup() to find the
-+ * directory entry digest cache from the digest, by using the directory digest
-+ * cache hash table first.
-+ *
-+ * If the digest is not found, and not all directory entries digest caches were
-+ * in the directory hash table before the lookup, it iterates over the linked
-+ * list created by digest_cache_dir_add_entries(), skips the directory entries
-+ * whose number of added directory entries is lower or equal than the value read
-+ * before the directory lookup, and searches the digest in the remaining
-+ * directory entries digest caches.
-  *
-  * Return: A digest cache pointer if the digest is found, NULL if not, the
-  *         -EAGAIN error pointer if the dir digest cache changed since get.
-@@ -207,6 +247,7 @@ digest_cache_dir_lookup_digest(struct file *file_user,
- 			       enum digest_cache_types type)
- {
- 	struct digest_cache *dir_cache, *cache, *found = NULL;
-+	unsigned int cur_added, cur_entries_added;
- 	struct digest_cache_dir_entry *dir_entry;
- 	struct path dir_path;
- 	int ret;
-@@ -237,8 +278,22 @@ digest_cache_dir_lookup_digest(struct file *file_user,
- 		return found;
- 	}
- 
-+	/* Pairs with atomic_inc_return_release() in dir entry create. */
-+	cur_added = atomic_read_acquire(&digest_cache->dir_entries_added);
-+
-+	found = digest_cache_dir_htable_lookup(file_user, digest_cache, digest,
-+					       algo, type);
-+	if (found || cur_added == digest_cache->dir_num_entries)
-+		goto out;
-+
- 	list_for_each_entry(dir_entry, &digest_cache->dir_entries, list) {
- 		spin_lock(&dir_cache->lock);
-+		cur_entries_added = dir_entry->cur_entries_added;
-+		if (cur_entries_added && cur_entries_added <= cur_added) {
-+			spin_unlock(&dir_cache->lock);
-+			continue;
-+		}
-+
- 		cache = dir_entry->digest_cache;
- 		spin_unlock(&dir_cache->lock);
- 
-@@ -256,7 +311,7 @@ digest_cache_dir_lookup_digest(struct file *file_user,
- 		if (found)
- 			break;
- 	}
--
-+out:
- 	digest_cache_put(dir_cache);
- 	path_put(&dir_path);
- 	return found;
-@@ -280,4 +335,6 @@ void digest_cache_dir_free(struct digest_cache *digest_cache)
- 		list_del(&p->list);
- 		kfree(p);
- 	}
-+
-+	digest_cache_dir_htable_free(digest_cache);
- }
-diff --git a/fs/digest_cache/htable.c b/fs/digest_cache/htable.c
-index 7c011cf6fe11..60ac5f21e97f 100644
---- a/fs/digest_cache/htable.c
-+++ b/fs/digest_cache/htable.c
-@@ -382,3 +382,129 @@ void digest_cache_htable_free(struct digest_cache *digest_cache)
- 		kfree(h);
- 	}
- }
-+
-+/**
-+ * digest_cache_dir_htable_init - Initialize the dir digest cache hash table
-+ * @dir_cache: Directory digest cache
-+ *
-+ * This function initializes the directory digest cache hash table from the
-+ * pre-defined number of slots.
-+ *
-+ * Return: Zero on success, -ENOMEM on failure.
-+ */
-+int digest_cache_dir_htable_init(struct digest_cache *dir_cache)
-+{
-+	dir_cache->dir_slots = kvcalloc(CONFIG_DIGEST_CACHE_DIR_SLOTS,
-+					sizeof(*dir_cache->dir_slots),
-+					GFP_KERNEL);
-+	if (!dir_cache->dir_slots)
-+		return -ENOMEM;
-+
-+	return 0;
-+}
-+
-+/**
-+ * digest_cache_dir_htable_add - Add dir entry digest caches to dir htable
-+ * @dir_cache: Directory digest cache
-+ * @file_cache: Directory entry digest cache
-+ *
-+ * This function adds the directory entries digest cache keyed by their digests
-+ * in the directory digest cache hash table.
-+ *
-+ * It takes the digest cache spinlock to protect against concurrent hash table
-+ * additions.
-+ *
-+ * Return: Zero on success, -ENOMEM on failure.
-+ */
-+int digest_cache_dir_htable_add(struct digest_cache *dir_cache,
-+				struct digest_cache *file_cache)
-+{
-+	struct digest_cache_entry_dir *entry_dir;
-+	struct digest_cache_entry *entry;
-+	struct digest_cache_htable *h;
-+	unsigned int key;
-+	u32 i;
-+
-+	list_for_each_entry(h, &file_cache->htables, next) {
-+		for (i = 0; i < h->num_slots; i++) {
-+			hlist_for_each_entry(entry, &h->slots[i], hnext) {
-+				entry_dir = kmalloc_obj(*entry_dir, GFP_KERNEL);
-+				if (!entry_dir)
-+					return -ENOMEM;
-+
-+				entry_dir->cache = file_cache;
-+
-+				key = digest_cache_hash_key(entry->digest,
-+						CONFIG_DIGEST_CACHE_DIR_SLOTS);
-+				spin_lock(&dir_cache->lock);
-+				hlist_add_head_rcu(&entry_dir->hnext,
-+						   &dir_cache->dir_slots[key]);
-+				spin_unlock(&dir_cache->lock);
-+			}
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+/**
-+ * digest_cache_dir_htable_lookup - Lookup digest by dir digest cache hash table
-+ * @file_user: File descriptor of the file whose digest is looked up
-+ * @dir_cache: Dir digest cache
-+ * @digest: Digest to search
-+ * @algo: Algorithm of the digest to search
-+ * @type: Digest type
-+ *
-+ * This function retrieves under RCU read lock the directory entries digest
-+ * caches indexed by the passed digests, and then searches the digests in them.
-+ *
-+ * Return: A file digest cache if the digest is found, NULL if not.
-+ */
-+struct digest_cache *
-+digest_cache_dir_htable_lookup(struct file *file_user,
-+			       struct digest_cache *dir_cache, const u8 *digest,
-+			       enum hash_algo algo,
-+			       enum digest_cache_types type)
-+{
-+	struct digest_cache_entry_dir *entry_dir;
-+	struct digest_cache *found = NULL;
-+	unsigned int key;
-+
-+	key = digest_cache_hash_key(digest, CONFIG_DIGEST_CACHE_DIR_SLOTS);
-+
-+	rcu_read_lock();
-+	hlist_for_each_entry_rcu(entry_dir, &dir_cache->dir_slots[key], hnext) {
-+		found = digest_cache_htable_lookup(file_user, entry_dir->cache,
-+						   digest, algo, type);
-+		if (found)
-+			break;
-+	}
-+	rcu_read_unlock();
-+	return found;
-+}
-+
-+/**
-+ * digest_cache_dir_htable_free - Free the directory digest cache hash table
-+ * @dir_cache: Dir digest cache
-+ *
-+ * Free the directory digest cache hash table and the slots.
-+ */
-+void digest_cache_dir_htable_free(struct digest_cache *dir_cache)
-+{
-+	struct digest_cache_entry_dir *entry_dir;
-+	struct hlist_node *q;
-+	unsigned int i;
-+
-+	if (!dir_cache->dir_slots)
-+		return;
-+
-+	for (i = 0; i < CONFIG_DIGEST_CACHE_DIR_SLOTS; i++) {
-+		hlist_for_each_entry_safe(entry_dir, q,
-+					  &dir_cache->dir_slots[i], hnext) {
-+			hlist_del(&entry_dir->hnext);
-+			kfree(entry_dir);
-+		}
-+	}
-+
-+	kvfree(dir_cache->dir_slots);
-+}
-diff --git a/fs/digest_cache/internal.h b/fs/digest_cache/internal.h
-index 0ca5ae99bdd1..3b46e8c47bac 100644
---- a/fs/digest_cache/internal.h
-+++ b/fs/digest_cache/internal.h
-@@ -22,6 +22,19 @@
- #define INVALID_CLEAR		2 /* Digest cache invalid (clear dig_owner). */
- #define IS_DIR			3 /* Digest cache created from dir. */
- 
-+/**
-+ * struct digest_cache_entry_dir - Entry of a directory digest cache hash table
-+ * @hnext: Pointer to the next element in the collision list
-+ * @cache: File digest cache containing the digest
-+ *
-+ * This structure represents an entry of a directory digest cache hash table,
-+ * storing the file digest cache containing the digest used as index.
-+ */
-+struct digest_cache_entry_dir {
-+	struct hlist_node hnext;
-+	struct digest_cache *cache;
-+};
-+
- /**
-  * struct digest_cache_readdir_cb - Structure to store information for dir iter
-  * @ctx: Context structure
-@@ -41,6 +54,7 @@ struct digest_cache_readdir_cb {
-  * struct digest_cache_dir_entry - Directory entry
-  * @list: Linked list of directory entries
-  * @digest_cache: Digest cache associated to the directory entry
-+ * @cur_entries_added: Current num of dir entry caches added to dir hash table
-  * @seq_num: Sequence number of the directory entry from file name
-  * @name: File name of the directory entry
-  *
-@@ -50,6 +64,7 @@ struct digest_cache_readdir_cb {
- struct digest_cache_dir_entry {
- 	struct list_head list;
- 	struct digest_cache *digest_cache;
-+	unsigned int cur_entries_added;
- 	unsigned int seq_num;
- 	char name[];
- };
-@@ -126,6 +141,9 @@ struct digest_cache_htable {
-  * @rcu: RCU head for freeing the digest cache after the grace period
-  * @htables: Hash tables (one per algorithm and digest type)
-  * @dir_entries: List of files in a directory and the digest cache
-+ * @dir_slots: Directory digest cache hash table
-+ * @dir_num_entries: Num of dir entries
-+ * @dir_entries_added: Num of dir entries whose digests were added to dir htable
-  * @ref_count: Number of references to the digest cache
-  * @path_str: Path of the digest list the digest cache was created from
-  * @serial: Serial number
-@@ -140,6 +158,9 @@ struct digest_cache {
- 	struct rcu_head rcu;
- 	struct list_head htables;
- 	struct list_head dir_entries;
-+	struct hlist_head *dir_slots;
-+	unsigned int dir_num_entries;
-+	atomic_t dir_entries_added;
- 	refcount_t ref_count;
- 	char *path_str;
- 	u64 serial;
-@@ -275,6 +296,15 @@ int __init digest_cache_sysfs_init(void);
- 
- /* htable.c */
- void digest_cache_htable_free(struct digest_cache *digest_cache);
-+int digest_cache_dir_htable_init(struct digest_cache *dir_cache);
-+int digest_cache_dir_htable_add(struct digest_cache *dir_cache,
-+				struct digest_cache *file_cache);
-+struct digest_cache *
-+digest_cache_dir_htable_lookup(struct file *file_user,
-+			       struct digest_cache *dir_cache, const u8 *digest,
-+			       enum hash_algo algo,
-+			       enum digest_cache_types type);
-+void digest_cache_dir_htable_free(struct digest_cache *dir_cache);
- 
- /* parsers.c */
- int digest_cache_parse_digest_list(struct digest_cache *digest_cache,
-diff --git a/fs/digest_cache/main.c b/fs/digest_cache/main.c
-index f04de627e800..bb5a5186bd2f 100644
---- a/fs/digest_cache/main.c
-+++ b/fs/digest_cache/main.c
-@@ -200,6 +200,7 @@ static struct digest_cache *digest_cache_alloc_init(const char *path_str,
- 	INIT_LIST_HEAD(&digest_cache->verif_data);
- 	INIT_LIST_HEAD(&digest_cache->dir_entries);
- 	spin_lock_init(&digest_cache->lock);
-+	atomic_set(&digest_cache->dir_entries_added, 0);
- 
- 	ret = xa_insert(&digest_cache_serials,
- 			(unsigned long)digest_cache->serial, digest_cache,
--- 
-2.43.0
-
+> +
+> +=09len =3D sprintf(entry, "%s:", hash_algo_name[algo]) + 1;
+> +=09memcpy(entry + len, digest, size);
+> +=09return len + size;
+> +}
+> +
+>  /*
+>   * This function writes the digest of the file which is expected to matc=
+h the
+>   * digest contained in the file's appended signature.
