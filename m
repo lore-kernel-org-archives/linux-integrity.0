@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618508;
-	b=j1/3xpLn5KdE9SXS/HTks0C6KrexkUrHepVfFKL5FkTdFlllftWMmXOb/ZW26qgHKhGK
-	 PFu/uevHq81f67dlWErIAAsAM9pWHxDkDSpilkvS86kyJZIwrgAmQPLLEltkcOSr9ySVp
-	 xyDv4mbB6iV37Hv1nIiOD4+1EDnUzJFCyuS6scXb/tx33oRt5WF4gHe+XhdjPq2sKcdsY
-	 a7c2RYQ2m/6alAWR2vYZZHd9nFd1TR+MuqtxP1ScnKiZu09HXkfEmJhamFT2CqUZmUtdW
-	 1fs0hW9fYFyb6foMvPenJOfObd2OQlWdeqTUZVL5S6CHG+EA7aywJvfGQPMVEc9Bvcg==
+	t=1796618520;
+	b=gc6PyRHqFztI1f31X13Ol4aQJDrTc39q2J9kIjYtkQ8McbUQ9zcuafH1ZOqZrz21Jh4A
+	 E8alg3SC90ZktzXLGDlwwhVaNl9Rli/RlI/SXyyU7ZEC6Out6vCsSqh4fnjLk3l+AaO5O
+	 VgC8TjpX7lMfdzr5yNc9sjWQiYEZOuFvE/MUg6DCaE8uozKb+kEBTYdRBXA2kPqSTiEbQ
+	 Wj+KvyEh9xa+67VpLN08rDbv3TyUxBUyPMPklDEhensK5Qv4BDMPJyKpkCIYDWE974jzg
+	 TZvR6tFSRUrbwkPETuoN4tvAagyWT9yvWWnUFyZCwVwXCXgHUZ5yZ+azeQ/UVOFQu8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618520;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=EaMmUHzr+PwXJYLLI/IVE4sbwD1hJyUu87Lm5M899fQ=;
-	b=H83cUDhrvmijI12KvRRoUoZ4u+yUm5ZmFgvIAE1jqG3RP4oRxpzfWT8DnH2DqGHUr9xN
-	 NwP6hsSltyWCyMwdkaW3DN29+sGKDZ5H0Bqh44mfAVZSnqq4jHtIQNc09QQqpVXnGG3Sr
-	 6bVv5ZNL74IODihLdDG0tetiqo0cmZixEgm0mIunlBiamIczjHlt5D9AMW4UHfkOE8a6Q
-	 yHY2yP/F8ZbyPyFSCD4HGWd3WROUFecVCaqW08luawN0C9jOUX68BdmuMpnwsD/TUZV4Z
-	 7gUI1LXu2xowTGOgxBgT4S2qWt+3J4RcOo8/KiLFY3MQK/m9lKRmPTegEHuCBT4D36Q==
+	bh=nNrpRLfVHo6exKy1VZ/T9m+/7O+ntHyueJHb4mYbhL4=;
+	b=ua1cVku76s9SUxXDRS1oHlIwE6S89A8oEcMm2WiJyXRTX4gVL6F7yNGgjNHOULlVEK66
+	 xkt5VZmdvImEadBPo9o6LNhBSyEjUbwAafxgOfTElA0fkzbQ/5UcGSjex1I3NjMACq4A8
+	 BTtYEQmAk6XaAXe+rmBAuvHbUGpjIStNXwlQhBRRBcpP3P27+snYkMjLNVcjJCPp3//Gj
+	 n+FcyvbjKlBSkg25AdYmU2f65Bq/jPhJcrZIwqx4rtHiK4zcTuXQ4isg1xccadLeHhMk9
+	 c+2YZ1R5FMhS+o1JRZMqBJNYHnOyw3y68Gy7du5jTmz9odLqN6LxGEU9JPtIkuotjbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ld8ktPwr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kBzzPm5D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 6E9CF60A5BE5;
-	Mon,  7 Dec 2026 04:41:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 64E63606B583;
+	Mon,  7 Dec 2026 04:42:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ld8ktPwr
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4800D1F00A1B;
-	Mon,  7 Dec 2026 04:41:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kBzzPm5D
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2E2201F00A12;
+	Mon,  7 Dec 2026 04:41:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796618508;
-	bh=EaMmUHzr+PwXJYLLI/IVE4sbwD1hJyUu87Lm5M899fQ=;
+	s=k20260515; t=1796618519;
+	bh=nNrpRLfVHo6exKy1VZ/T9m+/7O+ntHyueJHb4mYbhL4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ld8ktPwrXKKfqRsLPaD08mU6sTkXS3I7M443f/o4tL7o5QxWLeOuUYQfwQE3zBNAv
-	 BFkcnhf8G0g8Ropr1q8NGOhm1ySPYBR18oAErKSgIDWO+C0wyHWd9ZdyPwxAWKfR+H
-	 gSibBkHsqABMdrF9i6VSrPNuz6qiCOeQ96vfG/Swu1ohK3cxn0IWDjJca+IpdayMrx
-	 12P9mML5SScyXlMf0oWhoL/Slw9W0b6vzFHEEs54Pt0Dx3dDZrL/dXtTR9zfJobgSX
-	 8JIHhwMu9avYVI+A3xDnBdLlth4P1XSyrGPc1eM0g8yQEMpDPXIgsUYvCrbwtIp/Hf
-	 wsFhqmxrtGHcQ==
+	b=kBzzPm5DTH/zZzn928SDR4l0H6UcaTkFkTTfj2r7v8OaFNcuVwCh55IpK5SvgPtns
+	 H3FB/CxqMTSrmWaSBFeGrGApHC6KlzAaQ4IqpOp/Ix9g+GnnezayCx9HYwlJdG3sS8
+	 y19NXt3CbMAbzMGkXwLLPjamNecC0QL/Rku8Rn0qzsIqt22NFIRfHh+ciXU+N0ha/9
+	 jv97zrdciCCAm58AAhHFDWzaRhnZazmpdgX7xuht4G3+AYyLSpfGzQLTS03Rlmk6xW
+	 pBVqWfIlBy4kj2VxDzH/1eWI/F+3VDvWCBk695rz9jFKQBo+XC931UxTgbVnU8kib2
+	 ue0bNJJScByYw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v11 13/29] security: Call namespace_free hook without a security blob
-Date: Mon,  7 Dec 2026 06:40:26 +0200
-Message-ID: <20261207044042.3902629-14-jarkko@kernel.org>
+Subject: [RFC PATCH v11 16/29] runfd: Add runfd() system call
+Date: Mon,  7 Dec 2026 06:40:29 +0200
+Message-ID: <20261207044042.3902629-17-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207044042.3902629-1-jarkko@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
@@ -134,34 +134,167 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-security_namespace_free() returns early when ns->ns_security is NULL,
-skipping the namespace_free hook whenever no LSM allocates a namespace
-blob. Policies that keep namespace state outside the blob, such as BPF
-LSM programs using maps, are then not told when a namespace goes away.
+Setting up an isolated namespace environment from a multithreaded
+manager process currently requires helper processes to call unshare()
+and pass file descriptors back over sockets.
 
-Call the hook unconditionally. kfree() already accepts NULL.
+Add the runfd() system call to allocate a run owning a
+fresh user namespace alongside dedicated empty mount
+(CLONE_EMPTY_MNTNS), PID, UTS, IPC, network, cgroup, and time
+namespaces, and return its anonymous-inode file descriptor. Because a
+run encapsulates process lifecycle and mount delegation rather than
+an nsfs namespace entity, keep it separate from namespace creation APIs.
+Finalize the nsproxy time namespace and pin active references for the
+lifetime of the run.
 
+Co-developed-by: David Howells <dhowells@redhat.com>
+Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- security/security.c | 4 ----
- 1 file changed, 4 deletions(-)
+ include/linux/syscalls.h |   1 +
+ kernel/runfd.c           | 108 +++++++++++++++++++++++++++++++++++++++
+ kernel/sys_ni.c          |   3 ++
+ 3 files changed, 112 insertions(+)
 
-diff --git a/security/security.c b/security/security.c
-index edef3bb3b939..b7d57ca7197e 100644
---- a/security/security.c
-+++ b/security/security.c
-@@ -3422,11 +3422,7 @@ int security_namespace_init(struct ns_common *ns)
-  */
- void security_namespace_free(struct ns_common *ns)
- {
--	if (!ns->ns_security)
--		return;
--
- 	call_void_hook(namespace_free, ns);
--
- 	kfree(ns->ns_security);
- 	ns->ns_security = NULL;
+diff --git a/include/linux/syscalls.h b/include/linux/syscalls.h
+index 552d9710a0d5..2c2db703a005 100644
+--- a/include/linux/syscalls.h
++++ b/include/linux/syscalls.h
+@@ -1006,6 +1006,7 @@ asmlinkage long sys_lsm_get_self_attr(unsigned int attr, struct lsm_ctx __user *
+ asmlinkage long sys_lsm_set_self_attr(unsigned int attr, struct lsm_ctx __user *ctx,
+ 				      u32 size, u32 flags);
+ asmlinkage long sys_lsm_list_modules(u64 __user *ids, u32 __user *size, u32 flags);
++asmlinkage long sys_runfd(unsigned int flags);
+ 
+ /*
+  * Architecture-specific system calls
+diff --git a/kernel/runfd.c b/kernel/runfd.c
+index 395af2a117e1..c74b7e8e270c 100644
+--- a/kernel/runfd.c
++++ b/kernel/runfd.c
+@@ -190,3 +190,111 @@ void runfd_exit(struct pid_namespace *pid_ns, struct task_struct *tsk)
+ 	__wake_up(&c->waitq, TASK_NORMAL, 0, poll_to_key(EPOLLHUP));
+ 	runfd_put(c);
  }
++
++static struct user_namespace *runfd_create_user_ns(void)
++{
++	struct user_namespace *user_ns;
++	struct cred *new;
++	int ret;
++
++	new = prepare_creds();
++	if (!new)
++		return ERR_PTR(-ENOMEM);
++
++	ret = create_user_ns(new);
++	if (ret < 0) {
++		abort_creds(new);
++		return ERR_PTR(ret);
++	}
++
++	user_ns = get_user_ns(new->user_ns);
++	abort_creds(new);
++	return user_ns;
++}
++
++static struct run *runfd_create(unsigned int flags)
++{
++	u64 clone_flags = CLONE_NEWNS | CLONE_EMPTY_MNTNS | CLONE_NEWPID |
++			  CLONE_NEWCGROUP | CLONE_NEWUTS | CLONE_NEWIPC |
++			  CLONE_NEWNET |
++			  (IS_ENABLED(CONFIG_TIME_NS) ? CLONE_NEWTIME : 0);
++	struct user_namespace *user_ns;
++	struct nsproxy *ns;
++	struct run *c;
++	int ret;
++
++	c = kzalloc_obj(*c, GFP_KERNEL);
++	if (!c)
++		return ERR_PTR(-ENOMEM);
++
++	init_waitqueue_head(&c->waitq);
++	spin_lock_init(&c->lock);
++	refcount_set(&c->usage, 1);
++	c->flags = flags;
++
++	user_ns = runfd_create_user_ns();
++	if (IS_ERR(user_ns)) {
++		ret = PTR_ERR(user_ns);
++		goto err_put;
++	}
++	c->user_ns = user_ns;
++	ns_ref_active_get(user_ns);
++
++	if (!ns_capable(user_ns, CAP_SYS_ADMIN)) {
++		ret = -EPERM;
++		goto err_put;
++	}
++
++	ns = create_new_namespaces(clone_flags, current, user_ns, NULL);
++	if (IS_ERR(ns)) {
++		ret = PTR_ERR(ns);
++		goto err_put;
++	}
++
++	if (ns->time_ns != ns->time_ns_for_children) {
++		get_time_ns(ns->time_ns_for_children);
++		put_time_ns(ns->time_ns);
++		ns->time_ns = ns->time_ns_for_children;
++	}
++	c->ns = ns;
++	nsproxy_ns_active_get(ns);
++
++	return c;
++
++err_put:
++	runfd_put(c);
++	return ERR_PTR(ret);
++}
++
++/**
++ * sys_runfd - Create a run and return its file descriptor
++ * @flags: Combination of &enum runfd_flags values
++ *
++ * Allocate a run owning a fresh child user namespace (with the caller's
++ * effective UID and GID as owner and initially empty ID mappings), an empty
++ * mount namespace, and new PID, UTS, IPC, network, cgroup, and time
++ * namespaces. The time namespace requires ``CONFIG_TIME_NS``. Control
++ * operations authorize against capabilities in the run's owning user
++ * namespace.
++ *
++ * Return: Close-on-exec run file descriptor on success, negative error code
++ *         on failure.
++ */
++SYSCALL_DEFINE1(runfd, unsigned int, flags)
++{
++	struct run *c;
++	int fd;
++
++	if (flags & ~RUNFD_ALL_FLAGS)
++		return -EINVAL;
++
++	c = runfd_create(flags);
++	if (IS_ERR(c))
++		return PTR_ERR(c);
++
++	fd = anon_inode_getfd("runfd", &runfd_fops, c, O_RDWR | O_CLOEXEC);
++	if (fd < 0)
++		runfd_put(c);
++
++	return fd;
++}
+diff --git a/kernel/sys_ni.c b/kernel/sys_ni.c
+index c8be0abaa407..9c9ee50443fb 100644
+--- a/kernel/sys_ni.c
++++ b/kernel/sys_ni.c
+@@ -398,3 +398,6 @@ COND_SYSCALL(rseq_slice_yield);
+ 
+ COND_SYSCALL(uretprobe);
+ COND_SYSCALL(uprobe);
++
++/* kernel/runfd.c */
++COND_SYSCALL(runfd);
 -- 
 2.47.3
 
