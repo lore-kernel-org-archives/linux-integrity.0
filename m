@@ -1,116 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796687438;
-	b=fRV8LSmaPzUlX1i04ufJeafyPBHDacd6NuygfjoPi4EHPlxSSzM7vNaG3sFkYFJiB8/W
-	 OJYokm04clLSoeVZzujKKsH6IMMp+5uKTCFPZqPCTCk+ZV7wtyxKbETQ9Zo0YCKrQyi6t
-	 +Wcfzf4s1jWToiUnS+6FKQJ1wRA6pgcAhmaJar4vZwbA7qyqd+wOaJ9gSaHztKeDauwYW
-	 IKbcoEtHqU3Ey4/Q21DMdWuv1fEoSgfLXiIlrTOPoyCalJzfNvj3MhFoLoa0lNA61h++d
-	 mfs2bOquI7tzx8RwJyXt0c9QMUr9o2ctUzLLgbViuXFeqLkmeD3SlN5avSQmoxU7HHA==
+	t=1796688452;
+	b=nkuseYwJn+04kBqjGvdDG37glIE1JBC3LtmVUX7gNb8M13NNvdmu5ccTHqFrGZhidIvl
+	 3uZZZx3s3lMkSKPtePKYMklhqM0os5ck+bDQ10AAF6ddx/fV7zIX7I3yu0Hiq7i9fH/Lt
+	 aOle2yLas9OUafeszX0Xn55GDPlaO8psCek/mYnru51zq/7S1W5CF7lYllbvoW9m4Iv+w
+	 SwznQ36LsNKpAHQNf7BJDifsIS3pCP71N5/RJ5S6ulp12+tBodXePE97zInZbwBv79KCY
+	 UN75VOAFfwS7HIn8zJGvB8RxUIkHYxbpygQUiVJYoE5Mmq37Pfd9xgWqGHP5tww1urA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796687438;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=mFCa7QeD/3wROWwAcAyE0vsUSVKGyukisqWHLZNwLaQ=;
-	b=5QY36lxZuawm7FOwrB1McFOvycIzUKyWQHPWqj6QI2Nz/UwCtVmVFg0uOuWlNtsBHMLu
-	 P4WCboRJJ54D0VhZeXyG2OFF7YKbbIU0GDvl3ZtodZa6hRAQqC1Vf3B1uNQG6+3W6sXho
-	 AY7WQVqIfzInbeWgFN/XFBoQgRbCHXiwU4giyZiU9nNaULHBgDuTsFU21kGIV0vDg5DLi
-	 FMptGVTz9SJ/Xh1uwONkX6wJpECh8DrAkhFJQ2OU/s6Uqik3HcnRbyeRkjVmV2UknpzT2
-	 Mrk95PlHUwDmLuyvYfkYmW3uZcmP8K9g6Z8rKdLOoCBUywbxRBpytuyYdjotCJJTuNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796688452;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=87R5INTl76E0bdj2BmsbH7JUDvOQ3aT+N65eD3G2bt0=;
+	b=M4PMi/MDR3+btGYwX0hufZxn5gdNOt+8JIgw0Z6jawVzLWaRxof7Gxv2lhhcKrPRbG25
+	 I8Ex6dn2+CHxgPvsXber8n6TXyV+EvWrqS5FFRtjOv4Pm0t3jS9MWiqStntFzRh5dwAtY
+	 wmxfV7HTW1Payh09jpMQyf0X3ZF0/wCwBjjYbe18rJFtPXkbtAyIUzIQreSzw5fYRtB6K
+	 Uf4B10vV4J9eg21voZYahd5wV+ISQskwkiz5BLRcvqpJkiG2OkyyR5j7HLuN5GVufxcTx
+	 otBgfK/4+0cZdVo8tgSgykM1Uo52enH0C+NWGaF2bCInm/hQ7uqeI6JfrH4LyKQbPYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YBQWOzlQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lyWBy7Pa;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 12D8E606A32D;
-	Mon,  7 Dec 2026 23:50:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F22F606A32D;
+	Tue,  8 Dec 2026 00:07:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F22F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YBQWOzlQ
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E286B1F0093B;
-	Mon,  7 Dec 2026 23:50:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796687437;
-	bh=mFCa7QeD/3wROWwAcAyE0vsUSVKGyukisqWHLZNwLaQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YBQWOzlQ0G9LhWHDYdndx9UlilaEVLAYzZkrFrWFnH7yahnyliRLzSpfZoZpBnZ11
-	 w1BbAcoZTuepRWpy13lghCltOVWW26guK9wy2Q3gUfOUlfOxDFvHlQg8PGNGlMTKZn
-	 0WsAv1FTxr9FfDhN8H9d1fXvXylQ2d/dWn4ML4YJvGSRLkbsZB792TkFy3IW2z/2OZ
-	 KY4J+VzW75mG3iXybcntJwCc6pynh5VW7MKT3xljUZCmDLaGzzkz4KdrhVYs3kG8sJ
-	 bkCrpdblvqCxm6za3OrmMjkKbbKqn1znjll8HdrSdcM0jj529vVqjBXneyIvO9n7Xm
-	 0jrPrAgUwxQww==
-Date: Tue, 8 Dec 2026 01:50:33 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v11 21/29] fork: Support CLONE_INTO_RUNFD in clone3()
-Message-ID: <axdGSc8zaKpiUYSB@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-22-jarkko@kernel.org>
- <axcSYFV-Cjia8tPy@kernel.org>
- <axcTRvhNbcwpRFoN@kernel.org>
- <axdC6M8UwEnO5HLN@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lyWBy7Pa
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JUouW3033213;
+	Tue, 8 Dec 2026 00:07:21 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=87R5IN
+	Tl76E0bdj2BmsbH7JUDvOQ3aT+N65eD3G2bt0=; b=lyWBy7PaneqlPsELH3i6KR
+	DoGMln6M3cy4m2DwyMqJGCXjCLxAZ4AnwwrZDFJ6ql/a81JgYYrqYsZwnnXr+Dc+
+	RWlE0iH9hrZV+vMTYOxY6nBRkD881VaObl6Ua9Uf0OUcrqP9neLUiCryQl/ZwVS7
+	ChGATTolny3laWZtFEbBuB2K+nLvzIl7oolhdb552mlFzwj8eJI56ca9SqRrqzJG
+	AbC12GZPEq3x8bEnzF8+Nvph9NooLgA6w9yQzgwmfOfk31aaORWNDBhIP6N0SLIG
+	Mac3hhMFKODuCeFwJ/VepZb77RSJj3T+GvcRlxFIKTHXzWO2ZzJmTljJluqNjJpQ
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca8s35us-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 00:07:21 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7LZjif2272483;
+	Tue, 8 Dec 2026 00:07:21 GMT
+Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwavrdmc-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 00:07:21 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B807K1h31130284
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 8 Dec 2026 00:07:20 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 553A058061;
+	Tue,  8 Dec 2026 00:07:20 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9EA7058057;
+	Tue,  8 Dec 2026 00:07:19 +0000 (GMT)
+Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.61.17.198])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue,  8 Dec 2026 00:07:19 +0000 (GMT)
+Message-ID: <1f3821c4a02c969b2e4ffb3f9108122054544609.camel@linux.ibm.com>
+Subject: Re: [RFC PATCH 6/8] ima: add the 'd-modsig-list' template field
+From: Mimi Zohar <zohar@linux.ibm.com>
+To: Bruno Meneguele <bmeneg@redhat.com>, linux-integrity@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, keyrings@vger.kernel.org,
+        roberto.sassu@huawei.com, dhowells@redhat.com, bauerman@linux.ibm.com
+In-Reply-To: <DNEUEYII2FMS.19GUBTPVF1NBG@redhat.com>
+References: <20261127025912.1383750-1-bmeneg@redhat.com>
+	 <20261127025912.1383750-7-bmeneg@redhat.com>
+	 <d8d9686b5462d8a39716c9f60c416738298a50eb.camel@linux.ibm.com>
+	 <DNEUEYII2FMS.19GUBTPVF1NBG@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 19:07:19 -0500
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -120,141 +97,154 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axdC6M8UwEnO5HLN@kernel.org>
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=KqjYSmWN c=1 sm=1 tr=0 ts=6b174a39 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=lGjh03RJQr421slBT7QA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: ni-lFvoGAPVV7xwNqvIMlKAi5wtXCVMl
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA4NSBTYWx0ZWRfX/YlK7AIsNH5j
+ qQFxEQNWkhSxFDouBlzeVNGqzc4I9iMxW2hr+vgk3mBmpNCWP9hCruqjOj6vjdpAAgcS5aC8Tjo
+ /eoxEJc8nDbODto2krL0+WEGpnWiUclbcNXw9pJW2f7cfW7Z1Lk6mdvLb2X6a3W2gXiSFzq/Bsa
+ 1NQ2h7aryl4Ruq1s1/Wt/4NDi0sboR4CWZFx0X+GdF5Sqn/qjbh4+MdBvA1MuQ3cPAtZ1UEj53o
+ pPFHFbDdXxTfKc/OxlcGW7FIMK+GKIHOX0/BDWwP5nlvhixUoWEfOe+6Oit6wwedbhKGKi74WPB
+ ypw06LgTWWJ64WGGQZ4JTa2XZI/Lgjj2HFgyRPdczIRSuaMZtx30/ENBC/2Fuh3BLbXxvpmfLKY
+ r8HNN6QEY9KRGhck4KUNsTv4FBgo/FzRujzmbjFlYGiagEzS6xav9dVcXJZsiv7dezrwfLQt6te
+ qp94XOHHrdIoEIxnjcg==
+X-Proofpoint-ORIG-GUID: ni-lFvoGAPVV7xwNqvIMlKAi5wtXCVMl
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA4NSBTYWx0ZWRfX2bqlj1lbWtVx
+ CHQdwgsZiAFh0XZ7A3pWClsufuaA3LhBghPWJTSTlCwRHZ2FYG/6ejuUYClFKBcF7oGfTGxXeYf
+ oJqGVd1f1aYHRq/s2Oc5H1NF0INKU1E=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 suspectscore=0 clxscore=1015 spamscore=0 malwarescore=0
+ bulkscore=0 lowpriorityscore=0 phishscore=0 priorityscore=1501
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612070085
 
-On Tue, Dec 08, 2026 at 01:36:12AM +0200, Jarkko Sakkinen wrote:
-> On Mon, Dec 07, 2026 at 10:12:59PM +0200, Jarkko Sakkinen wrote:
-> > On Mon, Dec 07, 2026 at 10:09:09PM +0200, Jarkko Sakkinen wrote:
-> > > On Mon, Dec 07, 2026 at 06:40:34AM +0200, Jarkko Sakkinen wrote:
-> > > > Multithreaded userspace daemons cannot call setns(CLONE_NEWUSER) or
-> > > > safely mutate process-wide filesystem state in place before spawning a
-> > > > child into a target namespace set.
-> > > > 
-> > > > Add CLONE_INTO_RUNFD and struct clone_args.runfd
-> > > > (CLONE_ARGS_SIZE_VER3) to spawn a child process directly into a run
-> > > > whose root mount has been installed. Transition the run from
-> > > > RUNFD_NEW through RUNFD_STARTING to RUNFD_RUNNING for the first
-> > > > process so it becomes PID 1, serialize concurrent entrants on waitq
-> > > > until bootstrap resolves, and admit subsequent callers into the running
-> > > > PID namespace until teardown begins.
-> > > > 
-> > > > Derive child credentials from current, require CAP_SYS_ADMIN and
-> > > > CAP_SYS_CHROOT in the target user namespace and an ancestor active PID
-> > > > namespace, preserve caller umask, reset dumpability when exec_state
-> > > > originates outside the target user namespace, commit time namespace vvar
-> > > > mappings after copy_process() succeeds, and look up the live mount
-> > > > namespace root. Call security_namespace_use() for each namespace of
-> > > > the run that current is not a member of. Restrict companion flags to
-> > > > CLONE_VFORK, CLONE_PIDFD, CLONE_PIDFD_AUTOKILL, CLONE_AUTOREAP,
-> > > > CLONE_CLEAR_SIGHAND, CLONE_INTO_CGROUP, and CLONE_NNP.
-> > > > 
-> > > > Keep the post-allocation PIDNS_ADDING check under tasklist_lock: a
-> > > > teardown scan between PID allocation and publication can miss the
-> > > > child. For forks that cross into a different PID namespace, also
-> > > > check the ancestors because the caller may not be visible to the scan.
-> > > > For same-namespace forks, rely on fatal_signal_pending() for ancestor
-> > > > teardown as before. Reuse the ancestor check in runfd.
-> > > > 
-> > > > Co-developed-by: David Howells <dhowells@redhat.com>
-> > > > Signed-off-by: David Howells <dhowells@redhat.com>
-> > > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> > > 
-> > > My current standing with clone3() is that it depends:
-> > > 
-> > > 1. If a container is a task_struct with extra jingles attached, clone3()
-> > >    is actually by force majeure way to go. In the case runfd(), there
-> > >    is nothing but task_struct's. Some of them are pinned with runs
-> > >    but they are still task_structs.
-> > > 2. If a container is an object that is not a transmutation of a
-> > >    task_struct i.e. but instead a parallel entity, using clone3()
-> > >    is by force majeure forbidden. Then it absolutely makes sense
-> > >    to have something PIDNS_EMPTY.
-> > > 
-> > > What is quite interesting neutral observation about Cells and runfd()
-> > > and somehow intriguing is that they are completely disjoint. I.e.  you
-> > > can have both features in the same kernel image without them fighting
-> > > with each other (tested with few minor tweaks). It's just fascinating
-> > > how you can end up from so completely different angles to two different
-> > > features aiming the similar goals with no much at all intersection.
-> > > 
-> > > Considering just how complex both are, I just think what are the odds
-> > > of this happening but that's how it is. There goes my lottery...
-> > > Anyway, for what it is worth you could have them as independent
-> > > defence layers too.
-> > > 
-> > > That proves at least the claim I originally had i.e., that I'm not
-> > > doing the same thing as Cells BUT without weighting over another.
-> > > This is actually really favoring property for both patch sets.
-> > > 
-> > > I.e., just formally speaking, I've not formally stepped over anyone's
-> > > toes ;-) I've done zero lines of code of that. Weird.
-> > 
-> > And for this reason I can also say that I'm eagerly waiting for new
-> > Cells series and can help on making it better because these are not
-> > formally competing features.
-> > 
-> > It's benefical to pursue these orthogonal ideas further.
-> 
-> I think I got one model think of this now.
-> 
-> runfd() is an isolated layer and after more deeply studying Cells,
-> it is a migratable envelope.
-> 
-> The problems where Cells hits the wall are:
-> 
-> 1. It's a mixed bag. With a better scope everybody would get it,
->    and then it would makes sense.
-> 2. Because Cells tries to solve all container problems in a
->    single feature it is hard to migrate into, and will not fix
->    the threat scenarios associated with coding agents at scale.
-> 
-> By taking "isolation" and "migration" into disjoint pieces the
-> role of Cells becomes quite obvious.
-> 
-> Here's an imaginary example:
-> 
-> 	int cellfd = cell_create(-1, 0);
-> 	cell_configure(cellfd, CELL_SET_FD, "budget", cg_dfd, 0);
-> 
-> 	int run_app = runfd(0);
-> 	ioctl(userns_fd, NS_SET_IDMAP, &idmap);
-> 
-> 	int run_sidecar = runfd(0);
-> 	ioctl(run_sidecar, RUNFD_SHARE_NSFD, netns_fd);
-> 
-> 	cell_configure(cellfd, CELL_ADD_RUNFD, "app", run_app, 0);
-> 	cell_configure(cellfd, CELL_ADD_RUNFD, "sidecar", run_sidecar, 0);
-> 	cell_configure(cellfd, CELL_CMD_SEAL, NULL, 0, 0);
-> 
-> 	struct clone_args args = {
-> 	    .flags  = CLONE_INTO_RUN | CLONE_CLEAR_SIGHAND,
-> 	    .run_fd = run_app,
-> 	};
-> 	pid_t init_pid = clone3(&args, sizeof(args));
-> 
-> Please don't nitpick, I think it demonstrates the high-level idea
-> reasonably well.
-> 
-> This way we can (A) patch the Internet, and (B) by pratical means
-> get everything that everybody wants in much more stable overall
-> construction.
-> 
-> I thought I was insane booting up kernel with with Cells + runfd()
-> but this is what that experiment unpurged. I think this is progress.
+On Mon, 2026-12-07 at 19:10 -0300, Bruno Meneguele wrote:
+> On Mon Dec 7, 2026 at 12:04 PM -03, Mimi Zohar wrote:
+> > Hi Bruno,
+> >=20
+> > On Thu, 2026-11-26 at 23:59 -0300, Bruno Meneguele wrote:
+> > [...]
+> >=20
+> > > @@ -524,6 +558,75 @@ int ima_eventdigest_modsig_init(struct ima_event=
+_data *event_data,
+> > >  =09=09=09=09=09     field_data);
+> > >  }
+> > >=20
+> > > +/*
+> > > + *  ima_eventdigest_modsig_list_init - add the content digest of eac=
+h modsig
+> > > + *  signer to the template data.
+> > > + *
+> > > + *  Unlike 'd-modsig', this field describes an appended signature wi=
+th any
+> > > + *  number of signers, which may use different algorithms. It is a t=
+able as
+> > > + *  follows:
+> > > + *
+> > > + *      <u32 count> x (<u32 entry_len><entry>)
+> > > + *
+> > > + *  with one entry per signer, in the order of the 'modsig' field, s=
+o entry i
+> > > + *  describes signer i, and with the pair <entry_len><entry> repeati=
+ng <count>
+> > > + *  times.
+> > > + *
+> > > + *  An entry has the 'd-modsig' format, see ima_modsig_digest_entry(=
+).
+> > > + */
+> > > +int ima_eventdigest_modsig_list_init(struct ima_event_data *event_da=
+ta,
+> > > +=09=09=09=09     struct ima_field_data *field_data)
+> > > +{
+> > > +=09unsigned int count, i, err_count =3D 0;
+> > > +=09int len, rc;
+> > > +=09size_t buf_len;
+> > > +=09u8 *buf, *p;
+> > > +=09u32 val;
+> > > +
+> > > +=09if (!event_data->modsig)
+> > > +=09=09return 0;
+> > > +
+> > > +=09count =3D ima_get_modsig_signer_count(event_data->modsig);
+> > > +=09if (!count)
+> > > +=09=09return 0;
+> > > +
+> > > +=09buf_len =3D size_add(sizeof(u32),
+> > > +=09=09=09   size_mul(count, sizeof(u32) +
+> > > +=09=09=09=09    IMA_MAX_DIGEST_ENTRY_SIZE - DIGEST_TYPE_NAME_LEN_MAX=
+));
+> > > +=09buf =3D kmalloc(buf_len, GFP_KERNEL);
+> >=20
+> > The number of appended signatures, and their types, are provided by who=
+ever
+> > signed the file.  Is there a limit on the number of signers?
+> >=20
+>=20
+> No. There is no official limit from the specification, neither from PKCS#=
+7
+> parser. It's limited by the signature length and, consequently, file size=
+ only.
 
-Correcting myself: I was wrong about "asymmetric advantage" because it
-would be formally impossible. I also quantitatively now see why Cells
-makes sense, and why it is useful.
+I'll leave it up to you to decide whether it makes sense to record only the
+first few signers.  The full set is in modsig (e.g. "openssl cms -cmsout -i=
+nform
+DER -in sig.der -print" lists every signer).
 
-I don't know. There's been noise yes but for the overall good getting
-so obsessed with this brought more good than harm. Do I regret
-embarrasing myself: yes. Would I change the course of event if I
-could: absolutely not.
+Mimi
 
-The isolation problem has been on my lips for so long so that I couldn't
-help it, and this is the outcome of opening the gates I suppose.
-Sometimes crazy is good too...
-
-Br, Jarkko
+>=20
+> > > +=09if (!buf)
+> > > +=09=09return -ENOMEM;
+> > > +
+> > > +=09p =3D buf;
+> > > +=09val =3D ima_canonical_fmt ? (__force u32)cpu_to_le32(count) : cou=
+nt;
+> > > +=09memcpy(p, &val, sizeof(val));
+> > > +=09p +=3D sizeof(u32);
+> > > +
+> > > +=09for (i =3D 0; i < count; i++) {
+> > > +=09=09len =3D ima_modsig_digest_entry(event_data->modsig, i,
+> > > +=09=09=09=09=09      p + sizeof(u32));
+> > > +=09=09if (len < 0) {
+> > > +=09=09=09/* Keep walking signers' list, even on failure, to
+> > > +=09=09=09 * maintain allignament with modsig.
+> > > +=09=09=09 */
+> > > +=09=09=09rc =3D len;
+> > > +=09=09=09len =3D 0;
+> > > +=09=09=09err_count++;
+> > > +=09=09}
+> > > +
+> > > +=09=09val =3D ima_canonical_fmt ? (__force u32)cpu_to_le32(len) : le=
+n;
+> > > +=09=09memcpy(p, &val, sizeof(val));
+> > > +=09=09p +=3D sizeof(u32) + len;
+> > > +=09}
+> > > +
+> > > +=09/* Like 'd-modsig', don't measure if the list has only bad digest=
+s */
+> > > +=09if (err_count < count)
+> > > +=09=09rc =3D ima_write_template_field_data(buf, p - buf, DATA_FMT_HE=
+X,
+> > > +=09=09=09=09=09=09   field_data);
+> >=20
+> > The empty entries keep the list aligned with the signers in modsig.  Th=
+e
+> > measurement is dropped only when an entry couldn't be created for any
+> > signer.  Why not still measure in that case?  Dropping it means the fil=
+e
+> > is loaded without a measurement, and the modsig field would still let a
+> > verifier see the signers.  Failing makes sense for -ENOMEM, but not for=
+ a
+> > bad digest.
+> >=20
+>=20
+> That's precisely my cover letter question #1 and I agree with your point.
