@@ -1,114 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752003;
-	b=v4a3KNo53ZyrrZBDHJSgB4cYtZVkKk3dAJvWt3SYJoHT5OYPw51gj7zfsvm2xPu+NZpd
-	 5OEhGGf+kwrcWBKGXOkBUWlqRdD/OPZ6oyb1BkDA9iiWb4FJ7vxb0U/Fqms655mZv/A+T
-	 axbslzEur288LzcB8bnMXsP49u8I0at6Qv6IhKCLodLi6U6/RsVLhfAvBecPiKCVKY8VO
-	 NW/Ji1tC8MVfFpbRAsi0pP8GyFEIaVmouGC5MZk3tkzfEpuNEu4ItekQGxE8KkYdtE9Id
-	 qA9aBwMcdTfoCgJCFjb0VF65/sNvn8/iDxgzKCJ62akg9WskeTfbfQsvI+xvwwl8jLQ==
+	t=1796755013;
+	b=AU4bqsVayyJEG5z701PQ72E5qI24eqTDcuODV+vsX6Ao4ad2P0mwggW7iaTsscXTOx/+
+	 8pOd3OuBVi/keaD/0o3+ByN4kQZpoOGOM4PbY+zRDbZ1+5cWGsJS8vK4UHLN5oMP/i048
+	 je4LzOSTv1g6UD6wyYHIn0bNQ4l9kodLLM0dPqMMxSuHPkZOXlr3VHn9GuSd/FTFy1oXs
+	 K3v7Ei4ggRi6PZtexw68jFxeIkSm9LCHVgnT7n+RHGzwhwcbG/d/7xUJb+iBI114U9oGS
+	 FNt/GqSMtiBxcGI8SzfcAm0HH2J1++YHypU4kb0yBhq+09I2M1kIOtiuEPZDXNFttDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752003;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755013;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5nfAdVKV1pl6iN0yADrHNEtsM3eSNF+QqFc/IDE8Vxk=;
-	b=lOOLlip0yJQuHFLY515z4VjHI/hZkKqHtDfFqCtD+EfFUy9AZ+NqX9t58zkGtZNOHK1N
-	 Y+7uvd68u2KwtWh8c2Arm87wz48VXT4f9aPaTaOmJZ9VoqwQskQkoA8C+xXywsY6W4eVk
-	 DX1KDMBhwwb1nsMpnFHkhgryqTnpMYNCQmJL5VpttrhtOlSrXXd1Psy4kXoQ8Tv3HPJZi
-	 FvB95nBBedvINxQZo/kNjQgE+fI/pZ0mYR6j2WRSOQAGe6v873h0lrIbm7/66UHZzu0AS
-	 j2mwc/E6zZb5xB8EZixRzPWHLibjJCyPQqIbs98HssOCi/iUggu+cLDtT8gbyGv87Bg==
+	bh=7Uf8C1WwE3+4/Cl4v0qIZ8/YoQNu3cnW6RxHGGXlUFM=;
+	b=iy4fgtbiWFFPhEl9BhUieYP2DXCuK11/oW1Po24V5STTsXphX0rhqzCEOfISNyPuQfzx
+	 5Y+aftnMgC7MBZy/RqZur0JcyLDm7wPaU3Zf+/SUjDDhWc9R6SSUY/SUIP/YS9MgbWToa
+	 aVzLwSYM2LbBPlEXtmNmrfYFAUziYp9WnN7jEf4tbLgPWNpglG3cxZh8t9rPLtTOCeFZk
+	 Bp9ybyz/Y0lTJH15Uokk6cerLZKzrA/Yy1tXDv3qsx4V0nCNzzTJk7uIDevXpdpJPY2q7
+	 hSaIpZi5L7b/YZ+0Wf5SpKFa2xRnt6kyB3X0Cnb0XI94XEh7MML3khP4ckiWvwUIV6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOGYRgrF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XbAEIAJD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 961E4606A330;
-	Tue,  8 Dec 2026 17:46:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B042A606A31D;
+	Tue,  8 Dec 2026 18:36:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOGYRgrF
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 73A531F00A10;
-	Tue,  8 Dec 2026 17:46:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XbAEIAJD
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 06E071F0092B;
+	Tue,  8 Dec 2026 18:36:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796752003;
-	bh=5nfAdVKV1pl6iN0yADrHNEtsM3eSNF+QqFc/IDE8Vxk=;
+	s=k20260515; t=1796755013;
+	bh=7Uf8C1WwE3+4/Cl4v0qIZ8/YoQNu3cnW6RxHGGXlUFM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NOGYRgrFLsz9omg1Mrrq9MxsJhCsaPG9lPx1ngMZi47+6j4m9UOszT8qP4zvKH38U
-	 YQ5b4PNVbt5F15jdRH06JS/sm1OInvnA9wKnLx0/r3d5t+5JTFMxCqGX7WgcRd3KBR
-	 looDpgfT1aefE16PfX/rSFKP8FjGgMTi+gS82QIvIxP/Q1yHmxI2iCXS4exsw7kISi
-	 FzwgiNjGOuizTm0M8w6f3q2kdQnUAxmSw9N+K31Pc8ZhDJxJ3yOR6fgC8vcadblouR
-	 l7EK0+dPUkho5dtsfnsmDANugyRoUfqSlZTjMhh6bkkTQ0ZZHSCc3GFWxADMDxFz+O
-	 SsdS9SRptTElw==
-Date: Tue, 8 Dec 2026 19:46:39 +0200
+	b=XbAEIAJDVGYkOSAg4Df/9D5fpDaPB30EgShbNKLAADgC+eR1tuCfkKFhhtM1AG9ap
+	 gmz9N4YCsSajFmjPWOi+o7ohou9JJCdy7sq5vmUkvXvypAQmzV/ORKeCmfrJ8bWYnv
+	 //4iSr2tltxyL+jiYErdLZIRqJbuZdOEm3yDuSGRpgAj6BIjpzRZ0iKQ8mqWfezvfh
+	 Lips8zfw6/cCLUEB0nn9op6DOHHH4bUKh9mVHG3ibn/+YTHWn77DRf0gCHG53GqMkr
+	 laaCd2i9WSIWHnx9Ibp6Kea2LYdFOAJQ2781GSiNtVPGI362wU+KJ1ArawgjPqTCZ4
+	 qgsAt1oli9UVw==
+Date: Tue, 8 Dec 2026 20:36:49 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, fsdevel@vger.kernel.org,
-	bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+To: James Bottomley <James.Bottomley@hansenpartnership.com>
+Cc: keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
 	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
+	rust-for-linux@vger.kernel.org,
+	Alec Brown <alec.r.brown@oracle.com>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Benno Lossin <lossin@kernel.org>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Boqun Feng <boqun@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	David Howells <dhowells@redhat.com>, Gary Guo <gary@garyguo.net>,
+	James Morris <jmorris@namei.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Jonathan Corbet <corbet@lwn.net>, Miguel Ojeda <ojeda@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	Paul Moore <paul@paul-moore.com>, Peter Huewe <peterhuewe@gmx.de>,
 	Randy Dunlap <rdunlap@infradead.org>,
+	Ross Philipson <ross.philipson@gmail.com>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
-Message-ID: <axhCfw9CV3ZP8ZKW@kernel.org>
-References: <20261208144501.1176622-1-jarkko@kernel.org>
- <a64fd9ab-ac89-4f9e-a833-6c43436d7e83@kernel.org>
- <DNFHQMBR5QZY.SLQ8NNJ50PN5@gmail.com>
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>
+Subject: Re: [PATCH 00/14] KEYS: trusted: Embedded TPMKey policy
+Message-ID: <axhOQc0NIKVm4LEF@kernel.org>
+References: <20261207163555.1045690-1-jarkko@kernel.org>
+ <15917eba5c145f581c671aab9b553c862110f205.camel@HansenPartnership.com>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -120,77 +83,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <DNFHQMBR5QZY.SLQ8NNJ50PN5@gmail.com>
+In-Reply-To: <15917eba5c145f581c671aab9b553c862110f205.camel@HansenPartnership.com>
 
-On Tue, Dec 08, 2026 at 08:27:18AM -0800, Alexei Starovoitov wrote:
-> On Tue Dec 8, 2026 at 6:57 AM PST, David Hildenbrand (Arm) wrote:
-> > On 12/8/26 15:44, Jarkko Sakkinen wrote:
-> >> This is an outcome of my own analysis, which I'm quite happy about after
-> >> all this, as I could understand the role of Cells finaly, and harmonize
-> >> the architecture accordingly. My personal take is that the sum is better
-> >> than its parts.
-> >> 
-> >> This is a pretty good ending for this season. I think, despite the mayhem,
-> >> it was good that I took this to the end up to this point. I would never
-> >> have been able to understand Cells as well as I do now, and get is
-> >> value, if I had not gone through the rabbit hole. I'll just leave it
-> >> there.
-> >> 
-> >> Hope this provides some insight, regardless of standing point on this
-> >> matter. The definition of Cells can be freely corrected as I just wrote
-> >> down my informal understanding of it.
-> >> 
-> >> Thank you.
-> >
-> > I think you now sent 5 revisions since a human last replied.
-> >
-> > Please stop sending new revisions until you received some proper feedback on the
-> > approach from relevant maintainers.
+On Tue, Dec 08, 2026 at 09:54:26AM -0500, James Bottomley wrote:
+> On Mon, 2026-12-07 at 18:35 +0200, Jarkko Sakkinen wrote:
+> > OVERVIEW
+> > ========
+> > 
+> > Seal data in userspace and load it into the kernel as a trusted key.
+> > The TPMKey blob carries the policy alongside the sealed object [1].
+> > This lets the kernel open its own TPM session and unseal the data
+> > when the policy is satisfied. The plaintext stays in the trusted key.
+> > 
+> > By large all the implementation is derived using [2] as the reference
+> > implementation, and cross-checking with [1] in order make sure that
+> > all match.
 > 
-> +1
+> It would have been nice to cover the history of this as well: Key
+> policy was actually part of the original ASN.1 key handling patch back
+> in 2019 (in a very rudimentary form) and the last policy implementation
+> patch was posted in 2024:
 > 
-> Jarkko,
-> pls stop cc-ing me or bpf mailing list for all future reposts.
-> None of it is relevant to bpf.
+> https://lore.kernel.org/linux-integrity/20240524130459.21510-1-James.Bottomley@HansenPartnership.com/
 
-It's done (the list must have picked by BPF LSM) and in good shape (for
-what it is).
+Hmm... Let's see.
 
-I had a hunch given some past experiences that something is going wrong
-in separation of concerns in Cells i.e., it can't work in a way it was
-defined.
+The history of this patch set roots to James Prestwood's patch set and
+the TPMKey loader is based on tpm2-tpmkey and tpm2-policy-language. I
+used those as a known tested references because tppm2sh is the only
+tool I'm familiar and has the best spec coveerage. The head of
+the patch set was cut down from trusted asymmetric keys.
 
-The patch set has been trial to make an argument about separation of
-concerns. It has reached that goal with quantitative evidence i.e., it
-has really served already its purpose.
+So I think, if I got his right (can be corrected):
 
-The gathered evidence and data is more useful than code here, and now
-e.g., in Cells execution can be considered better, and it likely won't
-go down the drain.
+1. The previous work should be definitely listed.
+2. The spec should be listed. It's the main reference.
 
-Here the other option would have been to ignore the topic after reading
-the article. Despite all, I believe this option was better take; also
-given shortage of feedback on this area for Cells.
+This was good question because it reminded me of one issue I could not
+solve in the Rust implementation, and since my implementation follows
+that, it also has a one knob difference.
 
-My patch set does not have a "relevant maintainer" or I was not able to
-define it formally at least as it is not e.g. under namespaces as the
-implementation is not coupled.
+For PolicyPCR and PolicyCounterTimer, openssl_tpm2_engine encodes
+commandPolicy in policy-hash order, while the draft says "TPM ordered
+command body".
 
-Since containers are usually a topic that is discussed there, and
-usually features are more associated to namespaces than runfd() is, I
-guess this is exactly right place to give feedback to the unnamed
-maintainers.
+The other parts were interesting but I response them separately as
+especially second take requires some weighting. 
 
-What my patch set showed was need for better dissection, and getting rid
-of "namespace feature" mindset, which hopefully gets addressed in
-somewhere with some kind of more trampoline like tool because the
-situation is anyway out there and there's actual need also to patch
-legacy systems.
+Variable hash algorithms from your patches is useful but I think it
+might have KDFa bug (not sure).
 
-It showed that and capability to resolve concurrency issues at launch
-(an example of how to do that plus extensive documentation on
- conditions). Please someone else give your considered opinions
-about separation of concerns, and pinpoint the same problems
-so that the wagon would finally move. I've done my part now.
+There's some features in your 2024 patch set that I think would
+make sense (multihash at least). I will go through them with 
+time and document and credit all the derivative work.
+
+Thanks for bringing this up.
 
 Br, Jarkko
