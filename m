@@ -1,58 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796793006;
-	b=pywb+nW4MZuQq7/NXmKXv/bDmzFY6cXCdNyoVGRXECg9/MDDITdLOKdWnJsy3yC2LCxu
-	 OT2IRfTnWmkC66nF71b1htfmXw/SdXncg2vWA0qZtQps8l/XeUdodf7Byq5xaaRnpW8yJ
-	 ZyESYDuIqXR7P2FqA+AFaNC2ceKf8btzGqqpvTzVSnGtiCTsYN6qsLAWHBLEGQEgZkyna
-	 gMP4k8z48QRy4arHbbS7Udwwcl6i6Zd/DwUjEkD+ycib8rMXzz3eJEKF2pHamRuooxHAu
-	 fxtqMKstX23PROSc9moUBi2f4n9JKp5XJPwb9wOks4gYns9as4vgucy7kEfuf8ll/aQ==
+	t=1796795057;
+	b=U5w4pNeLtD0nzkBWB4TJT5Y5WStn0sz0ec0lqajmkj3amZsaqye8NockEQ/tSuCvDAsI
+	 6dDKWzRXQ6034/+sr8LflcI+VP+FevJYWBaNDgzWSiSGbAfEn2vab7+deDwd1UWcGhPdJ
+	 /Sy5DtA5rTwrKDnuK3QX/f9zCs2sbRJj4RYdLDwc7UgxJuklLflrlIF1UzZmI4BfARo3e
+	 0iXb6UckXCY57Ud625lx9GH5sBIy1bRSBMmXukfVBkGMS97j8+ikCLpNW/LPyCMg8SiZl
+	 0nEhfmj7SXiY2rRLrYRv/2Tt9bkRe6Z9u5RJHvon1J6IjwPZjtgJ+BMtL4XpcHk7jrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796793006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795057;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uyZUWlTljdzBCoSn7HF9CM/3lCqXzTGtZSIa0AJL/r0=;
-	b=UERzEx1vUNW+DRVi/CAjOQoeJGDxRwqaDt28rIO0aGAnir6TC4RyJKe9N8InyEXObHm/
-	 7mR+/t2fnKXDEhtzZozJ+S0A3dLVHDOq7dlLBHRUKLZ1UVVowsQkDF63lAuO2X2GsQEMF
-	 jYoXAqIQ1omFSAngbUpbc+HuY77G3eVLnTM76cvcDeN3oI3qW3tNlkDD2qNY5jdcnvgk/
-	 XBYBJ8Xu609qbRP/py6WTcldA9yvBk9U1MaY8e9czH9Fw9p9bH903uDj7XkeOGd+kZ8Ik
-	 +g39k3BtshS/qMnBwV1Kqog7cYcWy+MXkspJi+Pspdp3VwRsBbGAlAgYJ+2CaWh9Kww==
+	bh=myf9c4Pu4cYw2gCLPkdZDgWe9dvihfcaRLhy/uNpF+g=;
+	b=T8sU5mfivu7e8C8FfoEvdqOIHG4e0WozLbZ9YNJZb8fF/ns6H7iWBYSGGwbEJO7+Iwaz
+	 srrT9dXpkYn0TH+SE8dPNRpwKrSqCV5S4JMsqFzlYhlKbSJxQ0N884/V3su00CT/HlKWU
+	 hDZri5ZkGN+aDXHnYG5IjsapGPiWDDoFY4jIEYC93KT1p/F+XyoY8iNG6PeTXu7lF7pVM
+	 yAw5hEtOvfk84H8+ew/nSKZWROc0L05oNL4HahDZGhNl+qaa2El71cD20x1c8cZv4NTXP
+	 AX+0Z7+XigQgR8iIRI0ZKNVeKE4oaHeb1930pTSjw+luVsWJsXkm6BwJqll4WUdcexQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rw7iRbif;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wh68xWWx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 277EA606A320;
-	Wed,  9 Dec 2026 05:10:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 053F7606A681;
+	Wed,  9 Dec 2026 05:44:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rw7iRbif
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3E9F1F00936;
-	Wed,  9 Dec 2026 05:10:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wh68xWWx
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 422661F00A12;
+	Wed,  9 Dec 2026 05:44:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796793006;
-	bh=uyZUWlTljdzBCoSn7HF9CM/3lCqXzTGtZSIa0AJL/r0=;
+	s=k20260515; t=1796795056;
+	bh=myf9c4Pu4cYw2gCLPkdZDgWe9dvihfcaRLhy/uNpF+g=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Rw7iRbifKRpvCDppw4LFDs/FOQoYv/eyEiwdWGNYhwMygQoNsz5LgZ5xHjJOlKloa
-	 obP8fN6mq7MdEZGDXs++aGa84X4yOv36lgnFzYJZdM2SHbQ2s2Yk7grgejaRt8lOVS
-	 SNRqhr4weprkGj1gBijlBytyVMykQ77dGdI/cJBGxoccQSb/R7fWcsxPm/uzZD30Vz
-	 Q1/sjt/8nOxFbhpA2blIJgQiUAC9/XKFuabyxBAE4SD7eV2Ea22qJAutXNfRKZSxYE
-	 grIlUJlP9vNeUGuwINsc2byyCTIVdign3AGqTQGkAAsj4zjPnOZNoAYpcUQgd7MHEg
-	 U7DedUOAsOaIw==
-Date: Tue, 8 Dec 2026 21:10:04 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Mimi Zohar <zohar@linux.ibm.com>
-Cc: Bruno Meneguele <bmeneg@redhat.com>, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, keyrings@vger.kernel.org,
-	roberto.sassu@huawei.com, dhowells@redhat.com,
-	bauerman@linux.ibm.com, stable@vger.kernel.org,
-	linux-crypto@vger.kernel.org
-Subject: Re: [RFC PATCH 2/8] pkcs7: return the content digest from
- pkcs7_get_digest()
-Message-ID: <20261209051004.GF2380@sol>
-References: <20261127025912.1383750-1-bmeneg@redhat.com>
- <20261127025912.1383750-3-bmeneg@redhat.com>
- <109e508c5f422be4bcfe976b305ba8bb04ce081c.camel@linux.ibm.com>
+	b=Wh68xWWx1esRpY2N3k+sCWIRjsQDQ9SOLp4XTz1X9vFNoI2wqv4/zBg6vNFRK9cSl
+	 /6n7nP/w5LC9I/WS8hlqWQO9Hpv/RT8eRsAZ0oXDGmi7etE22/HQjvOpdNn6aYRqgN
+	 w7+MyjNpFda0qUyeBphaAD+j3OEobkpTE0RnIO6997z+uXilLrCrAY8KtQ9K9zeU83
+	 yMk1UjfuWa6X+IyHVG3E9SE1HG5vYwSqnwyA7/thk0YAkB1aEys3Ha7G5l7CoLBWQD
+	 kTyKwwNfiZ7UEH+Q2x+WSXNQfKGuxiejUORh1GtYBQBFJcXcXi/6wsxuvG1g/z9xon
+	 q2BxFK/hno2gQ==
+Date: Wed, 9 Dec 2026 07:44:13 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: James Bottomley <James.Bottomley@hansenpartnership.com>
+Cc: keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	Alec Brown <alec.r.brown@oracle.com>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Benno Lossin <lossin@kernel.org>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Boqun Feng <boqun@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	David Howells <dhowells@redhat.com>, Gary Guo <gary@garyguo.net>,
+	James Morris <jmorris@namei.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Jonathan Corbet <corbet@lwn.net>, Miguel Ojeda <ojeda@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	Paul Moore <paul@paul-moore.com>, Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ross Philipson <ross.philipson@gmail.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>
+Subject: Re: [PATCH 00/14] KEYS: trusted: Embedded TPMKey policy
+Message-ID: <axjqrXDKLt1_wRo0@kernel.org>
+References: <20261207163555.1045690-1-jarkko@kernel.org>
+ <15917eba5c145f581c671aab9b553c862110f205.camel@HansenPartnership.com>
+ <axhOQc0NIKVm4LEF@kernel.org>
+ <c63f807675e92ee291b9b4eff7f47658b24db654.camel@HansenPartnership.com>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -64,143 +85,107 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <109e508c5f422be4bcfe976b305ba8bb04ce081c.camel@linux.ibm.com>
+In-Reply-To: <c63f807675e92ee291b9b4eff7f47658b24db654.camel@HansenPartnership.com>
 
-On Mon, Dec 07, 2026 at 10:02:20AM -0500, Mimi Zohar wrote:
-> [Cc: Eric Biggers, linux-crypto@vger.kernel.org]
-> 
-> On Thu, 2026-11-26 at 23:59 -0300, Bruno Meneguele wrote:
-> > When generating an appended module signature with authenticated attributes,
-> > allowed only for ML-DSA with OpenSSL v3.x, pkcs7_digest() stores the file
-> > content digest in sig->m and then check it against the messageDigest
-> > attribute, later on it overwrites sig->m with a copy of the whole
-> > attributes set, setting sig->m_size to its length and returning it to the
-> > caller.
+On Tue, Dec 08, 2026 at 11:20:24PM -0500, James Bottomley wrote:
+> On Tue, 2026-12-08 at 20:36 +0200, Jarkko Sakkinen wrote:
+> > On Tue, Dec 08, 2026 at 09:54:26AM -0500, James Bottomley wrote:
+> > > On Mon, 2026-12-07 at 18:35 +0200, Jarkko Sakkinen wrote:
+> > > > OVERVIEW
+> > > > ========
+> > > > 
+> > > > Seal data in userspace and load it into the kernel as a trusted
+> > > > key. The TPMKey blob carries the policy alongside the sealed
+> > > > object [1]. This lets the kernel open its own TPM session and
+> > > > unseal the data when the policy is satisfied. The plaintext stays
+> > > > in the trusted key.
+> > > > 
+> > > > By large all the implementation is derived using [2] as the
+> > > > reference implementation, and cross-checking with [1] in order
+> > > > make sure that all match.
+> > > 
+> > > It would have been nice to cover the history of this as well: Key
+> > > policy was actually part of the original ASN.1 key handling patch
+> > > back in 2019 (in a very rudimentary form) and the last policy
+> > > implementation patch was posted in 2024:
+> > > 
+> > > https://lore.kernel.org/linux-integrity/20240524130459.21510-1-James.Bottomley@HansenPartnership.com/
 > > 
-> > As consequence, a caller like IMA always fails on its binary blacklist
-> > check because it's, possibly, comparing a file digest (blacklisted digest)
-> > against the authenticated attributes data (computed and stored at sig->m).
-> > On such case, return the messageDigest attribute instead.
+> > Hmm... Let's see.
 > > 
-> > Fixes: f3eccecd782d ("pkcs7: Allow the signing algo to do whatever digestion it wants itself")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
-> 
-> Thanks, Bruno.  This is the right fix.  It parallels IMA sigv3, where the
-> signature covers a structure containing the hash algorithm and the file data
-> hash, and IMA includes that hash in the measurement list.  Here the signature
-> covers the authenticated attributes, and messageDigest, with sig->hash_algo, is
-> the file data hash.  It belongs in the d-modsig template field, not only in the
-> blacklist check.  More on that in 5/8.
-> 
-> Nits: "check" -> "checks", "As consequence" -> "As a consequence".  Also, sign-
-> file only generates authenticated attributes for ML-DSA with OpenSSL < 4, but
-> pkcs7_digest()'s handling of them isn't ML-DSA specific, so a short wording
-> change would avoid confusion.
-> 
-> This leaves pure ML-DSA, without authenticated attributes.  The signature is
-> over the file data itself, so the PKCS#7 message contains no file data hash, and
-> the parser sets hash_algo to "none".  As a result pkcs7_get_digest() has no
-> digest to return, which IMA needs for both the blacklist check and the d-modsig
-> template field.
-> 
-> > ---
-> >  crypto/asymmetric_keys/pkcs7_verify.c | 15 +++++++++++----
-> >  1 file changed, 11 insertions(+), 4 deletions(-)
+> > The history of this patch set roots to James Prestwood's patch set
+> > and the TPMKey loader is based on tpm2-tpmkey and tpm2-policy-
+> > language. I used those as a known tested references because tppm2sh
+> > is the only tool I'm familiar and has the best spec coveerage. The
+> > head of the patch set was cut down from trusted asymmetric keys.
 > > 
-> > diff --git a/crypto/asymmetric_keys/pkcs7_verify.c b/crypto/asymmetric_keys/pkcs7_verify.c
-> > index 356570b6d6aa..db3f6d080ccf 100644
-> > --- a/crypto/asymmetric_keys/pkcs7_verify.c
-> > +++ b/crypto/asymmetric_keys/pkcs7_verify.c
-> > @@ -155,15 +155,22 @@ int pkcs7_get_digest(struct pkcs7_message *pkcs7, const u8 **buf, u32 *len,
-> >  	ret = pkcs7_digest(pkcs7, sinfo);
-> >  	if (ret)
-> >  		return ret;
-> > -	if (!sinfo->sig->m_free) {
-> > +
-> > +	/* 'm' holds the digest or a copy of authattr, if the algorithm signs
-> > +	 * the data directly.
-> > +	 */
+> > So I think, if I got his right (can be corrected):
+> > 
+> > 1. The previous work should be definitely listed.
+> > 2. The spec should be listed. It's the main reference.
 > 
-> This comment is confusing.  When there are authenticated attributes, sig->m no
-> longer holds the file data hash, but the signed attributes. The file data hash
-> is the messageDigest attribute, which is why it's returned directly.
-> 
-> Please update the comment.
-> 
-> > +	if (sinfo->authattrs) {
-> > +		*buf = sinfo->msgdigest;
-> > +		*len = sinfo->msgdigest_len;
-> > +	} else if (sinfo->sig->m_free) {
-> > +		*buf = sinfo->sig->m;
-> > +		*len = sinfo->sig->m_size;
-> > +	} else {
-> >  		pr_notice_once("%s: No digest available\n", __func__);
-> >  		return -EINVAL; /* TODO: MLDSA doesn't necessarily calculate an
-> >  				 * intermediate digest. */
-> 
-> Eric, David: could you explain what this TODO is intended to address?
-> 
-> >  	}
-> >  
-> > -	*buf = sinfo->sig->m;
-> > -	*len = sinfo->sig->m_size;
-> > -
-> >  	i = match_string(hash_algo_name, HASH_ALGO__LAST,
-> >  			 sinfo->sig->hash_algo);
-> >  	if (i >= 0)
+> Yes, that was this patch from 2020:
 > 
 
-I've been telling people not to implement or use PKCS#7, which is an
-unnecessary layer of complexity on top of the actual signature
-verification.  Then it gets done anyway, it causes problems, and the
-questions/issues go to me.  So it's a little frustrating.  Most of the
-problems this patchset is fighting are self-inflicted by PKCS#7.
+> https://lore.kernel.org/all/20200518172704.29608-1-prestwoj@gmail.com/
 
-Anyway, it looks like the (previously undocumented) function
-pkcs7_get_digest() is intended to return a digest of the signed content
-using the digest algorithm the signer used.  Only IMA uses it.
++1
 
-But that concept is ill-formed for modern algorithms like pure ML-DSA
-whose interface simply takes an arbitrary-length message directly.
+> 
+> It didn't have any policy pieces per-se, but it did want the ASN.1
+> parser, which is currently embedded in trusted_tpm2 because it needed
+> to be usable by the crypto subsystem.  If the asymmetric TPM key in
+> crypto ever happens (a big if because there were crypto objections, but
+> on the other hand Matthew's hibernate image signing patch is a private
+> TPM key use within the kernel, so there are needs) it probably means
+> that both policy and parsing shoud be in separate files in
+> keys/trusted/ so they can easily be exposed or moved.
 
-So, that is presumably what that TODO was trying to say and what the
--EINVAL was for.  I don't know why it was phrased as a TODO.
+Yeah, they don't have enough provable weight I get that, and iwd alone
+is a way too thin. And after asymmetric keys review it came to mind that
+maybe kernel is better off overall constraining into symmetric trusted
+keys.
 
-Can we take a step back and consider why IMA even wants to get these
-digests in the first place?
+Let's improve instead pre-existing use of asymmetric keys
 
-The first use case seems to be the blacklist check.  That's broken: the
-algorithm used needs to match the one that the blacklist uses (e.g.
-SHA-256 for UEFI dbx/MokListXRT), otherwise the blacklist doesn't work.
+Outside of this series I'd favor removing TCG_TPM2_HMAC, and having
+a kernel command-line flag instead.
 
-So for the blacklist, IMA should just hash the stripped data itself
-using the algorithm the blacklist uses, rather than relying on whatever
-algorithm the signer chose (or none at all for pure ML-DSA).
+I'm open for kernel-command line flag patches (can boolean, a-comma
+selector, ...) ;-)
 
-The only other use case seems to be putting a d-modsig entry in the
-measurement list so a remote verifier can validate modsig without having
-the file.
+> 
+> > This was good question because it reminded me of one issue I could
+> > not solve in the Rust implementation, and since my implementation
+> > follows that, it also has a one knob difference.
+> > 
+> > For PolicyPCR and PolicyCounterTimer, openssl_tpm2_engine encodes
+> > commandPolicy in policy-hash order, while the draft says "TPM ordered
+> > command body".
+> 
+> You mean for the policy, the hash extension is CC||selection||PCRhash
+> but the actual TPM2_PolicyPCR command sequence is CC, [session],
+> PCRhash, selection?  Yes, that's an anomaly; usually for simple
+> commands the policy update follows the command body ordering; I don't
+> know why the TCG did it differently for this one. Did you want section
+> 4.1.2 to note there can be exceptions and the expectation is that the
+> ordering will be the sequence that's used to compute the policy hash,
+> so it doesn't have to be swapped?  Essentially for simple commands the
+> format is identical to Ken Goldman's policy maker format (which follows
+> the ordering used to create the hash, so it can be simply hashed to
+> produce the final policy value).
 
-With pure ML-DSA (without authattrs), that fundamentally isn't possible
-from a content hash, since ML-DSA signs the raw message directly via mu
-= SHAKE256(tr || M'), where tr depends on the signer's public key (which
-the kernel might not have at measurement time).
+openssl_tpm2_engine makes sense. Just needed a checkmark on this. I'll
+update also tpm2sh accordingly.
 
-If remote verification of ML-DSA appended signatures from the
-measurement list is needed, the signature has to cover a small structure
-containing a content hash (i.e. authattrs / signedAttrs, or IMA sigv3).
+I went through 2024 changes and majority of it is totally usable and there
+is not that much duplicate work  I'll at first stamp to each commit the
+Rust crates, your spec etc i.e., what applies now. After that I can
+assign them all consistently.
 
-Otherwise, you should just decide which hash algorithm you want in the
-measurement list and compute it directly in IMA (or leave the d-modsig
-entry empty for pure ML-DSA rather than inventing "mldsa65:").
+Not rushing with this... And yeah, who did what is of course first
+priority important, so those remarks are welcome :-) I'll fill them
+up with best effort at the time of v2 and they are due for change
+requests up until PR. 
 
-Also, even for legacy hash-based signers where d-modsig needs to match
-the signer's hash algorithm, IMA should just retrieve the hash algorithm
-(if any) from PKCS#7 and compute the hash itself, instead of assuming a
-hash can be extracted as a side effect of signature verification.
-
-Then pkcs7_get_digest() could just be deleted.  IMA is its only user.
-
-- Eric
-
+Br, Jarkko
