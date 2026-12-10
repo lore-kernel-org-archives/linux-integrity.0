@@ -1,47 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796939512;
-	b=HfEyl7nyql68/ZiKxRicmbAqgXrUfDPd+DxifVZVkMCIKo19+6cni3XTKVeA41bWIcvq
-	 DVP0Pm1LykByRjUqWxi4LLJX+oDtZo51XmsQ/Oi8Ro+AnInlthX+gKmXNEhhFq1D2vV0v
-	 y1LiIiHa2PyqWT5M+qeB0SgpzyRbHM/HNE8C0QFSz2FSw1jiKooepxNcj1e03oiP3GWhI
-	 Yw/gLgfdp0M0RdYNCEShnEASFeJXsWmVlHxsCR2ZICEfoWat4zhsvtacAlIZLrQN2ZVy6
-	 1w2Xvfj1Uh8+oVFBNswp3+mTnMUp64JAQY48byS2mYBTxz/0UUUt2lnVZw3W7fXmMcg==
+	t=1796943721;
+	b=DqhspAnnYXbAV6fn6WBAxesZwLqIFYp+1WKUMxtmEzPlMrwuqCXaMv/aC5yATP8yh7nw
+	 pNv3is+usnZQHjBgKdftdzDCXYOsDh0ojAmESEarYa3YXhK4lV3wk+YPJG/8PkPxrQT1r
+	 tLVh3rMFglcLCMdQz2KPF690ywgipcYnr+evFMARp3jS9WpVqP303+Iifv/cdrIAXrD0J
+	 ZZU9eqbGZ6Cq4TYjbcLGfIkPspLcHNy/OJqYBpnvL7Bc1mezv5P6512Mh0locuaaWs4FR
+	 Y4BXEFTw0iDL/H20sxJwLS4gb2fWjqqsMKkFqLfm8xJxeRKDaa6yDvIGm0xNz7oBwbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796939512;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=7BLq+iO+7sGMj6X9rAmAk5S2TmMVY4T6+24dUBHePVw=;
-	b=P8uaoiuQD4075/6d2fTl1TZA0/mhztt/7SQ39gkjS+ommKNgG07J6olaZg+AnTC2rJbo
-	 6IwaEaYZg1Clt7V0lfWCqC5oflt26FLqaMMvZ+ihf9g0awEOk3lV1etdp607cPVyL2A6S
-	 byFfhyTxvbLOUiA4TnHCC7kLfEzDLifrjY+0ubd6eNUO/YfKB+ysYvjUMqkN+J5L8jDhb
-	 c0dvYQG2PGUFBBrgh7pkHX5EpgU8CfAdgMcL9LZxF50llzKj9aUkbmkzs/SQ6UWq0DbMy
-	 BDgE5NnkT6HDBPsKndAQX38eHDlN0fMA/jD0CPqGtXANEe/kVxpHjoYWfhIcWYJ502Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796943721;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=kbtp1xEKP+T+yqV68F7xXFkiJPjNflvP3fC2LWVga2k=;
+	b=PzUkdi85bf+ypWUZM7+vwv6Cb9DYbTirrM7+0+M0NW9SJ9FWQfh40Qe++7JOos4XeecW
+	 Aom0ikhZhd+7E13Owc0uymIMQOIVGyYWu0L4+dIwYul8hLLr1+osuDmnRuvQcIFghLt3W
+	 PdkfCcQb9uCGjHURzOawW7bidYItnw5UyzaVR8hf1rWU3TpjRoe2rZgA8rVpS6uMnz++2
+	 Sz8qaFX1Jw48Jhcj9ar6YiWnOFoojreAU8TpdWj0Z1GtegdKoggWyHPcm1+7Uc9+s5M+J
+	 dW43JwRdQDKwDtJrCjDT54Qzs50L7EI6F1iuA7GdYhoU79fV7vTDf0naMZDn5MC4QHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=14.137.139.154
-Received: from frasgout12.his.huawei.com (frasgout12.his.huawei.com [14.137.139.154])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLcHQHvh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC5D0606A31A;
-	Thu, 10 Dec 2026 21:51:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC5D0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.18.224.235])
-	by frasgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jlmbr1cdhztTn2;
-	Fri, 11 Dec 2026 05:50:48 +0800 (CST)
-Received: from mail02.huawei.com (unknown [7.182.16.218])
-	by mail.maildlp.com (Postfix) with ESMTP id 9A7D14055C;
-	Fri, 11 Dec 2026 05:51:47 +0800 (CST)
-Received: from [10.81.204.128] (unknown [10.81.204.128])
-	by dep2_app2 (Coremail) with UTF8SMTPA id 2hC2B0C2U2PaHhtr6EUMAA--.5193S2;
-	Thu, 10 Dec 2026 22:51:46 +0100 (CET)
-Message-ID: <0c2eedd4-3c06-4679-a732-a483514694e6@huaweicloud.com>
-Date: Thu, 10 Dec 2026 22:51:19 +0100
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9BC6E606A31A;
+	Thu, 10 Dec 2026 23:02:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLcHQHvh
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E9C3F1F00936;
+	Thu, 10 Dec 2026 23:02:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796943721;
+	bh=kbtp1xEKP+T+yqV68F7xXFkiJPjNflvP3fC2LWVga2k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DLcHQHvhViP5cCPh4xea6kLvi/vFWDoUbOFeuiEkGRHPrzHztuCitODPIHqjrGKHO
+	 dZ5Lkm57ZtwAUwykcUlaDujV2zQFgz1pKUbhTAvXpXL08WdQINlwvp+NxGRWJG+Kq9
+	 9Jdhge7NerDe7v+Zg5CxEClh3JF0+D0MsDeixYyd5+kYkVyAOav657smXDsqHks8Y0
+	 qyZgF7rgtXpkq4WkIrJeAXVAVyND9R5GHeTqnXYkivKXnhMm2Ikh6NiqraOGQePzg6
+	 2isQrOjJpwBBYdSZM407aPAk7Zii979tGSgyUXDQ6Sl1LCgaag3aEfBkMng2KDw2tZ
+	 6prHkiShJe57w==
+Date: Fri, 11 Dec 2026 01:01:57 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Peter Huewe <peterhuewe@gmx.de>, linuxppc-dev@lists.ozlabs.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Kent Yoder <key@linux.vnet.ibm.com>,
+	Ashley Lai <adlai@linux.vnet.ibm.com>
+Subject: Re: [PATCH] tpm: ibmvtpm: free irq on probe error paths
+Message-ID: <axsvZaSHPfS7f5p2@kernel.org>
+References: <20261210075521.4174162-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -51,104 +64,53 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 01/20] lib: Add TLV parser
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
- mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
- samitolvanen@google.com, atomlin@atomlin.com, akpm@linux-foundation.org,
- wufan@kernel.org, paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
- stephen.smalley.work@gmail.com, omosnacek@gmail.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-api@vger.kernel.org,
- linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org,
- selinux@vger.kernel.org, linux-kselftest@vger.kernel.org,
- bpf@vger.kernel.org, zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
- eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
- pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de, mjg59@srcf.ucam.org,
- pmatilai@redhat.com, jannh@google.com, dhowells@redhat.com,
- jikos@kernel.org, mkoutny@suse.com, petr.vorel@gmail.com,
- lennart@poettering.net, kgold@linux.ibm.com, linux@weissschuh.net,
- Roberto Sassu <roberto.sassu@huawei.com>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261207144609.401439-2-roberto.sassu@huaweicloud.com>
- <20261209025829.GB2380@sol>
-Content-Language: en-US
-From: Roberto Sassu <roberto.sassu@huaweicloud.com>
-In-Reply-To: <20261209025829.GB2380@sol>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:2hC2B0C2U2PaHhtr6EUMAA--.5193S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7Ary8Jr1fKFyDKrWDXr1kXwb_yoW8Kr18pa
-	yq9Fs8Kr4vkF1Ivr4xua1xXF4rKrZ8Kr47Xr1rXr90kr98Cr10v3WIkr45uFWj9r4UKFyI
-	qr4aqryakw4DJ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvFb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIEc7CjxV
-	AFwI0_Gr1j6F4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG
-	6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFV
-	Cjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS
-	14v26rWY6Fy7MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
-	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWrXVW8
-	Jr1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7
-	CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v2
-	6r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvj
-	xUVZ2-UUUUU
-X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAgAJDWsaHmt5ZgABsc
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210075521.4174162-1-yuanfuxie@stu.pku.edu.cn>
 
-On 12/9/2026 3:58 AM, Eric Biggers wrote:
-> On Mon, Dec 07, 2026 at 03:45:41PM +0100, Roberto Sassu wrote:
->> From: Roberto Sassu <roberto.sassu@huawei.com>
->>
->> Add a parser of a generic Type-Length-Value (TLV) format:
+On Thu, Dec 10, 2026 at 03:55:18PM +0800, Yuanfu Xie wrote:
+> request_irq(vio_dev->irq, ibmvtpm_interrupt, 0, tpm_ibmvtpm_driver_name,
+> ibmvtpm) in tpm_ibmvtpm_probe() (drivers/char/tpm/tpm_ibmvtpm.c:648)
+> registers the interrupt handler with a pointer to the driver's
+> struct ibmvtpm_dev. When probe fails after this point -- failed
+> vio_enable_interrupts() at :655, failed ibmvtpm_crq_send_init(),
+> ibmvtpm_crq_get_version() or ibmvtpm_crq_get_rtce_size(), or the CRQ
+> response timeout at :681 -- the error paths jump to init_irq_cleanup
+> (:694), which frees crq_addr and kfree()s ibmvtpm (:704-705) without
+> ever calling free_irq(vio_dev->irq, ibmvtpm). The handler therefore
+> stays registered while holding a dangling pointer. A failed
+> tpm_chip_register() at :693 is worse in a different way: probe returns
+> directly without releasing anything, so the irq, the CRQ mapping, the
+> allocated rtce_buf and ibmvtpm itself are all left behind. The remove
+> path does call free_irq() (:353); only these probe failure paths miss
+> it.
 > 
-> Will this be another case like lib/digsig.c where something pretends to
-> be generic library code when it's actually specific to IMA / EVM?
+> An interrupt delivered after such a probe rollback reaches
+> ibmvtpm_interrupt() (tpm_ibmvtpm.c:569), which dereferences the freed
+> ibmvtpm_dev while draining the CRQ queue. With KASAN this reports a
+> slab-use-after-free read whose allocation and free stacks both land in
+> tpm_ibmvtpm_probe() and whose use stack starts at ibmvtpm_interrupt().
+> 
+> Add a free_irq_cleanup label that calls free_irq(vio_dev->irq,
+> ibmvtpm) and route the five failure paths after a successful
+> request_irq() there. Route a failed tpm_chip_register() there as well,
+> which also makes probe roll back on that path for the first time; that
+> is why the cleanup: label now releases ibmvtpm->rtce_buf and its DMA
+> mapping, which can already be allocated when that failure happens.
+> This mirrors what tpm_ibmvtpm_remove() already does and leaves the
+> successful probe path unchanged.
+> 
+> Gaosheng Cui posted a fix for this in November 2022, but it was not
+> merged; the error paths still lack free_irq() as of v7.4-rc6.
 
-The TLV parser in lib/ is generic enough to be used by other kernel 
-components, since it is the user of the parser that decides, via a 
-callback, how the parsed fields and data should be handled.
+Should there be co-developed-by or why this is relevant? The same
+fix?
 
-If the concern is maintenance, I already added myself to the MAINTAINERS 
-file for it, and I will handle any bug report.
+> 
+> Fixes: 132f76294744 ("drivers/char/tpm: Add new device driver to support IBM vTPM")
+> Link: https://lore.kernel.org/r/20221119104642.3964551-1-cuigaosheng1@huawei.com
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-Yes, you are right, for now its only user is the Integrity Digest Cache 
-(patch 10). If the recommendation is to move it to fs/digest_cache/, I'm 
-fine doing that.
+The commit message is too obfuscated to say anything. Address that.
 
-> The format also doesn't seem like a good choice for a security critical
-> digest list.  A simple flat format would likely be much better.
-
-Could you please explain why the TLV format is not a good choice for a 
-security critical digest list?
-
-A flat format is what I implemented first, in the IMA Digest Lists patch 
-set, as the compact digest list [1]. It has a header containing the 
-attributes of the digests (digest type, flags like immutability), and 
-all the digests are concatenated together in the data block. Multiple 
-header+data blocks are possible.
-
-It turned out that while this format is very efficient to store digests, 
-it is much less efficient in carrying other information, such as the 
-file path (used to apply the trusted.digest_cache.list xattr to the 
-files to verify), or file metadata (which will be needed for using the 
-Integrity Digest Cache with EVM).
-
-Actually, I got the opposite recommendation from Jani Nikula in v5 [2]. 
-The strength of TLV is that everything can be arranged in the same fixed 
-structure type/length/value. The parser in lib/ only checks that each 
-entry header and value fit in the remaining buffer, and leaves the 
-interpretation of each field to the caller (the tlv digest list parser 
-in patch 10).
-
-Thanks
-
-Roberto
-
-[1] 
-https://lore.kernel.org/linux-security-module/20190614175513.27097-7-roberto.sassu@huawei.com/
-[2] https://lore.kernel.org/linux-security-module/87ikvaovnf.fsf@intel.com/
-
+Br, Jarkko
