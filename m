@@ -1,64 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796937900;
-	b=5F6vYjzBvxpZP5KtFThzmF76usx8x+Q46671vKwCMFt3PZiQiSMGSHYronvWYhSrlDIq
-	 Y8wnJu9dDcPDEVH4QeFxc5BegTQeTJc6Fi30CaoL40MSEEvVEHGiq/0/CHBGjN6o3ao2g
-	 N6niBZtqZ+Q6yOr3Z068AEe3QrPPx67KchXhxY3vmrGzlcE6Dj4+6T7AUc2cBkTD3OtrL
-	 kKWpmwy1khZxop6P1te2t/MJ//ETlqExmklEs2FAvH26v4o7w171IbaJ0AOnmTzHYgs/q
-	 L3zYHqAFsu7ijji8yL36wiCoGNXRpn9C9F67Zn3QNEFCzYvJhzurwiE8fLe4dXkFGxw==
+	t=1796939019;
+	b=5ONGyAab+5wToCvecCsYig+QBAl0eBxqbGIp/jf+3ZctwGKCUsDkk5h25H9K5tqRIDpq
+	 dNOggfrhM2fKTNxpsti2lLnOoIWXqnaJ7D6lBFsAjzfh6Fhl72UQNUQyN02d6/GXcexpY
+	 4yXtH5yarAm7XTkcd9tivipH0l1mO93AG4+zXsBKkg3vghQLCeSd0M47X4h9QBnYsRf0U
+	 AqQh0l5TtzDAFoHRiN36CV9CPl00i0Wzgow7PEq0mYdX4HgBSuFgAT9hx3XQCEU7wcBrV
+	 TLmL24Hp7CMqUyER8Ga/Y5hp8SLJMTSLDYqYCjocLnFxN26CoH48blsCjLu4tVomH+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796937900;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Mime-Version:Content-Type:
-	 Date:Message-Id:To:Subject:Cc:From:References:In-Reply-To:
-	 X-Scanned-By;
-	bh=aRcZlShfznihp6GOBoVRJZTeRYMwhgXf7U3g+NjOZ1k=;
-	b=wowHSyPahkhIQSIPLHGXSMYvs3OVz8DikWdS68rqU33l6nLitsNzF2Ew0MqFN54FjZNl
-	 htrygENmm4adOLQ4ZNnA98Gnv3wpbTwzYR2WENNfVxsolNKPw7803a7e1yfB9d9QSRhnX
-	 5dtzt/8Vm2xx5JgAHi3LOFBwEMaHRX8tE/yTu6IbRDbn9gDBHjx6/I8uxpn64lEooVgQ8
-	 rgJZCy/3HzAG6JQwy4htPeO8Ylj0DvHsD0m/lU6fU6pysSvgy5wEQLDWe8jYbvNTvqU5x
-	 FC6Fi8wprV1kt3tKn1mmWVMIJAE9U0ciKT/OMa4xjczZwnbal0KHkPreCbx+m4LyGRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796939019;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=mKj1gAF34DpgwXrgvl+GtxSaGP/+nzhIBE8AMtzHzE4=;
+	b=XYPfUCyHUvNqvO5flCFnqFktLhpwei6jqE2AiF/Xo0MrkUb+uZNHcNWqYTuNk5fCImsc
+	 fYhc9lek9CXKkBn3tCvlZ2D0S3y6+yg/RgOO/5jLNkFsLzSFnCyvMGvXN0m4dCeqdbplI
+	 9mADsA+BSC6GJSCWnGpV/o9cUThKfMt8SBkbAEToRwJz2j6Iqpwh4KMmmeh4/2fYEQXgC
+	 WjQR2N5XOPaFk8h2oPVK4dlLmfQbLvzBkwtrmduvwTL/Zy4Mmz6pxdmRm0QK6R0U0elLq
+	 m0yOzBwxntzjgn/TeToddYkZX6Qu+Gp3R9jkD1QU8PxRQbFlT6htmKq30xf5SJN/ECw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FD9pN6o6;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S54hHE6m;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E104E606A336
-	for <linux-integrity@vger.kernel.org>; Thu, 10 Dec 2026 21:24:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E104E606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D98FA606A31D;
+	Thu, 10 Dec 2026 21:43:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FD9pN6o6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796937898;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=aRcZlShfznihp6GOBoVRJZTeRYMwhgXf7U3g+NjOZ1k=;
-	b=FD9pN6o6BKMPEki79d6YemgGJKYZF/eHrmaL3eyaESy1biUnFoC0oScfSq0WB/dqI1D2iC
-	zPjublpWOi/gZ6Afouw183f3qtJaZ4Vt6Wg5jC4p/cv93EbBD1usmbfecpkUunHqGmEYKL
-	c1AFN9DAlExIaDR3WDx1BxYE55yz9qA=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-319-qrOoQtrvMqec8t8pd4mhOw-1; Thu,
- 10 Dec 2026 21:24:52 +0000
-X-MC-Unique: qrOoQtrvMqec8t8pd4mhOw-1
-X-Mimecast-MFC-AGG-ID: qrOoQtrvMqec8t8pd4mhOw_1796937890
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 87CF51955F43;
-	Thu, 10 Dec 2026 21:24:32 +0000 (UTC)
-Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 8A2051956086;
-	Thu, 10 Dec 2026 21:24:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S54hHE6m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E2141F00A04;
+	Thu, 10 Dec 2026 21:43:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796939019;
+	bh=mKj1gAF34DpgwXrgvl+GtxSaGP/+nzhIBE8AMtzHzE4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=S54hHE6mR0iXXsJAmoDQFxj2KdVY8H/MMifSvWEQNjZmtpyq3foNh4jspMEYPy2c7
+	 Kk9Jc6GmohSQOGI+UcSmQpHTcCjRNhIm9sKZjj9W8Cifo9tx5+X+hhBU250ewVOqNC
+	 WZKrMyce219a8A5UsaHd5kflpOyJxf4O7tP+vS/SnEo/JIG5BYoHIknbuFPUmQZzCt
+	 4aecQwXiZnnXGFEGJGeiLidT1UD0fqOkl0KKWtY1+Xt2kCfr0f8uAexSH9W6anKrWo
+	 wxcVkunmbJi8tYOXVrdBALD0ZoYWsawV3dJ1NzTaiyZdY0lcbvGtXnfp7YUA5DvfQr
+	 u5IXByqa2oQ+g==
+Date: Thu, 10 Dec 2026 13:43:30 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Roberto Sassu <roberto.sassu@huaweicloud.com>
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+	viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
+	mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
+	samitolvanen@google.com, atomlin@atomlin.com,
+	akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com,
+	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com,
+	omosnacek@gmail.com, mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-api@vger.kernel.org, linux-modules@vger.kernel.org,
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
+	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
+	pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de,
+	mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
+	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
+	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
+	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
+Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
+Message-ID: <20261210214330.GA1983@quark>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261209030904.GC2380@sol>
+ <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -67,196 +74,136 @@ List-Subscribe: <mailto:linux-integrity+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=9439807785f2b8d2279587c766aef7c7e04c6d102aea046d53a81f5cbe45;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Thu, 10 Dec 2026 18:24:30 -0300
-Message-Id: <DNHDB9BSQNGQ.2TPTIIIWFRB31@redhat.com>
-To: "Mimi Zohar" <zohar@linux.ibm.com>, <linux-integrity@vger.kernel.org>
-Subject: Re: [PATCH 1/3] certs: blacklist: define skid: entries and add
- is_key_blacklisted()
-Cc: "Jarkko Sakkinen" <jarkko@kernel.org>, "David Howells"
- <dhowells@redhat.com>, "Roberto Sassu" <roberto.sassu@huawei.com>,
- =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- <keyrings@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Eric Biggers"
- <ebiggers@kernel.org>
-From: "Bruno Meneguele" <bmeneg@redhat.com>
-References: <20261106173149.707244-1-zohar@linux.ibm.com>
- <20261106173149.707244-2-zohar@linux.ibm.com>
- <DN66LCLCYBP5.O2KSAOOS8SYO@redhat.com>
- <130326f3dc0cdccadb8577d411b0cd5645c70115.camel@linux.ibm.com>
- <DNB78EX2XOF9.1243PL8WAPS0R@redhat.com>
- <830b31b851e114fa5728c3b6549f461c3cce31ca.camel@linux.ibm.com>
-In-Reply-To: <830b31b851e114fa5728c3b6549f461c3cce31ca.camel@linux.ibm.com>
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
 
---9439807785f2b8d2279587c766aef7c7e04c6d102aea046d53a81f5cbe45
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8; format=Flowed
+On Thu, Dec 10, 2026 at 10:33:38AM +0100, Roberto Sassu wrote:
+> On 12/9/2026 4:09 AM, Eric Biggers wrote:
+> > On Mon, Dec 07, 2026 at 03:45:40PM +0100, Roberto Sassu wrote:
+> > > Digest lists are retrieved from the default path, a file or a
+> > > directory set at build time and changeable at run time through sysfs.
+> > 
+> >  From what I understand from looking at the actual users of this API in
+> > your git repo (which were not sent out for some reason)
+> 
+> I haven't sent out the use cases patch set, due to the already high number
+> of patches in this patch set, and so that people focus on the actual
+> mechanism before looking at the rest. I can post them together with the next
+> version, if you prefer.
 
-On Wed Dec 9, 2026 at 11:06 AM -03, Mimi Zohar wrote:
-> On Thu, 2026-12-03 at 12:22 -0300, Bruno Meneguele wrote:
->> On Wed Dec 2, 2026 at 7:18 PM -03, Mimi Zohar wrote:
->> > On Fri, 2026-11-27 at 14:49 -0300, Bruno Meneguele wrote:
->> > > On Fri Nov 6, 2026 at 2:31 PM -03, Mimi Zohar wrote:
->> > > > A "tbs:" blacklist entry is only compared against certificates bei=
-ng
->> > > > added to a keyring or presented in a signature chain, so it does n=
-ot
->> > > > stop a key that is already loaded from being used as a trust ancho=
-r.
->> > > >
->> > > > Define a new "skid:<hex>" blacklist entry, holding a Subject Key
->> > > > Identifier, and add is_key_blacklisted(), which looks up the SKID =
-of an
->> > > > asymmetric key in the system blacklist.  Entries are added like "t=
-bs:"
->> > > > and "bin:" entries and are subject to CONFIG_SYSTEM_BLACKLIST_AUTH=
-_UPDATE.
->> > > >
->> > > > blacklist_vet_description() now uses a prefix table, since the pre=
-fixes
->> > > > no longer all have the same length.  "tbs:" and "bin:" entries beh=
-ave
->> > > > as before.
->> > > >
->> > > > For example, to add an entry for a certificate (the signed string =
-must
->> > > > not include a trailing newline):
->> > > >
->> > > >   skid=3D$(openssl x509 -in cert.pem -noout -ext subjectKeyIdentif=
-ier |
->> > > >          sed -n '2s/[ :]//gp' | tr A-F a-f)
->> > > >   printf 'skid:%s' "$skid" > skid.txt
->> > > >   openssl smime -sign -binary -noattr -in skid.txt -signer signer.=
-crt \
->> > > >           -inkey signer.key -outform DER -out skid.p7s
->> > > >   keyctl padd blacklist "skid:$skid" %:.blacklist < skid.p7s
->> > > >
->> > > > The SKID is also the hex string in the description of the key on a
->> > > > keyring, and its last four bytes are the key ID in the security.im=
-a
->> > > > xattr, so an entry is easy to correlate with the key it revokes:
->> > > >
->> > > >   # keyctl show %:.ima | grep 073d
->> > > >   927946571 --als--v  0  0   \_ asymmetric: test signing key: b780=
-9c3372a07fe87248dcec7ff047a40fb3073d
->> > > >   # keyctl show %:.blacklist | grep skid
->> > > >   1014808518 ----s--v 0  0   \_ blacklist: skid:b7809c3372a07fe872=
-48dcec7ff047a40fb3073d
->> > > >
->> > > > Signed-off-by: Mimi Zohar <zohar@linux.ibm.com>
->> > > > ---
->> > > > Changelog v1:
->> > > > - Addressed Sashiko issues: drop Kconfig change, linking issues wh=
-en
->> > > > blacklist support configured, but without CONFIG_ASYMMETRIC_KEY_TY=
-PE
->> > > > configured.
->> > > >
->> > > >  certs/blacklist.c             | 83 ++++++++++++++++++++++++------=
------
->> > > >  include/keys/system_keyring.h | 12 +++++
->> > > >  2 files changed, 70 insertions(+), 25 deletions(-)
->> > > >
->> > > > diff --git a/certs/blacklist.c b/certs/blacklist.c
->> > > > index fa561c12eabf..9158bd9f9fc9 100644
->> > > > --- a/certs/blacklist.c
->> > > > +++ b/certs/blacklist.c
->> > > > @@ -32,6 +32,7 @@
->> > > >
->> > > >  static const char tbs_prefix[] =3D "tbs";
->> > > >  static const char bin_prefix[] =3D "bin";
->> > > > +static const char skid_prefix[] =3D "skid";
->> > > >
->> > > >  static struct key *blacklist_keyring;
->> > > >
->> > >
->> > > Hi Mimi,
->> > >
->> > > the script certs/check-blacklist-hashes.awk needs to be updated to a=
-llow "skid:"
->> > > hash type too, otherwise build fails with "unknown prefix":
->> > >
->> > > $ echo '"skid:3afbecd5ee1d3d787c61270797e5c85065d030cc"' > certs/bla=
-cklist.txt
->> > > $ scripts/config --set-str SYSTEM_BLACKLIST_HASH_LIST certs/blacklis=
-t.txt
->> > > $ make certs/
->> > >   DESCEND objtool
->> > >   GEN     certs/blacklist_hash_list
->> > > Unknown prefix (item 1): skid:3afbecd5ee1d3d787c61270797e5c85065d030=
-cc
->> > > make[3]: *** [certs/Makefile:21: certs/blacklist_hash_list] Error 1
->> > > make[2]: *** [scripts/Makefile.build:572: certs] Error 2
->> > > make[1]: *** [/home/brdeoliv/git/linux/Makefile:2244: .] Error 2
->> > > make: *** [Makefile:248: __sub-make] Error 2
->> > >
->> > > It seems to be just a single line of code and the file documentation=
-:
->> > >
->> > > -       if (!match(part1[1], "^(tbs|bin):(.*)$", part2)) {
->> > > +       if (!match(part1[1], "^(tbs|bin|skid):(.*)$", part2)) {
->> > >
->> > > At the same time, I noticed you also dropped the Kconfig documentati=
-on change
->> > > for CONFIG_SYSTEM_BLACKLIST_HASH_LIST when you fixed Sashiko's repor=
-t.
->> >
->> > Based on Sashiko's comment, either drop the documentation change makin=
-g the code
->> > self consistent or, as you suggested, update the script to fully suppo=
-rt "skid:"
->> > rules like "tbs:" and "bin:".
->> >
->> > Either way is acceptable, at least to me.
->> >
->>
->> Ok, I see your point: SKID it not really a hash to be added through
->> BLACKLIST_HASH_LIST like full X.509 is also not supported here. So I'm f=
-ine
->> ack'ing it as-is.
->>
->> However, to maintain the ability to add entries to blacklist at build ti=
-me like
->> we have for binaries, TBS and X.509 (with CONFIG_SYSTEM_REVOCATION_KEYS)=
- it
->> would be good to have a config option for adding SKID in the same format=
- we have
->> for hash, not requiring the actual certificate in, e.g., the revocation =
-keys PEM
->> file.
+New kernel infrastructure needs to be submitted alongside its users,
+since otherwise it cannot be evaluated properly.
+
+> > this feature opens the file /etc/digest_lists at runtime through LSM
+> > hooks for file operations (e.g., bprm_check, file_mmap).
 >
-> Thanks for the review and Acked-by, Bruno. I'll keep this series focused =
-on
-> runtime "skid:" entries and leave build-time SKID configuration for a fut=
-ure
-> follow-up if needed.
->
+> Yes, the Integrity Digest Cache internally reads a file or enumerates the
+> entries of a directory when its users query it from their LSM hooks (e.g.
+> bprm_check_security, mmap_file and file_post_open for IMA).
+> 
+> > This seems like a very bad design choice that will cause a huge number
+> > of problems.
+> 
+> Could you please be more specific?
 
-Sure! And it makes sense.
+There are a lot of re-entrancy and locking hazards, which your patches
+go through a lot of trouble to try to work around (not very effectively)
+using hacks like the fake digest_cache_cred, mutex_lock_nested(),
+offloading to a workqueue, and disabling the cache in hooks called with
+mmap_lock held.
 
+The fixed path also doesn't work well with namespaces.
 
---
-Bruno Meneguele
-PGP Key: http://bmeneg.com/pubkey.txt
+Opening files from the kernel is almost never a good idea.
 
+> > If this feature is really needed it should work via a "push" model
+> > instead, where userspace explicitly loads this data ahead of time via a
+> > UAPI for that purpose.  That's how everything else works.
+> 
+> That is how the old IMA Digest Lists/DIGLIM worked. Unfortunately, it is not
+> the most efficient design, because it forces you to load all the digest
+> lists in memory, since you don't know which ones will be used.
+> 
+> The Integrity Digest Cache solves this problem by loading the digest lists
+> on demand, and by making them evictable at any time together with the
+> inodes.
 
---9439807785f2b8d2279587c766aef7c7e04c6d102aea046d53a81f5cbe45
-Content-Type: application/pgp-signature; name="signature.asc"
+Mutable files on a live filesystem should not be treated as an in-kernel
+security database.
 
------BEGIN PGP SIGNATURE-----
+Your Documentation/filesystems/digest_cache/performance.rst cites
+~124000 files across 1883 packages on a Fedora VM.  A flat array of
+SHA-256 digests would be under 4 MiB, which is not prohibitive.
 
-iQFGBAABCgAwFiEEdWo6nTbnZdbDmXutYdRkFR+RokMFAmsbGI4SHGJtZW5lZ0By
-ZWRoYXQuY29tAAoJEGHUZBUfkaJDwQUH/RumMjsyUcpmlf0g0rlaJux8HXDUS8Xc
-6VJ3GsFFMTN+3QEm5hsTnToKYQybrAbO0e7ZUQdS12PxEq4xVnu7rVwULTfO+yBp
-IZAvMnZE5pUIPXS+cKCdnj4UGITs+kA+RR3xr22dqA3NdUiCdAh9QGgQnFftPBNK
-6PVk3uoUE8LwkDpkSYJfBcCDw0tby0g/vU8Y/NE1GiIvIEZlEpmEPFjY9KJvsS5L
-OotxtNxkfrJ6YU7LKqAKsaykeeBHZEvDI2wO85Y4yvPoX0j4Qw8y2PmnSUfTdSXK
-PA0w2yXLhjlWxO8VZOWl6G82+nafCxtmX0OR6uEioPUKmZwns4qj1BY=
-=eujB
------END PGP SIGNATURE-----
+If it seemed like it would take more, that is because the current
+proposal wastes a lot of memory by not just using a flat array.
 
---9439807785f2b8d2279587c766aef7c7e04c6d102aea046d53a81f5cbe45--
+If it needs to scale to many millions of files on low-RAM systems, then
+technically it could be optimized using Merkle tree proofs.  But really
+it seems there is no need to even go there vs. simply using a flat
+array.
 
+> > The concept of dynamically loading "parsers" via a custom in-kernel
+> > re-implementation of modprobe also seems broken.  If they are so
+> > critical that they are needed for the real modprobe to work, then they
+> > should just be built into the kernel.
+> 
+> It is not a re-implementation of modprobe. It is an alternative way to
+> call the finit_module system call, with arguments allocated by the
+> kernel rather than user space.
+
+load_parser() hardcodes
+/lib/modules/<UTS_RELEASE>/kernel/fs/digest_cache/parsers/, manually
+guesses compression suffixes based on Kconfig options, opens the .ko
+file directly from the kernel, and invokes ksys_finit_module().
+
+That is a partial in-kernel re-implementation of modprobe (and one that
+also depends on whether whichever task happened to trigger the LSM hook
+has CAP_SYS_MODULE).
+
+> At the very beginning of the boot, modprobe cannot be used, because
+> there are no digest lists yet to appraise it and its shared libraries.
+> Loading the parser module directly from the kernel solves this, since
+> the parser module is verified with its own module signature and does
+> not need a digest list.
+> 
+> It would have been great to build all the required parsers into the
+> kernel, but Linus objected to parsing RPM files in the kernel [1]. This is
+> why I left the rpm parser [2] out, and allowed it to be loaded from a
+> separate kernel module, so that Linux distributions can keep their existing
+> RPM headers.
+> 
+> In case there was a misunderstanding in the discussion, the RPM parser does
+> not unpack packages or verify signatures: it only reads the file digests and
+> their algorithm from the RPM header that user space stores as a digest list.
+> The parser is minimal (about 200 lines) and was formally verified with
+> Frama-C.
+> 
+> Beyond appraising a full Linux distribution with the rpm parser, the
+> Integrity Digest Cache enables a variety of use cases, as I explained in
+> Documentation/filesystems/digest_cache/use_cases.rst (patch 20). I hope to
+> settle on a good way to support external parsers, so that we can focus more
+> on the Integrity Digest Cache benefits.
+> 
+> [1] https://lore.kernel.org/all/CAHk-=wiU24MGO7LZ1ZZYpQJr1+CSFG9VnB0Nyy4xZSSc_Zu0rg@mail.gmail.com/
+> [2] https://github.com/linux-integrity/digest-cache-tools/blob/dev/kernel-parsers/rpm/rpm.c
+
+As Christoph noted, adding in-tree hooks (let alone a custom in-kernel
+module loader) to support an out-of-tree module is a non-starter.
+
+More fundamentally, package-manager formats like RPM headers do not
+belong in the kernel at all, whether in-tree or out-of-tree.  If this
+feature is added, the kernel should accept a single, simple, flat binary
+digest-list format whose parser is tiny and always built in.
+
+Converting distribution metadata into that format belongs in userspace /
+build tooling, not in the kernel.
+
+In any case, the huge positive diffstat for these patches + their users
+(including many thousands of lines of documentation, which apparently it
+needs because it's so complex) strongly indicates that it's
+substantially overengineered.
+
+- Eric
