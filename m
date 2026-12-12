@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797116416;
-	b=gDMKtMTWFj30/wRDPceim1LXbgPcUpuAtmwurz3xO5pfkpNsvHnYn+gcvix4eRiSU9pb
-	 jkZr/Da/s/mJsIIAwbK3bvDoXuNkxyhSbFUoPnd30MaekYadtSAJCiecfRqvXa2F2aR9K
-	 FjuMvd+J/AhbwLnxZDNLjzC9l36Dg39uLCwStoMInTC9V81M1mKkDrc1/zlNOrOs4+SZk
-	 tEWZjSKq7wplnzsy9QMlw9pvqWgFkEEBnQoV+Ji1c5NVEIWeeHbpG2K2PmHYadgYrZf9o
-	 BEjeC2IeNz6eHD6xPelUr9AwzLGDbis1ekR1ejk4jeYo3imoINjOdOdgL3SSB7usEPg==
+	t=1797116424;
+	b=qqm3OQ8d0j80Oao9UCG4SYTJul2bEbz034Ynr8mOxs8mlb5/wYkimShHWPSJ6JBh/NfK
+	 IDSnrbG7vpJ36u6QkDETU2gQ4klumVyzPOTfVqPBZ2ZsiiIGZuD0YplribztFnK5HGzru
+	 scOvscvhvwZkWomsj95aQNo629Bs/foG0PQSkS0lOhUW8+XvtXZS4cpcNBemgfjgIkrWD
+	 m2IYRx7qySOTBo+usLdhgUVDQaKvp1MKFjlniDcFr/3Mgo7IGWJqHlO6Jbn/38a18E1F9
+	 tAf8YWMLUOcCcxDVwES67h8Q8qo+RuneRtFkYXuJgjy39LMEc297pqf7av30eO7dvkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797116416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797116424;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=vGA7a9c7ygr4mBT6yF0yyfcwnbJinKdgPZ3XD98osO4=;
-	b=D9JvkfSSHiM/yIIAHzI4+10fZbDCOxhqRMI0oNuzv7qqCpDtK9XUjYghgQesNH0GKUKo
-	 9oJiDH2NMJ3HqYjHoLLZWm8yy2Na7G8iIjVXxKxPnbK4wPQ8WbTdvmQeaiRoPKJ1gl4V8
-	 h86F6KyM3qOU7AtNPsim9wpul8UNoYsKBR9PO3CA8wwCFJ1fPRiDwi1Ao3RjuqnQtlLld
-	 N5AaldR0zrrcdfYcpOlQv9gk2frJRBZiLSToOlO5yozXzKEZQGcRMLkE659cr5JUKeVL+
-	 4vvwzNxlcKMpasdnIg9aHa9+IsqNWgMvxEos2Gt/5fKAWrcCPYGRqP+BHrRmn4PgCuw==
+	bh=fvuOEJqnyWvJ9//Fbz9/qXp2mYltSWg11AXDzXrOJyk=;
+	b=GIa1hr9zfKVVjq2KKGB5TLB6ZZccZ1kNMVJ/sQtXHsMayrP1Fpgop15TGutbgjw6AvyS
+	 adoSl91QqYMnYOsJduThl5QRrNDv1ZkQyyq00yH2vA1rE2KQmhne0ujzh6PMfh6gOtrFU
+	 i6tn9Vj/QjpJ3ixl1gZtc1nCBTLUfNPSkG/zK5tSc2xpZZ6XPEHNu/ngCAT3A3t+QfndS
+	 4qpNH6F9pZdDDOMz7BzXWjCSyWNQbfXCJb/tEvIwFAyxBoAA0UClAfPn9aFnL7wfbw0cb
+	 bf11LDc+V4TYcGirWWWdhPW5VjnhFDze6pMz/uyhXuGi+Y6nsyI7CQ0daI/T10LuO5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WzRVhhW3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QyPKPm0x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9DBF2606A68B;
-	Sat, 12 Dec 2026 23:00:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EC291606A334;
+	Sat, 12 Dec 2026 23:00:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WzRVhhW3
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 79E781F01574;
-	Sat, 12 Dec 2026 23:00:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QyPKPm0x
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1A4491F01566;
+	Sat, 12 Dec 2026 23:00:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797116416;
-	bh=vGA7a9c7ygr4mBT6yF0yyfcwnbJinKdgPZ3XD98osO4=;
+	s=k20260515; t=1797116423;
+	bh=fvuOEJqnyWvJ9//Fbz9/qXp2mYltSWg11AXDzXrOJyk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WzRVhhW3nj7OKzGoIiJ4Rk7YmTAllaw2Led6yNFBTSnGzkv3yxP0pPVrd2T4tyyiU
-	 8WZuzJ8pk2AsEyI1+JtUUapcj95oHJc/H6oxSTptU28GDyENVqXDgnRb1AxxBnwSLc
-	 3MD7ibs74ejARdJvMQvZYWTZpmzFUjVbptAic/IwZEPr3Htk4fk93aoidgyPfh721f
-	 SRFRtZW6uOMlFdmml6fOw3A4/mTKskia1Jo8+aLmH28bioF1wGA0wf3OxoFvC+Zo5x
-	 6CYY5qlHcttsDzlOUqY8uhLw0H+Dyc8GOKAPWFgKPczWeuE6Q2eyAF926lu4SLSJVE
-	 VS0TgMphYKqoA==
+	b=QyPKPm0xeFfGNNvZtqOfFvnnnGnCr/Od5zBhnKjuUWKDXxfrd4y5XrzQqNKEm8fwZ
+	 n67U7Kml9ns+T8Rimqwxc3fRFPTWFOdYohq1HgygIaLe+N4qEEzWiPb1J82ywdAhXW
+	 d3SGBbEFQjApMQNjj8BXGJtoAVTbvmpnPzXjoyHL7v45XisufSC3cpRZyQ/LzueIYr
+	 HFnhZ/J9y8MbRRNwmznugHGeTcvdwHkRDI7ygRiJsq8Id8TRB3cVkeYbknPtG+M1om
+	 p4XRkCBqXATJjoa26SozjMJbXL3YXiTe60EM1IbfvwzQgqVW+L2HlQzByyFgab4rPL
+	 LPFP6XMMVbRnQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -87,9 +87,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Trond Myklebust <trondmy@kernel.org>,
 	Vasily Gorbik <gor@linux.ibm.com>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH v8 04/14] dns_resolver: Move the key type into a separate module
-Date: Sun, 13 Dec 2026 00:56:42 +0200
-Message-ID: <20261212225653.4053928-5-jarkko@kernel.org>
+Subject: [PATCH v8 06/14] smb: client: Clear idmap/SPNEGO caches when the last session is unloaded
+Date: Sun, 13 Dec 2026 00:56:44 +0200
+Message-ID: <20261212225653.4053928-7-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261212225653.4053928-1-jarkko@kernel.org>
 References: <20261212225653.4053928-1-jarkko@kernel.org>
@@ -104,328 +104,224 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Once keys pin to the kernel module of their key type, having the DNS key
-type in the same modules as the resolver will introduce a circular
-dependency preventing module_exit() from ever running.
+CIFS caches cifs.idmap and cifs.spnego keys in module-owned keyrings
+that are only destroyed in module_exit().
 
-Introduce dns_resolver_key.ko containing key_type_dns_resolver. On module
-exit, clear the resolver keyring, drop the credentials, and call
-key_gc_flush() to drain unreferenced DNS resolver keys.
+Once keys pin the kernel module of the key type, the cached entries will
+retain CIFS pinned after the last SMB session has been torn down.
+
+Clear the idmap and SPNEGO cache keyrings via a work item when the last
+session is freed, flushing synchronously from normal process context
+while keeping workqueue and noreclaim socket-demux session releases
+non-blocking and reclaim-safe.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- Documentation/networking/dns_resolver.rst |  8 ++-
- net/Makefile                              |  2 +-
- net/dns_resolver/Kconfig                  | 15 +++++
- net/dns_resolver/Makefile                 |  4 +-
- net/dns_resolver/dns_key.c                | 65 ++++-----------------
- net/dns_resolver/dns_query.c              | 70 +++++++++++++++++++++++
- net/dns_resolver/internal.h               |  7 ---
- 7 files changed, 104 insertions(+), 67 deletions(-)
+ fs/smb/client/cifs_spnego.c | 14 +++++++++++++
+ fs/smb/client/cifsacl.c     | 14 +++++++++++++
+ fs/smb/client/cifsfs.c      |  4 ++++
+ fs/smb/client/cifsproto.h   |  9 +++++++++
+ fs/smb/client/misc.c        | 39 +++++++++++++++++++++++++++++++++++--
+ 5 files changed, 78 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/networking/dns_resolver.rst b/Documentation/networking/dns_resolver.rst
-index 52f298834db6..898f4d7e10da 100644
---- a/Documentation/networking/dns_resolver.rst
-+++ b/Documentation/networking/dns_resolver.rst
-@@ -39,6 +39,7 @@ Compilation
- 
- The module should be enabled by turning on the kernel configuration options::
- 
-+	CONFIG_DNS_KEY		- tristate "DNS Resolver key type"
- 	CONFIG_DNS_RESOLVER	- tristate "DNS Resolver support"
- 
- 
-@@ -116,8 +117,8 @@ Keys of dns_resolver type can be read from userspace using keyctl_read() or
- Mechanism
- =========
- 
--The dns_resolver module registers a key type called "dns_resolver".  Keys of
--this type are used to transport and cache DNS lookup results from userspace.
-+The dns_resolver_key module registers a key type called "dns_resolver".  Keys
-+of this type are used to transport and cache DNS lookup results from userspace.
- 
- When dns_query() is invoked, it calls request_key() to search the local
- keyrings for a cached DNS result.  If that fails to find one, it upcalls to
-@@ -148,6 +149,7 @@ Debugging
- =========
- 
- Debugging messages can be turned on dynamically by writing a 1 into the
--following file::
-+following files::
- 
- 	/sys/module/dns_resolver/parameters/debug
-+	/sys/module/dns_resolver_key/parameters/debug
-diff --git a/net/Makefile b/net/Makefile
-index e2b25ede017d..68efeae43029 100644
---- a/net/Makefile
-+++ b/net/Makefile
-@@ -56,7 +56,7 @@ obj-$(CONFIG_IEEE802154)	+= ieee802154/
- obj-$(CONFIG_MAC802154)		+= mac802154/
- 
- obj-$(CONFIG_SYSCTL)		+= sysctl_net.o
--obj-$(CONFIG_DNS_RESOLVER)	+= dns_resolver/
-+obj-$(CONFIG_DNS_KEY)		+= dns_resolver/
- obj-$(CONFIG_CEPH_LIB)		+= ceph/
- obj-$(CONFIG_BATMAN_ADV)	+= batman-adv/
- obj-$(CONFIG_NFC)		+= nfc/
-diff --git a/net/dns_resolver/Kconfig b/net/dns_resolver/Kconfig
-index 7c2dba273e35..2618bad2e771 100644
---- a/net/dns_resolver/Kconfig
-+++ b/net/dns_resolver/Kconfig
-@@ -1,10 +1,25 @@
- # SPDX-License-Identifier: GPL-2.0-only
-+
-+#
-+# Configuration for DNS Resolver key type
-+#
-+config DNS_KEY
-+	tristate "DNS Resolver key type"
-+	depends on KEYS
-+	help
-+	  Support the key type used to cache DNS lookups independently of
-+	  the in-kernel DNS query service.
-+
-+	  To compile this as a module, choose M here: the module is called
-+	  dns_resolver_key.
-+
- #
- # Configuration for DNS Resolver
- #
- config DNS_RESOLVER
- 	tristate "DNS Resolver support"
- 	depends on KEYS
-+	select DNS_KEY
- 	help
- 	  Saying Y here will include support for the DNS Resolver key type
- 	  which can be used to make upcalls to perform DNS lookups in
-diff --git a/net/dns_resolver/Makefile b/net/dns_resolver/Makefile
-index 877532d662d0..586e4c6514de 100644
---- a/net/dns_resolver/Makefile
-+++ b/net/dns_resolver/Makefile
-@@ -3,6 +3,8 @@
- # Makefile for the Linux DNS Resolver.
- #
- 
-+obj-$(CONFIG_DNS_KEY) += dns_resolver_key.o
- obj-$(CONFIG_DNS_RESOLVER) += dns_resolver.o
- 
--dns_resolver-y :=  dns_key.o dns_query.o
-+dns_resolver-y := dns_query.o
-+dns_resolver_key-y := dns_key.o
-diff --git a/net/dns_resolver/dns_key.c b/net/dns_resolver/dns_key.c
-index c12bf47d6363..e2ac2b109938 100644
---- a/net/dns_resolver/dns_key.c
-+++ b/net/dns_resolver/dns_key.c
-@@ -9,6 +9,7 @@
-  *              Wang Lei (wang840925@gmail.com)
-  *		David Howells (dhowells@redhat.com)
-  */
-+
- #include <linux/module.h>
- #include <linux/moduleparam.h>
- #include <linux/slab.h>
-@@ -22,15 +23,13 @@
- #include <keys/user-type.h>
- #include "internal.h"
- 
--MODULE_DESCRIPTION("DNS Resolver");
-+MODULE_DESCRIPTION("DNS Resolver key type");
- MODULE_AUTHOR("Wang Lei");
- MODULE_LICENSE("GPL");
- 
--unsigned int dns_resolver_debug;
-+static unsigned int dns_resolver_debug;
- module_param_named(debug, dns_resolver_debug, uint, 0644);
--MODULE_PARM_DESC(debug, "DNS Resolver debugging mask");
--
--const struct cred *dns_resolver_cache;
-+MODULE_PARM_DESC(debug, "DNS Resolver key debugging mask");
- 
- #define	DNS_ERRORNO_OPTION	"dnserror"
- 
-@@ -318,61 +317,17 @@ struct key_type key_type_dns_resolver = {
- 	.describe	= dns_resolver_describe,
- 	.read		= dns_resolver_read,
- };
-+EXPORT_SYMBOL_GPL(key_type_dns_resolver);
- 
--static int __init init_dns_resolver(void)
-+static int __init init_dns_key(void)
- {
--	struct cred *cred;
--	struct key *keyring;
--	int ret;
--
--	/* create an override credential set with a special thread keyring in
--	 * which DNS requests are cached
--	 *
--	 * this is used to prevent malicious redirections from being installed
--	 * with add_key().
--	 */
--	cred = prepare_kernel_cred(&init_task);
--	if (!cred)
--		return -ENOMEM;
--
--	keyring = keyring_alloc(".dns_resolver",
--				GLOBAL_ROOT_UID, GLOBAL_ROOT_GID, cred,
--				(KEY_POS_ALL & ~KEY_POS_SETATTR) |
--				KEY_USR_VIEW | KEY_USR_READ,
--				KEY_ALLOC_NOT_IN_QUOTA, NULL, NULL);
--	if (IS_ERR(keyring)) {
--		ret = PTR_ERR(keyring);
--		goto failed_put_cred;
--	}
--
--	ret = register_key_type(&key_type_dns_resolver);
--	if (ret < 0)
--		goto failed_put_key;
--
--	/* instruct request_key() to use this special keyring as a cache for
--	 * the results it looks up */
--	set_bit(KEY_FLAG_ROOT_CAN_CLEAR, &keyring->flags);
--	cred->thread_keyring = keyring;
--	cred->jit_keyring = KEY_REQKEY_DEFL_THREAD_KEYRING;
--	dns_resolver_cache = cred;
--
--	kdebug("DNS resolver keyring: %d\n", key_serial(keyring));
--	return 0;
--
--failed_put_key:
--	key_put(keyring);
--failed_put_cred:
--	put_cred(cred);
--	return ret;
-+	return register_key_type(&key_type_dns_resolver);
+diff --git a/fs/smb/client/cifs_spnego.c b/fs/smb/client/cifs_spnego.c
+index 44c407275680..8072f7b9811d 100644
+--- a/fs/smb/client/cifs_spnego.c
++++ b/fs/smb/client/cifs_spnego.c
+@@ -15,6 +15,7 @@
+ #include <linux/key-type.h>
+ #include <linux/keyctl.h>
+ #include <linux/inet.h>
++#include <linux/ratelimit.h>
+ #include "cifsglob.h"
+ #include "cifs_spnego.h"
+ #include "cifs_debug.h"
+@@ -190,6 +191,19 @@ cifs_get_spnego_key(struct cifs_ses *sesInfo,
+ 	return spnego_key;
  }
  
--static void __exit exit_dns_resolver(void)
-+static void __exit exit_dns_key(void)
- {
--	key_revoke(dns_resolver_cache->thread_keyring);
- 	unregister_key_type(&key_type_dns_resolver);
--	put_cred(dns_resolver_cache);
- }
- 
--module_init(init_dns_resolver)
--module_exit(exit_dns_resolver)
--MODULE_LICENSE("GPL");
-+module_init(init_dns_key);
-+module_exit(exit_dns_key);
-diff --git a/net/dns_resolver/dns_query.c b/net/dns_resolver/dns_query.c
-index b8fb9a1245bf..9fd3ac16b19d 100644
---- a/net/dns_resolver/dns_query.c
-+++ b/net/dns_resolver/dns_query.c
-@@ -24,8 +24,10 @@
-  */
- 
- #include <linux/module.h>
-+#include <linux/moduleparam.h>
- #include <linux/slab.h>
- #include <linux/cred.h>
-+#include <linux/keyctl.h>
- #include <linux/dns_resolver.h>
- #include <linux/err.h>
- #include <net/net_namespace.h>
-@@ -35,6 +37,9 @@
- 
- #include "internal.h"
- 
-+static unsigned int dns_resolver_debug;
-+static const struct cred *dns_resolver_cache;
-+
- /**
-  * dns_query - Query the DNS
-  * @net: The network namespace to operate in.
-@@ -137,3 +142,68 @@ int dns_query(struct net *net,
- 	return ret;
- }
- EXPORT_SYMBOL(dns_query);
-+
-+static int __init init_dns_resolver(void)
-+{
-+	struct cred *cred;
-+	struct key *keyring;
-+	int ret;
-+
-+	/*
-+	 * Create an override credential set with a special thread keyring in
-+	 * which DNS requests are cached.  This prevents malicious redirections
-+	 * from being installed with add_key().
-+	 */
-+	cred = prepare_kernel_cred(&init_task);
-+	if (!cred)
-+		return -ENOMEM;
-+
-+	keyring = keyring_alloc(".dns_resolver",
-+				GLOBAL_ROOT_UID, GLOBAL_ROOT_GID, cred,
-+				(KEY_POS_ALL & ~KEY_POS_SETATTR) |
-+				KEY_USR_VIEW | KEY_USR_READ,
-+				KEY_ALLOC_NOT_IN_QUOTA, NULL, NULL);
-+	if (IS_ERR(keyring)) {
-+		ret = PTR_ERR(keyring);
-+		goto failed_put_cred;
-+	}
-+
-+	/*
-+	 * Instruct request_key() to use this special keyring as a cache for
-+	 * the results it looks up.
-+	 */
-+	set_bit(KEY_FLAG_ROOT_CAN_CLEAR, &keyring->flags);
-+	cred->thread_keyring = keyring;
-+	cred->jit_keyring = KEY_REQKEY_DEFL_THREAD_KEYRING;
-+	dns_resolver_cache = cred;
-+
-+	kdebug("DNS resolver keyring: %d\n", key_serial(keyring));
-+	return 0;
-+
-+failed_put_cred:
-+	put_cred(cred);
-+	return ret;
-+}
-+
-+static void __exit exit_dns_resolver(void)
++void
++cifs_spnego_clear_cache(void)
 +{
 +	int ret;
 +
-+	ret = keyring_clear(dns_resolver_cache->thread_keyring);
-+	key_revoke(dns_resolver_cache->thread_keyring);
-+	put_cred(dns_resolver_cache);
-+	/* Drain deferred credential and keyring destruction. */
++	ret = keyring_clear(spnego_cred->thread_keyring);
 +	if (ret)
-+		key_gc_flush(&key_type_keyring);
-+	key_gc_flush(&key_type_dns_resolver);
++		pr_warn_ratelimited("Failed to clear SPNEGO cache: %d; cache pins remain\n",
++				    ret);
++	else
++		key_gc_flush(&cifs_spnego_key_type);
 +}
 +
-+module_init(init_dns_resolver);
-+module_exit(exit_dns_resolver);
+ int
+ init_cifs_spnego(void)
+ {
+diff --git a/fs/smb/client/cifsacl.c b/fs/smb/client/cifsacl.c
+index fd5a0b72f574..2d656acfeb3c 100644
+--- a/fs/smb/client/cifsacl.c
++++ b/fs/smb/client/cifsacl.c
+@@ -13,6 +13,7 @@
+ #include <linux/string.h>
+ #include <linux/keyctl.h>
+ #include <linux/key-type.h>
++#include <linux/ratelimit.h>
+ #include <uapi/linux/posix_acl.h>
+ #include <linux/posix_acl.h>
+ #include <linux/posix_acl_xattr.h>
+@@ -539,6 +540,19 @@ sid_to_id(struct cifs_sb_info *cifs_sb, struct smb_sid *psid,
+ 	return 0;
+ }
+ 
++void
++cifs_idmap_clear_cache(void)
++{
++	int ret;
 +
-+MODULE_DESCRIPTION("DNS Resolver");
-+MODULE_AUTHOR("Wang Lei");
-+MODULE_LICENSE("GPL");
++	ret = keyring_clear(root_cred->thread_keyring);
++	if (ret)
++		pr_warn_ratelimited("Failed to clear idmap cache: %d; cache pins remain\n",
++				    ret);
++	else
++		key_gc_flush(&cifs_idmap_key_type);
++}
 +
-+module_param_named(debug, dns_resolver_debug, uint, 0644);
-+MODULE_PARM_DESC(debug, "DNS Resolver debugging mask");
-diff --git a/net/dns_resolver/internal.h b/net/dns_resolver/internal.h
-index d0d8edcea092..855e0bbf2dd5 100644
---- a/net/dns_resolver/internal.h
-+++ b/net/dns_resolver/internal.h
-@@ -18,16 +18,9 @@ enum {
- 	dns_key_error,
+ int
+ init_cifs_idmap(void)
+ {
+diff --git a/fs/smb/client/cifsfs.c b/fs/smb/client/cifsfs.c
+index 3ff7295908f4..59fdd0a50fe0 100644
+--- a/fs/smb/client/cifsfs.c
++++ b/fs/smb/client/cifsfs.c
+@@ -2293,6 +2293,7 @@ init_cifs(void)
+ 
+ out_clean_proc:
+ 	cifs_proc_clean();
++	cifs_cancel_session_cache_clear();
+ 	exit_cifs_idmap();
+ out_cifs_swn_init:
+ #ifdef CONFIG_CIFS_SWN_UPCALL
+@@ -2341,6 +2342,9 @@ exit_cifs(void)
+ 	unregister_filesystem(&smb3_fs_type);
+ 	cifs_proc_clean();
+ 	cifs_release_automount_timer();
++	flush_workqueue(serverclose_wq);
++	flush_workqueue(cifsiod_wq);
++	cifs_cancel_session_cache_clear();
+ 	exit_cifs_idmap();
+ #ifdef CONFIG_CIFS_SWN_UPCALL
+ 	cifs_genl_exit();
+diff --git a/fs/smb/client/cifsproto.h b/fs/smb/client/cifsproto.h
+index 15123c7b9373..9304a85a8ab9 100644
+--- a/fs/smb/client/cifsproto.h
++++ b/fs/smb/client/cifsproto.h
+@@ -58,8 +58,17 @@ do {									\
+ } while (0)
+ int init_cifs_idmap(void);
+ void exit_cifs_idmap(void);
++void cifs_idmap_clear_cache(void);
++void cifs_cancel_session_cache_clear(void);
+ int init_cifs_spnego(void);
+ void exit_cifs_spnego(void);
++#ifdef CONFIG_CIFS_UPCALL
++void cifs_spnego_clear_cache(void);
++#else
++static inline void cifs_spnego_clear_cache(void)
++{
++}
++#endif
+ const char *build_path_from_dentry(struct dentry *direntry, void *page);
+ char *__build_path_from_dentry_optional_prefix(struct dentry *direntry,
+ 					       void *page, const char *tree,
+diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
+index a0e7818d3c8d..38b6758a97c5 100644
+--- a/fs/smb/client/misc.c
++++ b/fs/smb/client/misc.c
+@@ -9,7 +9,10 @@
+ #include <linux/slab.h>
+ #include <linux/ctype.h>
+ #include <linux/mempool.h>
++#include <linux/mutex.h>
++#include <linux/sched.h>
+ #include <linux/vmalloc.h>
++#include <linux/workqueue.h>
+ #include "cifsglob.h"
+ #include "cifsproto.h"
+ #include "cifs_debug.h"
+@@ -33,6 +36,11 @@ struct tcon_list {
+ 	struct cifs_tcon *tcon;
  };
  
--/*
-- * dns_key.c
-- */
--extern const struct cred *dns_resolver_cache;
--
- /*
-  * debug tracing
-  */
--extern unsigned int dns_resolver_debug;
--
- #define	kdebug(FMT, ...)				\
- do {							\
- 	if (unlikely(dns_resolver_debug))		\
++/* Serialize session admission with deferred idmap/SPNEGO cache clearing. */
++static DEFINE_MUTEX(cifs_session_mutex);
++static void cifs_cache_clear_workfn(struct work_struct *work);
++static DECLARE_WORK(cifs_cache_clear_work, cifs_cache_clear_workfn);
++
+ /* The xid serves as a useful identifier for each incoming vfs request,
+    in a similar way to the mid which is useful to track each sent smb,
+    and CurrentXid can also provide a running counter (although it
+@@ -74,7 +82,6 @@ sesInfoAlloc(void)
+ 
+ 	ret_buf = kzalloc_obj(struct cifs_ses);
+ 	if (ret_buf) {
+-		atomic_inc(&sesInfoAllocCount);
+ 		spin_lock_init(&ret_buf->ses_lock);
+ 		ret_buf->ses_status = SES_NEW;
+ 		++ret_buf->ses_count;
+@@ -86,10 +93,31 @@ sesInfoAlloc(void)
+ 		spin_lock_init(&ret_buf->chan_lock);
+ 		get_random_bytes(&ret_buf->enc_nonce_high,
+ 				 sizeof(ret_buf->enc_nonce_high));
++
++		mutex_lock(&cifs_session_mutex);
++		atomic_inc(&sesInfoAllocCount);
++		mutex_unlock(&cifs_session_mutex);
+ 	}
+ 	return ret_buf;
+ }
+ 
++static void
++cifs_cache_clear_workfn(struct work_struct *work)
++{
++	mutex_lock(&cifs_session_mutex);
++	if (!atomic_read(&sesInfoAllocCount)) {
++		cifs_idmap_clear_cache();
++		cifs_spnego_clear_cache();
++	}
++	mutex_unlock(&cifs_session_mutex);
++}
++
++void
++cifs_cancel_session_cache_clear(void)
++{
++	cancel_work_sync(&cifs_cache_clear_work);
++}
++
+ void
+ sesInfoFree(struct cifs_ses *buf_to_free)
+ {
+@@ -101,7 +129,6 @@ sesInfoFree(struct cifs_ses *buf_to_free)
+ 	}
+ 
+ 	unload_nls(buf_to_free->local_nls);
+-	atomic_dec(&sesInfoAllocCount);
+ 	kfree(buf_to_free->serverOS);
+ 	kfree(buf_to_free->serverDomain);
+ 	kfree(buf_to_free->serverNOS);
+@@ -117,6 +144,14 @@ sesInfoFree(struct cifs_ses *buf_to_free)
+ 		kref_put(&iface->refcount, release_iface);
+ 	spin_unlock(&buf_to_free->iface_lock);
+ 	kfree_sensitive(buf_to_free);
++
++	if (atomic_dec_and_test(&sesInfoAllocCount)) {
++		schedule_work(&cifs_cache_clear_work);
++		if (!(current->flags &
++		      (PF_WQ_WORKER | PF_MEMALLOC | PF_MEMALLOC_NOFS |
++		       PF_MEMALLOC_NOIO)))
++			flush_work(&cifs_cache_clear_work);
++	}
+ }
+ 
+ struct cifs_tcon *
 -- 
 2.47.3
 
