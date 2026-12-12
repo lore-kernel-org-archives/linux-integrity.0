@@ -1,73 +1,99 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797107095;
-	b=yJ6kHQNTpr98AVMoHK/oZk7ewg1hKWAEny4G8olbJFeGz72lMtuYvZEeXvk940fSnmz0
-	 NMuk6ZTgSxCED5MP45/sYHtIlmNCoVF58miX6weJNCVuMoiPxzKOBE6aod2euslwICe1q
-	 vUl7lmUVVdmnh+zgmvgsVhhInyvFckO1hkdYnOFfXfMNP/A542dxj8PuCtcXEDWR2Ii5e
-	 sJJKhPFuC+SGfhi24qhXk72XJuJ/jCzlMmr9nnJW/wOAWT2VoW1xIk1FSz1Mq98yETXZv
-	 2coqM6B0yELNAesfzdjRc0MQyqYvOND1RLg75ttvKJ0lwOaNJ7H7FIrM8u0oVDVxgHw==
+	t=1797116404;
+	b=tX7+Y6l5tKL3ZavDh/32SZIHNKS9nQlbmyRv4USLsVqBm55ilvldSx84KObSmNYK7ZWu
+	 JVBCb2teohw9MRy0uhJ0GSF21pIoMBVvFEQMtnZ/IYzXppg+rrqWGA6kayL3ro4s2mpSG
+	 Q2hR2qlAlkKwCkXJ1S+LPsxtjcP5uNTsEDy+1W+pbNZc0JtlNcdMeBxpxByJ+lr5Q2gfg
+	 iF7MGZWezrp8EUij6TrgJ/s+XQdHXE/Wwx1yqtPqFRX5lYx18p80CAGrnLyZakLBTjviJ
+	 owGmh0f+avBz396kNe55zbVBFjd3+nMv4LKUTq01pPLRw2BdPhmxPnRUJE+S613/Z5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797107095;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=P+d8pdZfRTvT2gijb0c6s8XS6mVX+q2ojC0OzPfDOS4=;
-	b=UTctBZtNhTVe+gr5FnwTTARy9zXxrEJvnPLlkV2MNBDh+aJxgm3luI3oZp0zvyvk/Cxr
-	 8FZ6tjvm0LcukChuW4YdshpeJzl7vFX7EojO/8MyOKMCCqCqdudczoUqt5hAn0QHz69b1
-	 M+KbRho7uYmSbQmldF4ukabG8Le9W6Rvvd7+ageCZsbsl6s9esiyBgbmWJFJ2M+1GO+wv
-	 bjeByuzj8aPZSWZW72+HfHYoCP6HfjFUuTP0Xue1MhPyZ/FGJ1+Lsce4E8jsmQ60Dkgdg
-	 A7ToR8TzrjuxZRpxu1crxeLhvmRcdaqVK+C4J9Qo6UWzKCtLW1rWvAmu55WfIf87WiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797116404;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=OTviilJTU+IPn5xzGtsspRoo/BrBzE+ESLq9jY8f2/c=;
+	b=EODMhXmgpPJUcwiwOgAZs73LPJHGFY3j/2KRYDL8r6Olyu66vlqX4ytiHkzqgHg6EkmC
+	 4B0CDnNoEY7pnuQRb86YrQuWaMrC4gb+ZpdRU+1dlw/BXA582CRbXbl3MoA3LffSbj0j3
+	 xbAKA+9wTPeDegy5wFemN1ufj9JNOwcw+4rx9/UaKO5ULLXnUndf0YmU+8DSvlFvMBCDP
+	 kB2U261chThcD+dLbsMkhE1M2xWoONTIs24CM524y3IHgjBGNFMWeKLtrDTIVCG5Y3kBP
+	 VgKSNzXvSOYQ24g/OrWPCurwheBZRLdL1/nOKYRm+3lG+FKS2Yz9WgMYYDZ2jOjZigg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Re88Ynm4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqF6jLpe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52477606A31A;
-	Sat, 12 Dec 2026 20:24:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 798B7606A33B;
+	Sat, 12 Dec 2026 23:00:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Re88Ynm4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 163101F00936;
-	Sat, 12 Dec 2026 20:24:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqF6jLpe
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 749871F01566;
+	Sat, 12 Dec 2026 23:00:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797107094;
-	bh=P+d8pdZfRTvT2gijb0c6s8XS6mVX+q2ojC0OzPfDOS4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Re88Ynm41e9bPbceiOxhKT/nixDs5nzMhkSKyPThiVvwnlUZZ/D7AsI3pnsyMdJZB
-	 +xHjnmkI0b0KEcJlHHrrys8RQiT9arcYLDkCgetZVW+eC/DvLS0q9k7YYCE+4Z/gD6
-	 57vecSOyIjuMoTdsW9GRKePK/PAVhHnwFhN/b8lgNF1jZxA5gaRgT4ko9htoHvhPOM
-	 MMjxFU7LJs5sCE0fk+DgwDK4KMK8tdpdc2YV1iGlnIu6Dnd3V+0udZTaNRWPAwzYma
-	 sX35sXXjXVSfH1B/ePX1jBJ+5oykHJ7baKDujs5g1RpZIDHzFIe1CzwxeapTs1IuVP
-	 36b15GSyoTofQ==
-Date: Sat, 12 Dec 2026 12:24:51 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Roberto Sassu <roberto.sassu@huaweicloud.com>
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
-	viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
-	mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
-	samitolvanen@google.com, atomlin@atomlin.com,
-	akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com,
-	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com,
-	omosnacek@gmail.com, mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-api@vger.kernel.org, linux-modules@vger.kernel.org,
-	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
-	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
-	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
-	pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de,
-	mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
-	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
-	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
-	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
-Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
-Message-ID: <20261212202451.GA8422@quark>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261209030904.GC2380@sol>
- <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
- <20261210214330.GA1983@quark>
- <716e2678-377b-4dd9-a196-04877b8fddfa@huaweicloud.com>
+	s=k20260515; t=1797116404;
+	bh=OTviilJTU+IPn5xzGtsspRoo/BrBzE+ESLq9jY8f2/c=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=jqF6jLpeFiO8jm729lBvNSVFM02yG/CVuL0RaQyJ3INzjbnp7aV6DsQi7mYi8t0uJ
+	 g7ZbTq6STDK5FTxSuIqohWOJ/Ezf6jSuZE6IysLVSq4GLdyOAhG/5lYvG1lhtZnZCZ
+	 JU/B3Z1VuJFsBkt07Pv4C3SRc1bA8T3MvboqtCzNZ7dBPW2cxn56+SktdaMlSE8/fZ
+	 W+ZAZScv7HK4XeraVxm5gx9HFRSABsuDphlIMAMY2/YKfYnRqiEcVmFmeOXvOBu9/0
+	 lv3BMpQX6pKvs7E8qHbetn6vahITlLLdlZoTo8s97pmOH8NWRtN5kmo5CY4IMaTIsA
+	 49X9ddOQ8ZuWg==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	linux-afs@lists.infradead.org,
+	linux-cifs@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-nfs@vger.kernel.org,
+	linux-s390@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	netdev@vger.kernel.org,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Anna Schumaker <anna@kernel.org>,
+	Benjamin Coddington <bcodding@hammerspace.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Christoph Hellwig <hch@lst.de>,
+	David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	James Morris <jmorris@namei.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Keith Busch <kbusch@kernel.org>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	=?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Simon Horman <horms@kernel.org>,
+	Sumit Garg <sumit.garg@kernel.org>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Tom Talpey <tom@talpey.com>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Guicai Ma <maguicai@kylinos.cn>
+Subject: [PATCH v8 01/14] KEYS: Move key garbage collection to a dedicated workqueue
+Date: Sun, 13 Dec 2026 00:56:39 +0200
+Message-ID: <20261212225653.4053928-2-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261212225653.4053928-1-jarkko@kernel.org>
+References: <20261212225653.4053928-1-jarkko@kernel.org>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -77,120 +103,109 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <716e2678-377b-4dd9-a196-04877b8fddfa@huaweicloud.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 12:10:42AM +0100, Roberto Sassu wrote:
-> > Opening files from the kernel is almost never a good idea.
-> 
-> Yet, we do a kernel read in the following cases:
-> 
-> 	id(FIRMWARE, firmware)		\
-> 	id(MODULE, kernel-module)		\
-> 	id(KEXEC_IMAGE, kexec-image)		\
-> 	id(KEXEC_INITRAMFS, kexec-initramfs)	\
-> 	id(POLICY, security-policy)		\
-> 	id(X509_CERTIFICATE, x509-certificate)	\
-> 	id(MODULE_COMPRESSED, kernel-module-compressed) \
-> 
-> FIRMWARE, POLICY and X509_CERTIFICATE are opened by the kernel itself.
+key_gc_work is currently scheduled on the default system workqueue,
+sharing execution and flush domains with unrelated system work items.
 
-Those are loaded at well-defined points (driver init, boot, or an
-explicit administrative request), and some are legacy use cases that
-should have done something else.
+Allocate a dedicated key_gc workqueue in key_init() with WQ_PERCPU to
+preserve the per-CPU bound execution and cache locality of
+schedule_work(), and queue key_gc_work onto key_gc_wq.
 
-This series opens files, iterates directories, loads kernel modules,
-etc. inside arbitrary VFS/LSM hooks (file_post_open, bprm_check,
-mmap_file) triggered by file operations by arbitrary tasks.
+Reviewed-by: Guicai Ma <maguicai@kylinos.cn>
+Tested-by: Guicai Ma <maguicai@kylinos.cn>
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+---
+ security/keys/gc.c       | 10 ++++++----
+ security/keys/internal.h |  1 +
+ security/keys/key.c      |  6 +++++-
+ 3 files changed, 12 insertions(+), 5 deletions(-)
 
-That naturally causes a lot of reentrancy and locking problems, along
-with hacks to try to work around those problems.
+diff --git a/security/keys/gc.c b/security/keys/gc.c
+index 61cb2b9a7aaf..a095e5d48529 100644
+--- a/security/keys/gc.c
++++ b/security/keys/gc.c
+@@ -19,6 +19,8 @@ unsigned key_gc_delay = 5 * 60;
+  * Reaper for unused keys.
+  */
+ static void key_garbage_collector(struct work_struct *work);
++
++struct workqueue_struct *key_gc_wq __ro_after_init;
+ DECLARE_WORK(key_gc_work, key_garbage_collector);
+ 
+ /*
+@@ -59,7 +61,7 @@ void key_schedule_gc(time64_t gc_at)
+ 
+ 	if (gc_at <= now || test_bit(KEY_GC_REAP_KEYTYPE, &key_gc_flags)) {
+ 		kdebug("IMMEDIATE");
+-		schedule_work(&key_gc_work);
++		queue_work(key_gc_wq, &key_gc_work);
+ 	} else if (gc_at < key_gc_next_run) {
+ 		kdebug("DEFERRED");
+ 		key_gc_next_run = gc_at;
+@@ -87,7 +89,7 @@ void key_set_expiry(struct key *key, time64_t expiry)
+ void key_schedule_gc_links(void)
+ {
+ 	set_bit(KEY_GC_KEY_EXPIRED, &key_gc_flags);
+-	schedule_work(&key_gc_work);
++	queue_work(key_gc_wq, &key_gc_work);
+ }
+ 
+ /*
+@@ -121,7 +123,7 @@ void key_gc_keytype(struct key_type *ktype)
+ 	set_bit(KEY_GC_REAP_KEYTYPE, &key_gc_flags);
+ 
+ 	kdebug("schedule");
+-	schedule_work(&key_gc_work);
++	queue_work(key_gc_wq, &key_gc_work);
+ 
+ 	kdebug("sleep");
+ 	wait_on_bit(&key_gc_flags, KEY_GC_REAPING_KEYTYPE,
+@@ -335,7 +337,7 @@ static void key_garbage_collector(struct work_struct *work)
+ 	}
+ 
+ 	if (gc_state & KEY_GC_REAP_AGAIN)
+-		schedule_work(&key_gc_work);
++		queue_work(key_gc_wq, &key_gc_work);
+ 	kleave(" [end %x]", gc_state);
+ 	return;
+ 
+diff --git a/security/keys/internal.h b/security/keys/internal.h
+index 4cf6b8070227..423c317eb0b7 100644
+--- a/security/keys/internal.h
++++ b/security/keys/internal.h
+@@ -172,6 +172,7 @@ extern void key_change_session_keyring(struct callback_head *twork);
+ 
+ extern struct work_struct key_gc_work;
+ extern unsigned key_gc_delay;
++extern struct workqueue_struct *key_gc_wq;
+ extern void keyring_gc(struct key *keyring, time64_t limit);
+ extern void keyring_restriction_gc(struct key *keyring,
+ 				   struct key_type *dead_type);
+diff --git a/security/keys/key.c b/security/keys/key.c
+index c08082443418..21a9d67f7f57 100644
+--- a/security/keys/key.c
++++ b/security/keys/key.c
+@@ -742,7 +742,7 @@ void key_put(struct key *key)
+ 			}
+ 			/* Mark key as safe for GC after key->user done. */
+ 			clear_bit_unlock(KEY_FLAG_USER_ALIVE, &key->flags);
+-			schedule_work(&key_gc_work);
++			queue_work(key_gc_wq, &key_gc_work);
+ 		}
+ 	}
+ }
+@@ -1366,6 +1366,10 @@ void __init key_init(void)
+ 	key_jar = kmem_cache_create("key_jar", sizeof(struct key),
+ 			0, SLAB_HWCACHE_ALIGN | SLAB_PANIC | SLAB_NO_MERGE, NULL);
+ 
++	key_gc_wq = alloc_workqueue("key_gc", WQ_PERCPU, 0);
++	if (!key_gc_wq)
++		panic("Cannot create key_gc workqueue\n");
++
+ 	/* add the special key types */
+ 	list_add_tail(&key_type_keyring.link, &key_types_list);
+ 	list_add_tail(&key_type_dead.link, &key_types_list);
+-- 
+2.47.3
 
-> > > > If this feature is really needed it should work via a "push" model
-> > > > instead, where userspace explicitly loads this data ahead of time via a
-> > > > UAPI for that purpose.  That's how everything else works.
-> > > 
-> > > That is how the old IMA Digest Lists/DIGLIM worked. Unfortunately, it is not
-> > > the most efficient design, because it forces you to load all the digest
-> > > lists in memory, since you don't know which ones will be used.
-> > > 
-> > > The Integrity Digest Cache solves this problem by loading the digest lists
-> > > on demand, and by making them evictable at any time together with the
-> > > inodes.
-> > 
-> > Mutable files on a live filesystem should not be treated as an in-kernel
-> > security database.
-> 
-> Sure, digest lists can be protected by fsverity, and this is actually how
-> IPE verifies them. For IMA, fsnotify takes care of invalidating the
-> integrity evaluations done with the modified digest lists.
-
-I was not suggesting using fsverity for this.  It protects only the
-file's contents, not what file exists at the path -- resulting in this
-series using fsnotify marks, xattr generation counters, etc.
-
-And even if immutable, it's still a file on a live filesystem that the
-kernel should not be pulling security policy from.
-
-> > Your Documentation/filesystems/digest_cache/performance.rst cites
-> > ~124000 files across 1883 packages on a Fedora VM.  A flat array of
-> > SHA-256 digests would be under 4 MiB, which is not prohibitive.
-> 
-> It is not the memory that worries me, even if we should always care, it is
-> more the overhead at boot, while all digest lists are sequentially parsed. I
-> already tried that route [1], and from my experience the system gets stuck
-> for a few seconds at boot before it moves forward.
-
-That isn't inherent to a push model.  That 2019 prototype processed
-~1900 separate lists, and it did a kmalloc(), lookup, and insert in a
-hash table for each of ~124000 digests.  That hash table was
-substantially undersized, and the chosen hash function considered only
-the first byte of each digest, so there were at most 256 hash buckets,
-degenerating into linked lists of length ~500.  When measuring, it also
-did a TPM extend per list.  (practical_examples.rst likewise notes that
-measuring all the digest lists causes a noticeable boot delay.)
-
-As a flat array, loading and sorting 124000 SHA-256 digests would take
-milliseconds, and lookups are just a binary search.
-
-The per-list costs (signature verification, TPM extend) come from
-splitting the digests across ~1900 separate lists rather than from using
-a push model.
-
-On-demand loading doesn't save much memory either.  Per performance.rst,
-each cached digest costs 64 bytes (vs. 32 in a flat array) plus a
-128-byte mark per accessed inode.
-
-> > As Christoph noted, adding in-tree hooks (let alone a custom in-kernel
-> > module loader) to support an out-of-tree module is a non-starter.
-> > 
-> > More fundamentally, package-manager formats like RPM headers do not
-> > belong in the kernel at all, whether in-tree or out-of-tree.  If this
-> > feature is added, the kernel should accept a single, simple, flat binary
-> > digest-list format whose parser is tiny and always built in.
-> > 
-> > Converting distribution metadata into that format belongs in userspace /
-> > build tooling, not in the kernel.
-> 
-> That means that a system administrator is always involved in doing the
-> conversion in user space, signing the converted digest list with their own
-> key and loading that key in the MOK keyring. Would you trust this process in
-> the same way you trust software vendors signing their packages with their
-> HSM? Would RPM maintainers/Linux distribution vendors be willing to generate
-> a custom digest list for every package and inject it into the RPM?
-
-As your use_cases.rst notes, verifying the vendor's signature on an RPM
-header requires in-kernel PGP key and signature support, which isn't
-upstream.  So practical_examples.rst already does exactly what you
-describe: it generates a TLV digest list locally and relies on a local
-key.
-
-Reusing vendor RPM signatures would require in-kernel PGP, plus either
-an in-kernel RPM parser or in-tree hooks for an out-of-tree one.  The
-latter two have already been rejected.
-
-Vendors who want to vouch for files can sign a simple digest list, or
-ship per-file signatures, which Fedora/RHEL already do.
-
-- Eric
