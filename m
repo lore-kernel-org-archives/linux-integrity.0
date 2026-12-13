@@ -1,63 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797143176;
-	b=gwFYxKG9UOSkbbaCUBZgOAb7xCPb8ozBnigcBkDZpxP8yc4X0LisgOaC0/lkJKXB+3DZ
-	 MkuYT2xwWFzaX6LUnFb6VGHDsDHmBcP9x6TJppU+nL5GrMj3bVKfEINZ4s+XzkFw+EeS2
-	 WrEXkgiNCAPpd+G9iVKQ4vjy/sMXQwHUnxeQf+kuKQwHD8834vsT4yVLRG4n/MwFtVdk3
-	 vJ1sceION6vFgTmiagfFRZaipumOscwXgPBV72J5K0fbP01tlqr6ayPAp1qw3dA/Lzq5P
-	 Z1FJsGAEXA+a7Y5yILrUmJ3od3Fg7Kdj+cUkmAcbEhgi0fkcs7QBK1d4LdqsynmMjCQ==
+	t=1797185864;
+	b=ZDb9o3UM3ZAL0OP6zTtxmjXOZVvaJ313jTkNdIyFIZNAOqjz8skJe7o64dhUkTqrE4E1
+	 9CqYCGU/dXDpYxlg/+dIO9AbpLJPjvob2Ar/1q/3ySkNLDLfTClBqw7UEZ+ATV5jjbxtI
+	 p0X9U6uernH9S7fT178eSto2+gG0QYgfP3oEBpgOiTgsecQjOd9pCio8NmKCFV6F4FyN/
+	 dIm+k5ysiBjSXpLwK3FgrNfbNtdGz4HDTEliLWYvV46As6hKduiahe3FZn1whHOzppHTu
+	 nNyu9jpTkwNPSmgqUsV2bsI1EGvJx5F80V7Z2GDaCfRTFOO8B+gShUb1PDH5O0XcWAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797143176;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797185864;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=U95OcJ3bMnv0h1F6QjK1JshnBxHlH/FfoIzX3KO3EM0=;
-	b=d9LYIu+jD0hdfJXv52L0IHl0cJQmAhb5MrLqicsoBTwwqRwnZvXFUCpTPgcvSI2LPe9o
-	 dird1zB+GMRpBVyK9PKEA2/ekPP344N+9mJCYMuhTM5onyPOiDfCiA8KfdLzW0W9Rar8B
-	 t7X1kbQQSH4huN1vAEqDwn2/BqGjqEJdaFRFlF4gFqPew0vk/zPx3K07B9lu9L1M9FAw6
-	 pM4VEMxlH3GbCBsNtcoxkqxuIK65gi/rCFpMa4+FWLJFLr8ke0FOp9d4jpYd/lrq/8xAE
-	 wxjuyx06QQSFZW7r5VwOc+OaFzsiPa2sw4P23gY7AySxGcFuz791qdwuufDUXV/jdzg==
+	bh=Dbh5/BgDLHJAF10f+5zOOYzhjQ/b2kqKmAlvSEqsAyE=;
+	b=w/RJYJdzZ5MvvPccdP17x6j4jA3qFggiNSI4IctIopGn3nkEAwVJJ37bZgYk3ayiuBgy
+	 BrpKcvutjOVnVo5+ozfXN0gwZ+Y3w+etU4mY8cU6lhzxSUNysYeAd2bfC7m6+7gUHombO
+	 Gdg3UHqSkyCun2rx2qc35QxUERLINIZxQ0xfHrVqVi7Ao14NnU0dPef5SNCNdyjMBPEsy
+	 XVSrtSG+eTZ8lHXIRwYPViBybnzqg5qmxitOH0OpZntyCy5v9GoBUDo4rtknBFIzKZOZh
+	 jKS9Cyq6uERZewQTmx4b7Be4eGyEgnCdJLcMp4XCX5utpj/Ru9qmsaJNHmEsIpiXUow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWmXmXTn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nMpSuh6l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 19C51606A329;
-	Sun, 13 Dec 2026 06:26:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4840C606A31D;
+	Sun, 13 Dec 2026 18:17:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWmXmXTn
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2B34C1F01562;
-	Sun, 13 Dec 2026 06:26:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nMpSuh6l
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 834631F00936;
+	Sun, 13 Dec 2026 18:17:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797143175;
-	bh=U95OcJ3bMnv0h1F6QjK1JshnBxHlH/FfoIzX3KO3EM0=;
+	s=k20260515; t=1797185864;
+	bh=Dbh5/BgDLHJAF10f+5zOOYzhjQ/b2kqKmAlvSEqsAyE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bWmXmXTnuDUe7ZJyx7T6tR5JIqpUHvl8Fry6aO4ISgBIWexHdLNBJrfkuYGP/lYXR
-	 WsuTFDsMu7/lC7ovz2RD+S0eVDMGMQh8YAvuTXOha38d544wNimB7ipZmM2Zs3yfCx
-	 OPHvGClMz1EofvZdtfzyrxoGHNZDpGTZrN9BFwhmQu+C247nE7pXX+ks9dK3bHwT56
-	 bLqRLt/w6KRSWBwPgeFf9qZ1QEWqgy2eA6bd4Q3s87R4SEmqL8AyB4OxJhI2Gr2qLe
-	 7DydltsUoSIZ4k+CI0Zu0Jv1QbavTUQtOuxr8vpi6c/b+XQGT4eRJ2r1pgW9cmGmve
-	 mtZ9z1zxGg46A==
-Date: Sun, 13 Dec 2026 08:23:43 +0200
+	b=nMpSuh6lC3+hnpu8c28JE/pCysLgOxIruGZEsrhI5zM5BwT89Ldb9WDKO54hRRwwY
+	 5dMmhlh1jpMRLobTIMNIh47Rbd6mEA7ZdE7XX6pxQVQq30Wns2opx5EIc6HKTPLRTr
+	 0tvhtwfCukJGLSfOfHpGwpvXo13A6hPLOIxjaTfY3eB/l1FirxeSxeSnorZdoAIGUL
+	 mOq0igOQHqJYA+WYqrjErpyIodrNWqYlWbgF5L7y48nb9Hu6zowFRywiFjs5Xb4pjE
+	 010iG4v10tNDptAgLOHOajBuTjY2YOZYF52ZE9am/1KagoquU3DOW2UjS9ykIBjEkw
+	 hYzs1woS2XRSA==
+Date: Sun, 13 Dec 2026 20:15:32 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
-To: linux-integrity@vger.kernel.org
-Cc: keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	David Howells <dhowells@redhat.com>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Jonathan Corbet <corbet@lwn.net>, Mimi Zohar <zohar@linux.ibm.com>,
-	Paul Moore <paul@paul-moore.com>, Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
+To: keyrings@vger.kernel.org
+Cc: linux-integrity@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
 	Jonathan McDowell <noodles@meta.com>
-Subject: Re: [PATCH 1/2] KEYS: trusted: Remove dead branch from
- tpm2_unseal_cmd
-Message-ID: <ax457_vlEWrJb991@kernel.org>
-References: <20261213002951.116290-1-jarkko@kernel.org>
- <20261213002951.116290-2-jarkko@kernel.org>
+Subject: Re: [PATCH] tpm: Use a static template in tpm2_create_primary()
+Message-ID: <ax7gxHmWo4ywD7I6@kernel.org>
+References: <20261213044830.545541-1-jarkko@kernel.org>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -69,19 +59,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261213002951.116290-2-jarkko@kernel.org>
+In-Reply-To: <20261213044830.545541-1-jarkko@kernel.org>
 
-On Sun, Dec 13, 2026 at 02:29:50AM +0200, Jarkko Sakkinen wrote:
-> TPM2_Unseal requires TPM2_ST_SESSIONS, and tpm2_unseal_cmd() always does
-> set up either password or HMAC session.
-> 
-> Remove the branch in tpm2_unseal_cmd() conditionally setting
-> TPM2_ST_NO_SESSIONS. It is faulty but luckily it is never exercised at
-> run-time, and thus does not cause regressions.
-> 
-> Reviewed-by: Jonathan McDowell <noodles@meta.com>
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+On Sun, Dec 13, 2026 at 06:48:30AM +0200, Jarkko Sakkinen wrote:
+> +	static const struct {
+> +		__be16 size;
+> +		__be16 type;
+> +		__be16 name_alg;
+> +		__be32 object_attributes;
+> +		__be16 auth_policy_size;
+> +		__be16 symmetric_alg;
+> +		__be16 key_bits;
+> +		__be16 mode;
+> +		__be16 scheme;
+> +		__be16 curve_id;
+> +		__be16 kdf;
 
-Applied.
+I checked these from my tpm2-protocol Rust crate, which I use mostly as
+my TCG reference (it has the full spec scope):
+
+	#[derive(Debug, PartialEq, Eq, Clone, Default)]
+	pub struct TpmtPublic {
+	    pub object_type: TpmAlgId,
+	    pub name_alg: TpmAlgId,
+	    pub object_attributes: TpmaObject,
+	    pub auth_policy: Tpm2bDigest,
+	    pub parameters: TpmuPublicParms,
+	    pub unique: TpmuPublicId,
+	}
+
+	tpm_struct! {
+	    #[derive(Debug, PartialEq, Eq, Clone, Copy, Default)]
+	    wire: TpmsEccParmsWire,
+	    pub struct TpmsEccParms {
+		pub symmetric: TpmtSymDefObject,
+		pub scheme: TpmtEccScheme,
+		pub curve_id: TpmEccCurve,
+		pub kdf: TpmtKdfScheme,
+	    }
+	}
+
+In the Rust crate they are with names as they are in the TCG spec except
+changing to snake case. I noticed that I could fixup a few names in the
+above according to this.
 
 Br, Jarkko
