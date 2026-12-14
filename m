@@ -1,72 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234672;
-	b=aCix3VEJF0HzUQpoyMKYjVCWnNcMWxs+zGzVgOdJtfAmmuEMUXT2c/7kTy/Gck8ylQUl
-	 9sbHFE18ataXFZBqAJdyB2vdVlepk36Ud8/nV5yvVwPJL52jiEBK2hDHJIco0a4dax2UH
-	 i2VEj67ysmk2MpbXcfpC3IcxO5tKq5tnK10p4aM0XlZ/7Et/fzV5l5hin+vZuudtvxSB+
-	 HTq6EW/OF1aTQsbK02lIMeXbokFf1AumW7L1Jpui5P065qITlDI/X4Oy+r/j9TVECrii9
-	 Bn8vezJY2KrCIhrmqFGaUsq9CJpTXftgrncw39vShudITw4qGznn2kA05vZRJPjBFVw==
+	t=1797238254;
+	b=vr1sr0vgx81pJ4VC3OcXWv9vRNHKYSmh7HWqyhVsf2WJuDc7rqo/BsxT1G+AVD+UJpgp
+	 BXbZzKRS19BP1HKVaCiAqbzmRTBmqnxGKoU2luDkFUW9tamff7yGm8o1/xqZ0IaH2SWJr
+	 7rUFNBEhlw+2fertIN2wVlTeuJSL9tAVm5za0B8yOPg+8W0MK6Zwt1zlvHWt4PMXM/j6l
+	 UKXvX5/o5IG6CUBuqA5KKBNiPDYwU7qtcH5hjJbHvsB63rYO2/kpRisBStqxAN7wOC/Xf
+	 AloHcEB4NsZMU07uewrxXTr6aUgWIghs8odJwqpWOux9kwyg6QqHoE83SGwF3W5mVjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234672;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+LP/66Ev7MhJD8QgekvXRCAcBPL19hul4SuCA/3hMTc=;
-	b=lZl3UP4Z9N804nzCRbuXJ+9/wfBgTCMv6D97xzNMhrcsYqgP3O8VnpMGPDH2EGwxtfm7
-	 4ond5OiA2AUjhEHh6OtVZrHKyYGpGG3AVMERlq+qMONZPiCuvbdfPlVrWenF8rp5DkM3n
-	 eEERuSbUGuRjl2ZHFWNnrosQyRlEMi8FkhZFX2fbmo244RcUzD+KQHXj8jwO0JW3DzBYl
-	 a4auqvEz4i5x21CQKpQUO98pvUaVWsPAhwWM43gclCqTilamf+QbfvWnPSysvDIAyUtoJ
-	 wXdGk/WIZifzUpaZmL8G7ySbNvhS6oNMP1yEk44Y+bKwhXpS5+fjD2Evf+LEYXg07rQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238254;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=ydQMPDfJ6BJvDEel/V+Z+RNviVZqYJvqyVcowj9S03g=;
+	b=N2+QNWn0dZYb0/eIlT1CNLhy3ruYjhtClk7pUDdLKdD3RvDJUH8yXw/rRfi8AMGdOLts
+	 uTLdSzttHOQBAWMHMCKP1sVHepJ+Ff1jmaOXWWQdiNM3arf99hQH+pSTZc1GhJVzIEzt9
+	 jDKojMTWVI+EdToZkcQ3Ylryo0oYx9x41Vgd7+RshcwJVhmJtowEBWih8SHWbUh5LH0ji
+	 8BhIJihcUz1a7y5OCTGyc2ufeY6JHi/7Y7etAZ1YmXKcXhCMLQ1J2hi2JLA7naCgYyrPu
+	 cpkEFXLFAKLhbHDifSUMptSrXwxThj3W3ZkIo8R4E8UzicfJCVV1AqTPrQS/nPHMdSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YxeKb9hl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L82sInIO;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 44FED606A329;
-	Mon, 14 Dec 2026 07:51:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F096606A31D;
+	Mon, 14 Dec 2026 08:50:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F096606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YxeKb9hl
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4E2E71F01563;
-	Mon, 14 Dec 2026 07:51:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797234671;
-	bh=+LP/66Ev7MhJD8QgekvXRCAcBPL19hul4SuCA/3hMTc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YxeKb9hlzTKElz45zQQ0C2jx8aAYREOytHgbjs+Y7drXdqrMRCl/Axn28AurPOY6P
-	 8y8VvjkzYf/MTmER3ePCoul2QbavD5cuaZq9axFddrpwoQmNt7UXr5vLq1wMWp1qQv
-	 68W4O0P5Poktk2OQFTL7likFCNzFwrWATBXbpvSAPa1QmyW42tO0tTbn2thXlpPreI
-	 Cu90XLa1Mgb3H5+dGgPCe2NhGTtoHP/WRMIPUEI5GOlc+uapQQoBk3Ym5Vtfx/MoS8
-	 az4hrb7+WceinKfXTPJShfKXc9N7V6XOfy59YIy1bIdZQXefBlx0WduwJHoMwAjZa2
-	 S14uWT8PnHOSw==
-Date: Mon, 14 Dec 2026 09:49:23 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
-	Alec Brown <alec.r.brown@oracle.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Jonathan McDowell <noodles@meta.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L82sInIO
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=ydQMPDfJ6BJvDEel/V+Z+RNviVZqYJvqyVcowj9S03g=; b=L82sInIO2RR1kZRM7UNLpFdqwI
+	HAONnKEd8tHWr0q0I6cGvdVdk/qKxn6QKUANewFQq7Jd6iksTkCwKwgqlBDCrby9Z1kyJbshF7x8/
+	aNJjHd3Y7tSgirliWseRdu+tBOrkKdcdb10Az2In0r5j6s6krusb11KZJZhrVS5xjvu7JtsciT3TQ
+	5L9huGn+RESPi0UvGoL5vad4BUn/VISkHxOvwuqqUnFXkuxSWA4J8x1I1jFElbYo5vlovXNOxtCJ7
+	qSqpBMUAvE4G7VCIvrzOSegA16XvdD+JrvfwAnnYL6QE9KurOEax97I+dSfEmN1SdXypxiGQLAAME
+	2rXR7DqQ==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xd1ll-00000006lTi-1vSC;
+	Mon, 14 Dec 2026 08:50:53 +0000
+Date: Mon, 14 Dec 2026 00:50:53 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
 	Roberto Sassu <roberto.sassu@huawei.com>,
-	Ross Philipson <ross.philipson@gmail.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>
-Subject: Re: [PATCH v2 00/32] KEYS: trusted: Embedded TPMKey policy
-Message-ID: <ax-fg0BtSen199wR@kernel.org>
-References: <20261214021420.1799762-1-jarkko@kernel.org>
- <ax9cR6WILgsqPPAD@kernel.org>
- <ax-WMlhsgrE3wOtc@kernel.org>
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	linux-integrity@vger.kernel.org, linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Dan Carpenter <dan@pereq.eu>
+Subject: Re: [PATCH] lib, integrity: Move digsig.c into security/integrity/
+Message-ID: <ax-t7ddcpvIGnyAO@infradead.org>
+References: <20261208231336.1002897-1-ebiggers@kernel.org>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -78,77 +69,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ax-WMlhsgrE3wOtc@kernel.org>
+In-Reply-To: <20261208231336.1002897-1-ebiggers@kernel.org>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Mon, Dec 14, 2026 at 09:09:42AM +0200, Jarkko Sakkinen wrote:
-> On Mon, Dec 14, 2026 at 05:02:35AM +0200, Jarkko Sakkinen wrote:
-> > This all inherits from tpm2-protocol Rust crate and tpm2sh cli.
-> > 
-> > I did the user space first in order to test the reliability of the
-> > algorithms, and let it mature for some time, and get some real-world 3rd
-> > party use.
-> > 
-> > Doing the kernel implementation was really just following the known good
-> > patterns then.
-> > 
-> > I think low amount of Sashiko (trivial) issues reflects that this was
-> > a good path despite expansion.
-> 
-> When I did tpm2sh, I decided not to go over the top with Rust
-> dependencies because I see crates.io overall a broken distribution
-> mechanism:
-> 
-> 	$ ldd /home/jarkko/.cargo/bin/tpm2sh
-> 		linux-vdso.so.1 (0x00007fba0da29000)
-> 		libssl.so.3 => /lib/x86_64-linux-gnu/libssl.so.3 (0x00007fba0d8d8000)
-> 		libcrypto.so.3 => /lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007fba0cfc2000)
-> 		libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fba0d8ab000)
-> 		libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fba0ced2000)
-> 		libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fba0ccde000)
-> 		/lib64/ld-linux-x86-64.so.2 (0x00007fba0da2b000)
-> 		libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007fba0d889000)
-> 		libzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x00007fba0cc14000)
-> 
-> This mitigates crypto related supply chain attacks from crates.io,
-> and allows to switch the provider at the DSO level:
-> 
-> 1. No Rust crates are used for random number generation or cryptography.
-> 2. Instead, all roads lead to libcrypto and libssl.
-> 
-> Minimizing 3rd party crate dependencies can be seen e.g., in
-> tpm2-protocol, which has total zero dependencies (and its test suite
-> compiles from a makefile using only rustc). Others have some but only
-> very established ones (such as clap).
-> 
-> And continuous goals are tracking this situation and keeping the
-> remaing crate dependencies up to date.
+On Tue, Dec 08, 2026 at 11:13:05PM +0000, Eric Biggers wrote:
+> The unowned file lib/digsig.c presents itself as a generic digital
+> signature verification library.  However, it's actually an
+> implementation of the IMA/EVM-specific obsolete v1 IMA/EVM signature
+> format.  It is a high-level keyring consumer (not something that belongs
+> in lib/crypto/), and it uses hardcoded SHA-1 hashing and a bespoke
+> implementation of RSA PKCS#1 v1.5 on top of the MPI library.  (Note that
+> both of these algorithms are obsolete.)
 
-The license is now relaxed for the sake of initramfs-compatibility:
+Yes, please!
 
-    commit 20305edce2e9350c777bbe38ac756b70692ea008 (HEAD -> main)
-    Author: Jarkko Sakkinen <jarkko.sakkinen@iki.fi>
-    Date:   Mon Dec 14 09:42:47 2026 +0200
+Acked-by: Christoph Hellwig <hch@lst.de>
 
-    sh: Relicense under GPL-2.0-or-later
-
-    tpm2sh is meant to run in the initramfs, where it loads TPMKey files
-    into the kernel as trusted keys. GPL-3.0-or-later makes it harder to
-    ship in initramfs images than the GPLv2 userspace tools beside it, as
-    GPLv3 adds installation requirements for signed boot images. Several
-    SPDX tags also use the invalid identifier GPL-3-0-or-later.
-
-    Relicense tpm2sh under GPL-2.0-or-later. The copyright holders are
-    Jarkko Sakkinen and Opinsys Oy, and Opinsys Oy has granted permission
-    to relicense its contributions under GPL-2.0-or-later. Replace the
-    license text with GPLv2 and update the SPDX tags, Cargo metadata,
-    READMEs and the manual page.
-
-    Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@iki.fi>
-    Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-
-tpm2sh v1.3.1 will have this. Great that this came to mind before it
-is too late to change.
-
-Other tpm2-* crates are dual MIT/Apache licensed.
-
-Br, Jarkko
