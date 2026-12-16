@@ -1,53 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438197;
-	b=xAm2D71cgIbHnGk8KDYyIVUCRdb1eRtzBQ4Hf0mO1Ax/fm7i7jNOeL3hWrdAbVGanKD4
-	 UH5VnLJms7NuaaYKc5oPQN5nX+Z6qcnZRA0nJbsfDn0ciBkNwCS6h5TMbLQy7r8bs/XJl
-	 wepYd4zYsxa87kW+SzQgFm6G8UgC+keWAf/0nQ3Q6YRMobylS5/z6pJJCfb0bv3R2/yDy
-	 UYGlXnhz2vQecoSLuMdpNz18BZQRXw3BuMuVC9YSqUr13ncXv4qGyBHyE7QmuuUymCSoS
-	 lCCd2MbharfVBFccVduQDv6FYnuL9OpBInSzUJzsZP25lMwHI99HENTWTA7FyVp86ig==
+	t=1797440312;
+	b=wnoQAj2Me9ve4WP/ZftoEhm+UosWGI72CZEs3XNlTdk8PsKrW/ba5SU4KpyRmaXyqAjO
+	 xMcXMLs5+bt0u5qdAiVM1eNrvxWyxIPVGDRuwN9xL7qda8UpM8Zz5PqZL4/BDIQQV/8OA
+	 y0j8pfcGKN0BFHWGiAfSHcw6ZDlrApBsHFM1TQzMWdmAFZNvlX6cki7KV4J8FNsHix2c7
+	 /Zn3Gh5DSB4OCftF7lhH3r9e1VxNcYu13iz1cW+KkQc7Z5TjVLHlJwLoF2HGkAOijm0ra
+	 Nvq23rPjoX+vUMIsMqiJThIHg2cwZsIKYSqTmRMXryYLpoaJC0F9wBEkvrbweVRfYkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438197;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=PkDnLwNDClmH2gTd9Veqjk+xwUqI5demqltxXWn7eHI=;
-	b=Bm4ht6F+Dn+CT3J0hN1qGw2Om1kUN+kHggPzfxwHGDE6bjumuBfrSY0GYRUqZhtUNf6Q
-	 oHmY8ilonvL6uMkD+XqXUHNk7tYO7F9fAqRwMTuitG3pxIDuluUWkVhLv59wggu5atXv2
-	 6ZTKT3aYrNRGR4nqCbJDtnKAq1SeGWmHDPNuRm3uO2C/WkC94odalU5hviFVMGAeMtFW9
-	 ZFEKLOyYTR0trYsszwH2YhiN6PMYWwgYHI+jLEgO+8sCW7uJVe0NmgPYU1eF4c6env8Yo
-	 KCOExcfIg0n0qzKj/xuMwApOxs9k69drYvDPiYgkVsmygCrhMuVeXw2t/7jCfHiBMPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440312;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=AdEzq5z8DcwRZCkgqTOFZLQHLDExG8iQu0HZjffWPiI=;
+	b=xbpa4ezH6xwUZpvxfQAGSntc9cAVgJ+FZmbwovTKOpnbGckiRiwQRYMjm4zKseYaUMG+
+	 VDeM0aNmUwSlQ5Sypw50ao3YxxW+dAFHcaUedJ1HazJz0B5FgpG5MPZA8Sf0Zxcbhnkdu
+	 Lmsm2IpVRluNEBnsem3TRCMiN2YdeT1tf9iIXJppu8duLohU1+60ddo8aqiY9w4pzoDCz
+	 t8h7c9F7zAFFs3uUNcDlyBvQBcteGzF4uzqELPjOjcWLce427+pU1s5sKRJl3YHLhquzm
+	 312vTzV8FaHYrKL8sQT7DE0AbaZDd6ICLhG7rqsQkNWKtt4uBI9aKX25f2KTVp7bo1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M1Wu0iV5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JQtcUiLy;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0D543606A31D;
-	Wed, 16 Dec 2026 16:23:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF060606A327;
+	Wed, 16 Dec 2026 16:58:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF060606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M1Wu0iV5
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 26B6C1F00936;
-	Wed, 16 Dec 2026 16:23:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797438196;
-	bh=PkDnLwNDClmH2gTd9Veqjk+xwUqI5demqltxXWn7eHI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=M1Wu0iV5iuMHRAX3Fpw/3Z6WpdPRsRmM51P6gXbzTARhVKpUKkZWeL9vx5qTtKlSS
-	 AZtzDvC/NOt/GwYJWlIH+9FhlNMM974IcdNfimTlwqurKDc4d3h7jIt+I6CnW7x6bw
-	 Z4DvpSDGo3C4VWoMm1q6/rp6NH8DKQHJ2vnyYnglpWfzcCoOlTeWRFnw0TJj+UFdsx
-	 PpEtQudJhHyIxpQgwabrUb4SHOPYny5hAGV51fYN9oj1zxhVSF+zAgrUFSgoPoE1Oy
-	 ctOXaebymIG8M2YBqDhAFi0jcLfmfa3R7vadqQ6/ANJyI4nuosLfKi2hLEtvFePDt9
-	 SjXRd80MWMe2g==
-Date: Wed, 16 Dec 2026 18:23:12 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Snider Calvo Quiros <sniderquiros5@gmail.com>
-Cc: rafael@kernel.org, lenb@kernel.org, linux-acpi@vger.kernel.org,
-	linux-integrity@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] ACPI: PNP: Do not claim MSFT0101 CRB TPM devices
-Message-ID: <ayK68Kuw9bfoyMEC@kernel.org>
-References: <20261216021414.9895-1-sniderquiros5@gmail.com>
- <ayK5PVyuKlDWNtwE@kernel.org>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JQtcUiLy
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGG0CfB2450430;
+	Wed, 16 Dec 2026 16:58:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=AdEzq5
+	z8DcwRZCkgqTOFZLQHLDExG8iQu0HZjffWPiI=; b=JQtcUiLyF6wGM/RfTNkRGd
+	Al25Qzfkoh7RqY8+6znmAN/yh+oR8Ipmp2/jBsX4ZBnU4Im9TB3T/xrSuds/EY6v
+	3HahNLtqSqczCUV+ZMLAiURuHaqKgz0JKTBSkKsZVpzhkyDzP1MBGbzG9lo45ELK
+	PgWD4xnUNPbt4WteydXZoEvZ+ePYlVTsP1w7lHs7WF3JC7JslRDI5zAGGyyuH40E
+	nHtyBzH/i8WIj52icIrPzYyl9fCLcQA5kyItLeZLR+luIunctQaj3EczbbRz+k92
+	Z7dW9YgHW+HncpuOKMThON31/MoVqUyKcdBTlIzvwxfYSpVtpSAW/gRjQJyjkifg
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyempuw9-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 16:58:10 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFnRUg1210229;
+	Wed, 16 Dec 2026 16:58:09 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3h757b-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 16:58:09 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGGvFQY20120146
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 16:57:15 GMT
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5ADA75803F;
+	Wed, 16 Dec 2026 16:58:09 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DBA385804E;
+	Wed, 16 Dec 2026 16:58:07 +0000 (GMT)
+Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.61.182.28])
+	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 16:58:07 +0000 (GMT)
+Message-ID: <7e091cac789b1d580e0eb938eb534be8334f77f4.camel@linux.ibm.com>
+Subject: Re: [PATCH v2] KEYS: encrypted: Don't fail module init if cbc(aes)
+ is unavailable
+From: Mimi Zohar <zohar@linux.ibm.com>
+To: Jarkko Sakkinen <jarkko@kernel.org>, Eric Biggers <ebiggers@kernel.org>
+Cc: Volker Diels-Grabsch <v@njh.eu>, David Howells <dhowells@redhat.com>,
+        Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+        "Serge
+ E. Hallyn" <serge@hallyn.com>, Dan Williams <djbw@kernel.org>,
+        keyrings@vger.kernel.org, linux-integrity@vger.kernel.org,
+        linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
+        nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <ayGvDIXL4yrTgF5U@kernel.org>
+References: <ayGX-DLLSRHTFDHe@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+	 <20261215201803.GC3183571@google.com> <ayGvDIXL4yrTgF5U@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 16 Dec 2026 11:58:07 -0500
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -57,35 +101,105 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayK5PVyuKlDWNtwE@kernel.org>
+User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX9UZzo7LvUeim
+ tXuC4G60GBPL3H9KDpuGzS9BHf0Kk+02n5EiumdFwLJJLF/FINOvZL0O6GUguFXi8pGU4y6BIzD
+ 7/hV5O2sdTY3pMPuurXxaGQPF6GXB4o=
+X-Proofpoint-GUID: aamsIzR2spzHEFbCW4H0_uyCsavwMSW2
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b22c322 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
+ a=u84Wb7T5AAAA:8 a=cQVfS0yGuP-iQ5OmpQAA:9 a=QEXdDO2ut3YA:10
+ a=L62OA_sAz82ppCqywfiC:22
+X-Proofpoint-ORIG-GUID: aamsIzR2spzHEFbCW4H0_uyCsavwMSW2
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX3X17dZAZRkiO
+ rj2xpYscP+3MhSU1t+YAOCS4I3pLjUYWrGnoFDYOR90/VzY1RakL42oO8rBVRDcy3hjzjsqkJwY
+ NQCormGjx64FyDcH7Zvc9K3oTgGLYxz+D+OMw/i3qE0CNyTivZuvbG3CU/iiDi10PRby2AyLCWd
+ XS8Cic/9ss03FYrfsUxngjgG9qVWfDpyOMlLZ97MxMvm4zwUXdPXsoEOymwqhrw+IOHs+mLPfAX
+ OHWctfYMG+HfFf2eVivFzgjmfXRABVR8w0y3CH7MhjtWcRcbCI4VAVkjggbFCMeruF7Y665Pqfn
+ TYJUaNsOe07J09EpiCGawUQcMtoRC22p4WuM0qpz5wGfIWUaGB2++HiC/CogKgXtGd7L6nbn11M
+ sOyVyRDab7u1/Hb23p8uk8tkymWkBU3FiiAH4Xt1EgHgmQENsj1sCUtEUtRKHLNFDXQ/SoU1juF
+ 5Fyg6EBD/jPdwNkfzKw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1011 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160065
 
-On Wed, Dec 16, 2026 at 06:16:02PM +0200, Jarkko Sakkinen wrote:
-> This should not matter as your understanding should be equal regardless
-> of tool. I.e., as good as you had made with 'ed'.
-> 
-> I have minor distrust that this is the case because the amount of test
-> environment information i.e., what LLM bots write to pub's toilet wall.
-> They use documentation as a messaging board and these type of commit
-> messages make you a mechanical part of that process.
-> 
-> If there is issue or problem, which of your bots I should address
-> complains?
-> 
-> Also, keep in mind that git log itself is a tool for maintainers so
-> the quality of it, is more important than the code change itself.
-> This type of commits will destroy that purpose.
-> 
-> Thus, nack. Come back with a better formed commit, and we'll revisit.
+On Tue, 2026-12-15 at 23:20 +0200, Jarkko Sakkinen wrote:
+> On Tue, Dec 15, 2026 at 08:18:03PM +0000, Eric Biggers wrote:
+> > On Tue, Dec 15, 2026 at 08:41:44PM +0100, Volker Diels-Grabsch wrote:
+> > > init_encrypted() allocates "cbc(aes)" only to read its IV size and
+> > > block size, and fails the module init if the cipher cannot be
+> > > instantiated at that moment. That is the case where the modules
+> > > providing it are neither loaded nor loadable through request_module()=
+,
+> > > as in an initramfs or VM image whose module set was computed from
+> > > modules.dep: encrypted-keys has no symbol dependency on them.
+> > >=20
+> > >   (with CONFIG_CRYPTO_AES=3Dm on >=3D v7.3)
+> > >   (with CONFIG_CRYPTO_CBC=3Dm on < v7.3)
+> > >=20
+> > >   # echo /bin/false > /proc/sys/kernel/modprobe
+> > >   # modprobe encrypted-keys
+> > >=20
+> > >   trusted_key: encrypted_key: failed to alloc_cipher (-2)
+> > >=20
+> > > With NVDIMM_KEYS enabled, libnvdimm needs key_type_encrypted, so it
+> > > cannot be loaded either, nor can nd_pmem, nd_btt and virtio_pmem. A
+> > > pmem device is then unusable although no encrypted key is involved:
+> > >=20
+> > >   libnvdimm: Unknown symbol key_type_encrypted (err -2)
+> > >=20
+> > > This was found on a 6.18 VM whose initramfs lacked cbc.ko.
+> > >=20
+> > > Both sizes are AES_BLOCK_SIZE for "cbc(aes)", and encrypted.c already
+> > > relies on that for its IV buffers and padding. Use the constant and
+> > > drop the allocation, so that the module can always be loaded. The
+> > > cipher is still allocated whenever a key is encrypted or decrypted. I=
+f
+> > > it is unavailable then, only that operation fails, with:
+> > >=20
+> > >   trusted_key: encrypted_key: failed to load cbc(aes) transform (-2)
+> > >=20
+> > > Tested in QEMU (x86_64) on v7.4-rc7 and v6.18.68 with CRYPTO_CBC=3Dm =
+and
+> > > with CRYPTO_AES and CRYPTO_ECB built in or modular. In the
+> > > configurations named above, the commands fail without this patch. Wit=
+h
+> > > it, encrypted-keys, libnvdimm, nd_pmem, nd_btt and virtio_pmem load
+> > > with insmod in modules.dep order and no modprobe. Key blobs written b=
+y
+> > > an unpatched kernel load on a patched one and the other way round.
+> > >=20
+> > > Not tested on real hardware or on other architectures.
+> > >=20
+> > > Fixes: 7e70cb497850 ("keys: add new key-type encrypted")
+> > > Cc: stable@vger.kernel.org
+> > > Signed-off-by: Volker Diels-Grabsch <v@njh.eu>
+> >=20
+> > Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+>=20
+> Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-Something I stand behind to the end and put to my tombstone.
+With this patch, encrypted-keys can load even when "cbc(aes)" isn't availab=
+le at
+init time, and cipher allocation happens later when encrypting or decryptin=
+g a
+key. However, if a system loads encrypted-keys and then enables
+kernel.modules_disabled=3D1 before those crypto modules are loaded (and the=
+y
+aren't built in), wouldn't "cbc(aes)" remain unloaded =E2=80=94 potentially=
+ breaking
+existing setups when an encrypted key is actually used?
 
-I.e., there is a claim that AI enhances and "makes better".
+thanks,
 
-Thus, the only possible logical consequence of this is that quality is
-expected to be "equal or BETTER" instead of "faster but WORSE". 
+Mimi
 
-This is part of the faster but worse category.
-
-Br, Jarkko
+>=20
