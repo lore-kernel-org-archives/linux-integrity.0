@@ -1,67 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.23
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409611;
-	b=PqnHt/0D1LqNpXmWef/Qto8pQOLyGw4MXq7miYRW+rit7u2ffX00sKwH4LI/88R/77wk
-	 yQuipWGHRcTr/e5Q0nC2vAV7P+IeRXYhntk7qmzpXqDmJVUv4+NliVLnyUB7+nuNjQ86R
-	 S/mbCtC+fwIHu0VoYsAozjeC9jey/L5gpq/t7Xe2T8YzKDGmFT2ndAL1RJorsNMtknZjY
-	 Q1eDOxiIF6LLAf+bdA/KorFSepw24owQuQgVSs7Mm+wbHfGSUQsJRbeWxABZHISGpIU8h
-	 DNroEzg0az7j37aFY13l8gnH/k3bTRMfBvZ4DU4zgkOuuVpedpuCTJfzfVbw8LfOZKQ==
+	t=1797418248;
+	b=IWfH1X8Ut8CdERzJLL9fupQ0yoc3og7rI5PBOHSIyWd+HR0WlxiO4nZLYuxK+KLP3pG3
+	 m39TSohC5vTJ4p29gBbs7F5E2H6qHKzhxawXed4VVUkScmaCyej3s72I2txoIEN8m8ad1
+	 dr9VKiojDOx1y+TXJ2flb1D5Ovk3KN5GVphJLELhzZh7j8GLxtu1y89FiIZ6VOC7tDCDH
+	 rKgRlHPLyps6ri9kD072Nm4K1Wf0uNQLW46LDqKAoeLOVw512QjbHPdl39AdKwi5SHorS
+	 A25dTn7mV7QgRx+r++4m2pj2ADXPgOYM4Cni4NmWx03GO2mfC7vBhRTX5Rt3O9tKp8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409611;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Subject:From:To:
-	 Cc:Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=FdOgtzz+r5HbnyE1W6EgJOUKvxpXDtvMhC0b5zDALM4=;
-	b=qis5HSzSVl/8KmYrjewKNlphDaFJinI1LejTEM4USBy39dYm+03PXazH2Akw3yf+Dakh
-	 4tUWJ/rzDLfiDIGt/4FYLV0WaVF88FDQN835DnAEb6JQhJo6lO73k7bNu/pTzt7nMgRJj
-	 1qYI3DMiFOqP/hnLGgAFrbL+Pdhz6yZ5N5xQ5wQA1LoKuRhe2wZHrcZ5jO9tFbQMTCgn9
-	 D73hIzWEiF+AhG0WHq6N+P42GLN8yjq/J2LXhP/sFVWwj8MFXzwMqxXfmAPRcfVp8PdWR
-	 Ob13wya2R7umiM5JzMdevO/cJj7A0cLNEibeN/1+aGykJtOMmMoMw2vLcPpcVSQ7RxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418248;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=68lSw8uGm1Dm76PM3LXZUlLWAsDH3iArHkBXKVmW+UY=;
+	b=PlV8YRGD/BLRATDUvSw1BuY8K85iilWH7nuXHGWyo568HF+PJ7equ2theo6Do73tmaMA
+	 SnUWbj3AQxeXpIJ5g8wYS/jk09yV2gNzRz8ItdOM0u/grPKBq4tbX1seE7Ao/O2zpM4hc
+	 MYMRZa65DAAZy0orQvdsb6jb60pOYmX1F8tt0+e5RdQzzIJS/FtqMNAp4nCmgCyppqFDg
+	 GJwfkitLtkX9Z49UalVExLmEVfvDcln2kHMXWJEcIcoxz2R7cOYZzqlUYL2u+D9XCyB7J
+	 +pBI6yRJKYDk5GC5Dm65ecenuZyVUzVDUkd2c6l9yZ4jhgpEoOokmDNfUcUJAPJZHjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=14.137.139.23
-Received: from frasgout11.his.huawei.com (frasgout11.his.huawei.com [14.137.139.23])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ov5GkSIp;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 487D0606A31F;
-	Wed, 16 Dec 2026 08:26:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 487D0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.18.224.196])
-	by frasgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jq6Rr19Szz1HCd0;
-	Wed, 16 Dec 2026 16:25:28 +0800 (CST)
-Received: from mail02.huawei.com (unknown [7.182.16.218])
-	by mail.maildlp.com (Postfix) with ESMTP id EFA0340491;
-	Wed, 16 Dec 2026 16:26:40 +0800 (CST)
-Received: from [10.204.63.22] (unknown [10.204.63.22])
-	by dep2_app2 (Coremail) with UTF8SMTPA id 2hC2B0DWdWU2SyJrvn8XAA--.17457S2;
-	Wed, 16 Dec 2026 09:26:40 +0100 (CET)
-Message-ID: <e0ab027b12c629607328df142de0ce64e58a4081.camel@huaweicloud.com>
-Subject: Re: [PATCH v4] ima: fix races when deleting measurement list records
-From: Roberto Sassu <roberto.sassu@huaweicloud.com>
-To: Mimi Zohar <zohar@linux.ibm.com>, Weibin Liu <liuwb@xiaopeng.com>, 
-	linux-integrity@vger.kernel.org
-Cc: linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin
- <dmitry.kasatkin@gmail.com>, Eric Snowberg <eric.snowberg@oracle.com>, Paul
- Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, "Serge E.
- Hallyn" <serge@hallyn.com>, Steven Chen <chenste@linux.microsoft.com>,
- stable@vger.kernel.org, Zhu Guanglei <zhugl3@xiaopeng.com>, Lin Qiaojie
- <linqj@xiaopeng.com>
-Date: Wed, 16 Dec 2026 09:26:27 +0100
-In-Reply-To: <124f6dc00d17882aaeecbd85cf068e159d371286.camel@linux.ibm.com>
-References: <20261113145610.1826692-1-liuwb@xiaopeng.com>
-	 <7d0ec1b06038d1a6f3279e28447602342835c1e3.camel@huaweicloud.com>
-	 <09e4d8ab77804ed42709f0c59778f988e450656a.camel@linux.ibm.com>
-	 <c1c13dec-5234-4df9-ab88-3317f5483485@huaweicloud.com>
-	 <124f6dc00d17882aaeecbd85cf068e159d371286.camel@linux.ibm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.52.3-0ubuntu1 
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97383606A329;
+	Wed, 16 Dec 2026 10:50:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97383606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ov5GkSIp
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8UTYQ3191459;
+	Wed, 16 Dec 2026 10:50:32 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=68lSw8uGm1Dm76PM3LXZUlLWAsDH3iArHkBXKVmW+
+	UY=; b=ov5GkSIpoAwjIVtCj0wFMJlVbytHqosuI4rPVq69cl+OgXSS8wFLx11GY
+	puoSGkeoKXpBuMa2ajFjIwqJy7VV1whCBXbCKUV2kf65xHfPkbsTT0ifw7ueZPQV
+	F3MY2Bc69KFiHJkYzI19jZGAqRlGPoYAtsB2j9W5NVzRVIREZXPki3OIGqStYqef
+	IBpA6bLOPsIDNFsED5hAHG+gQH5T/XQ4eESH8xrrYsewzO3uKm6bnCznbh2MRwju
+	m5GWV9eYZWlbgwpFW2rqlPX4FLftjhgJMwul+aLS/RXVbgsbhGntuawvqsr8b+3e
+	5vhjwa2hl+IzjefZmZamoSYj4QvOQ==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfwdb0h-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 10:50:31 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8JHOO2672943;
+	Wed, 16 Dec 2026 10:50:30 GMT
+Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jkdcbad12-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 10:50:30 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGAoTJo23462480
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 10:50:29 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B375D5805D;
+	Wed, 16 Dec 2026 10:50:29 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1406558058;
+	Wed, 16 Dec 2026 10:50:24 +0000 (GMT)
+Received: from li-fc74f8cc-3279-11b2-a85c-ef5828687581.ibm.com (unknown [9.67.109.149])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 10:50:23 +0000 (GMT)
+From: Srish Srinivasan <ssrish@linux.ibm.com>
+To: linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+        linuxppc-dev@lists.ozlabs.org
+Cc: maddy@linux.ibm.com, ritesh.list@gmail.com, sshegde@linux.ibm.com,
+        mpe@ellerman.id.au, npiggin@gmail.com, christophe.leroy@csgroup.eu,
+        James.Bottomley@HansenPartnership.com, jarkko@kernel.org,
+        zohar@linux.ibm.com, linux-kernel@vger.kernel.org,
+        linux-security-module@vger.kernel.org, nayna@linux.ibm.com,
+        rnsastry@linux.ibm.com, ssrish@linux.ibm.com
+Subject: [PATCH v8 0/9] Extend PKWM to support user-created wrapping keys
+Date: Wed, 16 Dec 2026 16:20:10 +0530
+Message-ID: <20261216105019.981823-1-ssrish@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -71,189 +95,148 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:2hC2B0DWdWU2SyJrvn8XAA--.17457S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxtr1kuw48Kw4rJrW8CFy5XFb_yoWxAF4Upa
-	yrK3Wjkr4kt3yayr48Kan5ZryF9ws7JayUXr1DGry5Xr90gr1Y9FWfJw1j9F9Fkrn7Jr1j
-	qF4jq3sxZ3yqyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvjb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIEc7CjxV
-	AFwI0_Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
-	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
-	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AF
-	wI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4
-	xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43
-	MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I
-	0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWU
-	JVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUF1
-	v3UUUUU
-X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAQAPDWsiB30orwABs2
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b226cf7 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=EXf1E-1SCksvYwJBXGEA:9
+X-Proofpoint-ORIG-GUID: v_CxBoGsw-tMz1HOXW2CR9mOSNXDWWTy
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0MSBTYWx0ZWRfX8hyd49CcbeG8
+ GLFZIDtjrkLoxLvgH7fVMhw8qi5xEynj39tLersbrSnv/i9FSjEM/sypfpv0uyMt3QUMCF1aE/F
+ 6v9TknSZrjmu2pQ1j0qO9VGVWjWrwlM=
+X-Proofpoint-GUID: 82aY12mBVPkix-xjfwyWF-LM1Ce3Ivyc
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0MSBTYWx0ZWRfX809iA6W83aPQ
+ R2KhS8UDFK3PsvQ9Uj356h+SqLvnVZJhmxPDtyjP8A164BmbhCoCCdTNkPcb2BSV2SJJ4gkk49S
+ 9fN/i+UggEOc//5WUYDb4I6JK1DE6DrehhoNEzXam8mMxlSplY3xhDgZQccnupHdxnfDRbeoNl5
+ ydY6uV+a2gYMQMKd40ibV2u4ME0MMVN4IgX140gx6g0MF+RfONYLnsk+wB+TclIndnBJaD25TP+
+ BP/ptWOKQBKPe++KLkk5rdFLe553Ir38GUOo9/OseyF/8e0Vwfk0RkvUl1E0B6JyIrtepGUo87C
+ 74HR3lNFCHljVLLivS6xOQmZJQNDnJwDbaXkel53n1lio+lbxDQ5K0aKuqqoJvubqxxMZTOkV22
+ tPMYtQDKCijL3jNHywnlyqpjjM8qSsG5dAWw/PsLwEIlWzlR4dOTp6ib0bFsHYuvDEw7QCh70T2
+ gv2QlEzfhPZ/A10EA0g==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160041
 
-On Tue, 2026-12-15 at 11:45 -0500, Mimi Zohar wrote:
-> Hi Weibin, Roberto,
->=20
-> The patch description is really long and could be cleaned up a bit.  It
-> definitely shouldn't start "Without this patch".  I could just remove tha=
-t
-> phrase, or we could replace it with Claude's cleanup below.  I'm fine eit=
-her
-> way.  What do you think?  No need to repost the patch.
->=20
-> ima_queue_delete_partial() looks up the queue entry at which the
-> measurement list is cut without holding ima_extend_list_mutex, relying
-> on ima_fs.c's "single-writer exclusion".  That exclusion is only
-> enforced at open()/release() time, and the same task may open the file
-> several times.  Each open() creates its own struct file, so f_pos_lock
-> serializes neither those writers nor their readers.
->=20
-> Two racing writers can resolve the same or overlapping trim position;
-> the second then dereferences an entry the first has already detached.
-> Depending on timing this corrupts the list, reads freed memory in
-> __list_cut_position(), or double-frees the entry.  A concurrent reader
-> thread can also race with deletion, since seq_read()/seq_lseek() walk
-> the list without ima_extend_list_mutex.
->=20
-> Reproducer: generate tens of thousands of records, open the
-> measurement list for writing several times from one task, and write
-> "20000\n" from as many threads.  KASAN reports a stack-out-of-bounds
-> access in ima_queue_delete(); adding a reader thread triggers a GPF in
-> ima_measurements_show().
->=20
-> Add ima_measure_rwsem at the file-operation layer: writers take it with
-> down_write_killable() around _ima_measurements_write(), readers with
-> down_read_killable() around seq_read() and seq_lseek().  A fatal signal
-> while waiting returns -EINTR.  This covers the binary/ASCII and
-> current/staged file operations.  The existing open-time exclusion is
-> unchanged.
+The PKWM trusted source currently uses a single default wrapping key per
+LPAR. This key is created during trusted source initialization, and all
+trusted keys backed by PKWM are sealed and unsealed using it.
 
-Sure, no problem also from my side.
+Recent versions of PKWM allow users to create and manage their own wrapping
+keys through a set of lifecycle operations. This patch series brings these
+PKWM capabilities into the kernel, allowing users to create, manage, and
+select wrapping keys for sealing their trusted keys, rather than requiring
+all trusted keys to use the default wrapping key.
 
-Thanks
+This series extends PKWM to support user-created wrapping keys. It adds
+the required HCALLs, allows users to select a wrapping key by label when
+creating PKWM-backed trusted keys, and introduces a sysfs interface for
+managing wrapping keys from userspace.
 
-Roberto
+This patchset also includes six preparatory fixes. These correct double
+conversion of PLPKS write, remove, and wrapping key flush errors; align
+wrapping length types with the underlying HCALL interfaces; preserve the
+original error returned when default wrapping key generation fails;
+initialize PKWM output buffer pointers before cleanup; and clear sensitive
+PKWM seal and unseal buffers before freeing them.
 
-> thanks,
->=20
-> Mimi
->=20
-> On Thu, 2026-12-10 at 08:43 +0100, Roberto Sassu wrote:
-> >=20
-> > On 12/9/2026 9:02 PM, Mimi Zohar wrote:
-> > > On Wed, 2026-11-18 at 10:21 +0100, Roberto Sassu wrote:
-> > > > On Fri, 2026-11-13 at 22:56 +0800, Weibin Liu wrote:
-> > > > > Without this patch, ima_queue_delete_partial() looks up the queue=
- entry
-> > > > > at which the measurement list has to be cut without holding
-> > > > > ima_extend_list_mutex, and only takes the mutex afterwards for
-> > > > > __list_cut_position().  The comment above the cut justifies this =
-with
-> > > > > "ima_fs.c enforces single-writer exclusion".
-> > > > >=20
-> > > > > That exclusion only covers cross-process opens and is only enforc=
-ed at
-> > > > > open() and release() time.  ima_measure_lock() registers measure_=
-writer
-> > > > > at open() time and even lets the same task open the file again by
-> > > > > incrementing measure_writer_extra_writes, while
-> > > > > _ima_measurements_write() never checks the caller's identity.  A
-> > > > > privileged task can therefore open several descriptors for the
-> > > > > measurement list and use them concurrently from its own threads. =
- Each
-> > > > > open() creates a separate struct file, so the f_pos_lock taken by
-> > > > > fdget_pos() serializes neither these writers nor their readers.
-> > > > >=20
-> > > > > Two racing writers can then resolve the same, or an overlapping, =
-trim
-> > > > > position, and the second one dereferences a queue entry that the =
-first
-> > > > > one has already detached and handed to ima_queue_delete().  Depen=
-ding
-> > > > > on the interleaving this corrupts the measurement list, reads fre=
-ed
-> > > > > memory in __list_cut_position(), or frees the same entry twice.
-> > > > >=20
-> > > > > Reproducer: generate some tens of thousands of measurement record=
-s,
-> > > > > open() the measurement list for writing several times from one ta=
-sk,
-> > > > > then write "20000\n" from that many threads using one descriptor =
-each.
-> > > > > KASAN reports a stack-out-of-bounds access in ima_queue_delete(),
-> > > > > called from ima_queue_delete_partial().
-> > > > >=20
-> > > > > The extend mutex alone cannot protect readers: the binary and ASC=
-II
-> > > > > file operations call seq_read()/seq_lseek(), which traverse the l=
-ist
-> > > > > without taking ima_extend_list_mutex.  Readers from other process=
-es
-> > > > > are already excluded at open time, but an independent O_RDWR desc=
-riptor
-> > > > > lets a reader thread of the writer process race with deletion fro=
-m
-> > > > > another thread.  Adding a concurrent reader to the writer reprodu=
-cer
-> > > > > triggers a general protection fault in ima_measurements_show(), r=
-eached
-> > > > > from seq_read().
-> > > > >=20
-> > > > > Introduce ima_measure_rwsem at the file-operation layer.  Writers=
- use
-> > > > > down_write_killable() around _ima_measurements_write(); readers u=
-se
-> > > > > down_read_killable() around seq_read() and seq_lseek().  If a fat=
-al
-> > > > > signal interrupts lock acquisition, return -EINTR without enterin=
-g the
-> > > > > protected operation.  Cover the binary/ASCII and current/staged f=
-ile
-> > > > > operations, since they all expose the same list traversal and del=
-etion
-> > > > > commands.  The resulting lock order is rwsem followed by seq_file=
-'s
-> > > > > lock on the read side, or ima_extend_list_mutex on the write side=
-.
-> > > > > Freeing the private trimmed list remains outside the extend mutex=
- but
-> > > > > inside the rwsem write-side critical section.  The existing open-=
-time
-> > > > > exclusion remains unchanged, so one task cannot delete a staged l=
-ist
-> > > > > belonging to another.
-> > > > >=20
-> > > > > Keep the existing list_for_each_entry_rcu() traversal outside
-> > > > > ima_extend_list_mutex.  The rwsem serializes staging/delete write=
-rs, so
-> > > > > only ima_add_template_entry() can race with the traversal by appe=
-nding
-> > > > > an entry.  The selected entry stays valid until the cut.  Take th=
-e
-> > > > > extend mutex only for the suspended check, the cut and the accoun=
-ting
-> > > > > updates.  Preserve the error precedence: a short list returns -EN=
-OENT
-> > > > > before the suspended check.
-> > > > >=20
-> > > > > Suggested-by: Roberto Sassu <roberto.sassu@huawei.com>
-> > > > > Fixes: e9b491e27bf6 ("ima: Add support for staging measurements w=
-ith prompt")
-> > > > > Fixes: fcb0318a2969 ("ima: Support staging and deleting N measure=
-ments records")
-> > > > > Cc: stable@vger.kernel.org # v7.2+
-> > > > > Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
-> > > > > Signed-off-by: Weibin Liu <liuwb@xiaopeng.com>
-> > > >=20
-> > > > Reviewed-by: Roberto Sassu <roberto.sassu@huawei.com>
-> > >=20
-> > > Can your Reviewed-by tag be converted to either a Reviewed-and-tested=
--by or
-> > > Acked-by tag?
-> >=20
-> > Sure:
-> >=20
-> > Acked-by: Roberto Sassu <roberto.sassu@huawei.com>
-> >=20
-> > Roberto
-> >=20
+Changelog:
+
+v7 -> v8:
+- Addressed issues reported by Sashiko:
+  - Hardened PLPKS object label retrieval against malformed responses
+  - Hardened wrapkey sysfs initialization and key deletion
+
+v6 -> v7:
+- Addressed issues reported by Sashiko:
+  - Fixed handling of no-match and empty H_CONTINUE responses in
+    plpks_get_object_labels()
+  - Replaced the PAGE_SIZE-limited list_active and list_revoked
+    attributes with per-key directories
+  - Serialized wrapping key lifecycle operations to prevent races
+    between deletion and state changes
+- Replaced the revoke and unrevoke attributes with a per-key state
+  attribute
+- Excluded the default wrapping key from the sysfs interface
+
+v5 -> v6:
+- Hardened wrapping key lifecycle HCALL helpers
+  - Default wrapping key check
+  - Component prefix and wrapping key handling
+  - Label length validation
+  - -ENXIO when revoke/unrevoke are unsupported
+- Rejected non-ASCII characters in wrapping key labels
+- Added stable prerequisite to the wrapping key flush error fix
+- Re-ordered the stable fixes
+
+v4 -> v5:
+- Addressed issues reported by Sashiko
+  - Added HCALL-defined length validation for wrapping operations
+  - Cleared stale PLPKS sysfs kobject pointers on initialization failure
+  - Documented "default-wrapping-key" as a reserved label without assuming
+    it exists
+- Dropped Tested-by tags from modified patches
+
+v3 -> v4:
+- Addressed issues reported by Sashiko
+  - Fixed double conversion of PLPKS object flush errors
+  - Initialized PKWM output buffer pointers before cleanup
+  - Corrected the documented H_PKS_GET_OBJECTLABELS output field order
+  - Prevented stale policy use and caller data modification during
+    revocation checks
+  - Fixed wrapping key sysfs kobject cleanup
+  - Restricted wrapping key sysfs initialization to pseries
+- Dropped Tested-by tags from modified patches
+
+v2 -> v3:
+- Moved most of the refactoring and hardening patches into a separate
+  series:
+  https://lore.kernel.org/all/20260923182816.151451-1-ssrish@linux.ibm.com/
+- Added a fix to clear sensitive PKWM seal and unseal buffers before
+  freeing them
+- Added Nageswara's Tested-by tag
+- Refined error handling and documented default wrapping key restrictions
+
+v1 -> v2:
+- Addressed parameter validation issues reported by Nageswara
+- Tweaked PLPKS_WRAPKEY_SYSFS Kconfig help text
+- Added two preparatory bug-fix patches
+- Cc'd stable@vger.kernel.org where applicable
+
+Srish Srinivasan (9):
+  keys/trusted_keys: propagate wrapping key generation errors
+  keys/trusted_keys: fix PKWM output buffer cleanup
+  keys/trusted_keys: clear sensitive PKWM buffers
+  pseries/plpks: fix double conversion of write and remove flush errors
+  pseries/plpks: fix double conversion of wrapping key flush errors
+  pseries/plpks: fix length types for wrapping operations
+  pseries/plpks: add HCALLs for PKWM wrapping key life cycle management
+  keys/trusted_keys: enable PKWM wrapping key selection by label
+  pseries/plpks: expose PKWM wrapping key management to userspace via
+    sysfs
+
+ .../ABI/testing/sysfs-firmware-plpks          |  97 +++
+ Documentation/arch/powerpc/papr_hcalls.rst    |  33 +
+ .../security/keys/trusted-encrypted.rst       |   4 +-
+ arch/powerpc/include/asm/hvcall.h             |   5 +-
+ arch/powerpc/include/asm/plpks.h              |  40 +-
+ arch/powerpc/platforms/pseries/Kconfig        |  15 +
+ arch/powerpc/platforms/pseries/Makefile       |   1 +
+ arch/powerpc/platforms/pseries/plpks-sysfs.c  |  14 +
+ .../platforms/pseries/plpks-wrapkey-sysfs.c   | 389 +++++++++++
+ arch/powerpc/platforms/pseries/plpks.c        | 612 ++++++++++++++++--
+ include/keys/trusted_pkwm.h                   |   3 +
+ security/keys/trusted-keys/trusted_pkwm.c     |  52 +-
+ 12 files changed, 1203 insertions(+), 62 deletions(-)
+ create mode 100644 arch/powerpc/platforms/pseries/plpks-wrapkey-sysfs.c
+
+-- 
+2.52.1
 
