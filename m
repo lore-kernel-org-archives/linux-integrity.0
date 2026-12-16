@@ -1,86 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445865;
-	b=F0Xn4+aay7SUPel85be/mb2s/bLkuv5CGFKOXb9ceNlSzjGx0HhlDZ+eEdnU0w1jIRTy
-	 PxjjKbO+laPZ+WjlBu4gsdPcdgmc7fOdNksZC2M9jJes1ovTDLBGLT9YjmtlSZY0rcHpl
-	 FupXHCU8yU/DQAb63pRrfnpvOEqvlTaHm7jV1evQivpYmneyiGKTNvAC765ORbcSbRN1I
-	 YIP8xtWhgrigsbYmxPWUOtCyYGLKbsiSbVpWxhmkHlzMJKNEk2hLelIQFpuMVN5/sN6Eh
-	 kwjscdO04ihf0KIgOysNZ1oBr/ueaEuGJIpUFpFq554/Nyq1+ezWrFRegffbnex/D8w==
+	t=1797449508;
+	b=n05rd1r8A7qoGsBFcLvPjMMMRbSGalmxACER1GhQluqdESyBbSaoxXos3P0D5dF+b1Pf
+	 9nqFzVlSPTXdrvHJA+BbGrleKX9OYdfI8ouZs2bXFeL7CYy4DCp+aDmTlz8Nq8XOaZH08
+	 uF97iwuuGciQ4/Mk3iS7NQfRO3q4tMViStK/ygF5LgvYFdRdY/Yb4HEugq3fIDxwq7KoM
+	 Jl17zVaPXbB7IWOeDuK4zZMv9DkCVrWDJZ4HuQ42lrOStBlYFdg6wF+zLTygXh3EMTNGe
+	 k8N04CjH6R/8fa/tqm9HW5UCvZ2do6kIlQ09P9MCpKMkayhTJZyJjYEvBci5Sz3eFnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445865;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797449508;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bi8fw5mIkx00XcuXpPnGLQ6jlWgAytYUdyfvaWXsc4U=;
-	b=sYNShzBm0CTiqXFx/LTAab92zuvW0gdLkMMnUPNawi2+ncl+E/dRAAb6cQypljh+JomR
-	 /UfiGH9r8V4nO1xyP653MmVGVlz41Zeb3PdRv0uQp217TAu4xZMRMgNQjpkCfXeA62pZw
-	 ymrn6mdP4gL+sYfJXWEozQ8747g7Uwa7K9JjdbAkCHE01WJcDLjXQEpn6u52rv9VXK9Nl
-	 64FpdgaFs7y46h5CzbrP8/NZgn4WVu4v57URxYM6axv+cWmiyHSovleAe7G2ZjoDf8Kym
-	 SpY3KqnYxjQ4kwLZs015DMnovv6gsS/LxwX462Frlg/pHnxtkIKpc7Ei9dxp98vbmZw==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=OHmsNET644ZXbpa+lU68gGXufmeCAtQqDsxPnfZdYrE=;
+	b=I+E6byB1LnFHInynkCdoXlsvLXyk9kwpu0of/Vnt6kIOpiUDOttxgddNgIBBNe933zZ1
+	 F9QUB1cLCB7IYsq/m2Fs/bTmaxbOFAscmUX6fGSQwy1X/P8fs+Mwj5lXSomBMEoMw0Pvi
+	 pH35Fa1td5HhyOoI7lur38KNn3xsWsWqv3PANinDtDgE+/eYQCyVXST23+RUGJp+fzUAr
+	 C53CJN4kr0VfPqmF72QRbjftb/vBft1uxqDDOiNMKx1/QB8BmRdWlqs1ZbmUBV6BtRDW1
+	 aIeOfO8trFTFVpEO/bmqlGu9OF8ndnKBQXnYuwPwJU3baNFc3zVy2uT9Mektoea9b8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f15cgY7+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=goAAy4aJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B6E15606A33B;
-	Wed, 16 Dec 2026 18:31:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 458A9606A339;
+	Wed, 16 Dec 2026 19:31:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f15cgY7+
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id ADA0A1F00936;
-	Wed, 16 Dec 2026 18:31:04 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=goAAy4aJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B96551F00936;
+	Wed, 16 Dec 2026 19:31:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797445865;
-	bh=bi8fw5mIkx00XcuXpPnGLQ6jlWgAytYUdyfvaWXsc4U=;
+	s=k20260515; t=1797449507;
+	bh=OHmsNET644ZXbpa+lU68gGXufmeCAtQqDsxPnfZdYrE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=f15cgY7+YrCAGwvS9V2vNNnuNPNip29+bjpSfbAQMkjoFsdg7l3vg/ob1KsTmzIhF
-	 r4rv8R1ziwVDGU95PREhqyc1Bry6j47Pa46qUbviaNdZ25XwKTFFR7FX47i8oJT3Ft
-	 PuUbEKPVkGY60ltVboS+5RZRbm37wi5kCzOWW4YIuXw6KBVreEXBbqXCjae58xTKlo
-	 8amUcHKo7J52bXt+n8kA6xz0gJPa2aURHBgaj/fkgdN8ZyK+HntIcxaf8mdeKGq2KS
-	 KRWhhKOJUBbt0JolDfi8EV/Yx7jq7Oieu2fNqylv/oNwbw6IJ6OpwcvXcjyGAeBY8l
-	 QaFXX03ZRHVRg==
-Date: Wed, 16 Dec 2026 20:31:01 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org,
-	netdev@vger.kernel.org, Alexander Gordeev <agordeev@linux.ibm.com>,
-	Anna Schumaker <anna@kernel.org>,
-	Benjamin Coddington <bcodding@hammerspace.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Christoph Hellwig <hch@lst.de>, David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jens Axboe <axboe@kernel.dk>,
-	Jonathan Corbet <corbet@lwn.net>, Keith Busch <kbusch@kernel.org>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Sagi Grimberg <sagi@grimberg.me>,
+	b=goAAy4aJegit3j869Pyad4VNekcxwQ4Wdsx253EB8EIKHMOsTHG8vrZkXGzJ6zov6
+	 KaUzuaA/pUnYXDR50Ni02guhIXKA4v++PduXjdrFmCz4KgQG3rAFPHsMecB6xFwYls
+	 WaNGwjvwkEN3UyeHv3APL/07uf137w3Subbww7DaMupioigKhD0RxIx+KtUid5Gc5k
+	 gVZ9CdTZDhwqlq9svixH4r39UmizMNBxiOTulof+lgrTxMgoBwKBsuLwt8PT93IW/g
+	 iu+OuSCKMigBGq0vGhRiI4QKzAwVXZc92LKEs4zqnEUabtzG9h6BE/IkLUPbgrQf43
+	 PlHemves5yrfg==
+Date: Wed, 16 Dec 2026 11:31:44 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Mimi Zohar <zohar@linux.ibm.com>
+Cc: Jarkko Sakkinen <jarkko@kernel.org>, Volker Diels-Grabsch <v@njh.eu>,
+	David Howells <dhowells@redhat.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
-	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH v8 00/14] KEYS: Drop key_type_dead
-Message-ID: <ayLY5T6-leJFjD6x@kernel.org>
-References: <20261212225653.4053928-1-jarkko@kernel.org>
- <ax3ZG8D_fQjmP_ui@kernel.org>
- <ax8M1BdQYIepnxeh@kernel.org>
+	Dan Williams <djbw@kernel.org>, keyrings@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
+	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] KEYS: encrypted: Don't fail module init if cbc(aes)
+ is unavailable
+Message-ID: <20261216193144.GA2008@quark>
+References: <ayGX-DLLSRHTFDHe@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+ <20261215201803.GC3183571@google.com>
+ <ayGvDIXL4yrTgF5U@kernel.org>
+ <7e091cac789b1d580e0eb938eb534be8334f77f4.camel@linux.ibm.com>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -90,54 +67,48 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <ax8M1BdQYIepnxeh@kernel.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <7e091cac789b1d580e0eb938eb534be8334f77f4.camel@linux.ibm.com>
 
-On Sun, Dec 13, 2026 at 11:23:32PM +0200, Jarkko Sakkinen wrote:
-> On Sun, Dec 13, 2026 at 01:30:35AM +0200, Jarkko Sakkinen wrote:
-> > On Sun, Dec 13, 2026 at 12:56:38AM +0200, Jarkko Sakkinen wrote:
-> > > When an LKM unregisters a key type, the garbage collector makes multiple
-> > > passes over the serial tree for collecting live keys of that type, changes
-> > > their type to key_type_dead and destroy the payloads.
-> > > 
-> > > Let  keys and keyring restrictions pin the module that provides their key
-> > > type until the garbage collector releases them. This removes the need for
-> > > key_type_dead and its multi-pass teardown. The user-visible change is that
-> > > rmmod fails while keys or restrictions still pin to the module.
-> > > 
-> > > Subsystems caching their keys need to release them before module unload.
-> > > For keys that can outlive their users, move the key type into a disjoint
-> > > LKM so that the keys do not pin the client module. Reviews of the
-> > > individual subsystem changes would be particularly helpful.
-> > 
-> > I went through Sashiko issues and they are mostly. I'll update this
-> > probably couple of weeks from now.
-> > 
-> > No need for separate review better to fix those issues first. It's
-> > important this is now rebased and they are visible (and totally
-> > fixable).
-> 
-> I got the issues fixed I think. Surpsingly much had happened since last
-> rebase and this caused many mishaps but there were also mistakes of my
-> very own. I think I'll send an update after I have cross-checked the
-> issues one more time.
+On Wed, Dec 16, 2026 at 11:58:07AM -0500, Mimi Zohar wrote:
+> With this patch, encrypted-keys can load even when "cbc(aes)" isn't available at
+> init time, and cipher allocation happens later when encrypting or decrypting a
+> key. However, if a system loads encrypted-keys and then enables
+> kernel.modules_disabled=1 before those crypto modules are loaded (and they
+> aren't built in), wouldn't "cbc(aes)" remain unloaded — potentially breaking
+> existing setups when an encrypted key is actually used?
 
-Please ignore this version. I got all the post-rebase issues covered.
+kernel.modules_disabled=1 is rarely used, and anyone using it is surely
+quite used to maintaining the list of modules that they explicitly load
+at boot.  So I would be surprised if this issue is blocking.  I don't
+recall people raising this with any of the other uses of the traditional
+crypto API, which is fundamentally based on dynamic loading.  There are
+many other examples where crypto allocations in initcalls have been
+removed, and this issue hasn't gotten raised.
 
-As part of TPMKey policy series I've developed an errata-driven test
-suite for trusted keys. I think I go through this series and cherry-pick
-the most relevant reviewer- and Sashiko-reported issues and use the same
-test suite validate that the issues have been addressed.
+If it's truly a real problem though, then this is just yet another
+example of why directly-linked library functions are better...
 
-This will greatly reduce the risk of this being an unsafe landing once
-the patches reach the upstream.
+Note that the AES-CBC library is available in 7.3 and later.  So we
+could go ahead and switch encrypted-keys to it on mainline, but with two
+caveats:
 
-I see this a bit more risky change than assoc_array drop and have been
-thinking how to have some "QA guarantees", and this what I've ended up
-with.
+* The change won't be backportable to earlier kernels, as the AES-CBC
+  library has a lot of dependencies.
 
-The suite already in the TPMKey series includes also LKM life-cycle
-related tests, which I would add more for this series.
+* The AES-CBC library is currently slower than crypto_skcipher on some
+  platforms, as not all the arch-optimized AES-CBC code has been
+  integrated yet.  (I am working on it; x86 for instance was done in
+  7.4.)  This might be acceptable for encrypted-keys, though.
 
-Br, Jarkko
+One option is two commits on mainline: one that adds module softdeps on
+"aes" and "cbc", and the next which switches to the AES-CBC library (and
+drops the module softdeps added by the previous commit).
+
+I wrote an experimental patch for the library conversion earlier:
+https://lore.kernel.org/linux-crypto/20260707053503.209874-20-ebiggers@kernel.org/
+(It may still need some work, and it would need to be resent.)
+
+- Eric
