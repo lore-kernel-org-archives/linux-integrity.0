@@ -1,75 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797457882;
-	b=WzAjgxaklcgeTG1fL83Tw62AW7hLronoq0QRq0CMa0Zn8AHeskRSeFMXyWWDMyD2Kcom
-	 Ro5+i2dEchB9YHwl+7dxdRLmdoIuWbvrmnIo8KrV5Aafqu92TZn7v/t3PRFDlP+U62A+T
-	 GYgB9I2JTOahy2KPdAWjGkMYSRdswqJ/NyPwUL8mff6iuMwGsbB4/oygta4lpBlefh0CH
-	 h+da6/0H5fFE+3D9Hk6yPX4Be75P/X9owcqG1PYlP5lJ9NJHSCssMOFdrO4aa9mju1sP+
-	 CDo1jzwm4TFp9ZbQTmt0kP9e77hXky5Pxv94pvX8GzG5gfPJd9vJeAxjPcmYM5dmWIA==
+	t=1797458349;
+	b=XjoVizD8LIX3xRxd7TXr9gBUlcdvmiUavbw5I02N1L3FUQQR+xEB0htyatddmhb3cepa
+	 OTw9cufpv+Cxa44q7ynYXAXIqW+d9k4RrQZka+pLD05IIlRKiA6UP4LSBk4e6sweJ8Teb
+	 Vx0gfkp543IWKursvmiAnFoUG6o340DXUerTD737Yp0miB4kW3KZdHwIbxiczQHqlx3Xw
+	 GUe0fZSwK338xJoKOW7b2Hg+QFlN7F9r3mssbiOvD1VSUNz1LOcpuCG75nBF+SObYyYo0
+	 CRmBhA/HqccpbImj99UZorIEX8oZLaNK8/1dacdmpbIrXl0HqQypFyrErIj2VVJCz9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797457882;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qxIdJD43X2OdQ+C7uhSoh0Om8Eti7oE5P5Wr5W6kjdQ=;
-	b=vaZZGRbtx1xo54aHulmz3dxHDnkW7IuThNpyjq/7C+uyudWlSmWIXebygirS5JBirOKm
-	 r0rNHRYcOvLCpmUaNu8EBkBW4zIP9YjYiyl8mUCxIa9M2yHKlmDK/hHFEQyY/oH5+vJaU
-	 gd3SWr2TWMIQ+ksFzt50Cl6x3BnCV33xADuDa+p0DP6Pew+Mac9jkelriVnjti3OoVE58
-	 L0CPfAcHWmd4SayHk2cWgxf7bS1zaZyGc2C+5AfoiCt3ZNu9XAsW6mdX/1mNNd3C6K6YX
-	 8gZLBuMeWkdVAb3zcUXOKx7elIBYxS7cLpN7OZKwmeRySqk9m0y/M9XSJdcKT+iIaLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797458349;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=72DcnCzH/Fxp0DfDk9Sedy5qXFHNp49xAA77fM56b/k=;
+	b=p578PisjPtU6xYzaBVWMRaaoxLIA8rLTLfaH4h/MHgxjHbqzc6JsUtb7ZclqKpnF3+ye
+	 ma0hnZIVbpCGlD0O24bqBUNbotdwRhJmz8hz6vSu3k8DWyARluRHQfH8gzTLuuVWpemZB
+	 rJ7U+F3HnXwYq5bSYcDW+2I5AuX03E7GjeJdAisR6HPPSpRcpm5KfPEcF/UrdnXPlulhM
+	 RE+A27SGFmG0aztBkZ2vL1zwq9OjVtPFUkqcoAEtnxZvP38gXjNXuPtKQi0+U5OTIRncY
+	 lGHmYH9Rt0kICjl2ktvPN+bbUZIy5EnIQSXYBVeQIUU2cbcb12ZtvonzaS3+h+CzWOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HWCExayY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=hallyn.com;
+	spf=(null) smtp.mailfrom=hallyn.com;
+	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=Xz9+MHQp;
+	arc=none smtp.remote-ip=178.63.66.53
+Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B01B3606A31D;
-	Wed, 16 Dec 2026 21:51:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC7CE606A31D;
+	Wed, 16 Dec 2026 21:59:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC7CE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
+Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=hallyn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HWCExayY
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C5AC11F00936;
-	Wed, 16 Dec 2026 21:51:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797457882;
-	bh=qxIdJD43X2OdQ+C7uhSoh0Om8Eti7oE5P5Wr5W6kjdQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HWCExayYn72DHizpEhAufhqFeCLy5lA7XWHZnKz64COKnucWdyoAHg1xHU0RvaX0U
-	 pBwd4Ob01Ucfua92HED9L8TGGpZ7DJ32o7ij8ad2lnCtrxM0Qv9vZK7kHtswC4n1kK
-	 ZIJE/apzxwdY8GsvyplrXIqxFWUG1fqeJo9Z+MUPbx0aAchvMGBgtRklMbjlPnSXKY
-	 6ZNNHfREJuzfkwEfLVvSNAtygJkTNLc2aLsX360Nop/rJrZ0L/d3/+LVymmXfr+3gc
-	 Ge418G+O2hr4JUGH0ptVk4zJtYCtXPBUOLYwtVYoTGWhrUjc8xGh7xaalVvKSYlwnZ
-	 NPANLOlI+LJsg==
-Date: Wed, 16 Dec 2026 23:51:18 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=Xz9+MHQp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
+	t=1797458345; bh=cELTwRS+YtOALej1FvlPEi3Jj9/BesJe9/kwRpPG2nc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Xz9+MHQpkqHCIHPedNQgPzxu77wnXaaKGc0X6bs1x37Rhhxh1HbZxyMN8YLrjkmUl
+	 6g4MmIgSKRjlGbeLSjzCmiXULrQ/Q+7MkIzvfzO2CbqWIJgYkN2TcSKBS+YmqJptN/
+	 zhUPzebNs5TXLV4cncZG0I9VEcIMkdoy8kiKsykg10vsPGV2uhSGQuI6JQXPcEthtU
+	 TsN80IpF4L0rB0iMIwIBcCz40vKgW0mjZu+mzqJ2T7c7c3AQh768eU6KigS28OiVhI
+	 KomKwnAF3S/q3KyP04MMaQHP6gsMOz+h4ExsoMvAZI8en28HdbkbGljgZKx+UEcFpB
+	 /PfaKNzW4v5jg==
+Received: by mail.hallyn.com (Postfix, from userid 1001)
+	id 802BB565; Wed, 16 Dec 2026 15:59:05 -0600 (CST)
+Date: Wed, 16 Dec 2026 15:59:05 -0600
+From: "Serge E. Hallyn" <serge@hallyn.com>
+To: Mimi Zohar <zohar@linux.ibm.com>
+Cc: Josef Bacik <josef@bacik.io>, Roberto Sassu <roberto.sassu@huawei.com>,
 	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
 	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Kees Cook <kees@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v3 00/37] KEYS: trusted: Embedded TPMKey policy
-Message-ID: <ayMH1ijKU4wlibYo@kernel.org>
-References: <20261216210111.2704474-1-jarkko@kernel.org>
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	linux-integrity@vger.kernel.org,
+	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ima: don't print the raw value of a kuid_t
+Message-ID: <ayMJqQ8tNQvMmQ7x@hallyn.com>
+References: <20261215-b4-ima-show-ids-v1-1-ab25149a44c5@bacik.io>
+ <85375dc867b33a59cc40e5ea8e6b5fc74cc27b28.camel@linux.ibm.com>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -81,14 +68,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216210111.2704474-1-jarkko@kernel.org>
+In-Reply-To: <85375dc867b33a59cc40e5ea8e6b5fc74cc27b28.camel@linux.ibm.com>
 
-On Wed, Dec 16, 2026 at 11:00:34PM +0200, Jarkko Sakkinen wrote:
-> [4] tpm2-library and tpm2sh
->     https://github.com/jarkkojs/tpm2-library
- 
-1. Corrected Git: https://github.com/puavo-org/tpm2-library
-2. tpm2sh: https://crates.io/crates/tpm2sh
-3. AppImages for tpm2sh (x86, arm64): https://github.com/puavo-org/tpm2-library/releases/tag/1.4.6
+On Wed, Dec 16, 2026 at 04:49:49PM -0500, Mimi Zohar wrote:
+> Hi Josef,
+> 
+> On Wed, 2026-12-16 at 15:18 -0500, Josef Bacik wrote:
+> > ima_policy_show() prints the raw values of kuid_t and kgid_t, which only
+> > happen to be the ids in the initial user namespace.
+> > 
+> > Use from_kuid() and from_kgid() instead.  No functional change.
+> > 
+> > Signed-off-by: Josef Bacik <josef@bacik.io>
+> 
+> The patch looks fine, but what is the motivation for it? Reading the securityfs
+> IMA policy file requires CAP_SYS_ADMIN in the initial user namespace, so the IDs
+> displayed will be the same as before.
+> 
+> Is there a cover letter, or a link to an LWN article, that explains the reason
+> for the change?
 
-Br, Jarkko
+And again, as with 20261215-b4-safesetid-ids-v1-1-17f381ae737c@bacik.io ,
+the from_kuid(&init_user_ns, kuid) is effectively the same as __kuid_val(kuid),
+just with a bit more work.
