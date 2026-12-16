@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437761;
-	b=PLNhIbZhXdISrnpRgx8UwaopmJtFbDlPwmnlEVWgY4ENk2jD/KCacUANyVO5kfKyI5/m
-	 xEYK7gncDeWo2Fn+Z+vZ1xzIZQLWhaEQRdI+HfG0yrubFWA9dR9MNnTFST4YWrqRgN6CU
-	 IRJg7xLpzXlpA1VxBg9MO/Hjj772KAuNTzhkfT1pMXHC34TdpFQNgaHwzEJcZKFOwD6aW
-	 wna+Y9EkD4wrwZevPVgYK4z/8zot5BzJcVYoCzgmDvwE1PocMOCbAAReAHvlbeZAN29LO
-	 oM11hSbzjsgd9DPu0YfLTnCY59yKLiTH8O6kBlztsAqjdgxfBamATAhqW6RHuv/2ppQ==
+	t=1797438197;
+	b=xAm2D71cgIbHnGk8KDYyIVUCRdb1eRtzBQ4Hf0mO1Ax/fm7i7jNOeL3hWrdAbVGanKD4
+	 UH5VnLJms7NuaaYKc5oPQN5nX+Z6qcnZRA0nJbsfDn0ciBkNwCS6h5TMbLQy7r8bs/XJl
+	 wepYd4zYsxa87kW+SzQgFm6G8UgC+keWAf/0nQ3Q6YRMobylS5/z6pJJCfb0bv3R2/yDy
+	 UYGlXnhz2vQecoSLuMdpNz18BZQRXw3BuMuVC9YSqUr13ncXv4qGyBHyE7QmuuUymCSoS
+	 lCCd2MbharfVBFccVduQDv6FYnuL9OpBInSzUJzsZP25lMwHI99HENTWTA7FyVp86ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437761;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438197;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=acn7dxYnGHJlLzW/IYMz26fy8u0jj1pc8DChX1oerpI=;
-	b=nuZnx8aWM2fJrAPLYUpgnSiSZ7Cr/ybRRP5ZmIES1bJpqxXyKru/LCc0Y5afWl6/XEfr
-	 0H8x8ffCj2fZvYg4CgnTQF38N45XYuBa6XbrhjeweYKmFwtuXofW+stLUiKtr7ZUmM2fS
-	 9+ZQYUPpRr1xWz/cFqFYBE7Q3W+J0BHuI+9ze0rYuejxerxp+SC9T6LEKtkSRbXsoHugq
-	 fzZ3ccgIYPvq65fGGVNW/3vXDxWgp0kT9ys1NXdCrZPRdiw/mqAHgyFev1pNkUrV8CWL7
-	 2yhdGcA6yz3HQVNod9VCj7tr53C+07pG9CHq4PZm9HLxn1Ap2JwwQzxjp7ZHbjG7IqA==
+	bh=PkDnLwNDClmH2gTd9Veqjk+xwUqI5demqltxXWn7eHI=;
+	b=Bm4ht6F+Dn+CT3J0hN1qGw2Om1kUN+kHggPzfxwHGDE6bjumuBfrSY0GYRUqZhtUNf6Q
+	 oHmY8ilonvL6uMkD+XqXUHNk7tYO7F9fAqRwMTuitG3pxIDuluUWkVhLv59wggu5atXv2
+	 6ZTKT3aYrNRGR4nqCbJDtnKAq1SeGWmHDPNuRm3uO2C/WkC94odalU5hviFVMGAeMtFW9
+	 ZFEKLOyYTR0trYsszwH2YhiN6PMYWwgYHI+jLEgO+8sCW7uJVe0NmgPYU1eF4c6env8Yo
+	 KCOExcfIg0n0qzKj/xuMwApOxs9k69drYvDPiYgkVsmygCrhMuVeXw2t/7jCfHiBMPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViWDKWHE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M1Wu0iV5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D4AD6606A329;
-	Wed, 16 Dec 2026 16:16:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0D543606A31D;
+	Wed, 16 Dec 2026 16:23:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViWDKWHE
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0E4461F01565;
-	Wed, 16 Dec 2026 16:16:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M1Wu0iV5
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 26B6C1F00936;
+	Wed, 16 Dec 2026 16:23:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797437761;
-	bh=acn7dxYnGHJlLzW/IYMz26fy8u0jj1pc8DChX1oerpI=;
+	s=k20260515; t=1797438196;
+	bh=PkDnLwNDClmH2gTd9Veqjk+xwUqI5demqltxXWn7eHI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ViWDKWHEKNiTkfuFLrtjF67z/q2adrdW//ykgMZG9tS0H0BxDNmy8VAz9VNOCrRee
-	 VWSPB2D/9rxO4My1+Jgo/778AD8bE87foh0DPqPV3gUsH1DAApHZq6MFbsvpj0auX4
-	 Kc0CT2QMMnchaAbtpmKhaPtuRjyUbaZafLsDCXl3bgrLDbKqAzbU8QPCalSB9mYxY3
-	 iRp5apMLxlFysEhsWCDeBe6M6A/LFupyE63AZI0EydCVxThELPwgapXPF84dk52itS
-	 BNAU+Iegc1h03hpMy07RET2Ho8BLhLZki8B6k1XQX1tZUQvD6i23BYb5nyrl8Lakra
-	 8K/waIXS/IW4g==
-Date: Wed, 16 Dec 2026 18:15:57 +0200
+	b=M1Wu0iV5iuMHRAX3Fpw/3Z6WpdPRsRmM51P6gXbzTARhVKpUKkZWeL9vx5qTtKlSS
+	 AZtzDvC/NOt/GwYJWlIH+9FhlNMM974IcdNfimTlwqurKDc4d3h7jIt+I6CnW7x6bw
+	 Z4DvpSDGo3C4VWoMm1q6/rp6NH8DKQHJ2vnyYnglpWfzcCoOlTeWRFnw0TJj+UFdsx
+	 PpEtQudJhHyIxpQgwabrUb4SHOPYny5hAGV51fYN9oj1zxhVSF+zAgrUFSgoPoE1Oy
+	 ctOXaebymIG8M2YBqDhAFi0jcLfmfa3R7vadqQ6/ANJyI4nuosLfKi2hLEtvFePDt9
+	 SjXRd80MWMe2g==
+Date: Wed, 16 Dec 2026 18:23:12 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: Snider Calvo Quiros <sniderquiros5@gmail.com>
 Cc: rafael@kernel.org, lenb@kernel.org, linux-acpi@vger.kernel.org,
 	linux-integrity@vger.kernel.org, stable@vger.kernel.org
 Subject: Re: [PATCH] ACPI: PNP: Do not claim MSFT0101 CRB TPM devices
-Message-ID: <ayK5PVyuKlDWNtwE@kernel.org>
+Message-ID: <ayK68Kuw9bfoyMEC@kernel.org>
 References: <20261216021414.9895-1-sniderquiros5@gmail.com>
+ <ayK5PVyuKlDWNtwE@kernel.org>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -58,108 +59,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216021414.9895-1-sniderquiros5@gmail.com>
+In-Reply-To: <ayK5PVyuKlDWNtwE@kernel.org>
 
-On Tue, Dec 15, 2026 at 08:14:14PM -0600, Snider Calvo Quiros wrote:
-> Commit 48fe2cddc85c ("tpm_crb: Convert ACPI driver to a platform one")
-> made tpm_crb bind to the platform device created by
-> acpi_default_enumeration() instead of to the ACPI device directly.
-> Some firmware, such as the Gigabyte GA-H110M-H (Intel PTT, BIOS F28b),
-> describes the TPM with _HID MSFT0101 and _CID PNP0C31.
+On Wed, Dec 16, 2026 at 06:16:02PM +0200, Jarkko Sakkinen wrote:
+> This should not matter as your understanding should be equal regardless
+> of tool. I.e., as good as you had made with 'ed'.
 > 
-> PNP0C31 is listed in acpi_pnp_device_ids[], so acpi_pnp_attach() claims
-> the device and acpi_bus_attach() skips acpi_default_enumeration(). No
-> platform device is created, tpm_crb never probes and /dev/tpm0 does not
-> exist. The same machine has a working TPM 2.0 on 6.18 and none on 7.3.x.
+> I have minor distrust that this is the case because the amount of test
+> environment information i.e., what LLM bots write to pub's toilet wall.
+> They use documentation as a messaging board and these type of commit
+> messages make you a mechanical part of that process.
 > 
-> Do not attach the PNP handler to MSFT0101 devices unless the TPM2 table
-> selects ACPI_TPM2_MEMORY_MAPPED, the only start method that tpm_crb
-> rejects and leaves to the FIFO driver.
+> If there is issue or problem, which of your bots I should address
+> complains?
 > 
-> Tested on a GA-H110M-H (i7-7700) with downstream CachyOS 7.3.8 and
-> 7.3.9 trees. Without the patch /sys/class/tpm is empty and MSFT0101:00
-> stays on the PNP bus with no driver bound. With the patch tpm_crb_acpi
-> binds it, /dev/tpm0 and /dev/tpmrm0 appear, tpm_version_major is 2 and
-> tpm2_getrandom works across 11 boots (cold boots and reboots).
-> drivers/acpi/acpi_pnp.o builds without warnings with W=1 on mainline.
-> Not tested: the FIFO path (no hardware; behaviour unchanged by
-> construction) and suspend/resume (the out-of-tree NVIDIA driver aborts
-> suspend on this machine).
+> Also, keep in mind that git log itself is a tool for maintainers so
+> the quality of it, is more important than the code change itself.
+> This type of commits will destroy that purpose.
 > 
-> Tool use: the root-cause analysis, the acpi_pnp_tpm_is_crb() helper and
-> this changelog were developed with AI coding assistants: Antigravity
-> (model: Gemini 4 Hydrogen) and Claude (Claude Sonnet 5.5). Antigravity
-> read the kernel tree and produced the patch, starting from a helper
-> outline proposed by Claude, which only saw the dmesg/sysfs output and
-> code fragments I pasted. I asked them to trace why the device stays on
-> the PNP bus and to propose a narrowly scoped fix. I reviewed the patch
-> myself, built and booted it and ran the tests above.
+> Thus, nack. Come back with a better formed commit, and we'll revisit.
 
-This should not matter as your understanding should be equal regardless
-of tool. I.e., as good as you had made with 'ed'.
+Something I stand behind to the end and put to my tombstone.
 
-I have minor distrust that this is the case because the amount of test
-environment information i.e., what LLM bots write to pub's toilet wall.
-They use documentation as a messaging board and these type of commit
-messages make you a mechanical part of that process.
+I.e., there is a claim that AI enhances and "makes better".
 
-If there is issue or problem, which of your bots I should address
-complains?
+Thus, the only possible logical consequence of this is that quality is
+expected to be "equal or BETTER" instead of "faster but WORSE". 
 
-Also, keep in mind that git log itself is a tool for maintainers so
-the quality of it, is more important than the code change itself.
-This type of commits will destroy that purpose.
-
-Thus, nack. Come back with a better formed commit, and we'll revisit.
-
-> 
-> Fixes: 48fe2cddc85c ("tpm_crb: Convert ACPI driver to a platform one")
-> Cc: stable@vger.kernel.org # v7.1+
-> Link: https://github.com/CachyOS/linux-cachyos/issues/1200
-> Signed-off-by: Snider Calvo Quiros <sniderquiros5@gmail.com>
-> ---
->  drivers/acpi/acpi_pnp.c | 23 +++++++++++++++++++++++
->  1 file changed, 23 insertions(+)
-> 
-> diff --git a/drivers/acpi/acpi_pnp.c b/drivers/acpi/acpi_pnp.c
-> index da886923b008..f3d5a4e8be4a 100644
-> --- a/drivers/acpi/acpi_pnp.c
-> +++ b/drivers/acpi/acpi_pnp.c
-> @@ -339,9 +339,32 @@ static bool acpi_pnp_match(const char *idstr, const struct acpi_device_id **matc
->  	return false;
->  }
->  
-> +static bool acpi_pnp_tpm_is_crb(struct acpi_device *adev)
-> +{
-> +	struct acpi_table_tpm2 *tbl;
-> +	acpi_status status;
-> +	bool is_crb;
-> +
-> +	if (strcmp(acpi_device_hid(adev), "MSFT0101"))
-> +		return false;
-> +
-> +	status = acpi_get_table(ACPI_SIG_TPM2, 0,
-> +				(struct acpi_table_header **)&tbl);
-> +	if (ACPI_FAILURE(status) || tbl->header.length < sizeof(*tbl))
-> +		return false;
-> +
-> +	is_crb = tbl->start_method != ACPI_TPM2_MEMORY_MAPPED;
-> +	acpi_put_table((struct acpi_table_header *)tbl);
-> +
-> +	return is_crb;
-> +}
-> +
->  static int acpi_pnp_attach(struct acpi_device *adev,
->  			   const struct acpi_device_id *id)
->  {
-> +	if (acpi_pnp_tpm_is_crb(adev))
-> +		return 0;
-> +
->  	return true;
->  }
->  
-> -- 
-> 2.56.1
-> 
+This is part of the faster but worse category.
 
 Br, Jarkko
