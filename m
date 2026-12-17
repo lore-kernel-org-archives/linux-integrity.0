@@ -1,69 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=149.28.215.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797494672;
-	b=a9EaRY5xIHELcsuPj9IWSdS7BvxGL0JQe7HHSG8y65Q9zB5x9j5L0hEIJ3iNH6uoEG4X
-	 TnUURlsTVFK25lE/HxXXAMzg/M5tVg60lN+RL/1Ntg7Q6RdPgDBH2iCmciuZHl/LWLoHF
-	 2xB0uvHBQqi5I8+BssPRWuOItHAULvuWKSFci6XssyZmW/FE4uoVLe5OnPsKxmYRKGSnn
-	 hmScvxCzbjLht8sAJIptQ47j6wNFn6mfimESqvOrLvLu2XQVaKeJm26HwGOtf6qKv+JYS
-	 SY2SmcopFYh0v6V93rTH+1P9es0DAL2o27eKTa5p9QhzRauKtGr6JYDZbIjvSQsPTrA==
+	t=1797497301;
+	b=2R/+Yxrzp0qUPpBAXg5/xhBl1DvKLYhSTrpCx00irk39BLQWwvKYzLtsSl4i8TQVTVN4
+	 +70hk1xdP+L6/hRNWcuyd6gtQfPWUOYFTWl0i1bL1/9DcQ+GtlWSdJ50HLvKJQanSpYgo
+	 8hMDB4iwYBRvnCMM6qAg6SzrYdPXCoXkYVtDJUE7SQzxGBJxxioUivEixBd7AwJyhWuhD
+	 4Cu9b3Qg8cSLMpT0nIdP/2H3AiX1jnaZTS0ekniTJFoGnYXqq+ME+cFp5dYzMFylqrPGc
+	 5oryWuEa3ZbS4IEftqx8A0EV+YkfE+yEqMHfRT1dlVs8YrBZANahPfUKrjW+GLUUa8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797494672;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:Content-Type:Message-ID:Date:
-	 MIME-Version:To:Cc:From:Autocrypt:Subject;
-	bh=cqfQod4HiEIAisPXXQ+kU1znXgtHShrORWmQ37Fy+K4=;
-	b=gl2EyN1lUnaqOzfeiVUKdqmhPqcWBOq+CS5/cmShWdosdMOch2uzPr8SO/dtqbCTtAcB
-	 xHcILU9zj70/T6bMMZyaZ7ON49GZx0NYVDW4yMzn0JNCr0D/IDzKsKAI/bXlelCZf69Ty
-	 oGV91A3Ke1QqlOH2ErW7NmYoM4Sq0JCs2ldPno6zMkpsYtsBztJiv/pKa/uTcdgmzU5jU
-	 9Yz/e2HoCUupMjHaMm9aJMRAQJaJyCr6FteU0Ciz3wb9oUNfjh+GtXG3x/X7bxUi5jJmB
-	 zhY/nLtmrDnMhPSt1Zj9cwToqKF9oJSFU1DgzTtu1kQs+B9z0K+5vnfKDVX0dRf79Wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797497301;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=lcdRRBthmetOaiiMNfKlICz9nLpCbZWfUO4+B4N0bVU=;
+	b=n1meEAxWBrRyhQTufMkjpLKejW41KFULYyt2dC/8XnTOlwH8zWYAEOdK9zlzmVPQgVU5
+	 5SGsLTNQyZBakgHp2MXoIMHLfAIjjaRbNJbqkP7HxziSNdGcEUUU+DDFHWAhk+OeJi5d7
+	 7h7UzDaJTWsBtqZaNKG1iEvrSKh3vrX7c4m4TgfjJMNPpG3EXS7l983mZYKkzfnpiP356
+	 XAUV0Bs2F6vw895+V+4lZSZ/pbWNy8Jz5emq/+Xf6Xq2EzhCnDaQ7tid4WN1GUlFX277l
+	 Vq7tYZkXW4HtQ8+cIEpW8Md3VxDdUHe60xyuVaj+WficatElu5JciyuwOl+7Gz23+tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=myarchieve.net;
-	spf=pass smtp.mailfrom=fe-bounces.myarchieve.net;
-	dkim=pass header.d=myarchieve.net header.i=@myarchieve.net header.a=rsa-sha256 header.s=fe-e311006ed0 header.b=BoVeYiHg;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=TSVvw0lv;
-	arc=none smtp.remote-ip=149.28.215.223
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYzrno75;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90273606A32C
-	for <linux-integrity@vger.kernel.org>; Thu, 17 Dec 2026 08:04:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90273606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=myarchieve.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.myarchieve.net
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E1B69606A681;
+	Thu, 17 Dec 2026 08:48:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=myarchieve.net header.i=@myarchieve.net header.a=rsa-sha256 header.s=fe-e311006ed0 header.b=BoVeYiHg;
-	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=TSVvw0lv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=myarchieve.net;
- h=Subject: Autocrypt: From: Cc: To: MIME-Version: Date: Message-ID:
- Content-Type: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=fe-e311006ed0;
- t=1797494665; bh=cqfQod4HiEIAisPXXQ+kU1znXgtHShrORWmQ37Fy+K4=;
- b=BoVeYiHgF9gPmM+tAyc4EfNGzE/DOjn4MRUfBzH6Dgk6ShMbYpoVqMfcRhPBeA33Djq5H9zwe
- wSdexTHeHGiRAPnXZoTbqzRNcqLo4vlS9FflJG87BeXoSlyXOgy3JzjP37YgGVvSwNxxeAlSro7
- aEEYLuwrO8DaMy0wo2EG1Bs=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Subject: Autocrypt: From: Cc: To: MIME-Version: Date: Message-ID:
- Content-Type: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=default;
- t=1797494665; bh=cqfQod4HiEIAisPXXQ+kU1znXgtHShrORWmQ37Fy+K4=;
- b=TSVvw0lvbPIbq9ps9pMeZqZoXtJ7WeodFTU95GlBh2Fbm/B7M4cf61Ra/34W1mSLLskBpfLVd
- eLVeanMtx9r8p69wVR2iZl+TwbNJwnd5C9N4ppeSUzhxYrpupqoz9Qee7ALzbCA8jjtoolCOjQC
- 7lLlWYRqNEdUo8RmpAnxAok=
-CFBL-Feedback-ID: 6b2397859c6cf0b84f3eba4c:47cb9df77f99fba0bcc8a660371ded4f
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b2397859c6cf0b84f3eba4c
-X-Forward-Email-Sender: rfc822; kaptan@myarchieve.net,
- smtp.forwardemail.net, 149.28.215.223
-X-Forward-Email-Version: 2.19.56
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-Content-Type: multipart/mixed; boundary="------------mjHHAgY4hhbdP325rmh426PV"
-Message-ID: <c3007d3f-7616-4368-af9a-3ef09fcde565@myarchieve.net>
-Date: Thu, 17 Dec 2026 08:04:00 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYzrno75
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id BFA7A1F01564;
+	Thu, 17 Dec 2026 08:48:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797497300;
+	bh=lcdRRBthmetOaiiMNfKlICz9nLpCbZWfUO4+B4N0bVU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UYzrno75/SBQ1OOD5am4Yoay5D17j0SePC5JBX/S08mbDTI2G3CgqFYNK18qtyKnZ
+	 heC99/Ct59wxnqE0fF/G/xf1GrFQULiKJAbVIr7TO9MzOl4u62ZF9WQ4cpQA6o8AyJ
+	 9ykO53YXvCYGXlWQRndceo1LTabDR1zt1hljVYkHsaoo7ej2ObgFSzR4iNYC/feWcU
+	 w4fG8KHAzSWl/pKt1/pPDFerPR/ZrSpcxmtublzQ9+Yt6241/7X1Ev+VswWJJbnCTe
+	 1DBaT2Lwjo76URUkBkdsUdwJ8KS7vP/pDZZScakGh7QCapy9m3p19u4HJn95264E/2
+	 LENIb3fCruQ8Q==
+Date: Thu, 17 Dec 2026 10:48:16 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: jarkko.sakkinen@opinsys.fi, linux-crypto@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-hardening@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org, a.fatoum@pengutronix.de,
+	ardb@kernel.org, david@sigma-star.at, dhowells@redhat.com,
+	dmitry.kasatkin@gmail.com, ebiggers@kernel.org,
+	eric.snowberg@oracle.com, gustavoars@kernel.org, hare@kernel.org,
+	James.Bottomley@hansenpartnership.com, jmorris@namei.org,
+	Jason@zx2c4.com, jgg@ziepe.ca, corbet@lwn.net, kees@kernel.org,
+	zohar@linux.ibm.com, paul@paul-moore.com, kernel@pengutronix.de,
+	peterhuewe@gmx.de, rdunlap@infradead.org, roberto.sassu@huawei.com,
+	serge@hallyn.com, skhan@linuxfoundation.org,
+	upstream+dcp@sigma-star.at, sumit.garg@kernel.org
+Subject: Re: [PATCH v5 37/37] selftests: trusted-keys: Exercise TPMKey
+ policies and key recovery
+Message-ID: <ayOh0N0rA4LCcEUx@kernel.org>
+References: <20261217000802.3450604-38-jarkko@kernel.org>
+ <20261217074342.237968-1-jarkko@kernel.org>
+ <ayOS3wBg816YgUDh@kernel.org>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -73,156 +71,55 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: stable@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>, Jim Broadus <jbroadus@gmail.com>,
- linux-integrity@vger.kernel.org
-From: Kaptan <kaptan@myarchieve.net>
-Autocrypt: addr=kaptan@myarchieve.net; keydata=
- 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
-Subject: Backport request: tpm_tis settle time for Nuvoton 0x00FE (6.12.y,
- 6.18.y)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayOS3wBg816YgUDh@kernel.org>
 
-This is a multi-part message in MIME format.
---------------mjHHAgY4hhbdP325rmh426PV
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+On Thu, Dec 17, 2026 at 09:44:34AM +0200, Jarkko Sakkinen wrote:
+> On Thu, Dec 17, 2026 at 09:43:42AM +0200, Jarkko Sakkinen wrote:
+> > From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+> > 
+> > The TPM2 selftests do not exercise TPMKey policies through trusted keys.
+> > Test hierarchy parents, PolicyAuthValue, PolicyAuthorize and PolicyOR.
+> > Verify that recovered keys unlock dm-crypt volumes and restore EVM keys.
+> > 
+> > Use tpm2sh from Bash to build the policies and load the keys. Skip the
+> > tests if tpm2sh 1.4.6 or newer is unavailable.
+> > 
+> > For modular trusted keys, also test recovery after reloading trusted.ko
+> > and rebinding the TPM driver. Run these tests before dm-crypt pins
+> > trusted.ko and look up the default TPM again after a rebind.
+> > 
+> > Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
+> > Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com/
+> > Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+> 
+> This makes so much more sense.
 
-Hi,
+Additional test [1].
 
-please consider these two commits for 6.12.y and 6.18.y:
+serial_lookup()
+{
+       local key blob result
 
-   c4d52950536b ("tpm: tpm_tis: store entire did_vid")
-   661f4d304960 ("tpm: tpm_tis: Add settle time for some TPMs")
+       key=$(add sealed "$seal")
+       blob=$(keyctl pipe "$key")
+       unlink "$key"
+       blob=$(with_policy "$blob" "$policy")
+       key=$(load_policy "serial-$$-$RANDOM" "$blob")
+       ring_contains "$key"
 
-Both are in mainline since v7.2. The second one depends on the first.
-Neither has a stable tag, but the bug they fix makes the TPM unusable
-on affected boots:
+       keyctl setperm "$key" 0x0a000000
+       result=$(keyctl pipe "$key")
+       [[ $result == *"$policy"* ]]
+       if result=$(keyctl session - keyctl pipe "$key" 2>&1) ||
+          [[ $result != *'keyctl_read_alloc: Permission denied' ]]; then
+               echo 'Expected the other session to be denied access'
+               return 1
+       fi
+       unlink "$key"
+}
 
-   tpm_tis: probe of MSFT0101:00 failed with error -1
+[1] https://lore.kernel.org/linux-nvme/ayOeFw4YZpWJYdBr@kernel.org/
 
-I see this on a Dell OptiPlex 3050 Micro with a Nuvoton TPM 2.0
-(DID_VID 0x00fe1050, RID 0x04) running coreboot with an EDK2 payload.
-It does not happen on every boot. It happens on the first boot after
-flashing and whenever I enter the firmware setup menu before booting,
-and not on a plain boot. The kernel is a 6.8 based distro kernel; the
-probe sequence in tpm_tis_core_init() is the same in 6.12.y.
-
-To see what the chip does I booted with initcall_blacklist=init_tis and
-replayed the sequence from userspace through /dev/mem. The firmware
-hands over with locality 0 active (ACCESS 0xa1). Relinquish followed
-immediately by request:
-
-   good boot:  ACCESS 0x83, then 0xa1 after 2.1 ms (granted)
-   bad boot:   ACCESS 0x83, then 0x81 after 2.2 ms (request dropped,
-               nothing for the next 750 ms)
-
-That is what the commit message of 661f4d304960 describes. Only the
-first relinquish after firmware handoff is affected; later
-relinquish/request pairs are granted right away, and rebinding the
-driver from sysfs brings the TPM up.
-
-Without the fix this needs a rebind workaround in the initramfs before
-anything can use the TPM for unsealing.
-
-Thanks,
-Kaptan
---------------mjHHAgY4hhbdP325rmh426PV
-Content-Type: application/pgp-keys; name="OpenPGP_0x98D76BA4ADA9DE0B.asc"
-Content-Disposition: attachment; filename="OpenPGP_0x98D76BA4ADA9DE0B.asc"
-Content-Description: OpenPGP public key
-Content-Transfer-Encoding: 7bit
-
------BEGIN PGP PUBLIC KEY BLOCK-----
-
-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
-=/P/9
------END PGP PUBLIC KEY BLOCK-----
-
---------------mjHHAgY4hhbdP325rmh426PV--
+Br, Jarkko
