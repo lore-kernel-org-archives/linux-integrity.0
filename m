@@ -1,60 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797564534;
-	b=1uBSzNpV7MaloGgMB+Ct7hse2MN4xLtcPhoRtuYiKEADmnH7Qc1llqAmaTnvZbFWjLbx
-	 gay4kRsKjuNcr1u7xHRDIdBy3aBMtsh79wydex4SyRQiUsLOPDI5oknmy8XcxGK/NLcan
-	 jNdaVXWsJI4cc/zzxMkPR0v39OeDvuJPGR/JMLTAn8eSx6Y70MyIFpjfIpdKPFQIp3YVj
-	 ExBvADjrOrSpykN7V9v+mwYapAKtv7cm3iB9OweSxMzeiY0X6HTK9e0imYy7KFFrGMTT5
-	 ZBJ+y8W7pF11BcmIo9bs/1KnNz/lqwAqfJf8Q2IigtQaVdWWtu+03KC0qdLDJhVF+5w==
+	t=1797566538;
+	b=A5n8bt71GmtcmpS/VP1DIkLZrUcTHuELMsvlxQ9Dl3lQz/CoMRkLOuy446KXn9X2Ehgm
+	 r4SWW7lFtyG5inaZx+8+2BrzGQayIcL8XnKLFCXlyuxP3a1QdMi4A9Un1o8dw/LhcKIn8
+	 8fpQO1hYiAJIJdufNSJ2iNgI9HoemZEBUb6blktzrUpfDLRcf8oeCH64JRFFJQGO+bbK0
+	 5E9oHqyRzarufW0WmPBN3egVRT75eREQs+akwpgMESdMIKP2HeF4IZyXjJvH5RC0YGdtV
+	 /TcRdSippXkKJC7wI4dd1Kquo4YHF7pVEt7lOCgnMjubvf7+qdZBJclGHHeXlBrkxrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797564534;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=v+jHYOf0AKKD6CME7N/6qzt6KJKNEkp1jy4slGPzymc=;
-	b=UOjYhbJ40FgGHZGCAHxf+0+oOZlbhTkb7RlVsOmxg5bwYYZCzl572XSWeO4m30sQiR9w
-	 MUtcYHggaXwm39gJz+uxetqDQLNvcnUocixEVpluQ1UXL06h0k3lvPuIUzF8yQQoZaTuJ
-	 UJZPVTghL2OWbKRQwfQs1ORJZAUGP1B0XKc0a1nPv2yL0p1ayeIqODaDvb9QIVIweOJME
-	 QwWRT63X6vX4u2oUKmLn63M76Vf75sWC1SR2nzU5DPELABHgzKtvJ+JikFRo1lGbimQBy
-	 AhWynBEzBFT4WPPT2LHhzg80gytrUWm5z5gdoh6gbyaxDhDWChHaLKU+oFbFhPGQgZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797566538;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=gU5PLwY8oh6oICc5Oje6GfiH+B+yu8b4mQm0yqew7TM=;
+	b=5sLjeXkaXJMGH18GHcXMWA2Mksy1YED4ap1Gz1dvA/Hhe2Pa36jq1IFdq4yHmsGnlJpp
+	 jsO5EMB0BnAhhVKH3PxGrMpFF0NUISKQt7ot45ugeRAi+3uB2541eoeDue2GYVaxlqdqj
+	 z3qKf1YUc9n69M1JTNTFg07xynS936O3ZFdzl8JIUFQVsd4YTVceYfpxPqycnPeijR8Um
+	 q0zQChO0nBb/QgixGLPIO+R6BIYLzTmq2xZPXzOIX84nmvpftgz1FBUWPimzQPyMo5gmD
+	 xbEyzSFQ2qkNGmDMUvxN2jfoqhrb44he/b18QdJS70Vo9kfDC948GC07BK63I6zRU9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=iu7kox+h;
-	arc=none smtp.remote-ip=115.124.28.124
-Received: from out28-124.mail.aliyun.com (out28-124.mail.aliyun.com [115.124.28.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="M/nuvl51";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 634EF606A69C;
-	Fri, 18 Dec 2026 03:28:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 634EF606A69C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 15107606A31D;
+	Fri, 18 Dec 2026 04:02:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=iu7kox+h
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797564530; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=v+jHYOf0AKKD6CME7N/6qzt6KJKNEkp1jy4slGPzymc=;
-	b=iu7kox+hsLUnVnZjtv95XtetvEf2T4JDwWOXKcf0ki1aVsREcuoSdQW8ca/xxaxD0YhNncOWiwOkWYsYHvtfU7QD4BU1kA4eThaDDNLW1SQqBKVdrXriWDjgvpj5UiquxWoO7hLJNSJgbR47RNFjhLbdILs8TcV0JEJ01XBY3HU=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07709829|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.0529417-0.0036632-0.943395;FP=5752283296436926072|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037032112;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kQijzoX_1797564528;
-Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kQijzoX_1797564528 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Fri, 18 Dec 2026 11:28:49 +0800
-From: Guo Zihao <guozh23@xiaopeng.com>
-To: Peter Huewe <peterhuewe@gmx.de>,
-	Jarkko Sakkinen <jarkko@kernel.org>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Matthew Garrett <matthewgarrett@google.com>,
-	linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3] tpm: efi: reject a final events table with an oversized preboot log
-Date: Fri, 18 Dec 2026 11:28:48 +0800
-Message-ID: <20261218032848.791385-1-guozh23@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M/nuvl51
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 11D711F000D9;
+	Fri, 18 Dec 2026 04:02:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797566537;
+	bh=gU5PLwY8oh6oICc5Oje6GfiH+B+yu8b4mQm0yqew7TM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=M/nuvl51Li0+yZ6J4Svg/cubEu7xBEkpI3M+nECWvOKlmZ6zXI0P4dsZJrfpk/v8u
+	 BalT0BOiwaPcoy5zoSMIgjMIBXyWc1ttn3x+TOvp9/TEvvlZ88rfB0jAeUHC53B4kH
+	 LKNP21Z0Uid+O65ZOlrZI7YFs2C6VLVf8RNw5iya5x1nZ+B9i6ctHXnJ1q134vEgeB
+	 +XE2cFkb4Q68nC/IKr5yJ+wbFYRlDGYo1btFIPCGR14nxwKJvGAqCuUI3nmn8NjjXI
+	 1SObzyaMejT3mlcC35Q04PlCADha7ePJT8HC76O8rPSFL6E/Ygg1AolWuwA1gzGAij
+	 Oh7ayoE5Xbvsg==
+Date: Fri, 18 Dec 2026 06:02:13 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Hannes Reinecke <hare@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
+	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: Re: [PATCH v5 00/38] KEYS: trusted: Embedded TPMKey policy
+Message-ID: <aySwRbKPyFq-i5fp@kernel.org>
+References: <20261217235106.2732079-1-jarkko@kernel.org>
+ <aySFAiD6byH5-1Zs@kernel.org>
+ <aySkmM5yK6Jt0HHs@kernel.org>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -64,77 +80,61 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aySkmM5yK6Jt0HHs@kernel.org>
 
-The preboot portion recorded in the main event log is subtracted from
-the size of the final events table taken from the firmware:
+On Fri, Dec 18, 2026 at 05:12:28AM +0200, Jarkko Sakkinen wrote:
+> On Fri, Dec 18, 2026 at 02:57:38AM +0200, Jarkko Sakkinen wrote:
+> > On Fri, Dec 18, 2026 at 01:50:28AM +0200, Jarkko Sakkinen wrote:
+> > > ...
+> > 
+> > Mind the few minor Sashiko issues, I think this is the first version I
+> > can fully stand behind.
+> > 
+> > And it also pushes forward lockdown-hibernate progress.
+> 
+> Sashiko issues were easy to sort out.
+> 
+> I also s/tpm2_sessions_init/tpm2_integrity_init/ as after these changes
+> that fits taxonomically better.
+> 
+> Finally, to help with QA of features like this I brought back a feature
+> to tpm2sh that I removed year ago because the core tpm2-protocol crate
+> was too immature then.
+> 
+> Taking the benefit of tpm2-protocols complex zerocopy pointer types for
+> the on-wire data, the upcoming tpm2sh version can:
+> 
+> 	tpm2sh serve --vtpm <path to persistent storage>
+> 
+> I also made the interface compatible with QEMU's wirings used normally
+> for swtpm. This can be equally used as TPM emulator in kernel testing.
+> 
+> As of now, I would recommend swtpm tho because this is still a new and
+> immature feature.  Not yet available but ought to be soon...
 
-/*
- * The 'final events log' size excludes the 'final events preboot log'
- * at its beginning.
- */
-final_events_log_size -= log_tbl->final_events_preboot_size;
+Making a release:
 
-Both sizes come from EFI configuration tables and are not validated
-against each other. A final events table claiming a preboot portion
-larger than the table itself makes final_events_log_size go negative.
-The size passed to the following devm_krealloc() is computed in
-unsigned arithmetic and wraps, and the memcpy() that appends the final
-events log uses the negative value as its length, running far past the
-buffer.
+	commit f6cc56a64b0dc5e936cf95550a9112aa3a3cf245 (HEAD -> main, tag: 1.5.2)
+	Author: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+	Date:   Fri Dec 18 05:57:02 2026 +0200
 
-This is not pure hardening. The subtraction is a regression from
-166a2809d65b: before that commit the preboot size was never subtracted,
-so a malformed table was harmless. The same underflow is not
-hypothetical either: commit 48cff270b037 ("tpm: efi: Use local variable
-for calculating final log size") fixed it for the repeated-load case,
-with an __memcpy() oops in the commit message, and went to stable with
-the same Fixes tag. That change moved the size to a local variable but
-kept the subtraction, so a single call with a self-contradictory table
-still underflows. Firmware tables in this function have needed fixes
-repeatedly (05c8c1ff81ed, b4f1874c6216, 80a6c216b16d), and nothing in
-the TCG spec constrains the two sizes against each other.
+	    Bump the version to 1.5.2
+	    
+	    Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-The boot path has no way to fix up such a table, so fail the final
-events log instead of appending from it. Warn before dropping it, so
-a malformed firmware table leaves a trace instead of a silently
-missing final events log.
+	commit df6f7238f24ab2ee9a8f04c09ff4f9196c00f3c1 (origin/main, origin/HEAD)
+	Author: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+	Date:   Fri Dec 18 05:54:28 2026 +0200
 
-Fixes: 166a2809d65b ("tpm: Don't duplicate events from the final event log in the TCG2 log")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
----
+	    tpm2sh: Serve a persistent TPM emulator to QEMU on Linux
+	    
+	    The in-process emulator loses its hierarchy keys at exit and has no
+	    external transport. Add a QEMU control socket and command channel for
+	    one guest. Require an explicit --vtpm directory, lock it before binding
+	    and atomically persist hierarchy keys and persistent objects there.
+	    
+	    Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-v3: Explain why this is a bug fix and not pure hardening, as asked by
-    Jarkko Sakkinen. No code changes.
-v2: Add a pr_warn() before dropping the final events log, as suggested
-    by Ard Biesheuvel, so a malformed firmware table leaves a trace.
-
-Sorry for the delay on this one: Jarkko's reply ended up in a mail
-folder I do not watch, and I only found it when I went back over the
-thread.
-
- drivers/char/tpm/eventlog/efi.c | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/drivers/char/tpm/eventlog/efi.c b/drivers/char/tpm/eventlog/efi.c
-index 4e9d7c2bf32ee..76860f9a25de4 100644
---- a/drivers/char/tpm/eventlog/efi.c
-+++ b/drivers/char/tpm/eventlog/efi.c
-@@ -82,6 +82,13 @@ int tpm_read_log_efi(struct tpm_chip *chip)
- 		goto out;
- 	}
- 
-+	if (log_tbl->final_events_preboot_size > final_events_log_size) {
-+		pr_warn("UEFI TPM final events table has an oversized preboot log: %u > %d\n",
-+			log_tbl->final_events_preboot_size,
-+			final_events_log_size);
-+		goto out;
-+	}
-+
- 	/*
- 	 * The 'final events log' size excludes the 'final events preboot log'
- 	 * at its beginning.
--- 
-2.50.1
-
+Br, Jarkko
