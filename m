@@ -1,45 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797578265;
-	b=LvfX9+Y43AMXQWSnoFTHE7Noalo4z+jOzsZJofTFJPszNTwpmwOXK7eD3RZGZy7pwcGJ
-	 7FyuhLCZSoEsGs0s/w9bCgAIRlXaCJQMaWCqZemnAa2X7yTov/DFUqttRQidy9t+IS0Jj
-	 t6fq4AoPURI8yrvCTqLzQ3GX8PwXn3bst1aGCjRMQTMK6l07FlzZclADPFBud9je5wLtj
-	 wGsbUqpakSIhW/hHkvqNFz5GOjCuVkJk/sHE/7CfSf+D+zd3GZHv8wLeBmrtlMcVfzZhs
-	 /mB3vUQdl2bwU2pO3/bT7QT4yk8rFEq3NE+1tH3ve3pgJYjf5R0/GnQQXViNw0+8NaQ==
+	t=1797589392;
+	b=yDIF+ce0nVw3QJtXnrREVA/Cx3UmOAAJ5Cwwinj7l3WNRPZ3jhO6nI+lcPzb7eY07qqN
+	 ob+fT23+s1ptn/iJ1bnJ8Z9WM0jZdg/NIh5ADz00TXPXP7U6r/TJRkntvjadYjKwxEfDS
+	 J/6t9ql87RVUdbZ1rwXvb82wLU0JbQIaBjsJYIG7/pCvnhz6luNarsXBw0hAy3W22ZYu4
+	 cjy1NZCa95VfjaL9xYnubGVB8UpHsZo6EDXisrJ9Ed4EVKmEJV+nVtiWVl2o2kOem6NUf
+	 tWGQm0PZOVC248gN0sxBbhdZz7PIv+UCQw2pWruYULGFRdP4K8XFxT5iPp7p4nnYtvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578265;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=YIVBCqsB0cxPYBog1pMPwL40evCfZrMn+NVyGx8HtBg=;
-	b=qPJYWVwxJAGYY5ubaRpkGUxF1lHG9CL6edqkkBfqaOcyVF5fgkuXWIIcF6fPoRK7L3hN
-	 h/C96qqFl/0BsfQ0DDoyd05QRDDfJBRTSn7l4IJr5lgzAB6jGQEVgDGBINkDfLbn3kK/y
-	 ritWyV6T/ZZ8/ksiO9N3TB+8Rq04B93k1+FQWYCQxTQY5P94zsQJ5uYiigwqJw6ZIj/Kv
-	 rovXAomFUo+AL0xT3p5pjJX9oowxWd6nfA2XworL7H/sIqRR6aGU95gmfDbJNemSubLek
-	 DXs7deDnhXTH8MSHrNXrt8UPTdFvtg/ElqXa5cJCUQAW2s6Llt0uS5t2fO2zMPlUhNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589392;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=Qodh0wOWisVxnOJAGrHMKvTidxGVZCruEa9I6iB/Jr8=;
+	b=B/t26dwc0+K5drf44oX0ZqGvLQEsX0odhNpPLZw1H4kOkTHzXhxbYvZnpn6EDV02+ErV
+	 7u3AhIjLWyZR5PojIV1zisjji5ZA/m4KalvFYVGs7vKu5q1EbljTi4mqfNORN1uWd9Xdc
+	 rmzi+yWDYFM405bdaBkUMi3qoMrWZFueJXPDsZwWeoWoicObc2UBs1kMll6RhkCVV4lyb
+	 rqZT6TLPq7LTrzX/bgRDPToTno89PdeaKyLx0z2HRJ87QpYoM2f2xXIuvmIbhV8BfqMre
+	 aDuyJUFJBewSbFt0EdMi1A8mQyWVBLY2Z3UWxLFXoTt2LbwrEicEdH2U6mr/ekXIu/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dg+zEk9u;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=amutable.com;
+	spf=pass smtp.mailfrom=amutable.com;
+	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=W55s3zUo;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72DE4606A32D;
-	Fri, 18 Dec 2026 07:17:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 063E7606A6A7
+	for <linux-integrity@vger.kernel.org>; Fri, 18 Dec 2026 10:23:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 063E7606A6A7
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dg+zEk9u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68EE61F000D9;
-	Fri, 18 Dec 2026 07:17:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797578265;
-	bh=YIVBCqsB0cxPYBog1pMPwL40evCfZrMn+NVyGx8HtBg=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Dg+zEk9u/4UtRrX9jhN1l6953bP9xo3yzfIzmDze4TL2dP8SHMpM6qpVqyVmprxIf
-	 ItRV7+PZLqdNK9Y6kObEUboBZjRuPbkb6OHs8YJJYn5dPqIzQX7QSZ/Z0ijexik7Y0
-	 6lgvHO19Eyc6qhLxgmFOifhriqaA/POXgWoAM9nqmE1fS1IGqrkn+9iSb0Qxw5c49V
-	 Ai+mmSk9199bFjF5tu65VaEwVMlOomiQWk+/aHGOvTihfpKujj0U4V2m3suWWmYB8l
-	 ZVfk7KgkPlD0kJHrhxMUJg1oIRboLIt3hmOx5W+SqQwdYoc2erfL7MGCMEe9TuAljs
-	 FB0/mblKfuvCA==
+	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=W55s3zUo
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc39f8eb98so12948555e9.3
+        for <linux-integrity@vger.kernel.org>; Fri, 18 Dec 2026 02:23:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1797589390; x=1798194190; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=Qodh0wOWisVxnOJAGrHMKvTidxGVZCruEa9I6iB/Jr8=;
+        b=W55s3zUoyvqDtV/audPZeo3Qqu9vIOrdflEvx1WpxMgZP3cN3992JGGtkMw1ZcR23S
+         nSNFZjU/k6Y0ktGp9u5/VqWgbs+LtbmQf1JOPIOkw44JoVR2AmV8aRHevwR5wKRsXNAK
+         i+PqlsMdsA1wlqGG8QrfkrlGa3Lkr7/rCN4ViPs/01iGyLIRAbKvZ20JKqZ21/RzdyeY
+         Ffu34A1CxG/AxXBm2Ec3KqVyEMGz0555MsTAkd5sGzEtdhj+dyuUntOWImNsc5CnuPau
+         SS/obKkP5/OjJXFrIy6OD3gt6N3TaWZbwaRozeB3hfzdtyYuARjoLoNbfZORg6/Y/EL0
+         2zmw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797589390; x=1798194190;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Qodh0wOWisVxnOJAGrHMKvTidxGVZCruEa9I6iB/Jr8=;
+        b=jysE1NfYpOAEyZaBN3ZMWrW82rHEk0IkskV1BaDqSLvouCUk2Up0uGKWF1lWAh9W22
+         2jVgwtdlLzsJYQ6smjVSsApXUN06tZvPI6U3W00y8orUnUCng59lrh9KhNol5dDLOcva
+         /gZhJcMpAfO4WD60PA6DYtfkSDDJeoUmKvl0/adalR8sObb0DrBY+0UTRvzJmOCxHP6f
+         7TZiZPPjMqXkpdpj5RjgXSiJ43hVWF3XtsyMaVQqO5muGucdsYl+KtNK/OWDqaC66CVX
+         FkP6NYSFz/igfr1jVwh+p0mg9j++XT2u5O5RFowtwuj1JBPAD+HETp2eu7+ji08PilWU
+         DI7g==
+X-Forwarded-Encrypted: i=1; AL+hErHpD9uLQlRBFDS4+LTGAK1zLO/MtVj6RhwZ1QPbS/EEr1GUe95Uw659Xr6rxUOIvfn3UTT9wE5aaZr+by19muI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH1Af2VY7s4S2DW8uEbaZxmmq9gvlHh22h9jDeqF6FjuyZLaWau
+	E5lXatu1yj6htKAKSg4m22iSX/z0Zst8HB0auDwmMq26n3nPObaAT9j0abenvw6hAUH1
+X-Gm-Gg: AZFdTZcQN2r337uulZKnNLj3IZw8Fu9bDyvyUEMBXAUp64X5mTegphZXclnQOcGzx1f
+	4i/eWxj+PYrFF0kEYUVfTHbbd1fRFjrSfp6WBuzuChCX1TibbuOVI4e+cV+Nqx1NwwU+TraX8id
+	d6Ubupi/rcZjc0QwuIPwkDQtEVBHr2NzZxBMHOo5rx2wkO/bvYV+g5WdtloHAoaaplxNPz08bju
+	vz/dnMMyXsAsX0xkjKOC7Vm1lvUil80GJYzM5++7ZKZfE3+ONEjioNCsXOy0Lch0haniANsdBkc
+	w0pkHtdSsAQY7RR1GG0r7NwLG+DBME9gvIYX30rlWwJJJnRuhvZaCNcGgMzBWJzkI4NK4Jmde0I
+	4syBzXWtHzbMNaVzqyAHkwvXB/Oz8exr+B++tHvGVKvNabZc9PR9mVR/L/cw8Cg2uh7ExjTR+7O
+	Tu1ImY8HySz63/yrfTpzyEAMtnTXse1QTCU1Vh5ZT2VUrIYb2yRVpbcRJY1Lp+N2SQI+w6l9B5K
+	F7i2XzPonO32NjSm3gjbzLF/q2IwJTbumtOwTxAeRZlc2u8YgZAB9FnVfR+Qs9XGoI77YlemdgB
+	3W0h0YXkUpx+SPgBJV/7cLPFvVBzRTr6hJjjHVprOH3TBzk6gTNLi62KKq+CrboULgckggRI7iZ
+	SodlqwqDX/nrpXX0MTuUYpwhLgk3ZYA==
+X-Received: by 2002:a05:600c:628c:b0:4bd:9417:6a0 with SMTP id 5b1f17b1804b1-4bd9e0cb19cmr77352695e9.20.1797589390374;
+        Fri, 18 Dec 2026 02:23:10 -0800 (PST)
+Received: from [10.0.0.233] (tmo-074-49.customers.d1-online.com. [80.187.74.49])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfcaf37sm278940075e9.11.2026.12.18.02.23.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 02:23:09 -0800 (PST)
+Message-ID: <cbfb4a4d1fc0a243598afb8ee6717265509ed7b5.camel@amutable.com>
+Subject: Re: [PATCH] ima: don't print the raw value of a kuid_t
+From: Alexander Mikhalitsyn <alex@amutable.com>
+To: Mimi Zohar <zohar@linux.ibm.com>, "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Josef Bacik <josef@bacik.io>, Roberto Sassu <roberto.sassu@huawei.com>, 
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric Snowberg
+ <eric.snowberg@oracle.com>, 	linux-integrity@vger.kernel.org,
+ linux-security-module@vger.kernel.org, 	linux-kernel@vger.kernel.org
+Date: Fri, 18 Dec 2026 11:23:08 +0100
+In-Reply-To: <bee2ef91348bd2a7fa081f969b805ecf19ede760.camel@linux.ibm.com>
+References: <20261215-b4-ima-show-ids-v1-1-ab25149a44c5@bacik.io>
+		 <85375dc867b33a59cc40e5ea8e6b5fc74cc27b28.camel@linux.ibm.com>
+		 <ayMJqQ8tNQvMmQ7x@hallyn.com>
+	 <bee2ef91348bd2a7fa081f969b805ecf19ede760.camel@linux.ibm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -49,390 +106,61 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v5 2/3] tpm: Introduce Qualcomm TPM driver
-From: Sumit Garg <sumit.garg@kernel.org>
-To: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
-Cc: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>, 
- Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, 
- Peter Huewe <peterhuewe@gmx.de>, Jarkko Sakkinen <jarkko@kernel.org>, 
- Jason Gunthorpe <jgg@ziepe.ca>, linux-arm-msm@vger.kernel.org, 
- op-tee@lists.trustedfirmware.org, linux-kernel@vger.kernel.org, 
- linux-integrity@vger.kernel.org
-In-Reply-To: <20261120-tpm_qcom_driver-v5-2-3d9321ace107@oss.qualcomm.com>
-References: <20261120-tpm_qcom_driver-v5-0-3d9321ace107@oss.qualcomm.com>
- <20261120-tpm_qcom_driver-v5-2-3d9321ace107@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 12:47:33 +0530
-Message-Id: <179757825319.126338.2950667791858631824.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=11781;
- i=sumit.garg@kernel.org; h=from:subject:message-id;
- bh=skKARkakNwIptwh9THCQHlbAbjh4fXE2vKNSJVf8U/c=;
- b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJV7glo+k9huuKw2y561v+2wlUq/68863XcluT+f07XX
- NunZrdDO0pZGMS4GGTFFFlSv36btk3oX22o1QkemDmsTCBDGLg4BWAiRz4yMlybu/Bq38GkjfxX
- 3L8tXn1HzXqN7rzTdq/Ej9VYCrabrNjP8L9k5TK9L/8XzncWNMnfrMfd92/D+x1Cmfuf3ToyqTw
- z/RQrAA==
-X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
- fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
 
-> Add a TPM chip driver for platforms where a TPM 2.0 instance is
-> implemented by a Trusted Application (TA) running in Qualcomm's Trusted
-> Execution Environment (QTEE), reachable over the QCOMTEE object-IPC
-> transport.
-> 
-> The driver discovers the qcom.tz.tpm TEE-bus device, opens a session
-> with the TPM TA, and register with tpm interface. This exposes the TA
-> through the standard /dev/tpm interface and the existing tpm2 command
-> layer. OS need not be aware underlying TPM instance is dTPM or fTPM.
-> 
-> Signed-off-by: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
->
-> diff --git a/drivers/char/tpm/Kconfig b/drivers/char/tpm/Kconfig
-> index 5f672f2c01b0..05d704ed3632 100644
-> --- a/drivers/char/tpm/Kconfig
-> +++ b/drivers/char/tpm/Kconfig
-> @@ -243,6 +243,15 @@ config TCG_FTPM_TEE
->  	help
->  	  This driver proxies for firmware TPM running in TEE.
->  
-> +config TCG_QCOM
-> +	tristate "Qualcomm TEE based TPM Interface"
-> +	depends on QCOMTEE
-> +	help
-> +	  This driver provides interface to run TPM instances with Trustzone
-> +	  having Qualcomm TPM TA running in Qualcomm TEE.
-> +	  The mechanism uses the object-IPC based transport provided by
-> +	  QCOMTEE.
-> +
->  config TCG_SVSM
->  	tristate "SNP SVSM vTPM interface"
->  	depends on AMD_MEM_ENCRYPT
-> diff --git a/drivers/char/tpm/Makefile b/drivers/char/tpm/Makefile
-> index 5b5cdc0d32e4..471cbf49afd2 100644
-> --- a/drivers/char/tpm/Makefile
-> +++ b/drivers/char/tpm/Makefile
-> @@ -45,5 +45,6 @@ obj-$(CONFIG_TCG_CRB) += tpm_crb.o
->  obj-$(CONFIG_TCG_ARM_CRB_FFA) += tpm_crb_ffa.o
->  obj-$(CONFIG_TCG_VTPM_PROXY) += tpm_vtpm_proxy.o
->  obj-$(CONFIG_TCG_FTPM_TEE) += tpm_ftpm_tee.o
-> +obj-$(CONFIG_TCG_QCOM) += tpm_qcom.o
->  obj-$(CONFIG_TCG_SVSM) += tpm_svsm.o
->  obj-$(CONFIG_TCG_LOONGSON) += tpm_loongson.o
-> diff --git a/drivers/char/tpm/tpm_qcom.c b/drivers/char/tpm/tpm_qcom.c
-> new file mode 100644
-> index 000000000000..4be939134ea1
-> --- /dev/null
-> +++ b/drivers/char/tpm/tpm_qcom.c
-> @@ -0,0 +1,410 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + *
-> + */
-> +
-> +#include <linux/bitfield.h>
-> +#include <linux/sizes.h>
-> +#include <linux/slab.h>
-> +#include <linux/tee.h>
-> +#include <linux/tee_drv.h>
-> +#include <linux/tpm.h>
-> +#include <linux/uuid.h>
-> +
-> +#include "tpm.h"
-> +
-> +#define QCOMTEE_ROOT_OP_REG_WITH_CREDENTIALS	5
-> +#define QCOMTEE_OP_CLIENT_ENV_OPEN		0
-> +#define QCOMTEE_MSG_OBJECT_OP_RELEASE		GENMASK(15, 0)
-> +
-> +#define QCOMTEE_TPM_OP_SEND_COMMAND	0
-> +
-> +/* UID of the "qcom.tz.tpm" service */
-> +#define QCOMTEE_TPM_UID			81
-> +
-> +/* Max buffer size supported by TPM TA */
-> +#define TPM_QCOM_REQ_RSP_SIZE		SZ_4K
-> +
-> +#define QCOMTEE_TPM_GET_TA_VERSION_ID	0x1000U
-> +#define QCOMTEE_TPM_TA_VERSION_MAJOR	GENMASK(31, 16)
-> +#define QCOMTEE_TPM_TA_VERSION_MINOR	GENMASK(15, 0)
-> +
-> +struct tpm_qcom_ta_version_req {
-> +	u32 command_id;
-> +} __packed;
-> +
-> +struct tpm_qcom_ta_version_resp {
-> +	u32 status;
-> +	u32 command_id;
-> +	u32 version_num;
-> +} __packed;
-> +
-> +#define QCOMTEE_TPM_TYPE_ID		0x80000U
-> +#define QCOMTEE_TPM_TYPE_DTPM		0x6454504dU
-> +#define QCOMTEE_TPM_TYPE_FTPM		0x6654504dU
-> +
-> +struct tpm_qcom_type_req {
-> +	u32 command_id;
-> +} __packed;
-> +
-> +struct tpm_qcom_type_resp {
-> +	u32 command_id;
-> +	u32 status;
-> +	u32 tpm_type;
-> +} __packed;
-> +
-> +/*
-> + * dTPM SPI transfer optimization:
-> + * TRANSFER_START before a burst of commands, TRANSFER_END once done.
-> + */
-> +#define QCOMTEE_TPM_TRANSFER_ID		0x2U
-> +#define QCOMTEE_TPM_TRANSFER_END	0
-> +#define QCOMTEE_TPM_TRANSFER_START	1
-> +
-> +struct tpm_qcom_transfer_req {
-> +	u32 command_id;
-> +	u32 transfer_state;
-> +} __packed;
-> +
-> +struct tpm_qcom_transfer_resp {
-> +	u32 command_id;
-> +	u32 status;
-> +} __packed;
-> +
-> +struct tpm_qcom_private {
-> +	struct tpm_chip *chip;
-> +	struct device *dev;
-> +	struct tee_context *ctx;
-> +	struct tee_param_objref tpm_svc_obj;
-> +	bool is_dtpm;
-> +};
-> +
-> +/* UUID of the QTEE-bus device representing the TPM TA. */
-> +static const uuid_t tpm_qcom_uuid =
-> +	UUID_INIT(0xaabcb593, 0x7083, 0x5536,
-> +		  0xac, 0x27, 0x3d, 0x2d, 0x89, 0x41, 0x9d, 0xdb);
-> +
-> +static void tpm_qcom_release_object(struct tee_context *ctx,
-> +				    struct tee_param_objref object)
-> +{
-> +	struct tee_ioctl_object_invoke_arg inv_arg = {};
-> +
-> +	inv_arg.id = object.id;
-> +	inv_arg.op = QCOMTEE_MSG_OBJECT_OP_RELEASE;
-> +	inv_arg.num_params = 0;
-> +
-> +	tee_client_object_invoke_func(ctx, &inv_arg, NULL);
-> +}
-> +
-> +static int tpm_qcom_get_client_env_obj(struct device *dev,
-> +				       struct tee_context *ctx,
-> +				       struct tee_param_objref *client_env_obj)
-> +{
-> +	struct tee_ioctl_object_invoke_arg inv_arg = {};
-> +	struct tee_param param[2] = {};
-> +	int ret;
-> +
-> +	inv_arg.id = TEE_OBJREF_NULL;
-> +	inv_arg.op = QCOMTEE_ROOT_OP_REG_WITH_CREDENTIALS;
-> +	inv_arg.num_params = 2;
-> +
-> +	param[0].attr = TEE_IOCTL_PARAM_ATTR_TYPE_OBJREF_INPUT;
-> +	param[0].u.objref.id = TEE_OBJREF_NULL;
-> +	param[1].attr = TEE_IOCTL_PARAM_ATTR_TYPE_OBJREF_OUTPUT;
-> +
-> +	ret = tee_client_object_invoke_func(ctx, &inv_arg, param);
-> +	if (ret < 0 || inv_arg.ret != 0) {
-> +		dev_err(dev, "get client env obj failed: ret=%d, invoke_ret=0x%x\n",
-> +			ret, inv_arg.ret);
-> +		return ret ?: -EIO;
-> +	}
-> +
-> +	*client_env_obj = param[1].u.objref;
-> +	return 0;
-> +}
-> +
-> +static int tpm_qcom_get_svc_obj(struct device *dev,
-> +				struct tee_context *ctx,
-> +				struct tee_param_objref client_env_obj,
-> +				struct tee_param_objref *tpm_svc_obj)
-> +{
-> +	struct tee_ioctl_object_invoke_arg inv_arg = {};
-> +	struct tee_param param[2] = {};
-> +	u32 tpm_uid = QCOMTEE_TPM_UID;
-> +	int ret;
-> +
-> +	inv_arg.id = client_env_obj.id;
-> +	inv_arg.op = QCOMTEE_OP_CLIENT_ENV_OPEN;
-> +	inv_arg.num_params = 2;
-> +
-> +	param[0].attr = TEE_IOCTL_PARAM_ATTR_TYPE_UBUF_INPUT;
-> +	param[0].u.ubuf = (struct tee_param_ubuf){ .addr = &tpm_uid,
-> +						    .size = sizeof(tpm_uid) };
-> +	param[1].attr = TEE_IOCTL_PARAM_ATTR_TYPE_OBJREF_OUTPUT;
-> +
-> +	ret = tee_client_object_invoke_func(ctx, &inv_arg, param);
-> +	if (ret < 0 || inv_arg.ret != 0) {
-> +		dev_err(dev, "get TPM service obj failed: ret=%d, invoke_ret=0x%x\n",
-> +			ret, inv_arg.ret);
-> +		return ret ?: -EIO;
-> +	}
-> +
-> +	*tpm_svc_obj = param[1].u.objref;
-> +	return 0;
-> +}
-> +
-> +static int tpm_qcom_send_command(struct tpm_qcom_private *pvt_data,
-> +				 void *req, size_t req_len, void *resp,
-> +				 size_t *resp_len)
-> +{
-> +	struct tee_ioctl_object_invoke_arg inv_arg = {};
-> +	struct tee_param param[3] = {};
-> +	u8 locality_arg = 0;
-> +	int ret;
-> +
-> +	inv_arg.id = pvt_data->tpm_svc_obj.id;
-> +	inv_arg.op = QCOMTEE_TPM_OP_SEND_COMMAND;
-> +	inv_arg.num_params = 3;
-> +
-> +	param[0].attr = TEE_IOCTL_PARAM_ATTR_TYPE_UBUF_INPUT;
-> +	param[0].u.ubuf = (struct tee_param_ubuf){ .addr = &locality_arg,
-> +						   .size = sizeof(locality_arg) };
-> +	param[1].attr = TEE_IOCTL_PARAM_ATTR_TYPE_UBUF_INPUT;
-> +	param[1].u.ubuf = (struct tee_param_ubuf){ .addr = req, .size = req_len };
-> +	param[2].attr = TEE_IOCTL_PARAM_ATTR_TYPE_UBUF_OUTPUT;
-> +	param[2].u.ubuf = (struct tee_param_ubuf){ .addr = resp, .size = *resp_len };
-> +
-> +	ret = tee_client_object_invoke_func(pvt_data->ctx, &inv_arg, param);
-> +	if (ret < 0 || inv_arg.ret != 0) {
-> +		dev_err(pvt_data->dev,
-> +			"send_command invoke ret: %d, err: 0x%x\n",
-> +			ret, inv_arg.ret);
-> +		return ret ?: -EINVAL;
-> +	}
-> +
-> +	*resp_len = param[2].u.ubuf.size;
-> +
-> +	return 0;
-> +}
-> +
-> +static int tpm_qcom_get_ta_details(struct tpm_qcom_private *pvt_data)
-> +{
-> +	struct tpm_qcom_ta_version_req ver_req = {
-> +		.command_id = QCOMTEE_TPM_GET_TA_VERSION_ID,
-> +	};
-> +	struct tpm_qcom_ta_version_resp ver_resp;
-> +	size_t resp_len = sizeof(ver_resp);
-> +	struct tpm_qcom_type_req type_req = {
-> +		.command_id = QCOMTEE_TPM_TYPE_ID,
-> +	};
-> +	struct tpm_qcom_type_resp type_resp;
-> +	int ret;
-> +
-> +	ret = tpm_qcom_send_command(pvt_data, &ver_req, sizeof(ver_req),
-> +				    &ver_resp, &resp_len);
-> +	if (ret < 0 || resp_len < sizeof(ver_resp) || ver_resp.status != 0)
-> +		return ret ?: -EIO;
-> +
-> +	dev_info(pvt_data->dev, "TPM TA version %lu.%lu\n",
-> +		 FIELD_GET(QCOMTEE_TPM_TA_VERSION_MAJOR, ver_resp.version_num),
-> +		 FIELD_GET(QCOMTEE_TPM_TA_VERSION_MINOR, ver_resp.version_num));
-> +
-> +	resp_len = sizeof(type_resp);
-> +	ret = tpm_qcom_send_command(pvt_data, &type_req, sizeof(type_req),
-> +				    &type_resp, &resp_len);
-> +	if (ret < 0 || resp_len < sizeof(type_resp) || type_resp.status != 0)
-> +		return ret ?: -EIO;
-> +
-> +	switch (type_resp.tpm_type) {
-> +	case QCOMTEE_TPM_TYPE_FTPM:
-> +		dev_info(pvt_data->dev, "TPM type: fTPM\n");
-> +		pvt_data->is_dtpm = false;
-> +		break;
-> +	case QCOMTEE_TPM_TYPE_DTPM:
-> +		dev_info(pvt_data->dev, "TPM type: dTPM\n");
-> +		pvt_data->is_dtpm = true;
-> +		break;
-> +	default:
-> +		dev_err(pvt_data->dev, "unsupported TPM type: 0x%08x\n",
-> +			type_resp.tpm_type);
-> +		return -EIO;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +/* fTPM does not implement this command and to be invoked via dtpm only. */
-> +static int tpm_qcom_transfer(struct tpm_qcom_private *pvt_data,
-> +			     u32 transfer_state)
-> +{
-> +	struct tpm_qcom_transfer_req req = {
-> +		.command_id = QCOMTEE_TPM_TRANSFER_ID,
-> +		.transfer_state = transfer_state,
-> +	};
-> +	struct tpm_qcom_transfer_resp resp;
-> +	size_t resp_len = sizeof(resp);
-> +	int ret;
-> +
-> +	ret = tpm_qcom_send_command(pvt_data, &req, sizeof(req), &resp,
-> +				    &resp_len);
-> +	if (ret < 0 || resp_len < sizeof(resp) || resp.status != 0)
-> +		return ret ?: -EIO;
-> +
-> +	return 0;
-> +}
-> +
-> +static int tpm_qcom_cmd_ready(struct tpm_chip *chip)
-> +{
-> +	struct tpm_qcom_private *pvt_data = dev_get_drvdata(chip->dev.parent);
-> +
-> +	if (!pvt_data->is_dtpm)
-> +		return 0;
-> +
-> +	return tpm_qcom_transfer(pvt_data, QCOMTEE_TPM_TRANSFER_START);
+On Wed, 2026-12-16 at 18:56 -0500, Mimi Zohar wrote:
+> On Wed, 2026-12-16 at 15:59 -0600, Serge E. Hallyn wrote:
+> > On Wed, Dec 16, 2026 at 04:49:49PM -0500, Mimi Zohar wrote:
+> > > Hi Josef,
+> > >=20
+> > > On Wed, 2026-12-16 at 15:18 -0500, Josef Bacik wrote:
+> > > > ima_policy_show() prints the raw values of kuid_t and kgid_t,
+> > > > which only
+> > > > happen to be the ids in the initial user namespace.
+> > > >=20
+> > > > Use from_kuid() and from_kgid() instead.=C2=A0 No functional change=
+.
+> > > >=20
+> > > > Signed-off-by: Josef Bacik <josef@bacik.io>
+> > >=20
+> > > The patch looks fine, but what is the motivation for it? Reading
+> > > the securityfs
+> > > IMA policy file requires CAP_SYS_ADMIN in the initial user
+> > > namespace, so the IDs
+> > > displayed will be the same as before.
+> > >=20
+> > > Is there a cover letter, or a link to an LWN article, that
+> > > explains the reason
+> > > for the change?
+> >=20
+> > And again, as with
+> > 20261215-b4-safesetid-ids-v1-1-17f381ae737c@bacik.io=C2=A0,
+> > the from_kuid(&init_user_ns, kuid) is effectively the same as
+> > __kuid_val(kuid),
+> > just with a bit more work.
+>=20
+> Josef,
+>=20
+> As I said above, the patch looks fine. However, I don't understand
+> why it's
+> needed. Is it preparation for changes to kuid_t/kgid_t?=C2=A0 If so, the
+> patch
+> description should say so.
 
-As per your reply to Amir on v2, TRANSFER_START is only an optimization hint
-for the dTPM SPI transfer. Do we really want to fail every TPM command if
-it fails? tpm_try_transmit() aborts the command on a cmd_ready() error,
-while the go_idle() return value is ignored anyway.
+Dear friends,
 
-> +}
-> +
-> +static int tpm_qcom_go_idle(struct tpm_chip *chip)
-> +{
-> +	struct tpm_qcom_private *pvt_data = dev_get_drvdata(chip->dev.parent);
-> +
-> +	if (!pvt_data->is_dtpm)
-> +		return 0;
-> +
-> +	return tpm_qcom_transfer(pvt_data, QCOMTEE_TPM_TRANSFER_END);
-> +}
-> +
-> +/*
-> + * The raw TPM2 command in @buf is sent directly as send_command's UBUF-in
-> + * param and the raw TPM2 response is read back from its UBUF-out param.
-> + */
-> +static int tpm_qcom_send(struct tpm_chip *chip, u8 *buf, size_t bufsiz,
-> +			 size_t cmd_len)
-> +{
-> +	struct tpm_qcom_private *pvt_data = dev_get_drvdata(chip->dev.parent);
-> +	struct tpm_header *header = (struct tpm_header *)buf;
-> +	size_t resp_len = min_t(size_t, bufsiz, TPM_QCOM_REQ_RSP_SIZE);
-> +	int ret;
-> +
-> +	if (cmd_len > TPM_QCOM_REQ_RSP_SIZE)
-> +		return -EIO;
-> +
-> +	u8 *response __free(kfree) = kzalloc(resp_len, GFP_KERNEL);
+these changes are a preparation for the changes we do on so-called
+"isolated user namespaces". Hopefully, a good overview of this is a
+talk of St=C3=A9phane Graber and myself at LPC 2024 [1]. Also, there is
+an old demo for it [2].
 
-This bounce buffer isn't needed. qcomtee copies the input UBUF into its message
-before the invocation and copies the output UBUF back only after it
-completes, so you can rather pass @buf directly for both:
+Right now Josef, Christian, myself and a few other folks are trying
+to shape it and send for a review early next year ;-)
 
-	ret = tpm_qcom_send_command(pvt_data, buf, cmd_len, buf, &resp_len);
+[1] https://lpc.events/event/18/contributions/1804/
+[2] https://github.com/mihalicyn/isolated-userns/tree/main
 
-and drop the kzalloc() and memcpy() below.
+Kind regards,
+Alex
 
--Sumit
-
--- 
-Sumit Garg <sumit.garg@kernel.org>
+>=20
+> Mimi
