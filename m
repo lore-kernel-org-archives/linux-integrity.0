@@ -1,75 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797648304;
-	b=Di5KrNSYGsf0+N3nlVVlOOxJs/B9Hhqykhtev+561RrT1uh+KYnfyugxUslb+IIGplnl
-	 dffzrrvyRRfrOkz1FWaNibT2dPrYFNr4MY/c+MBB6ivUAUQQ8EVN0R3Davjlc/+azI6cN
-	 ZAHVzcTshtCrSS/1PAzC4ULMNPLKoyS+4feo5Fjlx3pJHhAyx1tXaBEKWCJKfzGMtrTX+
-	 geuT0J+1kj7uS0Llgwz+uPvyz3sN3gFFRyi2m53G+8gXilPLQceUwy0m0wWfrDdtPDWrC
-	 /1YhIa7VQkuNdyBny8K8WgUBO5ik8BHz5fEcNDZNjipCiXfQiBDXSc6SSI1seQ3NpVQ==
+	t=1797655616;
+	b=OijdWL9rFrIEW4W9x0o/qnLsbml6xagufROPZ2xB9W3wySajk9sw/on6APVuOBDieOe/
+	 cQaFbORLKK2b1anzPYD6Fi7srrxEOdDY9FPl0LDs7hysjEyd6xm8nOFsEFkJ5p9gXPro4
+	 BwpLsH/n7rjlFoFpc7oS8KxOrohhos2K/9OY9S8RjlCnMUASoGj7WvKBnqkLP3MOzYcwM
+	 zP7PgFyY+b3KvXTT6jx4bAQ/7lNaTc59andKJXlcLvnZEL50WFMj7ZAWP6GACYA7fhd38
+	 AaGyA8CvzN211Z8dunc5PozxJ7DbkYmrUzegMV2/ySAHisM8w5f424egeaiN5nqI5CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797648304;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hJtf2s+gcYMVATU7Q5u04YUpr/oQAZ3UQ2EZnYv+thA=;
-	b=ni2zz+bNyUQL7XtB9PG1kpznpNmbEWHGaT8mYlUjNSisL3Gq4z+mHv+FVKX3SwChxiT1
-	 gHngGT3yLGd4wZrKkhC93cqjNN+EbpyjDeVrP6dHlssauZ5vrT2vmqiJsbA5fFz25SWYj
-	 zjTHae2x4xyASi/8ewTaY27TqdtE0tELZaFpV3PwXY9tGVC3LZvhreAvzsd+OuI1djHJg
-	 VX4jxLfTkB+/R6mpKFugmj2Y3VVZMouP91KApCagghvGaYvEqeKf1pK3iPNIqkbetSxGV
-	 Rm4USxYQmfyZ1iiYWqWRj/x34ucMknrOfihx8W18nYceDw7Z3DOQQO+mOn4A4o+rSaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797655616;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=LgltFQ8fWBCNsDTnvqOJkvjZrfuYstRMLgZ9+2S5V5k=;
+	b=Qv7I/RqAkOBeaY4bzTPFTFA+M1pnKWuRkKBawPJongRZ2DZ+QeuPMkyAerDGn1wTSWZC
+	 l2XCwg4oq8eLdU67MqaVkPANadcD6Pm1stBS6XhJclTv45VIqwGKnr/d/H10GAXn4AXFf
+	 2pUygUm8Z6MvH2yRMQeUU3AL70m9J5DoyM+Po4MsnLSxSMxONCPehGTUVUI4yNiBh4oQF
+	 6PGhT4RMwhyciCYxvBIu1TZKIkDfeb739qIsHUpMmzypcWLpi/AIRwO/hwA8mqWbeK3Ii
+	 moDPfb23H98K+TlxfoiCbYzvfP/71QhUEg1cP+J847CKPDx36xWRh/vCIAdKMZM9nKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8+nOYTK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SYAZl0CJ;
+	arc=none smtp.remote-ip=74.125.227.135
+Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2BDC6606A32E;
-	Sat, 19 Dec 2026 02:45:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DFFC606A32F
+	for <linux-integrity@vger.kernel.org>; Sat, 19 Dec 2026 04:46:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DFFC606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8+nOYTK
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7CAD61F000D9;
-	Sat, 19 Dec 2026 02:45:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797648304;
-	bh=hJtf2s+gcYMVATU7Q5u04YUpr/oQAZ3UQ2EZnYv+thA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=b8+nOYTKAK/JkzjfhxcEDf3kqRKVgwe7EBs//dhDWxbbxjY3w4+lj112Ovhp4wavZ
-	 cIzzLglcFdFyYa3b9rn2CsLIq+IyeH38wSJb7MRuwXtI1iPfFgu3MI/gBS19S1JAJu
-	 eBhQvgig48inZds3fS3yDJps/u83rHhtQuHUP6mDHx0Eiirs05NHwt5EKgCmuhFmBw
-	 tqX7XOKaS1DMUXfuAkzB2Gx/a/pCN+Hs1eHTNqP+AgKRFvAetGOxqyEN2X0CWdoiMm
-	 iKOOsBcHaFMTdthyU+xQfUfIreccVQPBoHhb4Yz4OWrd7LYzi81JhRLRr6XPEIANxf
-	 ZwqcBPbQBwxWw==
-Date: Sat, 19 Dec 2026 04:45:00 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Hannes Reinecke <hare@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v5 00/38] KEYS: trusted: Embedded TPMKey policy
-Message-ID: <ayXvrMMxuND785Ti@kernel.org>
-References: <20261217235106.2732079-1-jarkko@kernel.org>
- <ayVjrI4vl73ewgq8@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SYAZl0CJ
+Received: by mail-pj2-f7.google.com with SMTP id 98e67ed59e1d1-3b532dd0fb2so770569a91.0
+        for <linux-integrity@vger.kernel.org>; Fri, 18 Dec 2026 20:46:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797655615; x=1798260415; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LgltFQ8fWBCNsDTnvqOJkvjZrfuYstRMLgZ9+2S5V5k=;
+        b=SYAZl0CJEV/T9K+8+6FUiL40n4RzZduHR/qAvQq3DVn7kl0lrocA65F0oNvSmHb9j9
+         YuytvSSW7ln2znWtKiw60KFYDMXeV9hjWFFDnFaPyhbNbXAUQkIRE8c7hwDRV8XsKlod
+         /NyD3WSVPcbkjVXPDQWAm7eInH28Lhm/29bvXyo3i7YOfVZmYnyOLgE8alM66wgrka0l
+         LESHI3l34GbeJV8vJRlsbOLddqfR8huLd5HK+k9SKZ0kI3Pz4OlhrUSOezYbDvS/MinV
+         0MF/uWGFcbLdX5CDs8h3acdOVt7Dr6jy0nES0W6nISFTqQA1ub86D77VM64Uh8K5owgx
+         M2EA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797655615; x=1798260415;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LgltFQ8fWBCNsDTnvqOJkvjZrfuYstRMLgZ9+2S5V5k=;
+        b=ILxZ7Y7GhbrQkFWvhwqqKwIjFQrhni4Q+Gs4Ys9a3BJNcRYBO9DlkGauerFcV7vyTy
+         64t5Cf3kFb3su5tXdLuVBoFBCsEWosnvSZUkrjCn0lBuLU0n3XnS6h1E7UAbrEyhI0iJ
+         VH+co8ow9EYLfPdqepYq//t4naL/8fRpgviITsBxGo0bkgEva1YJaMtqVyKXgKOqZsBA
+         AcHU9kIkRd9D0wyNlQNd3b2UL2D3vfNRQ5hWuq34yAILMWHlLMQp2UkIzuQs6d6gdIdu
+         v6S4IPn5AyXneUQG+ey+9bVTrIe0n4kke+/7oQWYm+YfLXqZpXulGLVJ5hUNwzXpjyZv
+         f9Dg==
+X-Forwarded-Encrypted: i=1; AL+hErHQro55vuwvmrHktXXqSn7PfBrYSZoa2jK6IlP51a+PzwkfvEqnJ6WCdIS4840/JrVTamZqAokkSVkJ7pGhjl8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGXnIfBGdt/41adXSauG9Y1L+4GJbrcwnCm00iln3Tb/4qSLwPt
+	PCKOOF0wpcfrhvQpxiNCTd8O0QhyUz0dwGBE1aEn+PJto/LPsZywTPMn
+X-Gm-Gg: AZFdTZcKymCNMPYHtdyQ/prd9/7CJ4CKae++ancGNR0XnpIxTqONoFrhFBkH1NEcFxH
+	4QP0K0x6AfwKgkZx/sfxOGtyAIt1Y5ozGCV2bhq5D5mTEtYawSWMe6LkFHRPd4lYWVQeupPtblA
+	8DdPBAndfJzZRQZ0rP5Xjyo/hL305ja9OjKKgh1Li4Ypv8WG4zLOTQxHbvnqnA+o76zA3d6WSVt
+	pQRRVxRdQM2EFlHX72oBAmPjskvSlbd0T+TP3Cjj/FshLGn5ksgK6xW6kXX36jKjhhULakKF1r9
+	xpI/OSQ6Kwb3X6B8AqysrY6XSCSqHN9lK4krTTtTHnfGUUNM7NUJo/CjV6k6Yk/soIy8tlvRDgs
+	HfwAuwmj66rI1WKnsxZXP81yZWrhzsMnoFkfgr0KKbNjmPmIF2+W1SiAFZcF7n4lBrVy3d7ouBT
+	5fW1K869eR16vr3LnQf0FVkk3fZWU5UR8256MNW4gu6iJwGXDwaChJn2SVx4kJCBX9NdWlz+byz
+	pDZIkvnvmDL9++yKiBNiXDgEmhumy5EJ//czmwmsZUNRBu8SqPpoie9I29EqugsJU5tXiybJU1P
+	R/qQndN5GaJItxbqBzcOJt15MTO61QjyukDzADYiUd7ep94ALSkcZEP04MfXvkc7X4GqMnRKPts
+	41y+40A==
+X-Received: by 2002:a17:90b:1c0a:b0:3a8:495b:d64b with SMTP id 98e67ed59e1d1-3b9b35f1895mr635071a91.4.1797655615480;
+        Fri, 18 Dec 2026 20:46:55 -0800 (PST)
+Received: from amax.cluster.local ([115.233.223.43])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c52b78fsm3518435a91.4.2026.12.18.20.46.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 20:46:54 -0800 (PST)
+From: l1za0.sec@gmail.com
+To: peterhuewe@gmx.de,
+	jarkko@kernel.org
+Cc: jgg@ziepe.ca,
+	noodles@meta.com,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Haocheng Yu <l1za0.sec@gmail.com>,
+	Yihe Zhang <l1zao@zju.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH] tpm: flush space only for resource-managed commands
+Date: Sat, 19 Dec 2026 12:46:43 +0800
+Message-Id: <20261219044643.3921444-1-l1za0.sec@gmail.com>
+X-Mailer: git-send-email 2.30.2
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -79,25 +101,38 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayVjrI4vl73ewgq8@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 06:47:40PM +0200, Jarkko Sakkinen wrote:
-> On Fri, Dec 18, 2026 at 01:50:28AM +0200, Jarkko Sakkinen wrote:
-> > OVERVIEW
-> > ========
-> > ...
-> 
-> All the Sashiko issues have been fixed and overall things are more
-> polished but nothing really outstanding that would shift the big
-> picture.
+From: Haocheng Yu <l1za0.sec@gmail.com>
 
-I'll split this into two parts: the driver improvements part and the
-integrity part:
+A failed command sent through /dev/tpm0 has no resource-managed space.
+Flushing the chip work space in that case can invalidate sessions left
+there by a previous /dev/tpmrm0 command.
 
-- The driver part will start from v1.
-- The integrity part will hold and continue from v6 after the driver
-  part has been completed.
+Only flush the work space for a command that used a resource-managed
+space.
 
-Br, Jarkko
+Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+Fixes: e3aaebcbb7c6 ("tpm: Clean up TPM space after command failure")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+---
+ drivers/char/tpm/tpm-dev-common.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/char/tpm/tpm-dev-common.c b/drivers/char/tpm/tpm-dev-common.c
+index ee91f45..5c12a11 100644
+--- a/drivers/char/tpm/tpm-dev-common.c
++++ b/drivers/char/tpm/tpm-dev-common.c
+@@ -50,7 +50,7 @@ static ssize_t tpm_dev_transmit(struct tpm_chip *chip, struct tpm_space *space,
+ 
+ 	if (!ret)
+ 		ret = tpm2_commit_space(chip, space, buf, &len);
+-	else
++	else if (space)
+ 		tpm2_flush_space(chip);
+ 
+ out_rc:
+base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+-- 
+2.43.0
