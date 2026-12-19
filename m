@@ -1,77 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.89.141.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797622573;
-	b=pE88QSdE3xh30dMgBxwUU5ehMwXJC10KRzgbhHOibjGSaN46X836d7QHD3wX/lwM1RT1
-	 hHRSeu6i6qQjerkSyZILDhmFsJCHieKcSGaUlUod/3GVkD8G0Rj+Dl0GgK9Bg21cvLSQH
-	 ug5r+HF+Ak4okwdPr6C+r43v5tEGS74vWpFgxgZeLIzkctalsJJULOwxSfBcnvwCtocsp
-	 edTDclrnz3I0l70V1X5/Va4qiIgF+oHtMfZpY/e1S2WUKqE9WtEN6XnDu86tWvD1iyGOM
-	 Q4hqiaIF3PB//bAZRZxCpGqdpmOjRF16hlOxIbWck7Hh1/yiOQomMCEYqJTgoNkKcMA==
+	t=1797646788;
+	b=1m3hanL5XK/QB7O3VOuxEnOtpmAuf07YYMXDj1hUcInpit9No6IEBtEOd0iWM6IaeeBX
+	 gFdf8TWWO0im9fJ5u7aoS5VRvwzBkk8PtfejY0FMNf06ULBtCBIl+0so0fZ/ZJpoqm/JK
+	 E4NwbXRmMJwjvBeVvOp4DY117auVOgZSUgB/HVLDa8GXT2q5KkPiN+Rx3slGLN6C+mOUD
+	 rPCfbyjNcYq0w4IlF/ljivGPzO7hjbLl1jB5qT9jGHtPY8RrZjR/W9kp0M3vVkCP6ue+L
+	 QLKOKPMSgBE0t9zxqaXk3/5evzosyVKeWiqDtvbU8bC9hVgaTHIllVx3OyJqVxqlBbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797622573;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4PNQecBvhj3R212Z0aNi/xNktaiW4dZm5Zmia1P0uMA=;
-	b=ktR8/CdE4SxaDt4xAYSm8FciK7t0RZrXECPwsxN20RguByDpu2CvaSDsUlcWYNvB9Gpp
-	 fsYbpJfY7PO4aZS7240L3KBHtzVQuqx/dhGLnTYLZ4T/LZTjFTFB79ewEUNL9mxJPJVcG
-	 mmtmm513UyPmhJgmzx2SsGh+2aj0rIoVijktqrT11g2+k6C3jxjzJTsSoerTuyrr1ipUC
-	 ugnIdiWul7hn5Vc9zcMAk79IfGpWqysbf2Pa4Mxd8k8qpPC8IszUhr5SArzdY7+RGkVrB
-	 5EVNh+rvH7rFZEOVCLxuJMIftmdp4fJnC+am3DS0HGBnjZ7SBfBj9/htNhgzyG4epWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797646788;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:Sender;
+	bh=kdoKSjRUGMTF/pQlc8v4GD3rFOUrddysdIY8gvgKH9Q=;
+	b=h7HekmNrHwYmrqXsebi//vC2yGO6wNDBzFXUWg6EQgUvnapzG9ccf86XaR+4z6QNk4M6
+	 Bk98Rxih3Gfen+YAUiHZNGZwQ2Sk5ftXd0MgrlDY8z01gXIfJ77rsXkFNVvZjuUJRMYEb
+	 5D3MhhpU/ya7hCqgrg/1mTCCBj9Up5YvDzagRr7p2F1EgLwqz0cyIWDN45byPTgs1+BOJ
+	 kshkjNaxW3Tm92QEcidKXEMcO/Ecj9EmlubsTA/hGqlVmTUvgmV876dMSWJiPywyMPOMR
+	 DoaGG5zCT74AAOgjNH8bHfs2Xg8WV0FboV2QgDSgYX/qWi6OOcUEXNQNVlw7kIePygw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YxtjbJrQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=zeniv.linux.org.uk;
+	spf=none smtp.mailfrom=ftp.linux.org.uk;
+	dkim=pass header.d=linux.org.uk header.i=@linux.org.uk header.a=rsa-sha256 header.s=zeniv-20220401 header.b=eeMf0tfJ;
+	arc=none smtp.remote-ip=62.89.141.173
+Received: from zeniv.linux.org.uk (zeniv.linux.org.uk [62.89.141.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A7B66606A32D;
-	Fri, 18 Dec 2026 19:36:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87882606A32D;
+	Sat, 19 Dec 2026 02:19:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87882606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zeniv.linux.org.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=ftp.linux.org.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YxtjbJrQ
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B2B611F000D9;
-	Fri, 18 Dec 2026 19:36:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797622573;
-	bh=4PNQecBvhj3R212Z0aNi/xNktaiW4dZm5Zmia1P0uMA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YxtjbJrQPvZnyhOpatqF/rQztLHdJn5nPhwUWwCEaSem1YfcFiYNvO1EC2u/roDrC
-	 JTJRxMY52sbW0Y4/vYV6FdIwSXJW2BKun7jZc9thlWaWcK6zpZ9aK+Shd4euE7E2ur
-	 6gVPhb5rLVSA1TX4K6Zc2qboHwXeSH8YpJBFPKgc+TdOYgBvoarsjPLrtUuYvUgU0L
-	 NipHsQkncXQpQkTI4QbEDWLDfJroGEQY7w5T7xgbhKNhl8hr5TFhxG6mgzo9f7t//C
-	 vFUISBASc9TXCHrZZfTPyzoBtq+ysG6ApyiLBB1XNbJyWpm7YGyK73Pgaj0AJhF4nD
-	 JTHw25dv+/eqQ==
-Date: Fri, 18 Dec 2026 21:36:09 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Hannes Reinecke <hare@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: Re: [PATCH v5 35/38] docs: trusted-encrypted: Correct the TPMKey
- field descriptions
-Message-ID: <ayWLKe5uagme5XP6@kernel.org>
-References: <20261217235106.2732079-1-jarkko@kernel.org>
- <20261217235106.2732079-36-jarkko@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=linux.org.uk header.i=@linux.org.uk header.a=rsa-sha256 header.s=zeniv-20220401 header.b=eeMf0tfJ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=linux.org.uk; s=zeniv-20220401; h=Sender:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=kdoKSjRUGMTF/pQlc8v4GD3rFOUrddysdIY8gvgKH9Q=; b=eeMf0tfJbka22zRV1kfDOaGOtj
+	omXnmZcp2BjN7BOr/+puCkiMcWAQGUT+gt+LxFfuGv/Lk0m9VCjRUM87aY0uWuzNqVY84ef1SERpn
+	Ke+m4X6C16E0JzpqMqYzGmQTIabyd+rrYXaX5QFC7nSg5KS2yIO5z7H33zCxZgAoJWPV/2EtPKCy6
+	OFUFP14nTeuoQpYg9Rm52PH/ZWW98lDdJQTgmk3PDtWWaSxJ3KXmVaX7URrz39Qyv985dgGaFS0bh
+	VRbEwbHTbk6Nio+KDDXMgBKEk++mmbnX88XCp/w/s2vYt9yDd/1o+k9c56A7jimsSNqm/Sj9UJ8GX
+	hBKdYQRw==;
+Received: from viro by zeniv.linux.org.uk with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xek2e-0000000FzI0-3jma;
+	Sat, 19 Dec 2026 02:19:24 +0000
+Date: Sat, 19 Dec 2026 02:19:24 +0000
+From: Al Viro <viro@zeniv.linux.org.uk>
+To: Roberto Sassu <roberto.sassu@huaweicloud.com>
+Cc: Eric Biggers <ebiggers@kernel.org>, corbet@lwn.net,
+	skhan@linuxfoundation.org, rdunlap@infradead.org,
+	brauner@kernel.org, jack@suse.cz, mcgrof@kernel.org,
+	petr.pavlu@suse.com, da.gomez@kernel.org, samitolvanen@google.com,
+	atomlin@atomlin.com, akpm@linux-foundation.org, wufan@kernel.org,
+	paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
+	stephen.smalley.work@gmail.com, omosnacek@gmail.com,
+	mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-api@vger.kernel.org,
+	linux-modules@vger.kernel.org,
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
+	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
+	pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de,
+	mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
+	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
+	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
+	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
+Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
+Message-ID: <20261219021924.GA989762@ZenIV>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261209030904.GC2380@sol>
+ <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
+ <20261210214330.GA1983@quark>
+ <716e2678-377b-4dd9-a196-04877b8fddfa@huaweicloud.com>
+ <20261212202451.GA8422@quark>
+ <05ce46dba9a85dff90fc56769cb0f5376a94db70.camel@huaweicloud.com>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -83,23 +89,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261217235106.2732079-36-jarkko@kernel.org>
+In-Reply-To: <05ce46dba9a85dff90fc56769cb0f5376a94db70.camel@huaweicloud.com>
+Sender: Al Viro <viro@ftp.linux.org.uk>
 
-On Fri, Dec 18, 2026 at 01:51:03AM +0200, Jarkko Sakkinen wrote:
-> From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> 
-> The TPMKey field descriptions swap the public and private areas and omit
-> their size fields. Describe the complete TPM2B values, the plaintext limits
-> for new and loaded keys and how emptyAuth and blobauth= work.
-> 
-> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+On Thu, Dec 17, 2026 at 06:19:42PM +0100, Roberto Sassu wrote:
 
-I've rewrote most of this and other documentation patches to be more
-trimmed and consistent (not yet pushed).
+> Opening files, or even more elaborate operations, are not unusual in
+> the kernel. Think for example that overlayfs copies up data and
+> metadata on modifications by using the mounter's credentials.
 
-One infrastructural change is renaming tpm2-sessions.c into
-tpm2-integrity.c because it has turned into central of software crypto
-associated with TPM2.
-
-Br, Jarkko
-
+overlayfs is not playing silly buggers with kern_path() and friends.
