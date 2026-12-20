@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797785207;
-	b=gl7eFqEacA3zn013CR/BeYp1Qbb/fZ3BuovTaC6kGhoOpHH3pAiIAGV9yjXFABlAUfci
-	 JSWH6gslCduXDeOaf1bDkjTY6YWN47+SUadgPu4aaolSK+d9f9uFbRxwTPtFUKyVwMxL3
-	 c7wTIwwP3LliQs/0NvT3Bo0AX3RtQJF4L74fdupOIIgvaJmDoToy1wGEdq2ALoiSvMfQu
-	 A3uaYvo4xE7AZMJ2Qin/i2sh5wwmqyWjZaUwRXy7IG/VMW4dkX7wHIz5X+H+/zQg3L0xQ
-	 YATR2YB9AsERmJIKpZtoyddK2B5vEIOaWAzQSwzfUrSTT8tFh3TPkP9Dgz0GcbDKkpA==
+	t=1797785211;
+	b=JmqYut2/s6cogOh0QarygS6U9CUJy5BVaYJSQK7miacBhvYOvwvptiMpPKBYd0X+OXLR
+	 3wKN6lCIgQn9VxIRsIANnMsqHJ9FSTojf2uhovamtrUXJxVhBav7vMyqJ6Avm4cCjUc60
+	 XEk5Pc3NSZkxTFTf1Ogc2+FHkmLRYSu+Kw5OStN7hFD6KSWnc5kudfZKmyAYaAlKdkB0D
+	 c0WzUUrMzNwTHy4mmZH4Q7aD0AJSj6CdcTneKviZSJ3YV24QYBtzh2uQOHvjHxfPql6Fp
+	 7O1mz7nO0j0VdZ7RX60nu5++eeauRiOVn3Gp37LHXK/cg2rz04kcwhqmMr4Iep+VVnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797785207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797785211;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=XkpPDPBBHbawXC8nVmG78Rea6jnclPxK5cIm0Ud2+sc=;
-	b=0pTdv/RIWhTdPJNxuFXb5cRKqPmGnjBalDf83HuGD2fzoeh3w8bhwCUwhJVDJup2yFx2
-	 Ur/NPtV82kfzeRN2a9vHwmdwEZ5PTRMNz/Amm7dF3iEOns9I/1Hay+DD3B8tmgYNfullw
-	 U15N6SCH2M0DfDUhSdJyWdpq+J/go3iATcWvQgiMVEJyqXvARC1LAnHIADKzm8fYHyOWh
-	 KJXtHw7w8zJF5Pp9EAMBJ75DVpe4dCGcXZoPCekD54l7wBVlF1HE1+9USFwQMaMXwjJz4
-	 X2QcKcXEiXVfuVXUs2XKRpxYPMMtyvOGWKfynl8RkG8bjYHxRLY4lSvOa4Wqp6mj2bg==
+	bh=IxBPHfIWBnyd7kVlxRSSgJXG3v7OV/FNDXp63cj3248=;
+	b=bdSDcA9awKe8npUQNvvGJCJz8wV5O27+r4PIAnl21ximtSCodKV2bXM0l07gvwUOAlWF
+	 E+5uDFqtPGI5mnevbVEC7OZepqZLs2qcm9NvijHC4sMPRadPHmSZV/BbbibGXLjnAhfeb
+	 5IjDhoP7x3UIYyb37u0y+moAf1G4z53MpeB7axW+V/A90A1w7RfHi6+Nl3JmUn0tvKphl
+	 XioNQeBt3w1gIcASbOW7kJPiMNq/AQcClMWJxAq9PwU1PrMH+GZ/7iKlDFLbk+Z2GKh//
+	 p5KuJSxnhIBgUr2yrT2zVrp57IXmt3h/G6/nBKlr0QZ0rbjafB9A67jyI9xzd2V+sqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlTPP+FV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O56cFimj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 263C6606A31A
-	for <linux-integrity@vger.kernel.org>; Sun, 20 Dec 2026 16:46:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5805E606A325
+	for <linux-integrity@vger.kernel.org>; Sun, 20 Dec 2026 16:46:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlTPP+FV
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 79A071F000D9;
-	Sun, 20 Dec 2026 16:46:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O56cFimj
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8CEA11F000D9;
+	Sun, 20 Dec 2026 16:46:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797785207;
-	bh=XkpPDPBBHbawXC8nVmG78Rea6jnclPxK5cIm0Ud2+sc=;
+	s=k20260515; t=1797785211;
+	bh=IxBPHfIWBnyd7kVlxRSSgJXG3v7OV/FNDXp63cj3248=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OlTPP+FV7YcC/vr1tYvGamCinaydEFVx03OePfIyJQylSRELgPXPJHn6RgA5NFiw+
-	 1CMuPXZ2GXbEVSUpwZdafnlDRiaHXOSdpY0Ch8K/AnEXqoabfokQWAjL9qRITMVV3y
-	 iWyxfpgM++o9oR6mOH13w/6iE0218ZooSRfOsrS+g1EdhxOHr5OVLTxVTdefCs8fZW
-	 8lzVAseIDro4VrwkBgAGW2rqWWvb2G02grtb0xnwlfL06hGWX2IW4Fq1ygk8IedkAy
-	 SwSGaCtAkgDVZQelmPEOmi5yrVBIqoQJw7sHpYKcMjMT4y35gPpAGjW3s+Nnp2oZP9
-	 RaxMcL+d86rtA==
+	b=O56cFimjmX3PRdkDBp4NFSEaJXyOPgkVFz6wvlzr7xQH45osCa/Ln5MB+vdqY9+sz
+	 eLUA/JzDFTTtp2b4z9iEEowNNMmZGWA0icwMgzXuJ24JWeY6LcHexFVtsVAoZWJIia
+	 /hWA5lowEi/ErRfEAbvVm5jxIzIV6wPv6hzAsACVXBXmFywxyfElUtARdWRixKtoZV
+	 +tkfluasG1EjriwrMm9Ptq+UtLL8tbAE2Kiim566PB2aNh3W5/pkYMTz17Az3PJZdF
+	 sYYZ2amGa799YjJLuK41ayiQmI4fN36jwN/i8agfFA8sNSdJrcX4MfcSby9Mpn5gpn
+	 bSHG88A+4R/gg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -51,9 +51,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Paul Moore <paul@paul-moore.com>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Stefan Berger <stefanb@linux.ibm.com>
-Subject: [PATCH v2 3/8] tpm: vtpm_proxy: Honor O_NONBLOCK in vtpm_proxy_fops_read()
-Date: Sun, 20 Dec 2026 18:45:45 +0200
-Message-ID: <20261220164551.1836126-4-jarkko@kernel.org>
+Subject: [PATCH v2 4/8] tpm: vtpm_proxy: Gate EPOLLOUT on STATE_WAIT_RESPONSE_FLAG
+Date: Sun, 20 Dec 2026 18:45:46 +0200
+Message-ID: <20261220164551.1836126-5-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261220164551.1836126-1-jarkko@kernel.org>
 References: <20261220164551.1836126-1-jarkko@kernel.org>
@@ -68,99 +68,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-vtpm_proxy_fops_read() waits for proxy_dev->req_len to become nonzero
-before taking proxy_dev->buf_lock. This causes two problems:
+vtpm_proxy_fops_poll() always reports EPOLLOUT, even when the next
+write() cannot succeed:
 
-1. With O_NONBLOCK set, read() sleeps instead of returning -EAGAIN.
-2. If two readers wake up for the same request, the first reader
-   clears proxy_dev->req_len. The second reader returns zero as if
-   it had reached EOF.
+1. Before read() consumes a request, vtpm_proxy_fops_write() returns
+   -EIO because STATE_WAIT_RESPONSE_FLAG is clear.
+2. After vtpm_proxy_fops_undo_open() clears STATE_OPENED_FLAG,
+   vtpm_proxy_fops_write() returns -EPIPE.
 
 Corrective actions:
 
-1. Check proxy_dev->req_len under proxy_dev->buf_lock and return
-   -EAGAIN if no request is queued and O_NONBLOCK is set.
-2. For a blocking read, drop the lock before waiting and recheck
-   proxy_dev->req_len under the lock after each wakeup.
+1. Report EPOLLOUT | EPOLLWRNORM only while STATE_WAIT_RESPONSE_FLAG
+   is set. Wake pollers with both bits when vtpm_proxy_fops_read()
+   sets the flag so that callers waiting only for POLLWRNORM wake up.
+2. Return EPOLLHUP | EPOLLERR when STATE_OPENED_FLAG is clear.
+   select() checks EPOLLERR but not EPOLLHUP for writefds. Without
+   EPOLLERR, a caller waiting only for write access can sleep forever
+   if tpm_chip_register() fails.
 
 Fixes: 6f99612e2500 ("tpm: Proxy driver for supporting multiple emulated TPMs")
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- drivers/char/tpm/tpm_vtpm_proxy.c | 34 +++++++++++++++++++------------
- 1 file changed, 21 insertions(+), 13 deletions(-)
+ drivers/char/tpm/tpm_vtpm_proxy.c | 20 ++++++++------------
+ 1 file changed, 8 insertions(+), 12 deletions(-)
 
 diff --git a/drivers/char/tpm/tpm_vtpm_proxy.c b/drivers/char/tpm/tpm_vtpm_proxy.c
-index 66fd723ea529..b67386cdd696 100644
+index b67386cdd696..98072f1e38a4 100644
 --- a/drivers/char/tpm/tpm_vtpm_proxy.c
 +++ b/drivers/char/tpm/tpm_vtpm_proxy.c
-@@ -80,21 +80,29 @@ static ssize_t vtpm_proxy_fops_read(struct file *filp, char __user *buf,
- 	size_t len;
- 	int sig;
- 
--	sig = wait_event_interruptible(proxy_dev->wq,
--		proxy_dev->req_len != 0 ||
--		!test_bit(STATE_OPENED_FLAG, &proxy_dev->state));
--	if (sig)
--		return -EINTR;
-+	for (;;) {
-+		mutex_lock(&proxy_dev->buf_lock);
- 
--	mutex_lock(&proxy_dev->buf_lock);
-+		if (!test_bit(STATE_OPENED_FLAG, &proxy_dev->state)) {
-+			mutex_unlock(&proxy_dev->buf_lock);
-+			return -EPIPE;
-+		}
-+
-+		len = proxy_dev->req_len;
-+		if (len)
-+			break;
- 
--	if (!test_bit(STATE_OPENED_FLAG, &proxy_dev->state)) {
- 		mutex_unlock(&proxy_dev->buf_lock);
--		return -EPIPE;
-+		if (filp->f_flags & O_NONBLOCK)
-+			return -EAGAIN;
-+
-+		sig = wait_event_interruptible(proxy_dev->wq,
-+					       READ_ONCE(proxy_dev->req_len) != 0 ||
-+					       !test_bit(STATE_OPENED_FLAG, &proxy_dev->state));
-+		if (sig)
-+			return -EINTR;
- 	}
- 
--	len = proxy_dev->req_len;
--
- 	if (count < len || len > sizeof(proxy_dev->buffer)) {
- 		mutex_unlock(&proxy_dev->buf_lock);
- 		pr_debug("Invalid size in recv: count=%zd, req_len=%zd\n",
-@@ -108,7 +116,7 @@ static ssize_t vtpm_proxy_fops_read(struct file *filp, char __user *buf,
- 	}
- 
- 	memset(proxy_dev->buffer, 0, len);
--	proxy_dev->req_len = 0;
-+	WRITE_ONCE(proxy_dev->req_len, 0);
+@@ -120,6 +120,7 @@ static ssize_t vtpm_proxy_fops_read(struct file *filp, char __user *buf,
  	set_bit(STATE_WAIT_RESPONSE_FLAG, &proxy_dev->state);
  
  	mutex_unlock(&proxy_dev->buf_lock);
-@@ -156,7 +164,7 @@ static ssize_t vtpm_proxy_fops_write(struct file *filp, const char __user *buf,
- 	}
++	wake_up_interruptible_poll(&proxy_dev->wq, EPOLLOUT | EPOLLWRNORM);
  
- 	clear_bit(STATE_WAIT_RESPONSE_FLAG, &proxy_dev->state);
--	proxy_dev->req_len = 0;
-+	WRITE_ONCE(proxy_dev->req_len, 0);
- 	proxy_dev->resp_len = count;
+ 	return len;
+ }
+@@ -185,23 +186,18 @@ static ssize_t vtpm_proxy_fops_write(struct file *filp, const char __user *buf,
+ static __poll_t vtpm_proxy_fops_poll(struct file *filp, poll_table *wait)
+ {
+ 	struct proxy_dev *proxy_dev = filp->private_data;
+-	__poll_t ret;
  
- 	mutex_unlock(&proxy_dev->buf_lock);
-@@ -358,8 +366,8 @@ static int vtpm_proxy_tpm_op_send(struct tpm_chip *chip, u8 *buf, size_t bufsiz,
+ 	poll_wait(filp, &proxy_dev->wq, wait);
  
- 	proxy_dev->resp_len = 0;
+-	ret = EPOLLOUT;
+-
+-	mutex_lock(&proxy_dev->buf_lock);
+-
+-	if (proxy_dev->req_len)
+-		ret |= EPOLLIN | EPOLLRDNORM;
+-
++	guard(mutex)(&proxy_dev->buf_lock);
+ 	if (!test_bit(STATE_OPENED_FLAG, &proxy_dev->state))
+-		ret |= EPOLLHUP;
+-
+-	mutex_unlock(&proxy_dev->buf_lock);
++		return EPOLLHUP | EPOLLERR;
++	if (proxy_dev->req_len)
++		return EPOLLIN | EPOLLRDNORM;
++	if (test_bit(STATE_WAIT_RESPONSE_FLAG, &proxy_dev->state))
++		return EPOLLOUT | EPOLLWRNORM;
  
--	proxy_dev->req_len = count;
- 	memcpy(proxy_dev->buffer, buf, count);
-+	WRITE_ONCE(proxy_dev->req_len, count);
+-	return ret;
++	return 0;
+ }
  
- 	clear_bit(STATE_WAIT_RESPONSE_FLAG, &proxy_dev->state);
- 
+ /*
 -- 
 2.47.3
 
