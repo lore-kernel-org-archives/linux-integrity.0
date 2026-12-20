@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797783718;
-	b=KSBY5DFv5h2vvBMSxhPUvfMqs97jeowAqphZCdO66M18k+kC3wRzM5WMRvO8gGtNHTp+
-	 3jSU1uzug78pVj4g72PjX8P5o1KdnpsIcfGETha3CDqh9ESMfVVeS1RoF5N+1NfCIeQYS
-	 aKxMBN1NfF8l+Er52Y+PW0SftA/EAzowR69Fsuwcd9USc1QcuUc7qej4ZCGy4d3V1KPSF
-	 zzMOHachA7XKTW/bfd7fNqNw3YjXLomOVGic5ty5+7rH9Pt62Ph/3YGhf2tYbjtuONfV+
-	 hhyxvC1ULTQtjtQIo+4qxs5rOk3Yg7xOP7s3jro5uAFXY/DedtwZpH5o3wHCF2rOReA==
+	t=1797785195;
+	b=MwFoMviCsplNZbVZwm6XWtQyewt0iPfVhmmyXjwTHZHJStCpp69dTQysD/ZkSQkyrVcg
+	 MaL0U9mXJ6GaDqSOkW0OX62MPeVIalV6o0hvI+HeqD9fftqqF50GFCgKKrmAFjXhqP7Zx
+	 Ju1O7bVHEb9AuM19EIWoCCU44JYtRGfuVWOtmjWFqFSMYMsWVCiqeyUBPshEa5foEzNB/
+	 srVbt9v9ZhheADbHNWShfNoYJvBkvxtfWnJx+xS2QuYYyUkAbNQXO7CFZk3P5I4ryrzXE
+	 aBd9ZRR+j0RCbu0LzCIHTvVt/gkxZJ4ZSPntaCIGKDN9G3uxEYXlooDMlw9N9dYMlyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797783718;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=cphdXzdbYtkLt082CvaTro/ht2JJYbpJTp6cCGS/6Vs=;
-	b=X9suGYUJrHFDw6qltqxc5wLqFTfPl7TUvcBlHjJXDrC1bF9fKouuJ9Lo4z+1pBVcFDx/
-	 AwxUmYoJNQdDkNTdQ6VrjpfXerF3Eg1VsKaFQZVog8ujWTZLb87u76YydipTS/BkoejSs
-	 Ggz5dJTc6a8c689+LZn8zxZV5Gd5Xq55ocl7RJ6B+mqQaQjmRvgAoBdENjizkx3N6jT8T
-	 xjd3xE6E1wVHGzTLaXT1sfwWoDJOWKJbemesWIgEQbwapsfx9hOJRNZ6UZllPY+Gj5omr
-	 rToCGwsRTmIaBDwsbKtYEmojvn/dF5YtjN4ZjymvU72KtuYUG+Q13kiHl3+um02lgvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797785195;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Un4PB/w2Dcgidhmn/JBFUFk7hrq/YpMsVLB8FttdA8c=;
+	b=igZMIu1d9+7dYmff70C/OgG+fHhV5FT7XmeYLRa21tJH8pIq7H5j6HINf13AkmuHyYT1
+	 Hy2ziqZz2CU9DEUJJICRUKBWBEWVb0YO+SjETj/YMQ0ssubw6KwugZ2O3aQlM7YKcdftt
+	 F4XyZnSZsIXJJTt4TlGb6OkLDTPjffr3QbInUXYOhhRO/SNWsoAGt73Jhb+cfXdvzB57m
+	 5PI/vctYNOUvrxLPtKODeAyI8HISjPgoZ3v6HWFe9wDG+uKcYsEH1NZJNdJwzzA3dArUW
+	 9cEkdCICOJAzI3AYfKwTPD6g+3Km4Ap5Fubh3bQADsRgZXn0Mhu1DrUNvO06BQ8/5ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dV0WaMsl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kFgPs4DG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 42B97606A31A;
-	Sun, 20 Dec 2026 16:21:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 572F0606A31A
+	for <linux-integrity@vger.kernel.org>; Sun, 20 Dec 2026 16:46:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dV0WaMsl
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 43F1C1F000D9;
-	Sun, 20 Dec 2026 16:21:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kFgPs4DG
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 960571F000D9;
+	Sun, 20 Dec 2026 16:46:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797783717;
-	bh=cphdXzdbYtkLt082CvaTro/ht2JJYbpJTp6cCGS/6Vs=;
-	h=Date:From:To:Cc:Subject;
-	b=dV0WaMslWNl4VpdFhd8q3hdDch9L+M58Ii0FjDi024Q28GnnKuQ3EOvx/vWerRH5u
-	 51fcH6Y2wtnbmhfZTT2IL+ryQGzqpqKlIM572KDYZS8djwxXDmOAJu6WDgsLnB24Bl
-	 jVqB3I1lrkl6iDUzAbOWixBWRoCk4AszlK2MlusRNOMJLdK6rN1d5uPEkmVSdvpooz
-	 6z013SFN2EndWcxQKiSBi6qlO4ibR9/MCkkRFmcgL/D5tqjfw/KvjlPPs+cvWiS/5v
-	 wk3Qow7nCMEK+EG8wfnnRJsRPqBcTBjPreNVRuGBdmKt+BCdVWPy6BEb7/dNOFwnWs
-	 +Mz8NJiTgYVVg==
-Date: Sun, 20 Dec 2026 18:21:54 +0200
+	s=k20260515; t=1797785195;
+	bh=Un4PB/w2Dcgidhmn/JBFUFk7hrq/YpMsVLB8FttdA8c=;
+	h=From:To:Cc:Subject:Date;
+	b=kFgPs4DGo7IRY+oG3gZ33gLtpeZW0eN80Sb3Atw9HQnww0jjhx/bX/84Ihrekk8lt
+	 FYFZKauN/AecahA+bUILn3lyO4870A4WXC75kL3pt64UyqYNcvRqzHSSTP5PHD4l+X
+	 7F0eh1umBDiNnIN491w6iFgk7IubVNNuQyw5UAYF3xiwYKvUJD5zWdP/TYEaekZSKE
+	 cfDutwSfCRB5waUQJoFvzSXi1EnIWNf9rtQ+Mk7EQwqstuabddmZ8MZTjzbR6DyT1G
+	 5ncbF8OD1KdjDY/g981cG7pbuWMtvX3FPbm3hCgtXvW0AlJPDSxdKXeeoE4NMo8A9v
+	 9bBbX9C+GCJTw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Mimi Zohar <zohar@linux.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>
-Cc: linux-integrity@vger.kernel.org, linux-doc@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Konstantin Ryabitsev <konstantin@linuxfoundation.org>,
-	linux-kernel@vger.kernel.org
-Subject: [RFC] Pathwork guidelines for linux-integrity
-Message-ID: <aygAotEWWHdMcfcn@kernel.org>
+To: linux-integrity@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	James Morris <jmorris@namei.org>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Paul Moore <paul@paul-moore.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Stefan Berger <stefanb@linux.ibm.com>
+Subject: [PATCH v2 0/8] tpm: Refurbish the vTPM proxy driver
+Date: Sun, 20 Dec 2026 18:45:42 +0200
+Message-ID: <20261220164551.1836126-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -60,120 +64,85 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-I thought I open this up in public because I studied the topic, and
-want to expose what I learned in order to learn more; not as much
-to express any opinion. I just peeked and poked until I ended up
-to an usable mixture of tools.
+OVERVIEW
+========
 
-Discarded tools:
+I ran into long TPM initialization times a few years ago while working
+on a RISC-V SoC prototyped on an FPGA [1].
 
-- git-pw: Literally even curl provides more ergonomic access to
-  patchwork than this tool. I tried both and curl is across the
-  board more user friendly interface.
-- patchwork-cli: I don't know what this is but it looks broken.
+VTPM_PROXY_IOC_NEW_DEV on /dev/vtpmx returns a file descriptor. Userspace
+reads TPM commands from it and writes the responses back to it. For each
+command issued by tpm_chip_register(), the following can happen:
 
-Here's my best practices. Thanks to Konstantin for pointing me out
-to b4's pathwork features. They do help making something reasonable
-out of this mess.
+1. tpm_try_transmit() finds no response and calls tpm_msleep().
+2. Userspace writes the response. vtpm_proxy_fops_write() wakes up the
+   waiters on proxy_dev->wq but not the task in tpm_msleep().
+3. The response sits in proxy_dev->buffer until the next status poll.
 
-Managing kernel patches with Patchwork
-======================================
+With TPM_CHIP_FLAG_SYNC set, vtpm_proxy_tpm_op_send() waits on
+proxy_dev->wq. A write() on the same file descriptor wakes it up.
 
-b4
---
+BREAKDOWN
+=========
 
-Starting with v0.15, b4 provides a terminal user interface for browsing
-outstanding patch series, updating patch states, archiving patches and
-tracking series for review.
+  01    Prevent concurrent updates to proxy_dev->state from losing flags.
+  02-04 Allow retries after -EFAULT, honor O_NONBLOCK and fix EPOLLOUT.
+  05-06 Cancel pending registration on close and queue vtpm_proxy_work()
+        only after copy_to_user() succeeds.
+  07    Wait for the response instead of polling the status.
+  08    Queue vtpm_proxy_work() on system_dfl_long_wq.
 
-Unfortunately Debian Trixie ships with a relatively old b4 v0.14.2. A
-newer version with terminal user interface support can be installed
-with::
+REFERENCES
+==========
 
-    pipx install 'b4[tui]'
+[1] https://lore.kernel.org/r/ayezc_NFWte7eKo7@kernel.org/
 
-Configuration
-~~~~~~~~~~~~~
+CHANGES
+=======
 
-Configure Patchwork integration in ``.git/config``. For example, for
-the linux-usb project::
+v2:
+- Report EPOLLWRNORM alongside EPOLLOUT and wake pollers waiting only
+  for POLLWRNORM when read() consumes a request.
+- Return EPOLLERR alongside EPOLLHUP so that select() with only writefds
+  set does not block indefinitely if tpm_chip_register() fails.
+- Use wait_event_idle_timeout() so that khungtaskd does not report the
+  sender as hung while waiting for a response. TPM2_CreatePrimary can
+  take up to 300 seconds.
 
-    [b4]
-        pw-url = https://patchwork.kernel.org/
-        pw-project = linux-usb
-        pw-key = YOUR_API_TOKEN
+VERSIONS
+========
 
-The API token can be obtained from the Patchwork user profile.
+[v1] https://lore.kernel.org/r/20261220155457.1497298-1-jarkko@kernel.org/
 
-Start the Patchwork terminal user interface with::
+Cc: linux-integrity@vger.kernel.org
+Cc: David Howells <dhowells@redhat.com>
+Cc: Eric Biggers <ebiggers@kernel.org>
+Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
+Cc: James Morris <jmorris@namei.org>
+Cc: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Mimi Zohar <zohar@linux.ibm.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Stefan Berger <stefanb@linux.ibm.com>
 
-    b4 review pw
+Jarkko Sakkinen (8):
+  tpm: vtpm_proxy: Use atomic bit operations on proxy_dev->state
+  tpm: vtpm_proxy: Allow /dev/vtpmx after -EFAULT
+  tpm: vtpm_proxy: Honor O_NONBLOCK in vtpm_proxy_fops_read()
+  tpm: vtpm_proxy: Gate EPOLLOUT on STATE_WAIT_RESPONSE_FLAG
+  tpm: vtpm_proxy: Cancel proxy_dev->work instead of flushing it
+  tpm: vtpm_proxy: Queue proxy_dev->work after copy_to_user()
+  tpm: vtpm_proxy: Wait for the response in vtpm_proxy_tpm_op_send()
+  tpm: vtpm_proxy: Queue proxy_dev->work on system_dfl_long_wq
 
-Automatic state transitions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ drivers/char/tpm/tpm_vtpm_proxy.c | 290 ++++++++++--------------------
+ 1 file changed, 97 insertions(+), 193 deletions(-)
 
-Automatic Patchwork state transitions are also supported by earlier
-versions of b4.
 
-The following configuration enables automatic state transitions::
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+-- 
+2.47.3
 
-    [b4]
-        pw-review-state = under-review
-        pw-accept-state = accepted
-        pw-discard-state = rejected
-
-The configuration maps b4 commands to Patchwork states as follows:
-
-==================  ===============
-Command             Patchwork state
-==================  ===============
-``b4 am``           Under Review
-``b4 shazam``       Under Review
-``b4 ty``           Accepted
-``b4 ty -d``        Rejected
-==================  ===============
-
-Leave ``pw-review-state`` unset if patches are routinely retrieved for
-testing without starting a review.
-
-Patchwork bot
--------------
-
-Kernel.org provides Patchwork bot integration for Git repositories
-hosted on git.kernel.org.
-
-The bot monitors configured branches for newly applied patches and
-updates the corresponding Patchwork entries. It can also notify
-contributors when their patches have been applied.
-
-Integration can be requested by sending an email to
-helpdesk@kernel.org.
-
-When using the Patchwork bot, leave ``pw-accept-state`` unset to defer
-the transition to the Accepted state until the commits have been
-pushed to a monitored branch.
-
-Maintainer workflow
--------------------
-
-#. Browse outstanding patch series with ``b4 review pw``.
-#. Review the patches and update their Patchwork state as appropriate.
-#. Apply the patches with ``b4 shazam``.
-#. Push the commits to a branch monitored by the Patchwork bot.
-#. Let the Patchwork bot mark the corresponding patches as accepted
-   and notify the contributors.
-
-References
-----------
-
-* `b4 configuration
-  <https://b4.docs.kernel.org/en/latest/config.html>`_
-* `b4 review
-  <https://b4.docs.kernel.org/en/latest/reviewer/getting-started.html>`_
-* `Requesting Patchwork integration
-  <https://korg.docs.kernel.org/patchwork/index.html>`_
-* `Git Patchwork Bot
-  <https://korg.docs.kernel.org/patchwork/pwbot.html>`_
