@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797785223;
-	b=IsRgtwGThXrZdCzo5rIIYbeu9uDlVspchCSGz93rkl0Tq1XjRJXqNGlLirG2lTtQIjub
-	 xYXRhdIwYD/ysiJQNxPmlHacQ2EyuEV6VCzuioGuB8Lg8ZyfooRwHInvT5hf9ET08656n
-	 Do+t5yEepWdvMK8hZTW4uJaN2vUSrdaJVWxlbo2PCSXmLg2LHz/drZO+L/yJR+H/o3H3c
-	 ih0vy+mhuSjnZWack/ed+CPjtRU4RYyMQ/SKw1SuyEENlUfhJDl9sdB92cOZrBg/MPD4+
-	 /bjSs3npC5yB1hzEAGsZT7bE4Gi/ZI4zmvW2W2NXNT+9z88G0HwcLNTowDnheCmGEJg==
+	t=1797785226;
+	b=tZrjSAiLc/8Zd1SED7e8ebIrymskFYnmtuYIclmLBG9ZGiZylWg3TFEmvqzuJMGMKsUm
+	 BmQTDqXiY3HL3fqxll/BJSafXx8+yf2d0HrB/E1V0nIsfKYV/tB+2LarI+sKJPrtkWnvl
+	 JH6PDgfT+gRMpMR/DMyKlze7+vhZ9HM2bvjIiXc3JsRngruceOQBS444hKDiA5zW0Rp9P
+	 BBBSryA7XHAg+6rD/5tqb2UOBZ7dqzjmvNg0yoCIgz6FcVJAFeKad9T01wMI/Tah9jwPm
+	 kCTJuLyll0mSD1E77bB6oic76EFN/+iMxzBvLs6M6IFQR9ruQCFaO5VGxF6c9qm4O3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797785223;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797785226;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0rhY6Q7NLaIXZB+IUnk+REy3WmWTaI2qzdTmmi33ZLw=;
-	b=dHPmUFaXghLAInc11L7YYlMZGxh3XKJPd/n0ACr9PCnYEAX7KlgH1jGWr727enQeoUdz
-	 S+Z5KgX0lWXv9cELQy8zrw9tpGR3thcAeMk8ShJ2ZoPELrG6rRlt9CPSJ7VIIb48FAwG3
-	 uMtV/Rt7ffl2lvvZ7yFdoBeial8AbjO9BixDGGwpBQHra7paAhPfs20BjsNFwD+ycmD3o
-	 B+dB4eJTovDpvDsjuHMwUmXGfDBqjH6hfjQgupdlue4867mIfd8A9NiUBcQ+l9PvVOOZj
-	 WzaDO+eezwnmja6WQN6Vuma7GssGN+H9EkRsb9N3dFz6Z6/xr5q0D8XT70BZ2qNd1pA==
+	bh=RcJnyFjOR23r8g1aICALyK/jqrqbCmpsusYi5vL76O0=;
+	b=D80iTvmzt7XEMb6J/rhHXCDkmBeUdJFZbRR1x3p+EUZi5efkllHr2ub2TT4RXexhZdJD
+	 2bp8u7u8lZ0am4b9SpOvd7eIkasuOky0mpADbhLd/SziCJ6j+3D/9sOJccbtUJ2Nz3SEd
+	 ET9xPKnPrWReotYVmmPwhGxrEhJg5C9ItcsBghxgqxs43/WCRahKYp6xCWB868kvGwezA
+	 aOWG8VNFnKXh4esfJFnxcHWdeb2gWeQ6U5V2UYkPQBTRfF4H3evWBF+WnemkPjrsZrMse
+	 3dHCsBTJOKkKofwjesH2ra2LjZEWvhyaAKfCH5WFsYRcJQRWNtFXQPlu46MPSFCQhrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W1/gZoY3";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O0DpM5Xd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EE8E2606A332
-	for <linux-integrity@vger.kernel.org>; Sun, 20 Dec 2026 16:47:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C61B9606A31A
+	for <linux-integrity@vger.kernel.org>; Sun, 20 Dec 2026 16:47:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W1/gZoY3
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5C96B1F000D9;
-	Sun, 20 Dec 2026 16:47:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O0DpM5Xd
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1FD491F000D9;
+	Sun, 20 Dec 2026 16:47:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797785222;
-	bh=0rhY6Q7NLaIXZB+IUnk+REy3WmWTaI2qzdTmmi33ZLw=;
+	s=k20260515; t=1797785226;
+	bh=RcJnyFjOR23r8g1aICALyK/jqrqbCmpsusYi5vL76O0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W1/gZoY3FSDv2zLzc1d1XN7Yr3M0yds8YqCYXcWoexr/MzwVqtdk16FDmb7bgcSmd
-	 laJNpI3yn3/VU77GshczKe6NBoV72M686Y22sW8IXUbaTm2a3qBdyolkDH7JPCL1R+
-	 +AIuvLY7LHBISHIvuXIGYRAI1BPQv7uph2j2I08kpfz8TiHU0zVKVnyVXzE+5HT7PX
-	 dA7Flilm+UwooBQ7vJ9yFxDxPCsF9RZ6aoTjOfVedA9x+k7PGf2n7F34mzrOokhtrA
-	 96eRdTQ02eU1RLnmbi7dOnfm61AawL2htoM9bjZhl5VDcSK/BAl7sqt1h4YEsJqHuE
-	 Ecoi5sUaVwk3w==
+	b=O0DpM5XdBvf7TlPROg1FRDmnVJCGXl3nUxCpCu6TySi+rJ5UnmOyEtUxS1pUnTG/v
+	 kRYgPf6nH53j2QTrsiDEBQ4OXw0RzX0S2O89pj4iO8CChrju4t6hKaF0Njm5m96B/x
+	 R4HifPLM2J6hAGtvqtFObSI8Awb2rJbzPxJukQIzyKBKxNwwIqphfL0tYUDg6nU9p2
+	 NPvAHmc6os4r3rYZr85+HEOKTHQ4C+rhz8elU1WRTT4iw3VqQOb97QKT1bDiDB9lud
+	 8a6yWys2xhgId7eKpcvp87O+SmiZXaVfsvra8sRmeeJ3CNq64y1woIq3GZF5qJS+ik
+	 f8BIJF40Dh82Q==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -51,9 +51,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Paul Moore <paul@paul-moore.com>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Stefan Berger <stefanb@linux.ibm.com>
-Subject: [PATCH v2 7/8] tpm: vtpm_proxy: Wait for the response in vtpm_proxy_tpm_op_send()
-Date: Sun, 20 Dec 2026 18:45:49 +0200
-Message-ID: <20261220164551.1836126-8-jarkko@kernel.org>
+Subject: [PATCH v2 8/8] tpm: vtpm_proxy: Queue proxy_dev->work on system_dfl_long_wq
+Date: Sun, 20 Dec 2026 18:45:50 +0200
+Message-ID: <20261220164551.1836126-9-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261220164551.1836126-1-jarkko@kernel.org>
 References: <20261220164551.1836126-1-jarkko@kernel.org>
@@ -68,240 +68,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A response can sit in proxy_dev->buffer until the next status poll:
+The tpm-vtpm workqueue only runs vtpm_proxy_work(). Each call to
+vtpm_proxy_delete_device() already waits for its own proxy_dev->work
+with cancel_work_sync(), so vtpm_module_exit() has no work to drain.
 
-1. tpm_try_transmit() finds no response and calls
-   tpm_msleep(TPM_TIMEOUT_POLL).
-2. vtpm_proxy_fops_write() sets proxy_dev->resp_len and wakes waiters
-   on proxy_dev->wq. The task in tpm_msleep() is not one of them.
-3. Only after waking up does tpm_try_transmit() check the status again.
-
-Set TPM_CHIP_FLAG_SYNC and wait in vtpm_proxy_tpm_op_send() instead:
-
-1. Wait on proxy_dev->wq for a nonzero proxy_dev->resp_len or a
-   cleared STATE_OPENED_FLAG. Use tpm_calc_ordinal_duration() as the
-   timeout.
-2. Use wait_event_idle_timeout() to sleep in TASK_IDLE. The timeout
-   for TPM2_CC_CREATE_PRIMARY is 300 seconds, so khungtaskd could
-   otherwise report the sender as hung before the command times out.
-3. Use wake_up() on write and wake_up_all() on close since
-   wake_up_interruptible() does not wake a task in TASK_IDLE.
-4. Copy the response into buf under proxy_dev->buf_lock and return
-   its length instead of requiring a separate ->recv() call.
+1. Queue proxy_dev->work on system_dfl_long_wq since tpm_chip_register()
+   can block until userspace writes a TPM response.
+2. With create_workqueue() and destroy_workqueue() gone, replace
+   vtpm_module_init() and vtpm_module_exit() with
+   module_misc_device(vtpmx_miscdev).
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- drivers/char/tpm/tpm_vtpm_proxy.c | 122 ++++++++----------------------
- 1 file changed, 32 insertions(+), 90 deletions(-)
+ drivers/char/tpm/tpm_vtpm_proxy.c | 32 ++-----------------------------
+ 1 file changed, 2 insertions(+), 30 deletions(-)
 
 diff --git a/drivers/char/tpm/tpm_vtpm_proxy.c b/drivers/char/tpm/tpm_vtpm_proxy.c
-index 86e2f2d7ae5e..fddc79e917fb 100644
+index fddc79e917fb..f3d52bc49922 100644
 --- a/drivers/char/tpm/tpm_vtpm_proxy.c
 +++ b/drivers/char/tpm/tpm_vtpm_proxy.c
-@@ -24,8 +24,6 @@
+@@ -52,8 +52,6 @@ struct proxy_dev {
+ /* all supported flags */
+ #define VTPM_PROXY_FLAGS_ALL  (VTPM_PROXY_FLAG_TPM2)
  
- #include "tpm.h"
- 
--#define VTPM_PROXY_REQ_COMPLETE_FLAG  BIT(0)
+-static struct workqueue_struct *workqueue;
 -
- enum {
- 	STATE_OPENED_FLAG,
- 	STATE_WAIT_RESPONSE_FLAG,
-@@ -166,11 +164,11 @@ static ssize_t vtpm_proxy_fops_write(struct file *filp, const char __user *buf,
- 
- 	clear_bit(STATE_WAIT_RESPONSE_FLAG, &proxy_dev->state);
- 	WRITE_ONCE(proxy_dev->req_len, 0);
--	proxy_dev->resp_len = count;
-+	WRITE_ONCE(proxy_dev->resp_len, count);
- 
- 	mutex_unlock(&proxy_dev->buf_lock);
- 
--	wake_up_interruptible(&proxy_dev->wq);
-+	wake_up(&proxy_dev->wq);
- 
- 	return count;
- }
-@@ -229,7 +227,7 @@ static void vtpm_proxy_fops_undo_open(struct proxy_dev *proxy_dev)
- 	mutex_unlock(&proxy_dev->buf_lock);
- 
- 	/* no more TPM responses -- wake up anyone waiting for them */
--	wake_up_interruptible(&proxy_dev->wq);
-+	wake_up_all(&proxy_dev->wq);
- }
+ static void vtpm_proxy_delete_device(struct proxy_dev *proxy_dev);
  
  /*
-@@ -264,46 +262,6 @@ static const struct file_operations vtpm_proxy_fops = {
-  * 'server side' and receive responses from there.
-  */
- 
--/*
-- * Called when core TPM driver reads TPM responses from 'server side'
-- *
-- * @chip: tpm chip to use
-- * @buf: receive buffer
-- * @count: bytes to read
-- * Return:
-- *      Number of TPM response bytes read, negative error value otherwise
-- */
--static int vtpm_proxy_tpm_op_recv(struct tpm_chip *chip, u8 *buf, size_t count)
--{
--	struct proxy_dev *proxy_dev = dev_get_drvdata(&chip->dev);
--	size_t len;
--
--	/* process gone ? */
--	mutex_lock(&proxy_dev->buf_lock);
--
--	if (!test_bit(STATE_OPENED_FLAG, &proxy_dev->state)) {
--		mutex_unlock(&proxy_dev->buf_lock);
--		return -EPIPE;
--	}
--
--	len = proxy_dev->resp_len;
--	if (count < len) {
--		dev_err(&chip->dev,
--			"Invalid size in recv: count=%zd, resp_len=%zd\n",
--			count, len);
--		len = -EIO;
--		goto out;
--	}
--
--	memcpy(buf, proxy_dev->buffer, len);
--	proxy_dev->resp_len = 0;
--
--out:
--	mutex_unlock(&proxy_dev->buf_lock);
--
--	return len;
--}
--
- static int vtpm_proxy_is_driver_command(struct tpm_chip *chip,
- 					u8 *buf, size_t count)
- {
-@@ -330,17 +288,20 @@ static int vtpm_proxy_is_driver_command(struct tpm_chip *chip,
-  * Called when core TPM driver forwards TPM requests to 'server side'.
-  *
-  * @chip: tpm chip to use
-- * @buf: send buffer
-+ * @buf: command and response buffer
-  * @bufsiz: size of the buffer
-  * @count: bytes to send
-  *
-  * Return:
-- *      0 in case of success, negative error value otherwise.
-+ *      Number of response bytes or a negative error code.
-  */
- static int vtpm_proxy_tpm_op_send(struct tpm_chip *chip, u8 *buf, size_t bufsiz,
- 				  size_t count)
- {
- 	struct proxy_dev *proxy_dev = dev_get_drvdata(&chip->dev);
-+	const struct tpm_header *header = (const void *)buf;
-+	unsigned long duration;
-+	size_t len;
- 
- 	if (count > sizeof(proxy_dev->buffer)) {
- 		dev_err(&chip->dev,
-@@ -353,25 +314,34 @@ static int vtpm_proxy_tpm_op_send(struct tpm_chip *chip, u8 *buf, size_t bufsiz,
- 	    vtpm_proxy_is_driver_command(chip, buf, count))
- 		return -EFAULT;
- 
--	mutex_lock(&proxy_dev->buf_lock);
-+	duration = tpm_calc_ordinal_duration(chip, be32_to_cpu(header->ordinal));
-+	scoped_guard(mutex, &proxy_dev->buf_lock) {
-+		if (!test_bit(STATE_OPENED_FLAG, &proxy_dev->state))
-+			return -EPIPE;
- 
--	if (!test_bit(STATE_OPENED_FLAG, &proxy_dev->state)) {
--		mutex_unlock(&proxy_dev->buf_lock);
--		return -EPIPE;
-+		WRITE_ONCE(proxy_dev->resp_len, 0);
-+		memcpy(proxy_dev->buffer, buf, count);
-+		WRITE_ONCE(proxy_dev->req_len, count);
-+		clear_bit(STATE_WAIT_RESPONSE_FLAG, &proxy_dev->state);
+@@ -577,7 +575,7 @@ static long vtpmx_ioc_new_dev(struct file *file, unsigned int ioctl,
  	}
-+	wake_up_interruptible(&proxy_dev->wq);
  
--	proxy_dev->resp_len = 0;
--
--	memcpy(proxy_dev->buffer, buf, count);
--	WRITE_ONCE(proxy_dev->req_len, count);
--
--	clear_bit(STATE_WAIT_RESPONSE_FLAG, &proxy_dev->state);
--
--	mutex_unlock(&proxy_dev->buf_lock);
-+	if (!wait_event_idle_timeout(proxy_dev->wq,
-+				     READ_ONCE(proxy_dev->resp_len) ||
-+				     !test_bit(STATE_OPENED_FLAG, &proxy_dev->state),
-+				     duration))
-+		return -ETIME;
- 
--	wake_up_interruptible(&proxy_dev->wq);
-+	guard(mutex)(&proxy_dev->buf_lock);
-+	len = proxy_dev->resp_len;
-+	if (!test_bit(STATE_OPENED_FLAG, &proxy_dev->state))
-+		return len ? -EPIPE : -ECANCELED;
-+	if (len > bufsiz)
-+		return -EIO;
- 
--	return 0;
-+	memcpy(buf, proxy_dev->buffer, len);
-+	WRITE_ONCE(proxy_dev->resp_len, 0);
-+	return len;
+ 	proxy_dev = vtpm_file->private_data;
+-	queue_work(workqueue, &proxy_dev->work);
++	queue_work(system_dfl_long_wq, &proxy_dev->work);
+ 	fd_install(vtpm_new_dev.fd, vtpm_file);
+ 	return 0;
  }
- 
- static void vtpm_proxy_tpm_op_cancel(struct tpm_chip *chip)
-@@ -379,30 +349,6 @@ static void vtpm_proxy_tpm_op_cancel(struct tpm_chip *chip)
- 	/* not supported */
- }
- 
--static u8 vtpm_proxy_tpm_op_status(struct tpm_chip *chip)
--{
--	struct proxy_dev *proxy_dev = dev_get_drvdata(&chip->dev);
--
--	if (proxy_dev->resp_len)
--		return VTPM_PROXY_REQ_COMPLETE_FLAG;
--
--	return 0;
--}
--
--static bool vtpm_proxy_tpm_req_canceled(struct tpm_chip  *chip, u8 status)
--{
--	struct proxy_dev *proxy_dev = dev_get_drvdata(&chip->dev);
--	bool ret;
--
--	mutex_lock(&proxy_dev->buf_lock);
--
--	ret = !test_bit(STATE_OPENED_FLAG, &proxy_dev->state);
--
--	mutex_unlock(&proxy_dev->buf_lock);
--
--	return ret;
--}
--
- static int vtpm_proxy_request_locality(struct tpm_chip *chip, int locality)
- {
- 	int rc;
-@@ -440,13 +386,8 @@ static int vtpm_proxy_request_locality(struct tpm_chip *chip, int locality)
- 
- static const struct tpm_class_ops vtpm_proxy_tpm_ops = {
- 	.flags = TPM_OPS_AUTO_STARTUP,
--	.recv = vtpm_proxy_tpm_op_recv,
- 	.send = vtpm_proxy_tpm_op_send,
- 	.cancel = vtpm_proxy_tpm_op_cancel,
--	.status = vtpm_proxy_tpm_op_status,
--	.req_complete_mask = VTPM_PROXY_REQ_COMPLETE_FLAG,
--	.req_complete_val = VTPM_PROXY_REQ_COMPLETE_FLAG,
--	.req_canceled = vtpm_proxy_tpm_req_canceled,
- 	.request_locality = vtpm_proxy_request_locality,
+@@ -612,33 +610,7 @@ static struct miscdevice vtpmx_miscdev = {
+ 	.fops = &vtpmx_fops,
  };
  
-@@ -490,6 +431,7 @@ static struct proxy_dev *vtpm_proxy_create_proxy_dev(void)
- 		err = PTR_ERR(chip);
- 		goto err_proxy_dev_free;
- 	}
-+	chip->flags |= TPM_CHIP_FLAG_SYNC;
- 	dev_set_drvdata(&chip->dev, proxy_dev);
+-static int __init vtpm_module_init(void)
+-{
+-	int rc;
+-
+-	workqueue = create_workqueue("tpm-vtpm");
+-	if (!workqueue) {
+-		pr_err("couldn't create workqueue\n");
+-		return -ENOMEM;
+-	}
+-
+-	rc = misc_register(&vtpmx_miscdev);
+-	if (rc) {
+-		pr_err("couldn't create vtpmx device\n");
+-		destroy_workqueue(workqueue);
+-	}
+-
+-	return rc;
+-}
+-
+-static void __exit vtpm_module_exit(void)
+-{
+-	destroy_workqueue(workqueue);
+-	misc_deregister(&vtpmx_miscdev);
+-}
+-
+-module_init(vtpm_module_init);
+-module_exit(vtpm_module_exit);
++module_misc_device(vtpmx_miscdev);
  
- 	proxy_dev->chip = chip;
+ MODULE_AUTHOR("Stefan Berger <stefanb@us.ibm.com>");
+ MODULE_DESCRIPTION("vTPM Driver");
 -- 
 2.47.3
 
