@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797734319;
-	b=vL0sKuheCc/NuAadBpxOiAmmYZ8mOyCY28j+TEIQlRFZQi3TYusOr+kUICXqozMSixYq
-	 gAjuAb7203GI3s7WG7sbuZNm5Bg4tk6CnYzOh2j60+SLKpXalIQoEdIYLZNum0aztOdP7
-	 9nhwhDUdf7Uc7EjRdx067v4XbDV9Q/tOd6iC3vxWKaXwYMAXiQWR+iSkXN4pmcP47Ch24
-	 fNSN26i5sPmGfFHb4xBCuWNCZONTLdvbdZSxDWCEwtLKOo/qRvUfAOllxBKuG6eyHcyyj
-	 ndKJm8867rbPvT6uhvmUTq5yeO3/irb8MrZ2udrb0FXex2ADAmKYpOdf/+4rV3kB/Aw==
+	t=1797734328;
+	b=FEjWHakzGmPoAmHO1CPqeHg/UJs9ioPz+iws/bJLndMmRET35Ra40MhCADV3bsPOjVpE
+	 e2D3xLfUxtKoLwCutMHbMNTeQPppl7ROok7xyZt812x8kl8FTtZwcMD6gxTmK9tppi1Th
+	 zkXlC+MUTP0jT7tlo4qMDOow/OmyiI9r2FVabIgKJA/7+sfUipZVzeUQ70+U1p8EESwhA
+	 xL4bFPQukUEEf8ybVI3KWGHBcQHBFpdiSw7G1zCwqzpPRFGVCk/7FHFEadsByy+Bmc7fi
+	 OFJdxF8b17EA/gNRyM1CS1NE8t8XmxVe2Rx3naC/eWpjvVy9EBApwSmdC6h3c/1EoSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797734319;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797734328;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=A1ndwYvCBsBt9Ov60icQN8aLsGn26u9soO9LOQal8jc=;
-	b=IMO/rWCPErNiR0dr2cOyR6CSI5Iy04sywaGg4XuSfGYrlrjlYqp416ys04gwbAEutAx3
-	 R/9sywi3ZSeaBKMcMhAV4EmNTHxCKUjHj6j28eXe3cKPf/5k5KmRtBhuAYt8Csvi/a+ff
-	 wCq7FKcCDtxIN6LfbrrUvGyAkFoK5kNdvwIbfiK2Tfp6xlp0jLSxizd9B7UJPYaur3DYl
-	 puDm4U6Uh07q4rcNGHYO2Ap0JniyD0Ww39Yy+u3dce+UogDTA6bWASeVBqDiHTSc7dZIT
-	 R/WpbPA2NDjAP/NC5MyfisuGYKL/jaJ7mjKXJebVLFkTeLceNhO/TTqEV/n55J0btzg==
+	bh=zVmrW2jbmilTpgmXmy7jnUxKhDxYliix0L4YnkXXvqE=;
+	b=Cj7O4ywq/HwvSnljjfM9fpV8gz8tQ4pUBP2aIidXyAIka6ZI4hQFVvIdwE1EqRsii04y
+	 0USWqVi85g3KsdcV6tlTKwGBuqGZUY8HTXkEFv5OKNWOfmTN2uG9kZsno82RVf9Dm3/Zt
+	 2pwG3eVfCdoK73qEahQUhzhO+jABEspy5eC/JGxxXoxXBz+vCP2vxlAy3aAVis/nWeDES
+	 CS1axkrHLokUpcaqfwftsFsVTn6zQh7F0RuqZk6jQvOCf9Zvgt/1meDQWu15EzWCo66XX
+	 d1E2wmaTE7sryVmYtLl0vKvprxmhIC+mwMDYj/J+RpCj7xq7i6OCmZ0N70x8LIetZ+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bwZvHDWa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oCCCOcRz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DCA37606A332;
-	Sun, 20 Dec 2026 02:38:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 094A3606A332;
+	Sun, 20 Dec 2026 02:38:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bwZvHDWa
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id EB9051F000DC;
-	Sun, 20 Dec 2026 02:38:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oCCCOcRz
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id BDD341F000DC;
+	Sun, 20 Dec 2026 02:38:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797734319;
-	bh=A1ndwYvCBsBt9Ov60icQN8aLsGn26u9soO9LOQal8jc=;
+	s=k20260515; t=1797734327;
+	bh=zVmrW2jbmilTpgmXmy7jnUxKhDxYliix0L4YnkXXvqE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bwZvHDWamZMDXlCztMx0MhcllDorPqc/CU77osY9R4PrYGfd1hKVgT8dRZ9rdil8o
-	 nzwW5v4+gifu0i1dpwiivMG/B0BhbDBSH0idRRB7vLRHjFayewJOglvYPQwXzWu4k9
-	 lY4bPlmvYXqH/U2r8TxIv+xM86yBciT8uCPP+kc9aGF0PEqZFwJnEcD4IVTbZKlaNs
-	 rRq7GXsdsGeT/rV5WhwCFUlIF+p5g3tDQN8UAwrEHfE00RUKDQPCpB921EydcXm9EX
-	 0gEMQzVTlx5TWwISkmQQMQqK2CHhxp83cs5qIgQHzal5fSnhh5u4eW+vCOzmWx+W/H
-	 F6Df6iHWoUy9w==
+	b=oCCCOcRzFSUoiBF2kyTTdjvMh9B+cCiD5FZdWTVIzK0DgzJBqQWSJHxPJLMZ1nwY2
+	 BdksvA6fe9XCpQ0pGrl7phuwL4UWSAcgna9w6bbquTcOXDvq0nJLjMaxyPg4vDsM+3
+	 CiH7YqLbi0V5GfUUmVZw6lcPjUv8wX0ac/9Km34uBkJXowhtR/+BFbe5YWxJPNVt/i
+	 6fPLKq9FVmjIQzvhclecwqFPPIdnilEKjcOEewbB1dUrT5DrH8XZaQj++H3/WZmtsa
+	 p6d1TCu6+cZpDbSLmY6heHx/Oz1BL8mi4zaNhpzahBMye6scD7vZL2ggmyU9iQyvs/
+	 F3q6J8n+z8lkg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -71,11 +71,10 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	Stefan Berger <stefanb@linux.vnet.ibm.com>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
-	Jonathan McDowell <noodles@meta.com>
-Subject: [PATCH v2 09/25] tpm: Look up command attributes once per TPM space command
-Date: Sun, 20 Dec 2026 04:37:32 +0200
-Message-ID: <20261220023749.2382873-10-jarkko@kernel.org>
+	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+Subject: [PATCH v2 11/25] tpm: Make chip->dev the parent of the /dev/tpmrmX cdev
+Date: Sun, 20 Dec 2026 04:37:34 +0200
+Message-ID: <20261220023749.2382873-12-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261220023749.2382873-1-jarkko@kernel.org>
 References: <20261220023749.2382873-1-jarkko@kernel.org>
@@ -92,254 +91,163 @@ Content-Transfer-Encoding: 8bit
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-Validation, command mapping and response mapping each search the same
-command table. Look up the attributes once during validation and carry
-them through both mapping steps.
+An open /dev/tpmrmX file pins chip->dev indirectly through the embedded
+class device, chip->devs. Use cdev_set_parent() to pin chip->dev directly
+and drop chip->devs and its release callback.
 
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Jonathan McDowell <noodles@meta.com>
-Cc: linux-integrity@vger.kernel.org
-Reviewed-by: Jonathan McDowell <noodles@meta.com>
+Use cdev_add() and cdev_del() for the cdev and device_create() and
+device_destroy() for the class device. Keep chip->dev.parent as the
+sysfs parent.
+
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- drivers/char/tpm/tpm2-cmd.c   |  4 +-
- drivers/char/tpm/tpm2-space.c | 73 ++++++++++++++---------------------
- include/linux/tpm.h           |  2 +-
- include/linux/tpm_command.h   |  3 ++
- 4 files changed, 33 insertions(+), 49 deletions(-)
+ drivers/char/tpm/tpm-chip.c   | 23 +++++++++++--
+ drivers/char/tpm/tpm.h        |  2 --
+ drivers/char/tpm/tpm2-space.c | 65 -----------------------------------
+ include/linux/tpm.h           |  1 -
+ 4 files changed, 20 insertions(+), 71 deletions(-)
 
-diff --git a/drivers/char/tpm/tpm2-cmd.c b/drivers/char/tpm/tpm2-cmd.c
-index d58c306f7d93..431f4fa6111b 100644
---- a/drivers/char/tpm/tpm2-cmd.c
-+++ b/drivers/char/tpm/tpm2-cmd.c
-@@ -766,12 +766,10 @@ int tpm2_auto_startup(struct tpm_chip *chip)
+diff --git a/drivers/char/tpm/tpm-chip.c b/drivers/char/tpm/tpm-chip.c
+index b5cc885c10a3..1a8a5d9034c7 100644
+--- a/drivers/char/tpm/tpm-chip.c
++++ b/drivers/char/tpm/tpm-chip.c
+@@ -375,9 +375,24 @@ static int tpm_add_char_device(struct tpm_chip *chip)
+ 	}
  
- int tpm2_find_cc(struct tpm_chip *chip, u32 cc)
- {
--	u32 cc_mask;
- 	int i;
+ 	if (chip->flags & TPM_CHIP_FLAG_TPM2 && !tpm_is_firmware_upgrade(chip)) {
+-		rc = tpm_devs_add(chip);
++		dev_t devt = MKDEV(MAJOR(tpm_devt), chip->dev_num + TPM_NUM_DEVICES);
++		struct device *dev;
++
++		cdev_init(&chip->cdevs, &tpmrm_fops);
++		chip->cdevs.owner = THIS_MODULE;
++		cdev_set_parent(&chip->cdevs, &chip->dev.kobj);
++
++		rc = cdev_add(&chip->cdevs, devt, 1);
+ 		if (rc)
+ 			goto err_del_cdev;
++
++		dev = device_create(&tpmrm_class, chip->dev.parent, devt, NULL,
++				    "tpmrm%d", chip->dev_num);
++		if (IS_ERR(dev)) {
++			rc = PTR_ERR(dev);
++			cdev_del(&chip->cdevs);
++			goto err_del_cdev;
++		}
+ 	}
  
--	cc_mask = 1 << TPM2_CC_ATTR_VENDOR | GENMASK(15, 0);
- 	for (i = 0; i < chip->nr_commands; i++)
--		if (cc == (chip->cc_attrs_tbl[i] & cc_mask))
-+		if (cc == (chip->cc_attrs_tbl[i] & TPM2_CC_MASK))
- 			return i;
- 
- 	return -1;
+ 	/* Make the chip available. */
+@@ -634,8 +649,10 @@ void tpm_chip_unregister(struct tpm_chip *chip)
+ 	if (tpm_is_hwrng_enabled(chip))
+ 		hwrng_unregister(&chip->hwrng);
+ 	tpm_bios_log_teardown(chip);
+-	if (chip->flags & TPM_CHIP_FLAG_TPM2 && !tpm_is_firmware_upgrade(chip))
+-		tpm_devs_remove(chip);
++	if (chip->flags & TPM_CHIP_FLAG_TPM2 && !tpm_is_firmware_upgrade(chip)) {
++		device_destroy(&tpmrm_class, chip->cdevs.dev);
++		cdev_del(&chip->cdevs);
++	}
+ 	tpm_del_char_device(chip);
+ }
+ EXPORT_SYMBOL_GPL(tpm_chip_unregister);
+diff --git a/drivers/char/tpm/tpm.h b/drivers/char/tpm/tpm.h
+index 6bc996fe42ca..c0361801566c 100644
+--- a/drivers/char/tpm/tpm.h
++++ b/drivers/char/tpm/tpm.h
+@@ -131,8 +131,6 @@ int tpm2_prepare_space(struct tpm_chip *chip, const struct tpm_space *space,
+ 		       u8 *cmd, size_t cmdsiz);
+ int tpm2_commit_space(struct tpm_chip *chip, struct tpm_space *space, void *buf,
+ 		      size_t *bufsiz);
+-int tpm_devs_add(struct tpm_chip *chip);
+-void tpm_devs_remove(struct tpm_chip *chip);
+ int tpm2_save_context(struct tpm_chip *chip, u32 handle, u8 *buf,
+ 		      unsigned int buf_size, unsigned int *offset);
+ int tpm2_load_context(struct tpm_chip *chip, const u8 *buf,
 diff --git a/drivers/char/tpm/tpm2-space.c b/drivers/char/tpm/tpm2-space.c
-index 5b0f233db898..a3e893e85462 100644
+index d52bfc480a8a..61abe8d6011b 100644
 --- a/drivers/char/tpm/tpm2-space.c
 +++ b/drivers/char/tpm/tpm2-space.c
-@@ -221,19 +221,13 @@ static bool tpm2_map_to_phandle(struct tpm_space *space, void *handle)
- 	return true;
+@@ -535,68 +535,3 @@ int tpm2_commit_space(struct tpm_chip *chip, struct tpm_space *space,
+ 	dev_err(&chip->dev, "%s: error %d\n", __func__, rc);
+ 	return rc;
  }
- 
--static int tpm2_map_command(struct tpm_chip *chip, u32 cc, u8 *cmd)
-+static int tpm2_map_command(struct tpm_chip *chip, u32 attrs, u8 *cmd)
- {
- 	struct tpm_space *space = &chip->work_space;
- 	unsigned int nr_handles;
--	u32 attrs;
- 	__be32 *handle;
- 	int i;
- 
--	i = tpm2_find_cc(chip, cc);
--	if (i < 0)
--		return -EINVAL;
 -
--	attrs = chip->cc_attrs_tbl[i];
- 	nr_handles = (attrs >> TPM2_CC_ATTR_CHANDLES) & GENMASK(2, 0);
- 
- 	handle = (__be32 *)&cmd[TPM_HEADER_SIZE];
-@@ -247,15 +241,13 @@ static int tpm2_map_command(struct tpm_chip *chip, u32 cc, u8 *cmd)
- 	return 0;
- }
- 
--static int tpm_find_and_validate_cc(struct tpm_chip *chip,
--				    struct tpm_space *space,
--				    const void *cmd, size_t len)
-+static int tpm_find_and_validate_cc(struct tpm_chip *chip, const void *cmd,
-+				    size_t len, u32 *cc_attrs)
- {
--	const struct tpm_header *header = (const void *)cmd;
--	int i;
--	u32 cc;
--	u32 attrs;
-+	const struct tpm_header *header = cmd;
- 	unsigned int nr_handles;
-+	u32 cc, attrs;
-+	int i;
- 
- 	if (len < TPM_HEADER_SIZE || !chip->nr_commands)
- 		return -EINVAL;
-@@ -264,36 +256,35 @@ static int tpm_find_and_validate_cc(struct tpm_chip *chip,
- 
- 	i = tpm2_find_cc(chip, cc);
- 	if (i < 0) {
--		dev_dbg(&chip->dev, "0x%04X is an invalid command\n",
--			cc);
-+		dev_dbg(&chip->dev, "0x%04X is an invalid command\n", cc);
- 		return -EOPNOTSUPP;
- 	}
- 
- 	attrs = chip->cc_attrs_tbl[i];
- 	nr_handles =
- 		4 * ((attrs >> TPM2_CC_ATTR_CHANDLES) & GENMASK(2, 0));
--	if (len < TPM_HEADER_SIZE + 4 * nr_handles)
--		goto err_len;
+-/*
+- * Put the reference to the main device.
+- */
+-static void tpm_devs_release(struct device *dev)
+-{
+-	struct tpm_chip *chip = container_of(dev, struct tpm_chip, devs);
 -
--	return cc;
--err_len:
--	dev_dbg(&chip->dev, "%s: insufficient command length %zu", __func__,
--		len);
--	return -EINVAL;
-+	if (len < TPM_HEADER_SIZE + 4 * nr_handles) {
-+		dev_dbg(&chip->dev, "%s: insufficient command length %zu",
-+			__func__, len);
-+		return -EINVAL;
-+	}
-+
-+	*cc_attrs = attrs;
-+	return 0;
- }
- 
- int tpm2_prepare_space(struct tpm_chip *chip, struct tpm_space *space, u8 *cmd,
- 		       size_t cmdsiz)
- {
-+	u32 attrs;
- 	int rc;
--	int cc;
- 
- 	if (!space)
- 		return 0;
- 
--	cc = tpm_find_and_validate_cc(chip, space, cmd, cmdsiz);
--	if (cc < 0)
--		return cc;
-+	rc = tpm_find_and_validate_cc(chip, cmd, cmdsiz, &attrs);
-+	if (rc)
-+		return rc;
- 
- 	memcpy(&chip->work_space.context_tbl, &space->context_tbl,
- 	       sizeof(space->context_tbl));
-@@ -310,13 +301,13 @@ int tpm2_prepare_space(struct tpm_chip *chip, struct tpm_space *space, u8 *cmd,
- 		return rc;
- 	}
- 
--	rc = tpm2_map_command(chip, cc, cmd);
-+	rc = tpm2_map_command(chip, attrs, cmd);
- 	if (rc) {
- 		tpm2_flush_space(chip);
- 		return rc;
- 	}
- 
--	chip->last_cc = cc;
-+	chip->last_cc_attrs = attrs;
- 	return 0;
- }
- 
-@@ -356,27 +347,18 @@ static u32 tpm2_map_to_vhandle(struct tpm_space *space, u32 phandle, bool alloc)
- 	return TPM2_HT_TRANSIENT | (0xFFFFFF - i);
- }
- 
--static int tpm2_map_response_header(struct tpm_chip *chip, u32 cc, u8 *rsp,
--				    size_t len)
-+static int tpm2_map_response_header(struct tpm_chip *chip, u8 *rsp)
- {
- 	struct tpm_space *space = &chip->work_space;
- 	struct tpm_header *header = (struct tpm_header *)rsp;
- 	u32 phandle;
- 	u32 phandle_type;
- 	u32 vhandle;
--	u32 attrs;
--	int i;
- 
- 	if (be32_to_cpu(header->return_code) != TPM2_RC_SUCCESS)
- 		return 0;
- 
--	i = tpm2_find_cc(chip, cc);
--	/* sanity check, should never happen */
--	if (i < 0)
--		return -EFAULT;
+-	/* release the master device reference */
+-	put_device(&chip->dev);
+-}
 -
--	attrs = chip->cc_attrs_tbl[i];
--	if (!((attrs >> TPM2_CC_ATTR_RHANDLE) & 1))
-+	if (!(chip->last_cc_attrs & BIT(TPM2_CC_ATTR_RHANDLE)))
- 		return 0;
- 
- 	phandle = be32_to_cpup((__be32 *)&rsp[TPM_HEADER_SIZE]);
-@@ -416,18 +398,19 @@ struct tpm2_cap_handles {
- 	__be32 handles[];
- } __packed;
- 
--static int tpm2_map_response_body(struct tpm_chip *chip, u32 cc, u8 *rsp,
--				  size_t len)
-+static int tpm2_map_response_body(struct tpm_chip *chip, u8 *rsp, size_t len)
- {
- 	struct tpm_space *space = &chip->work_space;
- 	struct tpm_header *header = (struct tpm_header *)rsp;
- 	struct tpm2_cap_handles *data;
-+	u32 cc;
- 	u32 phandle;
- 	u32 phandle_type;
- 	u32 vhandle;
- 	int i;
- 	int j;
- 
-+	cc = chip->last_cc_attrs & TPM2_CC_MASK;
- 	if (cc != TPM2_CC_GET_CAPABILITY ||
- 	    be32_to_cpu(header->return_code) != TPM2_RC_SUCCESS) {
- 		return 0;
-@@ -525,13 +508,13 @@ int tpm2_commit_space(struct tpm_chip *chip, struct tpm_space *space,
- 	if (!space)
- 		return 0;
- 
--	rc = tpm2_map_response_header(chip, chip->last_cc, buf, *bufsiz);
-+	rc = tpm2_map_response_header(chip, buf);
- 	if (rc) {
- 		tpm2_flush_space(chip);
- 		goto out;
- 	}
- 
--	rc = tpm2_map_response_body(chip, chip->last_cc, buf, *bufsiz);
-+	rc = tpm2_map_response_body(chip, buf, *bufsiz);
- 	if (rc) {
- 		tpm2_flush_space(chip);
- 		goto out;
+-/*
+- * Remove the device file for exposed TPM spaces and release the device
+- * reference. This may also release the reference to the master device.
+- */
+-void tpm_devs_remove(struct tpm_chip *chip)
+-{
+-	cdev_device_del(&chip->cdevs, &chip->devs);
+-	put_device(&chip->devs);
+-}
+-
+-/*
+- * Add a device file to expose TPM spaces. Also take a reference to the
+- * main device.
+- */
+-int tpm_devs_add(struct tpm_chip *chip)
+-{
+-	int rc;
+-
+-	device_initialize(&chip->devs);
+-	chip->devs.parent = chip->dev.parent;
+-	chip->devs.class = &tpmrm_class;
+-
+-	/*
+-	 * Get extra reference on main device to hold on behalf of devs.
+-	 * This holds the chip structure while cdevs is in use. The
+-	 * corresponding put is in the tpm_devs_release.
+-	 */
+-	get_device(&chip->dev);
+-	chip->devs.release = tpm_devs_release;
+-	chip->devs.devt = MKDEV(MAJOR(tpm_devt), chip->dev_num + TPM_NUM_DEVICES);
+-	cdev_init(&chip->cdevs, &tpmrm_fops);
+-	chip->cdevs.owner = THIS_MODULE;
+-
+-	rc = dev_set_name(&chip->devs, "tpmrm%d", chip->dev_num);
+-	if (rc)
+-		goto err_put_devs;
+-
+-	rc = cdev_device_add(&chip->cdevs, &chip->devs);
+-	if (rc) {
+-		dev_err(&chip->devs,
+-			"unable to cdev_device_add() %s, major %d, minor %d, err=%d\n",
+-			dev_name(&chip->devs), MAJOR(chip->devs.devt),
+-			MINOR(chip->devs.devt), rc);
+-		goto err_put_devs;
+-	}
+-
+-	return 0;
+-
+-err_put_devs:
+-	put_device(&chip->devs);
+-
+-	return rc;
+-}
 diff --git a/include/linux/tpm.h b/include/linux/tpm.h
-index 0f97abc82846..be042af1135d 100644
+index be042af1135d..f272ca7b174a 100644
 --- a/include/linux/tpm.h
 +++ b/include/linux/tpm.h
-@@ -153,7 +153,7 @@ struct tpm_chip {
- #endif /* CONFIG_ACPI */
+@@ -107,7 +107,6 @@ struct tpm_chip_seqops {
  
- 	struct tpm_space work_space;
--	u32 last_cc;
-+	u32 last_cc_attrs;
- 	u32 nr_commands;
- 	u32 *cc_attrs_tbl;
+ struct tpm_chip {
+ 	struct device dev;
+-	struct device devs;
+ 	struct cdev cdev;
+ 	struct cdev cdevs;
  
-diff --git a/include/linux/tpm_command.h b/include/linux/tpm_command.h
-index 9ea1ee3cbef1..5f8cc0feb5f8 100644
---- a/include/linux/tpm_command.h
-+++ b/include/linux/tpm_command.h
-@@ -3,6 +3,7 @@
- #define __LINUX_TPM_COMMAND_H__
- 
- #include <crypto/sha2.h>
-+#include <linux/bits.h>
- 
- /*
-  * == TPM 1 Family Chips ==
-@@ -258,6 +259,8 @@ enum tpm2_cc_attrs {
- 	TPM2_CC_ATTR_VENDOR	= 29,
- };
- 
-+#define TPM2_CC_MASK (BIT(TPM2_CC_ATTR_VENDOR) | GENMASK(15, 0))
-+
- enum tpm2_permanent_handles {
- 	TPM2_RH_NULL		= 0x40000007,
- 	TPM2_RS_PW		= 0x40000009,
 -- 
 2.47.3
 
