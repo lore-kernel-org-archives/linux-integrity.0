@@ -1,78 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797730862;
-	b=JlH5Uh0YMCK1MxD15os/kbfBhzVQqu9ws7cGAWObO41KWLszuyYSMQgNcyzw2Einirbe
-	 9TfpGJu7/8wWruVktgv4X3Q1T5EY5sjIwXIPg+5KEum0bI7P7M01dJMbQIYbBMcZeQXL+
-	 Q5hvqyc2DCpKzVHESYbzj/hKaxZgf3Sz2st9FF7m7aCr3e9jO7J3pGLn+eV9m1EsL9Idv
-	 aDbPfOuEhECW5EYb1yLfw1wEVxk4PR0qZsvp6UPe0wl7WLTTKvtkMsCeqClAuYBHcqmi0
-	 CV8MnHtn5Hmo6XJ1LOguas9TH8Z7jjEjK4qDUYq/GboWF0Wl9wzqvVQQY4lwOjGotEA==
+	t=1797732080;
+	b=luxuxg/xV1hlQRauo6KV/3QunFRiYQs6nZCOkMypWFpdnZJfBU9i6wYNY0L1k/7MJmJg
+	 QYPmnTB9DgJmz1i7fO1o9HV9zuCWXjU5o9XFBNTlSkTVocwyv/iC/RZaAhTAI4WKdpcHq
+	 wgDQgxaPWNbrWk3rW86xxvjwXYPlvzMrmBSi2tRRBTDp3oRClCaMq36O7CeRH9ZG8bATJ
+	 EY/TcCmplFI0lxt7p1wKgOLI35mvYBj5r27iXbb7QcG6OgENDuBeAhyEy6PHXSNqde9BD
+	 1qTD6+t54vT0eJE68GYCmkxO7i1V74LFSox08UShTGaD5xt502YgmFgnPJhj5Z4blLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797730862;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797732080;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MApALxgCPGHlOscL/DjfSxtzm/8baU810yUJODrsmZg=;
-	b=eQivbxduYWnBswtmt341Yj4DIKIrTZ+26GF+JF9x5qYc81uVhIp2rS7J9wkjXJaijtVw
-	 VDLBLUH+wzz0NOyRIZWk4nZfBopRHUDwJFeEhc0vGPKi2RxY27PILvMkUxHxT6g88FpZx
-	 4ydtGVlR1CH8HwMyVBad4K0Q3cay97GVZ4psA3NAPE9iq3oVU/yGXDqFCssWdq7pAzEOA
-	 lcdXzKJHgPXWCnJ8bnUdL3L6LFGj3kaz5SWLLa4GvYpK5dz9Let0CrOo49SkEwhPGyY7S
-	 J/BRRg7xQmyq1Og04hO8cbFwXvyHlr5agRDlPoeBYYEXhpoLOnnxDnFpSUd9GTgBHhg==
+	bh=VvS/DtIFepVV7Ob7fF+mrVD1GGEsLCxdCvLPC8aj8Wc=;
+	b=FL7a/5lebv+5lBWV7Wy6XPr/8uoiZo2iEKc/WsfvXLPBy9eLKMExR6wi9a2RXuqEjqFm
+	 dO7V0rAsumgoRfiVWU1Qelg0WeuCR22AhXVlOsWOXeO771Q8lfwY+OxlcfkWo6SeTMH4J
+	 4ktg4czuvw88Py9XifaFtz4K2eR5HuW+Wg1XlnaXRDeQ1ubSUl1Uq90K7zGVaLSXbP4my
+	 Ve6T0MdAemkmUTKVIKNF539YV5TDHelsc7XIQIfbGWv9jGrwREGDKk4DizUeOTh0V32eA
+	 HjmniJZdN3r4Sg157q3xlxFmR2fxtv4Rnc5ALBffuWp1vKa3OckzzKA1zv1oZmCDOGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ab6KGhyH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a1yV9TB3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C5EA7606A32F;
-	Sun, 20 Dec 2026 01:41:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 973FB606A32F;
+	Sun, 20 Dec 2026 02:01:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ab6KGhyH
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D532D1F000D9;
-	Sun, 20 Dec 2026 01:41:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a1yV9TB3
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E43E41F000D9;
+	Sun, 20 Dec 2026 02:01:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797730862;
-	bh=MApALxgCPGHlOscL/DjfSxtzm/8baU810yUJODrsmZg=;
+	s=k20260515; t=1797732080;
+	bh=VvS/DtIFepVV7Ob7fF+mrVD1GGEsLCxdCvLPC8aj8Wc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ab6KGhyHF2chb50gccjUdkpFUchpy8BP5rEcx+MzJaKn9+T7GNBFssnLRAuBSEFYi
-	 DMS3NcD7DXIOU4qy4Fx7tSZsOdQpia33pP2uKlDFhN4OGdoToIWVrQinJgrbpQlJZP
-	 0B32ECC1MhgSQUYNkEPMhXVLRlG5HAxgmaaV3QVyo+Mfy+CoyjR86i/9tJS0wBXEMv
-	 0nF+6sBODpYRB5ezCMR2WmB452NUiGX7Vrz7K8TBe9//54Tj1GyN6DMmXdI4fK65Rn
-	 L9zWLyXcuk7GR50JZ5iuWPB34bfFD4hFq/6H+XUM1ByPUBXjoWh+Dfleg/UqnbFSlO
-	 zmVwBbmk+ll7A==
-Date: Sun, 20 Dec 2026 03:40:58 +0200
+	b=a1yV9TB3vMOGrCQCE7DcuufaISmeeBGPgb2WA6zTtNmYjXzGuykjVQ/uVxqwWQuRD
+	 bPpEYVY1fyDuv34PA0xeT6EJXOsua5mEUgCYW+7Stj3WKcmPEbiiclz4hWt/bOU/f4
+	 DMXnEwHQrAZMf2gUhBNF/RyjMT+uxaPN1lLn4k0Uzlf4pDU5ND1TPhQn1dXCdD53E0
+	 /wiMepMQtsaFIaf7lAAulisQFbxStgv79rD/b2HI+8kp1LaMBLyozO81+ckaNbs5F3
+	 0QmYlyyHhlM4uGxm9lPfD/dUU8fYfjktVl5vVtn10CM3HsZcqS7p7WioFviTcsEdVf
+	 pIoazDs8VYPew==
+Date: Sun, 20 Dec 2026 04:01:16 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
-To: linux-integrity@vger.kernel.org
-Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ard Biesheuvel <ardb@kernel.org>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	Jasob Gunthorpe <jason.gunthorpe@obsidianresearch.com>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Kees Cook <kees@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Paul Moore <paul@paul-moore.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Stefan Berger <stefanb@linux.vnet.ibm.com>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: Re: [PATCH 15/25] tpm: Reuse a per-chip command buffer
-Message-ID: <aycyKhBU-AzUXGa2@kernel.org>
-References: <20261220011037.1461168-1-jarkko@kernel.org>
- <20261220011037.1461168-16-jarkko@kernel.org>
- <sashiko-outbox-280006@kernel.org>
- <aycw6QfQu0Q87Qzt@kernel.org>
+To: Brian Cardozo Unrein <cardozounreinbrian@gmail.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Peter Huewe <peterhuewe@gmx.de>, linux-acpi@vger.kernel.org,
+	linux-integrity@vger.kernel.org, regressions@lists.linux.dev,
+	Thorsten Leemhuis <linux@leemhuis.info>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Len Brown <lenb@kernel.org>
+Subject: Re: [REGRESSION] tpm_crb: missing /dev/tpm0 on MSFT0101 with _CID
+ PNP0C31 after platform_driver conversion
+Message-ID: <ayc27Ab8_UwYxqro@kernel.org>
+References: <CA+WDs20cUSM48PMf5yFuEpot1-Mz6v3FDpCkpnuj7nMSSrUagw@mail.gmail.com>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -84,36 +62,110 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <aycw6QfQu0Q87Qzt@kernel.org>
+In-Reply-To: <CA+WDs20cUSM48PMf5yFuEpot1-Mz6v3FDpCkpnuj7nMSSrUagw@mail.gmail.com>
 
-On Sun, Dec 20, 2026 at 03:35:41AM +0200, Jarkko Sakkinen wrote:
-> On Sun, Dec 20, 2026 at 01:27:23AM +0000, sashiko-bot@kernel.org wrote:
-> > > @@ -39,16 +41,15 @@ struct tpm_buf {
-> > >  	u8 flags;
-> > >  	u8 handles;
-> > >  	u16 length;
-> > > -	u16 capacity;
-> > > -	u8 data[];
-> > > +	u8 data[TPM_BUFSIZE - 2 * sizeof(u8) - sizeof(u16)];
-> > >  };
-> > 
-> > [Severity: Medium]
-> > Does removing capacity introduce unaligned 32-bit accesses on buf->data?
+On Sat, Dec 19, 2026 at 06:57:37PM -0300, Brian Cardozo Unrein wrote:
+> Hi,
 > 
-> This was a bad idea, and I regretted immediately after sending the
-> patches. Revert will be made, and the issue will get in v2.
+> Commit 48fe2cddc85c ("tpm_crb: Convert ACPI driver to a platform one")
+> caused a regression on systems whose firmware exposes Intel PTT (TPM 2.0
+> CRB) with both _HID=MSFT0101 and _CID=PNP0C31: /dev/tpm0, /dev/tpmrm0,
+> and /sys/class/tpm/tpm0 are no longer created on 7.x kernels (tested on
+> Arch Linux linux 7.3.6-arch1-2 and linux-cachyos 7.3.x; working on
+> 6.18.66-2-cachyos-lts).
 > 
-> Other issues are of 'low' priority, so I'll just briefly state that they
-> will be addressed too.
+> #regzbot introduced: 48fe2cddc85c
+> #regzbot title: tpm_crb: missing /dev/tpm0 when MSFT0101 also declares
+> _CID PNP0C31
+> #regzbot link: https://github.com/CachyOS/linux-cachyos/issues/1200
+> 
+> Cause (still present on mainline a7074f67f842):
+> 
+> 48fe2cddc85c assumed that whenever struct acpi_driver binds to an ACPI
+> device object, the ACPI core already creates a corresponding platform
+> device. That does not hold when _CID is PNP0C31:
+> 
+> - drivers/acpi/acpi_pnp.c:25 lists {"PNP0C31"} in acpi_pnp_device_ids[],
+>   and acpi_pnp_attach() (lines 342-346) unconditionally returns true.
+> - In drivers/acpi/scan.c:2457-2464, because acpi_scan_attach_handler()
+>   returns > 0, acpi_default_enumeration() is never called and no
+>   platform_device is created for MSFT0101:00.
+> - tpm_crb_acpi (drivers/char/tpm/tpm_crb.c:919-929) is now a
+>   platform_driver matching MSFT0101, so crb_acpi_probe() (line 786)
+>   never runs.
+> - tpm_tis (drivers/char/tpm/tpm_tis.c:138-162) rejects the device with
+>   -ENODEV in check_acpi_tpm2() because the TPM2 ACPI table uses CRB
+>   rather than ACPI_TPM2_MEMORY_MAPPED.
+> - Booting with pnpacpi=off does not help: pnpacpi_disabled
+>   (drivers/pnp/pnpacpi/core.c:295-317) only skips PNPACPI registration,
+>   not acpi_pnp_init() (drivers/acpi/scan.c:2909), so acpi_pnp_handler
+>   still claims the ACPI device node and prevents platform device creation.
+> 
+> Observed state on my machine (Gigabyte H110M-H, BIOS F28a 07/31/2024,
+> Intel Core i5-7600, Intel PTT enabled, Device Select = TPM 2.0):
+> 
+>   Broken (7.3.7-2-cachyos; also reproduced on Arch linux 7.3.6-arch1-2):
+>     kernel: ACPI: TPM2 0x00000000AA57F978 000034 (v03 ALASKA A M I
+> 00000001 AMI  00000000)
+>     (no tpm_crb / tpm_crb_acpi messages at all)
+> 
+>     /sys/bus/acpi/devices/MSFT0101:00:
+>       status: 15
+>       hid: MSFT0101
+>       cid: PNP0C31
+>       path: \_SB_.TPM_
+>       modalias: acpi:MSFT0101:PNP0C31:
+>       physical_node -> ../../../pnp0/00:00
+> 
+>     /sys/bus/pnp/devices/00:00:
+>       id: PNP0c31
+>       resources: state = active, mem 0xfed40000-0xfed4087f
+> 
+>     With pnpacpi=off:
+>       /sys/bus/acpi/devices/MSFT0101:00/physical_node: No such file or directory
+>       /dev/tpm*: No such file or directory
+> 
+>     bootctl status: TPM2 Support: firmware only, driver unavailable
+> 
+>   Working (6.18.66-2-cachyos-lts):
+>     kernel: tpm_crb MSFT0101:00: [Firmware Bug]: ACPI region does not
+> cover the entire command/response buffer. [mem 0xfed40000-0xfed4087f
+> flags 0x200] vs fed40080 f80
+>     /dev/tpm0, /dev/tpmrm0 present
+>     /sys/class/tpm/tpm0/tpm_version_major: 2
+>     /sys/class/tpm/tpm0/pcr-sha256 present (PCR 0-23)
+>     bootctl status: TPM2 Support: yes
+> 
+> Other affected Intel 100-series AMI/PTT systems reported with the same
+> pattern (MSFT0101 + _CID PNP0C31, TPM2 start_method 7 / CRB, control
+> area 0xFED40040, no MSFT0101 platform device):
+> - Acer Aspire GX-783 (H110, i7-7700, BIOS F22)
+> - Gigabyte Z170X-Gaming 7 (i7-7700K, BIOS F22m)
+> - Gigabyte Z170X-Gaming 3 (i7-7700K, BIOS F22j)
+> - Gigabyte GA-Z170X-Gaming 3 (i5-6600K) and G1.Sniper B7 (B150, i7-6700):
+>   https://github.com/ublue-os/bazzite/issues/6435
+> 
+> Full CachyOS report and logs:
+>   https://github.com/CachyOS/linux-cachyos/issues/1200
+> 
+> Possible fix direction:
+> Removing PNP0C31 from acpi_pnp_device_ids[] unconditionally would break
+> legacy TIS/FIFO TPM devices bound via tpm_tis's pnp_driver. A minimal
+> fix for stable/mainline could have acpi_pnp_attach() return 0 when
+> id->id is "PNP0C31", acpi_device_hid(adev) is "MSFT0101", and the ACPI
+> TPM2 table exists with start_method != ACPI_TPM2_MEMORY_MAPPED, so
+> acpi_default_enumeration() creates the MSFT0101 platform device for
+> tpm_crb_acpi while leaving legacy PNP0C31 and FIFO MSFT0101 devices
+> untouched. Alternatively, reverting 48fe2cddc85c (and follow-up
+> ddd3380 "tpm_crb: Check ACPI_COMPANION() against NULL during probe")
+> would restore 6.18 behavior until a fuller conversion/fix lands.
+> 
+> I have not tested a vanilla mainline build or a patch yet, and I am
+> happy to test a proposed patch on the Gigabyte H110M-H.
+> 
+> Best regards,
+> Brian Cardozo Unrein
 
-I'll send v2 soon because there was also critical issue and I don't
-for that reason this is yet readable.
-
-I promise not to send further versions after that but I want
-testable series out.
-
-Even if v2 had critical issue had also a critical issue I won't,
-as that means starting the holidays basically.
+Saved to my post-holiday folder.
 
 Br, Jarkko
-
