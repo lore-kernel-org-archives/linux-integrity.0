@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797788684;
-	b=bgo09+z34GD4h0b6oGbh03XCUoGGPc7NYKuJ0oYAY47nAoDvUQXiXEDfrCuUbCA2h9xm
-	 s1dF4y350Ps+aOEt86Jy7owctaOWNcMwfvMG/YYGU1xunA0NPvDdv5BSauf9lwPEJEKb2
-	 GtNknCujBvOZsWfHzZ0m3RBx9Qj3Y6ovg0CTGCTY6bB8qWzfebTKSBffjuEs5yirbTFg9
-	 BMRUoFwuKO/8L9/2qifDZWwAhsZ24tAx0l7AYld/CeiEVqlHD+TAXt/DSxHUEyxHqGNEm
-	 rExVH3KYaABLEgQO+VHXFNWYlkUsk4Bz9mrX3Mpr7TD9Vg7/Yl4Awz77mKIobOoma0Q==
+	t=1797788688;
+	b=JD2fxUtcdW+yP2cVCR3LS/UXEMaLlxRARBmwKh1U7o3RZcigCcIUzgUHmlg7EmW2f6D1
+	 ZwgHT12GzTLgEGud9JA/PFeYz5Ww8+J/3YzNltKv7+w3VXBHvkMyxJtNPhCEaQsUs/FyJ
+	 m1mBf/a82qb+w3Zob+jlrW5wHDeWVSzbV60tS9RG6nNy4cor1ZW2IgceYhFT/jCzM5mUD
+	 w03Ivyde+QJQ2p0urtNY4qtNxrhmKyFCpFSAt7Pn0pKmYO4zu/cWshQyNDGxJK+iF+u/K
+	 i+epAYR0DCy+PmAXmiXRECD8d9bHNv3Z/GwNOqzJSo3PlwqQxNKpoMwmlASpwNoW71w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797788684;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797788688;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=IxBPHfIWBnyd7kVlxRSSgJXG3v7OV/FNDXp63cj3248=;
-	b=KGD3ofj1YfTcoorfA6bys+/8U8ca8/MGffoUq0b+WSpxFLY92+WLDV4mNLfnvxmSu13t
-	 mnSrFiJYOwbiB0tW5P06CBmkbUmfg+xLAVdvf77wLtZ5KULkTbFERnkefTrYgPwJ8v0L7
-	 NndgaDldD9Emz1exKV2wAtB+/Vhs4ezjq0CRBKsBcZLC2V5gq0XP4e7M8ADXE3RAviqII
-	 KL+LdYwB1R/DFv/lc0b2wi3K6MZNkRCbggQdOIHlGg1T0BNrF1MjOvOd57o3oQf0wxHha
-	 zROJILXMXr6/6ZrzZEdsDZyiQ3DSMzIFp5FUh4fmjHSku/oA/exC3THI0uny9W4rYKA==
+	bh=ShDX0huAn6yiSJLMmmRG9vxz58qlhfGvtJ8i3Nv5vnE=;
+	b=w2tSZe0yd7oO1m4U0wa242QQD82WilVSnWMuAvvFiMrDN3SlWRB86oRAMQis9T9yr454
+	 R9b0g+j9+6pDRJenebaExJHoAFWUM979KCrQk4rYFYtlHIq8z+QgstRTbl7A02ad4bf7k
+	 llNERBk/KZkaHLRAl3dgCZyhydiMviGA4G0iTzc3JqLaf373tzBOjg/iv5xaJPTP+PELY
+	 a+9vgeLdOMQEIOF/WNQ0NVAgkGLWkDiTdrg/kH8aqrQmC9EudLAYai8XEyidMJZ+8FMPl
+	 tLJmfeRcB+eR5FLjOQ88G5pxMWjPQ8Rc/PYxpdj1sKIVBwzFuDrv+O+aOpbZc3ZjteQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HTqekA8P;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OH/k9a73";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2CC92606A31A
-	for <linux-integrity@vger.kernel.org>; Sun, 20 Dec 2026 17:44:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1FCFD606A339
+	for <linux-integrity@vger.kernel.org>; Sun, 20 Dec 2026 17:44:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HTqekA8P
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 80B5C1F000DB;
-	Sun, 20 Dec 2026 17:44:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OH/k9a73
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6A4081F000D9;
+	Sun, 20 Dec 2026 17:44:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797788684;
-	bh=IxBPHfIWBnyd7kVlxRSSgJXG3v7OV/FNDXp63cj3248=;
+	s=k20260515; t=1797788688;
+	bh=ShDX0huAn6yiSJLMmmRG9vxz58qlhfGvtJ8i3Nv5vnE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HTqekA8PPZzaeWpkBZ03PIMITGOzIgJChCBu/o+qgowrT776JAAZWGJmlcG6u8dZx
-	 CGgQxadf646QHZUmZbCVvy96ovrVhIN9oGWiIr/fZy1nRyQ8FhTHuwVOoPXqPqgqu+
-	 uO1TuJEH0OolYQpjfgroObYVYMWRaL7cRX1sGvh7LS1ol0ZQhRAK33hkMN6janj4jN
-	 cDNrF4Fawo+7Akr+pKGDcdO+dgxFuINQb9byzxsmxzdwi8XDwH7dCXS+tT5eGAjOf+
-	 1Fb00WBYCm1VHGFKj2ZPV+nrs4O+EnDGyNNs/mYv9F/usx7XrF2GNVHRx/Co8/ePt9
-	 zBFtdF+gfI02A==
+	b=OH/k9a73L+eyT+NN2tm+OwbpmE7+xvCnuAtiykd7TLQdv2FlXMcfhS/YqOkotS8/q
+	 laq7RLkGCfylD0kVnwir8LU9hsyemN6znjPZuYq7iebX4/XHySrv2v0ThLNN+Jukep
+	 esPw/+560cglwjBnX9bXg8NhQBHWsqDvQePRn01WS0hGePuxoofvZjmjrEN62vHADW
+	 rpY4TSHZEkWe2PtKstvpBdvvTRezaELy4U/xhB6TxtYy4vrMBewMdSE7KZ5tG3Dey9
+	 rBmogfg8hPQuZl+0Av+dz8kVmcYcqnQCuJRz25kSClTC786K3oNdUCjh9VOsruxVgL
+	 LJ+KMQeoE8xng==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -51,9 +51,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Paul Moore <paul@paul-moore.com>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Stefan Berger <stefanb@linux.ibm.com>
-Subject: [PATCH v3 4/8] tpm: vtpm_proxy: Gate EPOLLOUT on STATE_WAIT_RESPONSE_FLAG
-Date: Sun, 20 Dec 2026 19:44:02 +0200
-Message-ID: <20261220174406.2545901-5-jarkko@kernel.org>
+Subject: [PATCH v3 5/8] tpm: vtpm_proxy: Cancel proxy_dev->work instead of flushing it
+Date: Sun, 20 Dec 2026 19:44:03 +0200
+Message-ID: <20261220174406.2545901-6-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261220174406.2545901-1-jarkko@kernel.org>
 References: <20261220174406.2545901-1-jarkko@kernel.org>
@@ -68,73 +68,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-vtpm_proxy_fops_poll() always reports EPOLLOUT, even when the next
-write() cannot succeed:
+Closing the file descriptor returned by VTPM_PROXY_IOC_NEW_DEV can
+call vtpm_proxy_fops_release() before vtpm_proxy_work() finishes:
 
-1. Before read() consumes a request, vtpm_proxy_fops_write() returns
-   -EIO because STATE_WAIT_RESPONSE_FLAG is clear.
-2. After vtpm_proxy_fops_undo_open() clears STATE_OPENED_FLAG,
-   vtpm_proxy_fops_write() returns -EPIPE.
+1. If proxy_dev->work is pending, flush_work() forces it to run.
+   tpm_chip_register() then issues commands that no one can read.
+2. If vtpm_proxy_work() is running, tpm_chip_register() can be waiting
+   for a response in tpm_try_transmit().
 
-Corrective actions:
+In vtpm_proxy_delete_device():
 
-1. Report EPOLLOUT | EPOLLWRNORM only while STATE_WAIT_RESPONSE_FLAG
-   is set. Wake pollers with both bits when vtpm_proxy_fops_read()
-   sets the flag so that callers waiting only for POLLWRNORM wake up.
-2. Return EPOLLHUP | EPOLLERR when STATE_OPENED_FLAG is clear.
-   select() checks EPOLLERR but not EPOLLHUP for writefds. Without
-   EPOLLERR, a caller waiting only for write access can sleep forever
-   if tpm_chip_register() fails.
+1. Call vtpm_proxy_fops_undo_open() once to clear STATE_OPENED_FLAG
+   so that vtpm_proxy_tpm_req_canceled() reports cancellation.
+2. Call cancel_work_sync() to cancel pending work or wait for
+   vtpm_proxy_work() to finish before testing STATE_REGISTERED_FLAG.
 
 Fixes: 6f99612e2500 ("tpm: Proxy driver for supporting multiple emulated TPMs")
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- drivers/char/tpm/tpm_vtpm_proxy.c | 20 ++++++++------------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+ drivers/char/tpm/tpm_vtpm_proxy.c | 21 ++++-----------------
+ 1 file changed, 4 insertions(+), 17 deletions(-)
 
 diff --git a/drivers/char/tpm/tpm_vtpm_proxy.c b/drivers/char/tpm/tpm_vtpm_proxy.c
-index b67386cdd696..98072f1e38a4 100644
+index 98072f1e38a4..f024eb3fd1c4 100644
 --- a/drivers/char/tpm/tpm_vtpm_proxy.c
 +++ b/drivers/char/tpm/tpm_vtpm_proxy.c
-@@ -120,6 +120,7 @@ static ssize_t vtpm_proxy_fops_read(struct file *filp, char __user *buf,
- 	set_bit(STATE_WAIT_RESPONSE_FLAG, &proxy_dev->state);
- 
- 	mutex_unlock(&proxy_dev->buf_lock);
-+	wake_up_interruptible_poll(&proxy_dev->wq, EPOLLOUT | EPOLLWRNORM);
- 
- 	return len;
- }
-@@ -185,23 +186,18 @@ static ssize_t vtpm_proxy_fops_write(struct file *filp, const char __user *buf,
- static __poll_t vtpm_proxy_fops_poll(struct file *filp, poll_table *wait)
- {
- 	struct proxy_dev *proxy_dev = filp->private_data;
--	__poll_t ret;
- 
- 	poll_wait(filp, &proxy_dev->wq, wait);
- 
--	ret = EPOLLOUT;
--
--	mutex_lock(&proxy_dev->buf_lock);
--
--	if (proxy_dev->req_len)
--		ret |= EPOLLIN | EPOLLRDNORM;
--
-+	guard(mutex)(&proxy_dev->buf_lock);
- 	if (!test_bit(STATE_OPENED_FLAG, &proxy_dev->state))
--		ret |= EPOLLHUP;
--
--	mutex_unlock(&proxy_dev->buf_lock);
-+		return EPOLLHUP | EPOLLERR;
-+	if (proxy_dev->req_len)
-+		return EPOLLIN | EPOLLRDNORM;
-+	if (test_bit(STATE_WAIT_RESPONSE_FLAG, &proxy_dev->state))
-+		return EPOLLOUT | EPOLLWRNORM;
- 
--	return ret;
-+	return 0;
+@@ -468,18 +468,6 @@ static void vtpm_proxy_work(struct work_struct *work)
+ 		set_bit(STATE_REGISTERED_FLAG, &proxy_dev->state);
  }
  
+-/*
+- * vtpm_proxy_work_stop: make sure the work has finished
+- *
+- * This function is useful when user space closed the fd
+- * while the driver still determines timeouts.
+- */
+-static void vtpm_proxy_work_stop(struct proxy_dev *proxy_dev)
+-{
+-	vtpm_proxy_fops_undo_open(proxy_dev);
+-	flush_work(&proxy_dev->work);
+-}
+-
  /*
+  * vtpm_proxy_work_start: Schedule the work for TPM 1.2 & 2 initialization
+  */
+@@ -597,14 +585,13 @@ static struct file *vtpm_proxy_create_device(
+  */
+ static void vtpm_proxy_delete_device(struct proxy_dev *proxy_dev)
+ {
+-	vtpm_proxy_work_stop(proxy_dev);
+-
+ 	/*
+-	 * A client may hold the 'ops' lock, so let it know that the server
+-	 * side shuts down before we try to grab the 'ops' lock when
+-	 * unregistering the chip.
++	 * Wake up anyone waiting for a response before waiting for
++	 * tpm_chip_register() to finish or taking chip->ops_sem for write
++	 * in tpm_chip_unregister().
+ 	 */
+ 	vtpm_proxy_fops_undo_open(proxy_dev);
++	cancel_work_sync(&proxy_dev->work);
+ 
+ 	if (test_bit(STATE_REGISTERED_FLAG, &proxy_dev->state))
+ 		tpm_chip_unregister(proxy_dev->chip);
 -- 
 2.47.3
 
