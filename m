@@ -1,62 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797788700;
-	b=BHYgPDQzIPi2Bu6HATILAC3LpT+cZwuEg2nWRroYXl0b1HV89lktWTuGxbhlBOqhLPeO
-	 trr7gH6rNdDbG7rFuKgV8d0nDV6f7wr8YXJkd7FSDGQZd8Uguc13S3pxRQZUo7VrKbKpM
-	 5U6aVMY4w+0cY8PNDKVDW0y5vhmOb0h8BcQ9+5Tzr1CiB6gqZZ+7hPg/1yhh2rYKcJm5Z
-	 MrcFykOBnuIy9stTSQF+47Q0vNNqiT6zcOTRWwBYDDR6jDOx+Dl503oUsbZ6BXqCXJiyF
-	 iSkcVaZoDQZmKKJbcYNKe8hb0xPOMWD9wAXxFNzB/+w9H2URi3jNIROXawhwvY+Crtg==
+	t=1797789139;
+	b=IOrffjWXX+hlED1IAB14Ar2bzGIjTKOdLueDPJuo0/EbXWxwN+oaJEZF2Ljp+MGUlNIi
+	 Ns8oL9Tf+pdZRPX8k5V0gl7o3q5XbBSvOxCXcSHXyTSozIPa0QudEqnBRDyWmxmtFj+rA
+	 9pjSQiYZa8s5FGkKOR5qiefzZUhJRlpgm429IB7aJmwjvfoZiYaqQK4Q35Z0qN16RcMmT
+	 DOKbZ7xmnDmjvhMGN8fTiCHwzPs1og837OFVINjLOMflg3nEO6DrgGllF/4TCNcfp7mgZ
+	 aShyhBRZ05/ach9tRUgK9ZuwzcSBMDbUu4qFjjp0amzho7xFOZDwPfD6cloAhUmZ21Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797788700;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=+2HELTGqRBhv4IrQjRIrxNJ6ETcgRshCq9y0PuDCdzo=;
-	b=ZyDHE2wmuvLM3DIWUwMDrHYME2yWjs9mH6/3bPnhsmV4N4VpvlOnpI0s7jwFUWIpdVUy
-	 q5GL9UgBVfg5WteINZva2DGq3DTqVi0sNor89LeLcvjX4DgJPvkmV7mJZpSjfsksZKbqO
-	 Q4wrFY/0yev3O6jplycVjNGAi0Hs6YAtpW5QMdbsFX4lIv9msOlY2Zy9bKnNDPgJBNvKX
-	 XyMNaJN+dHW2+6l7evSWjfvo4hciGkCNZyNa81Xj7YKGpUXcdzcL6zM6eX1HE1IvfeLw2
-	 tdPrqmWxtngEQcyIVJvL1oF4GVmudQzFsjBBsK8FK9GTArHLn7tKydTLUhVbFf3OX0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797789139;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=wkIkLjsYil4uqf1v4UsE98HDXeYkMvaznjRJo9MFP3s=;
+	b=B0YdDbRM+Qr0QqwYRqd4B5PNmJ6sKTprh3Uo6o0uhJDFa2rF1DT3FWDEhbnDxeEySig4
+	 Mbygb9b22TxjB0x2tICBnhuv/90FWiUSC+0XgJcNX3ic+gqr395sZhhQPPNp4Ab5mUgqZ
+	 BSyMfs+FejGgL6eJ29ITZ0eFBJkC58e17ULsbXSb2/BUsysSDx8YecGimPgTS60njopxN
+	 TuoZqpXnjmo/DgX3FZ9wF+aMLQq2STzHmOHYgSWO8XFM196+ZJVuf6N1elkzaTB4zhYjM
+	 JId6gssl+hrfGBjjMlk+puWS2YOSk3H7tz2CFWlsbdPn0mXIDXPROkBPiYzgnVyts1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hYaD/vI5";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=e5akfsP6;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E7EEC606A333
-	for <linux-integrity@vger.kernel.org>; Sun, 20 Dec 2026 17:44:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8336D606A31A;
+	Sun, 20 Dec 2026 17:52:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8336D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hYaD/vI5
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id EE7CB1F000DB;
-	Sun, 20 Dec 2026 17:44:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797788699;
-	bh=+2HELTGqRBhv4IrQjRIrxNJ6ETcgRshCq9y0PuDCdzo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hYaD/vI51J7N4IpMN8m/y8jrxFJcfBiRfG22ybSylw6BJBD6Vgr6bKku8t1qqsi7Q
-	 +Yj6RMK2juCXBrPf8fpJKY2npCi3z52kXI8OKSHXtzyiTLQTHF2Ki9hFWjQ2l31hbC
-	 TD4p37alxUyWGnekyx4D07VwBOLW9F5W+BXGSC/2okvVL1ypyGbsqGbfOq6yng/3Zb
-	 hCvIPu7Wbvfp+elW2nvYPbOMnJSxRqaIeeEr9G3Z7s8Xqaxp7CwkwkW6xYhM+GHCEP
-	 i51rPniNn2GQ2vZ70krTYe/cawRd66aWoOgSoVzsYJVUGRB8qYuOtrUVz9pyZCs4T7
-	 xdaVnCKsfKxQA==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: linux-integrity@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	James Bottomley <James.Bottomley@HansenPartnership.com>,
-	James Morris <jmorris@namei.org>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Paul Moore <paul@paul-moore.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Stefan Berger <stefanb@linux.ibm.com>
-Subject: [PATCH v3 8/8] tpm: vtpm_proxy: Queue proxy_dev->work on a dedicated unbound workqueue
-Date: Sun, 20 Dec 2026 19:44:06 +0200
-Message-ID: <20261220174406.2545901-9-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261220174406.2545901-1-jarkko@kernel.org>
-References: <20261220174406.2545901-1-jarkko@kernel.org>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=e5akfsP6
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BKE25R22898264;
+	Sun, 20 Dec 2026 17:52:05 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=wkIkLjsYil4uqf1v4
+	UsE98HDXeYkMvaznjRJo9MFP3s=; b=e5akfsP6GWxaYfRqLSx3M1qDpZxtI6grH
+	77Eup8Rrnjo2hH2yHm4rxuo+dqwKtKKe636XUBpHTWNVPnlID06LLgp3wH/CUpSm
+	V7OqEW1U9tgClttH/Ce3ufcE2xWFmoIYZ8z+9iili6TiatExVcgAxrbOpFL/g9ow
+	iCKpIIDuCdhX5PCAQev1N8Z4NV0AkOOcAYa7w4Izbqi/D0nWSSNcGhkPNw0rX3Ya
+	Swzi5iqi58va6eeQjR+E/iePjOCZo33Xb9NYI8+mnHdmAwWYnwnBfXas6q8QGmPN
+	wACXk4B3tUlSgXZ84CwrCOTPW45h9fBzid2BMAoyI/Css5rFEkklw==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkusmy8p-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sun, 20 Dec 2026 17:52:04 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BKHnxef1487976;
+	Sun, 20 Dec 2026 17:52:03 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp4mva486-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Sun, 20 Dec 2026 17:52:03 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BKHq21S26608128
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Sun, 20 Dec 2026 17:52:02 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 723E858057;
+	Sun, 20 Dec 2026 17:52:02 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id AFDCF58058;
+	Sun, 20 Dec 2026 17:51:56 +0000 (GMT)
+Received: from li-fc74f8cc-3279-11b2-a85c-ef5828687581.ibm.com (unknown [9.67.84.154])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Sun, 20 Dec 2026 17:51:56 +0000 (GMT)
+From: Srish Srinivasan <ssrish@linux.ibm.com>
+To: linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+        linuxppc-dev@lists.ozlabs.org
+Cc: maddy@linux.ibm.com, ritesh.list@gmail.com, sshegde@linux.ibm.com,
+        mpe@ellerman.id.au, npiggin@gmail.com, christophe.leroy@csgroup.eu,
+        James.Bottomley@HansenPartnership.com, jarkko@kernel.org,
+        zohar@linux.ibm.com, linux-kernel@vger.kernel.org,
+        linux-security-module@vger.kernel.org, nayna@linux.ibm.com,
+        rnsastry@linux.ibm.com, ssrish@linux.ibm.com, stable@vger.kernel.org
+Subject: [PATCH v9 1/9] keys/trusted_keys: propagate wrapping key generation errors
+Date: Sun, 20 Dec 2026 23:21:31 +0530
+Message-ID: <20261220175139.503636-2-ssrish@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261220175139.503636-1-ssrish@linux.ibm.com>
+References: <20261220175139.503636-1-ssrish@linux.ibm.com>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -67,72 +98,63 @@ List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIwMDA0OSBTYWx0ZWRfX4/9JttzsI0a+
+ hKMdQVQoRWJ5TFyXQoNq/jPGd5XAVminOJ+2J78UqlJNWVMrCa5V82nwUYFnoyfVB0/ofoB0WpK
+ zRHC5gaAfDpo4UjLuv5yHyRy8jxy3OiaNuZ4+lDVIkqo+/zLG1X5lwvuqxWdHnrl/2+8RIcfJaF
+ RC+/zMOqU9JlQq8PqRgzbXLVP18T+PFkIxzLYwTUo4XO7OI1P4WT/OAFMuDeKq09nAeqvPAjLQu
+ eIiswZpqaIaU2Ct89wBRWhSPcLF2D2p3uKHb40e7G76wRYCyRYunxKyAn1vKsCZGUO9ie4O2DfI
+ 7jb1sGvCdeVQ1UffcQHN/0ERws+ZvZur8bYQQO8LvjWKutFRCkK+brvlsHdwWtx7uYqSh9TTbUf
+ tDhdc+m39UPxtSw7iubXjjaKb7iTZ0uENWpZ5D/rRlG8q566J+LbT+2G1Ww+iwqI+q+lgeD37tc
+ h7eHCngl/X4jClTsR6w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIwMDA0OSBTYWx0ZWRfX5RI1numFTRLP
+ TcqgB04x1yrHCPCjFgQb8vHp2oRQ2dN+I7pMvBx+rd/ZMITKX0s/toZ3IwXj5FZSRpRtTYcHTFQ
+ 41GRJhtKgXio/AuRKJaEJL+oKIIsGC4=
+X-Authority-Analysis: v=2.4 cv=U6oHnuru c=1 sm=1 tr=0 ts=6b2815c5 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=lcsrKwFQpPVmGjjwOa4A:9
+X-Proofpoint-ORIG-GUID: E5DgDWMbxrpbpf5nlNqM6wS7C2EViFzB
+X-Proofpoint-GUID: oMFvZPmmECe2BjSdWHRgQYTb2EOSp4fS
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-20_04,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 bulkscore=0 clxscore=1015 phishscore=0 adultscore=0
+ malwarescore=0 spamscore=0 suspectscore=0 impostorscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612200049
 
-create_workqueue() allows only one active work item per CPU. While
-tpm_chip_register() waits for userspace to write a TPM response, other
-registrations queued on the same CPU cannot start.
+plpks_gen_wrapping_key() returns a negative errno when default wrapping key
+generation fails. However, trusted_pkwm_init() returns -EINVAL for all such
+failures, discarding the original error.
 
-Use alloc_workqueue() with WQ_UNBOUND and the default concurrency limit.
-Keep tpm-vtpm separate from system_dfl_long_wq since, as Sashiko noted,
-stalled registrations could exhaust its active slots.
+Propagate the error returned by plpks_gen_wrapping_key() unchanged.
 
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Fixes: c99fcb0d735b ("keys/trusted_keys: establish PKWM as a trusted source")
+Cc: stable@vger.kernel.org # 7.0
+Tested-by: R Nageswara Sastry <rnsastry@linux.ibm.com>
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Srish Srinivasan <ssrish@linux.ibm.com>
 ---
- drivers/char/tpm/tpm_vtpm_proxy.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ security/keys/trusted-keys/trusted_pkwm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/char/tpm/tpm_vtpm_proxy.c b/drivers/char/tpm/tpm_vtpm_proxy.c
-index fddc79e917fb..0a0a15a4d1d9 100644
---- a/drivers/char/tpm/tpm_vtpm_proxy.c
-+++ b/drivers/char/tpm/tpm_vtpm_proxy.c
-@@ -52,7 +52,7 @@ struct proxy_dev {
- /* all supported flags */
- #define VTPM_PROXY_FLAGS_ALL  (VTPM_PROXY_FLAG_TPM2)
- 
--static struct workqueue_struct *workqueue;
-+static struct workqueue_struct *vtpm_proxy_wq __ro_after_init;
- 
- static void vtpm_proxy_delete_device(struct proxy_dev *proxy_dev);
- 
-@@ -577,7 +577,7 @@ static long vtpmx_ioc_new_dev(struct file *file, unsigned int ioctl,
+diff --git a/security/keys/trusted-keys/trusted_pkwm.c b/security/keys/trusted-keys/trusted_pkwm.c
+index bf42c6679245..422f752598e1 100644
+--- a/security/keys/trusted-keys/trusted_pkwm.c
++++ b/security/keys/trusted-keys/trusted_pkwm.c
+@@ -170,7 +170,7 @@ static int trusted_pkwm_init(void)
+ 	ret = plpks_gen_wrapping_key();
+ 	if (ret) {
+ 		pr_err("Failed to generate default wrapping key\n");
+-		return -EINVAL;
++		return ret;
  	}
  
- 	proxy_dev = vtpm_file->private_data;
--	queue_work(workqueue, &proxy_dev->work);
-+	queue_work(vtpm_proxy_wq, &proxy_dev->work);
- 	fd_install(vtpm_new_dev.fd, vtpm_file);
- 	return 0;
- }
-@@ -616,8 +616,8 @@ static int __init vtpm_module_init(void)
- {
- 	int rc;
- 
--	workqueue = create_workqueue("tpm-vtpm");
--	if (!workqueue) {
-+	vtpm_proxy_wq = alloc_workqueue("tpm-vtpm", WQ_UNBOUND, 0);
-+	if (!vtpm_proxy_wq) {
- 		pr_err("couldn't create workqueue\n");
- 		return -ENOMEM;
- 	}
-@@ -625,7 +625,7 @@ static int __init vtpm_module_init(void)
- 	rc = misc_register(&vtpmx_miscdev);
- 	if (rc) {
- 		pr_err("couldn't create vtpmx device\n");
--		destroy_workqueue(workqueue);
-+		destroy_workqueue(vtpm_proxy_wq);
- 	}
- 
- 	return rc;
-@@ -633,8 +633,8 @@ static int __init vtpm_module_init(void)
- 
- static void __exit vtpm_module_exit(void)
- {
--	destroy_workqueue(workqueue);
- 	misc_deregister(&vtpmx_miscdev);
-+	destroy_workqueue(vtpm_proxy_wq);
- }
- 
- module_init(vtpm_module_init);
+ 	return register_key_type(&key_type_trusted);
 -- 
-2.47.3
+2.52.1
 
