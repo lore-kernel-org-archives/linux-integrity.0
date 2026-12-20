@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797785226;
-	b=tZrjSAiLc/8Zd1SED7e8ebIrymskFYnmtuYIclmLBG9ZGiZylWg3TFEmvqzuJMGMKsUm
-	 BmQTDqXiY3HL3fqxll/BJSafXx8+yf2d0HrB/E1V0nIsfKYV/tB+2LarI+sKJPrtkWnvl
-	 JH6PDgfT+gRMpMR/DMyKlze7+vhZ9HM2bvjIiXc3JsRngruceOQBS444hKDiA5zW0Rp9P
-	 BBBSryA7XHAg+6rD/5tqb2UOBZ7dqzjmvNg0yoCIgz6FcVJAFeKad9T01wMI/Tah9jwPm
-	 kCTJuLyll0mSD1E77bB6oic76EFN/+iMxzBvLs6M6IFQR9ruQCFaO5VGxF6c9qm4O3A==
+	t=1797788668;
+	b=S5oq2IlrdRL7OxEnAn7zSj+wNrWOHXr4mTfR7V43x7EJazUkPTwpuhxmOtxYFeB8tmdA
+	 dTPm9tpDkcLo727uTZJ+sD5E9LGUZA7gZ4/FqKxNZSJS0n2BwkERxeZHLov0IWpw3Q38f
+	 /QIJNX03WKrdtFUMfn9ioHkrxbFUFnZSGxOE6r/9hatd4pTlbBLnB5Gq9aA9CTxhQm+Px
+	 uU52fhG6i5LhjoY7eZIPEGFNRxnN1ePwN73PDPlNu0fzf6GWrNqTe4AKqkfLi/ARWnzDF
+	 2KNL1ImqO/e/zDM0YJV+FsYFlGBxtE4YOQN8HgPpaML+8Hhz3yr2zPTEc3BJgzy64+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797785226;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797788668;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=RcJnyFjOR23r8g1aICALyK/jqrqbCmpsusYi5vL76O0=;
-	b=D80iTvmzt7XEMb6J/rhHXCDkmBeUdJFZbRR1x3p+EUZi5efkllHr2ub2TT4RXexhZdJD
-	 2bp8u7u8lZ0am4b9SpOvd7eIkasuOky0mpADbhLd/SziCJ6j+3D/9sOJccbtUJ2Nz3SEd
-	 ET9xPKnPrWReotYVmmPwhGxrEhJg5C9ItcsBghxgqxs43/WCRahKYp6xCWB868kvGwezA
-	 aOWG8VNFnKXh4esfJFnxcHWdeb2gWeQ6U5V2UYkPQBTRfF4H3evWBF+WnemkPjrsZrMse
-	 3dHCsBTJOKkKofwjesH2ra2LjZEWvhyaAKfCH5WFsYRcJQRWNtFXQPlu46MPSFCQhrw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=RudBbGM+tVbS8zAhlmFD+tQ8S0EDdn84zyFAOlRRzA8=;
+	b=0LS9V/En9L3c7m1O9fv7PeVEDnVB9seS3bbH2tgciWSg0EpKxeZ8745Ddp004XM0Zcj6
+	 tV4vZ0xViW+SeFWhevr7cTJpF2w49pTdOR0NpajvmXeGkVZb70aEkuJEvCrIs3UO08gaZ
+	 Aflatzd3PIZJC3blvEo7Hj9zXgM9t68JxhXQL1VaGBMxLHTjAceLwM/5eiGRgukG/OTj0
+	 atRwoRP0ueG9Qiz4EOB9h1fQknSXTo9lIhA+fZpyhdmZN2P1fUB9/74mG7Reun53q4xs1
+	 ln18D0DbtHcrJcZApROPrnvjVjek4dLUFwr9WU3lL1Kaz6QSu6FdbUA1DMh1fNvqbsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O0DpM5Xd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dt4L3Isp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C61B9606A31A
-	for <linux-integrity@vger.kernel.org>; Sun, 20 Dec 2026 16:47:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7FBE3606A31A
+	for <linux-integrity@vger.kernel.org>; Sun, 20 Dec 2026 17:44:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O0DpM5Xd
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1FD491F000D9;
-	Sun, 20 Dec 2026 16:47:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dt4L3Isp
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 84CD31F000D9;
+	Sun, 20 Dec 2026 17:44:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797785226;
-	bh=RcJnyFjOR23r8g1aICALyK/jqrqbCmpsusYi5vL76O0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=O0DpM5XdBvf7TlPROg1FRDmnVJCGXl3nUxCpCu6TySi+rJ5UnmOyEtUxS1pUnTG/v
-	 kRYgPf6nH53j2QTrsiDEBQ4OXw0RzX0S2O89pj4iO8CChrju4t6hKaF0Njm5m96B/x
-	 R4HifPLM2J6hAGtvqtFObSI8Awb2rJbzPxJukQIzyKBKxNwwIqphfL0tYUDg6nU9p2
-	 NPvAHmc6os4r3rYZr85+HEOKTHQ4C+rhz8elU1WRTT4iw3VqQOb97QKT1bDiDB9lud
-	 8a6yWys2xhgId7eKpcvp87O+SmiZXaVfsvra8sRmeeJ3CNq64y1woIq3GZF5qJS+ik
-	 f8BIJF40Dh82Q==
+	s=k20260515; t=1797788668;
+	bh=RudBbGM+tVbS8zAhlmFD+tQ8S0EDdn84zyFAOlRRzA8=;
+	h=From:To:Cc:Subject:Date;
+	b=Dt4L3IspLN3TNH+1ro/VfpEHpyB3iY4ZjXVVWbQYKgdFDAd7Wq107u/XN8o4kLgD8
+	 hO2cr1UbWqK+TugGOv78mJ+1FeU/GfX1CE8u+Y4w0mwbr7dYFGMmhwLiyK/C/HRvh8
+	 0gP/8CPYwKrhk5jlF4irARb6oW52vgJt8Um1Ht5nY2p2ojiZXJV2QOkxRN8Yjrjory
+	 qCshPp3PQ424k5aG4YBL9IPLppHd9/qhRGD9mnFo6PTHQOMIvFyD8kUtjU7FoaANgb
+	 Z3sD/NoElKV6cKQuFGJMZGZUdxioqvQyFu5xKAVp7ERhM1v0+WKOabwwcZ7aF5+3HZ
+	 uKVe0sTSgMELw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -51,12 +51,10 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Paul Moore <paul@paul-moore.com>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Stefan Berger <stefanb@linux.ibm.com>
-Subject: [PATCH v2 8/8] tpm: vtpm_proxy: Queue proxy_dev->work on system_dfl_long_wq
-Date: Sun, 20 Dec 2026 18:45:50 +0200
-Message-ID: <20261220164551.1836126-9-jarkko@kernel.org>
+Subject: [PATCH v3 0/8] tpm: Refurbish the vTPM proxy driver
+Date: Sun, 20 Dec 2026 19:43:58 +0200
+Message-ID: <20261220174406.2545901-1-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261220164551.1836126-1-jarkko@kernel.org>
-References: <20261220164551.1836126-1-jarkko@kernel.org>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -68,78 +66,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The tpm-vtpm workqueue only runs vtpm_proxy_work(). Each call to
-vtpm_proxy_delete_device() already waits for its own proxy_dev->work
-with cancel_work_sync(), so vtpm_module_exit() has no work to drain.
+OVERVIEW
+========
 
-1. Queue proxy_dev->work on system_dfl_long_wq since tpm_chip_register()
-   can block until userspace writes a TPM response.
-2. With create_workqueue() and destroy_workqueue() gone, replace
-   vtpm_module_init() and vtpm_module_exit() with
-   module_misc_device(vtpmx_miscdev).
+I ran into long TPM initialization times a few years ago while working
+on a RISC-V SoC prototyped on an FPGA [1].
 
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
----
- drivers/char/tpm/tpm_vtpm_proxy.c | 32 ++-----------------------------
- 1 file changed, 2 insertions(+), 30 deletions(-)
+VTPM_PROXY_IOC_NEW_DEV on /dev/vtpmx returns a file descriptor. Userspace
+reads TPM commands from it and writes the responses back to it. For each
+command issued by tpm_chip_register(), the following can happen:
 
-diff --git a/drivers/char/tpm/tpm_vtpm_proxy.c b/drivers/char/tpm/tpm_vtpm_proxy.c
-index fddc79e917fb..f3d52bc49922 100644
---- a/drivers/char/tpm/tpm_vtpm_proxy.c
-+++ b/drivers/char/tpm/tpm_vtpm_proxy.c
-@@ -52,8 +52,6 @@ struct proxy_dev {
- /* all supported flags */
- #define VTPM_PROXY_FLAGS_ALL  (VTPM_PROXY_FLAG_TPM2)
- 
--static struct workqueue_struct *workqueue;
--
- static void vtpm_proxy_delete_device(struct proxy_dev *proxy_dev);
- 
- /*
-@@ -577,7 +575,7 @@ static long vtpmx_ioc_new_dev(struct file *file, unsigned int ioctl,
- 	}
- 
- 	proxy_dev = vtpm_file->private_data;
--	queue_work(workqueue, &proxy_dev->work);
-+	queue_work(system_dfl_long_wq, &proxy_dev->work);
- 	fd_install(vtpm_new_dev.fd, vtpm_file);
- 	return 0;
- }
-@@ -612,33 +610,7 @@ static struct miscdevice vtpmx_miscdev = {
- 	.fops = &vtpmx_fops,
- };
- 
--static int __init vtpm_module_init(void)
--{
--	int rc;
--
--	workqueue = create_workqueue("tpm-vtpm");
--	if (!workqueue) {
--		pr_err("couldn't create workqueue\n");
--		return -ENOMEM;
--	}
--
--	rc = misc_register(&vtpmx_miscdev);
--	if (rc) {
--		pr_err("couldn't create vtpmx device\n");
--		destroy_workqueue(workqueue);
--	}
--
--	return rc;
--}
--
--static void __exit vtpm_module_exit(void)
--{
--	destroy_workqueue(workqueue);
--	misc_deregister(&vtpmx_miscdev);
--}
--
--module_init(vtpm_module_init);
--module_exit(vtpm_module_exit);
-+module_misc_device(vtpmx_miscdev);
- 
- MODULE_AUTHOR("Stefan Berger <stefanb@us.ibm.com>");
- MODULE_DESCRIPTION("vTPM Driver");
--- 
+1. tpm_try_transmit() finds no response and calls tpm_msleep().
+2. Userspace writes the response. vtpm_proxy_fops_write() wakes up the
+   waiters on proxy_dev->wq but not the task in tpm_msleep().
+3. The response sits in proxy_dev->buffer until the next status poll.
+
+With TPM_CHIP_FLAG_SYNC set, vtpm_proxy_tpm_op_send() waits on
+proxy_dev->wq. A write() on the same file descriptor wakes it up.
+
+BREAKDOWN
+=========
+
+  01    Prevent concurrent updates to proxy_dev->state from losing flags.
+  02-04 Allow retries after -EFAULT, honor O_NONBLOCK and fix EPOLLOUT.
+  05-06 Cancel pending registration on close and queue vtpm_proxy_work()
+        only after copy_to_user() succeeds.
+  07    Wait for the response instead of polling the status.
+  08    Queue vtpm_proxy_work() on a dedicated unbound workqueue.
+
+TESTING
+=======
+
+Tested TPM 1.2 and TPM 2.0 with swtpm under QEMU/KVM with one and four
+vCPUs. Userspace could read the first command for a second vTPM before
+responding to the first vTPM. Workqueue tracing confirmed that the driver
+queued vtpm_proxy_work() on tpm-vtpm rather than events_dfl_long.
+
+REFERENCES
+==========
+
+[1] https://lore.kernel.org/r/ayezc_NFWte7eKo7@kernel.org/
+
+CHANGES
+=======
+
+v3:
+- Retain the dedicated tpm-vtpm workqueue. As Sashiko pointed out,
+  registrations waiting for userspace could exhaust the active slots on
+  system_dfl_long_wq and stall unrelated work. Use alloc_workqueue()
+  with WQ_UNBOUND so that registrations queued on the same CPU can run
+  concurrently.
+
+v2:
+- Report EPOLLWRNORM alongside EPOLLOUT and wake pollers waiting only
+  for POLLWRNORM when read() consumes a request.
+- Return EPOLLERR alongside EPOLLHUP so that select() with only writefds
+  set does not block indefinitely if tpm_chip_register() fails.
+- Use wait_event_idle_timeout() so that khungtaskd does not report the
+  sender as hung while waiting for a response. TPM2_CreatePrimary can
+  take up to 300 seconds.
+
+VERSIONS
+========
+
+[v2] https://lore.kernel.org/r/20261220164551.1836126-1-jarkko@kernel.org/
+[v1] https://lore.kernel.org/r/20261220155457.1497298-1-jarkko@kernel.org/
+
+Cc: linux-integrity@vger.kernel.org
+Cc: David Howells <dhowells@redhat.com>
+Cc: Eric Biggers <ebiggers@kernel.org>
+Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
+Cc: James Morris <jmorris@namei.org>
+Cc: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Mimi Zohar <zohar@linux.ibm.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Stefan Berger <stefanb@linux.ibm.com>
+
+Jarkko Sakkinen (8):
+  tpm: vtpm_proxy: Use atomic bit operations on proxy_dev->state
+  tpm: vtpm_proxy: Allow /dev/vtpmx after -EFAULT
+  tpm: vtpm_proxy: Honor O_NONBLOCK in vtpm_proxy_fops_read()
+  tpm: vtpm_proxy: Gate EPOLLOUT on STATE_WAIT_RESPONSE_FLAG
+  tpm: vtpm_proxy: Cancel proxy_dev->work instead of flushing it
+  tpm: vtpm_proxy: Queue proxy_dev->work after copy_to_user()
+  tpm: vtpm_proxy: Wait for the response in vtpm_proxy_tpm_op_send()
+  tpm: vtpm_proxy: Queue proxy_dev->work on a dedicated unbound
+    workqueue
+
+ drivers/char/tpm/tpm_vtpm_proxy.c | 270 +++++++++++-------------------
+ 1 file changed, 101 insertions(+), 169 deletions(-)
+
+
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+--
 2.47.3
 
