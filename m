@@ -1,56 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797732080;
-	b=luxuxg/xV1hlQRauo6KV/3QunFRiYQs6nZCOkMypWFpdnZJfBU9i6wYNY0L1k/7MJmJg
-	 QYPmnTB9DgJmz1i7fO1o9HV9zuCWXjU5o9XFBNTlSkTVocwyv/iC/RZaAhTAI4WKdpcHq
-	 wgDQgxaPWNbrWk3rW86xxvjwXYPlvzMrmBSi2tRRBTDp3oRClCaMq36O7CeRH9ZG8bATJ
-	 EY/TcCmplFI0lxt7p1wKgOLI35mvYBj5r27iXbb7QcG6OgENDuBeAhyEy6PHXSNqde9BD
-	 1qTD6+t54vT0eJE68GYCmkxO7i1V74LFSox08UShTGaD5xt502YgmFgnPJhj5Z4blLw==
+	t=1797734283;
+	b=mDvNENMX5kKwS4RRoFTJ+JpATDOw/56by+djP3ceIMtPD/EEqmAuPyd7nEe39399MiYc
+	 BuPpTHEqL+St5WIT9uuMOTnuAIwR4nKHLMQi6oVOEsAQg+SPortvwZBlOa/qWHVupb6Ak
+	 0sXsCuOmU6eT5DZs4ilM5ldriNsYO4l/1i10LNYivAaetl7AFFIzO4941+8nTEI0yrLG7
+	 YSeetiRfZfYhfCrSZKHLmBzfKwYilCohio1+xaC7oWZSMIu3X5hTJzcz3c7iZejsb1SBM
+	 Q6ILH7tHwko55LgQIY8eohefGXC2Fo8AI+F1IJPzkg9TeWSEvx6MuIBvVk384zh12mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797732080;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=VvS/DtIFepVV7Ob7fF+mrVD1GGEsLCxdCvLPC8aj8Wc=;
-	b=FL7a/5lebv+5lBWV7Wy6XPr/8uoiZo2iEKc/WsfvXLPBy9eLKMExR6wi9a2RXuqEjqFm
-	 dO7V0rAsumgoRfiVWU1Qelg0WeuCR22AhXVlOsWOXeO771Q8lfwY+OxlcfkWo6SeTMH4J
-	 4ktg4czuvw88Py9XifaFtz4K2eR5HuW+Wg1XlnaXRDeQ1ubSUl1Uq90K7zGVaLSXbP4my
-	 Ve6T0MdAemkmUTKVIKNF539YV5TDHelsc7XIQIfbGWv9jGrwREGDKk4DizUeOTh0V32eA
-	 HjmniJZdN3r4Sg157q3xlxFmR2fxtv4Rnc5ALBffuWp1vKa3OckzzKA1zv1oZmCDOGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797734283;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=hKLz7DcoGCdwxLzBjaicES7Nme4qjx8AJzZ4+ZGnk9k=;
+	b=HptESHtT23GNkH/Cjv9HQIjeTIqjPxRgHHo+pzbOYA+uJzFJWcmkO+HdAwpLg4XKorkW
+	 0DpWzQ2FbSnpN9es05Sy8MMzi+Vf5/ABLtT2av5oAmAlcqlvz3Qkoj7zattGdEPICt62e
+	 9q02c7ACoi+J1VlDEsOrv/B0uC2P3gvBS92rLSTAb8U8mRHEmwJPoWcZZsYAPsqTXiKKe
+	 Jc/R+wN0g4OXhrGY9DQnSh3NLsyv/kody1QQxB4mgFI5o5Hf7xYkJuawPG7318ADPYbNY
+	 umIC3hDmJjAVikTbFEXR/n/0EwqCoxHTB8yDWJ6Ce1CNrKLXtfOR2Cr1daFoZ4sprtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a1yV9TB3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzCVOL4q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 973FB606A32F;
-	Sun, 20 Dec 2026 02:01:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9E8D6606A31A;
+	Sun, 20 Dec 2026 02:38:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a1yV9TB3
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E43E41F000D9;
-	Sun, 20 Dec 2026 02:01:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzCVOL4q
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B19131F000DA;
+	Sun, 20 Dec 2026 02:38:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797732080;
-	bh=VvS/DtIFepVV7Ob7fF+mrVD1GGEsLCxdCvLPC8aj8Wc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=a1yV9TB3vMOGrCQCE7DcuufaISmeeBGPgb2WA6zTtNmYjXzGuykjVQ/uVxqwWQuRD
-	 bPpEYVY1fyDuv34PA0xeT6EJXOsua5mEUgCYW+7Stj3WKcmPEbiiclz4hWt/bOU/f4
-	 DMXnEwHQrAZMf2gUhBNF/RyjMT+uxaPN1lLn4k0Uzlf4pDU5ND1TPhQn1dXCdD53E0
-	 /wiMepMQtsaFIaf7lAAulisQFbxStgv79rD/b2HI+8kp1LaMBLyozO81+ckaNbs5F3
-	 0QmYlyyHhlM4uGxm9lPfD/dUU8fYfjktVl5vVtn10CM3HsZcqS7p7WioFviTcsEdVf
-	 pIoazDs8VYPew==
-Date: Sun, 20 Dec 2026 04:01:16 +0200
+	s=k20260515; t=1797734283;
+	bh=hKLz7DcoGCdwxLzBjaicES7Nme4qjx8AJzZ4+ZGnk9k=;
+	h=From:To:Cc:Subject:Date;
+	b=kzCVOL4qCbMqGvTuQyehb1uyA38Js1ozwkpGagyDxbs+oaJciuN4kB+orCV3vRCG2
+	 /D+6n0KS8yKG8CvAB84NMKhgINFOyuxRrQqzjVX3aNFiuvcCBiz2FC+WW+gLb3xqZf
+	 Fv4kkxS1LogPawLGHzRz8fjmckGkGdLvOF000oYeu/9PpPoctxOeUcLNOEjeBXlUdm
+	 57WKW9yIdfXlHqAbHiHNjPl1Lx3G++3sgnNT40+gC8VqZxKrFpdwXbYQZEMdstOoal
+	 I75EU0dvMvCkb168zM/HFP05Hhs/lKycyvBPRLChxEBqbwlG9FR3ntDbENzFKbW1Wc
+	 a9U4nxwCbrdQw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Brian Cardozo Unrein <cardozounreinbrian@gmail.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Peter Huewe <peterhuewe@gmx.de>, linux-acpi@vger.kernel.org,
-	linux-integrity@vger.kernel.org, regressions@lists.linux.dev,
-	Thorsten Leemhuis <linux@leemhuis.info>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Len Brown <lenb@kernel.org>
-Subject: Re: [REGRESSION] tpm_crb: missing /dev/tpm0 on MSFT0101 with _CID
- PNP0C31 after platform_driver conversion
-Message-ID: <ayc27Ab8_UwYxqro@kernel.org>
-References: <CA+WDs20cUSM48PMf5yFuEpot1-Mz6v3FDpCkpnuj7nMSSrUagw@mail.gmail.com>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	linux-crypto@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-security-module@vger.kernel.org,
+	Ard Biesheuvel <ardb@kernel.org>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	James Morris <jmorris@namei.org>,
+	Jasob Gunthorpe <jason.gunthorpe@obsidianresearch.com>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Kees Cook <kees@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Paul Moore <paul@paul-moore.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Stefan Berger <stefanb@linux.vnet.ibm.com>
+Subject: [PATCH v2 00/25] tpm: Refurbish tpm_transmit_cmd()
+Date: Sun, 20 Dec 2026 04:37:23 +0200
+Message-ID: <20261220023749.2382873-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -60,112 +84,141 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CA+WDs20cUSM48PMf5yFuEpot1-Mz6v3FDpCkpnuj7nMSSrUagw@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 19, 2026 at 06:57:37PM -0300, Brian Cardozo Unrein wrote:
-> Hi,
-> 
-> Commit 48fe2cddc85c ("tpm_crb: Convert ACPI driver to a platform one")
-> caused a regression on systems whose firmware exposes Intel PTT (TPM 2.0
-> CRB) with both _HID=MSFT0101 and _CID=PNP0C31: /dev/tpm0, /dev/tpmrm0,
-> and /sys/class/tpm/tpm0 are no longer created on 7.x kernels (tested on
-> Arch Linux linux 7.3.6-arch1-2 and linux-cachyos 7.3.x; working on
-> 6.18.66-2-cachyos-lts).
-> 
-> #regzbot introduced: 48fe2cddc85c
-> #regzbot title: tpm_crb: missing /dev/tpm0 when MSFT0101 also declares
-> _CID PNP0C31
-> #regzbot link: https://github.com/CachyOS/linux-cachyos/issues/1200
-> 
-> Cause (still present on mainline a7074f67f842):
-> 
-> 48fe2cddc85c assumed that whenever struct acpi_driver binds to an ACPI
-> device object, the ACPI core already creates a corresponding platform
-> device. That does not hold when _CID is PNP0C31:
-> 
-> - drivers/acpi/acpi_pnp.c:25 lists {"PNP0C31"} in acpi_pnp_device_ids[],
->   and acpi_pnp_attach() (lines 342-346) unconditionally returns true.
-> - In drivers/acpi/scan.c:2457-2464, because acpi_scan_attach_handler()
->   returns > 0, acpi_default_enumeration() is never called and no
->   platform_device is created for MSFT0101:00.
-> - tpm_crb_acpi (drivers/char/tpm/tpm_crb.c:919-929) is now a
->   platform_driver matching MSFT0101, so crb_acpi_probe() (line 786)
->   never runs.
-> - tpm_tis (drivers/char/tpm/tpm_tis.c:138-162) rejects the device with
->   -ENODEV in check_acpi_tpm2() because the TPM2 ACPI table uses CRB
->   rather than ACPI_TPM2_MEMORY_MAPPED.
-> - Booting with pnpacpi=off does not help: pnpacpi_disabled
->   (drivers/pnp/pnpacpi/core.c:295-317) only skips PNPACPI registration,
->   not acpi_pnp_init() (drivers/acpi/scan.c:2909), so acpi_pnp_handler
->   still claims the ACPI device node and prevents platform device creation.
-> 
-> Observed state on my machine (Gigabyte H110M-H, BIOS F28a 07/31/2024,
-> Intel Core i5-7600, Intel PTT enabled, Device Select = TPM 2.0):
-> 
->   Broken (7.3.7-2-cachyos; also reproduced on Arch linux 7.3.6-arch1-2):
->     kernel: ACPI: TPM2 0x00000000AA57F978 000034 (v03 ALASKA A M I
-> 00000001 AMI  00000000)
->     (no tpm_crb / tpm_crb_acpi messages at all)
-> 
->     /sys/bus/acpi/devices/MSFT0101:00:
->       status: 15
->       hid: MSFT0101
->       cid: PNP0C31
->       path: \_SB_.TPM_
->       modalias: acpi:MSFT0101:PNP0C31:
->       physical_node -> ../../../pnp0/00:00
-> 
->     /sys/bus/pnp/devices/00:00:
->       id: PNP0c31
->       resources: state = active, mem 0xfed40000-0xfed4087f
-> 
->     With pnpacpi=off:
->       /sys/bus/acpi/devices/MSFT0101:00/physical_node: No such file or directory
->       /dev/tpm*: No such file or directory
-> 
->     bootctl status: TPM2 Support: firmware only, driver unavailable
-> 
->   Working (6.18.66-2-cachyos-lts):
->     kernel: tpm_crb MSFT0101:00: [Firmware Bug]: ACPI region does not
-> cover the entire command/response buffer. [mem 0xfed40000-0xfed4087f
-> flags 0x200] vs fed40080 f80
->     /dev/tpm0, /dev/tpmrm0 present
->     /sys/class/tpm/tpm0/tpm_version_major: 2
->     /sys/class/tpm/tpm0/pcr-sha256 present (PCR 0-23)
->     bootctl status: TPM2 Support: yes
-> 
-> Other affected Intel 100-series AMI/PTT systems reported with the same
-> pattern (MSFT0101 + _CID PNP0C31, TPM2 start_method 7 / CRB, control
-> area 0xFED40040, no MSFT0101 platform device):
-> - Acer Aspire GX-783 (H110, i7-7700, BIOS F22)
-> - Gigabyte Z170X-Gaming 7 (i7-7700K, BIOS F22m)
-> - Gigabyte Z170X-Gaming 3 (i7-7700K, BIOS F22j)
-> - Gigabyte GA-Z170X-Gaming 3 (i5-6600K) and G1.Sniper B7 (B150, i7-6700):
->   https://github.com/ublue-os/bazzite/issues/6435
-> 
-> Full CachyOS report and logs:
->   https://github.com/CachyOS/linux-cachyos/issues/1200
-> 
-> Possible fix direction:
-> Removing PNP0C31 from acpi_pnp_device_ids[] unconditionally would break
-> legacy TIS/FIFO TPM devices bound via tpm_tis's pnp_driver. A minimal
-> fix for stable/mainline could have acpi_pnp_attach() return 0 when
-> id->id is "PNP0C31", acpi_device_hid(adev) is "MSFT0101", and the ACPI
-> TPM2 table exists with start_method != ACPI_TPM2_MEMORY_MAPPED, so
-> acpi_default_enumeration() creates the MSFT0101 platform device for
-> tpm_crb_acpi while leaving legacy PNP0C31 and FIFO MSFT0101 devices
-> untouched. Alternatively, reverting 48fe2cddc85c (and follow-up
-> ddd3380 "tpm_crb: Check ACPI_COMPANION() against NULL during probe")
-> would restore 6.18 behavior until a fuller conversion/fix lands.
-> 
-> I have not tested a vanilla mainline build or a patch yet, and I am
-> happy to test a proposed patch on the Gigabyte H110M-H.
-> 
-> Best regards,
-> Brian Cardozo Unrein
+OVERVIEW
+========
 
-Saved to my post-holiday folder.
+Two things motivated this series:
 
-Br, Jarkko
+1. A failed 8 KiB allocation can cause the driver to skip TPM2_Shutdown
+   or leave a context loaded. Reuse one command buffer per chip instead
+   of allocating one for each command.
+2. HMAC boilerplate obscures the TPM commands in five callers. Compute
+   the command HMAC and verify the response HMAC in tpm_transmit_cmd().
+
+BREAKDOWN
+=========
+
+01-06  Unsorted bug fixes.
+07-08  TIS driver latency optimizations.
+09-13  Refurbishment of tpm2-space (/dev/tpmrmX).
+14-20  Reducing allocations with a shared chip->buf.
+21-22  Migrating TPM 2.0 HMAC boilerplate to tpm_transmit_cmd().
+23-25  Adding a new TCG subsystem.
+
+CHANGES
+=======
+
+v2:
+- Use atomic bit operations for the vTPM proxy state flags. Pair
+  lockless reads of the request and response lengths with WRITE_ONCE().
+- Include <linux/bits.h> in <linux/tpm_command.h> for BIT() and GENMASK().
+- Clarify in the commit message that only the /dev/tpmrmX cdev changes
+  parent. The sysfs hierarchy stays the same.
+- Keep buf->capacity so that the first handle after the 10-byte TPM
+  header stays aligned on a four-byte boundary. Check this at build time.
+- Validate the size of the authorization area before appending another
+  session. Reject invalid command buffers before transmission.
+- Fix the spelling of TCG_ALG_ECDSA in the commit message.
+
+VERSIONS
+========
+
+[v1] https://lore.kernel.org/r/20261220011037.1461168-1-jarkko@kernel.org/
+
+Cc: keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org
+Cc: linux-hardening@vger.kernel.org
+Cc: linux-integrity@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linuxppc-dev@lists.ozlabs.org
+Cc: linux-security-module@vger.kernel.org
+Cc: Ard Biesheuvel <ardb@kernel.org>
+Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: David Howells <dhowells@redhat.com>
+Cc: Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
+Cc: Eric Biggers <ebiggers@kernel.org>
+Cc: Eric Snowberg <eric.snowberg@oracle.com>
+Cc: "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
+Cc: James Morris <jmorris@namei.org>
+Cc: Jasob Gunthorpe <jason.gunthorpe@obsidianresearch.com>
+Cc: "Jason A. Donenfeld" <Jason@zx2c4.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Kees Cook <kees@kernel.org>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Mimi Zohar <zohar@linux.ibm.com>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
+Cc: Roberto Sassu <roberto.sassu@huawei.com>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: Stefan Berger <stefanb@linux.vnet.ibm.com>
+
+James Bottomley (1):
+  tcg: Add hash and HMAC helpers for TCG algorithm identifiers
+
+Jarkko Sakkinen (24):
+  tpm: vtpm_proxy: Allow the emulator to retry reads and writes
+  tpm: vtpm_proxy: Honor O_NONBLOCK on reads
+  tpm: Drain callbacks when cdev registration fails
+  tpm: ibmvtpm: Release resources when probe fails
+  tpm: Validate the primary before returning its handle
+  tpm2-sessions: Reject mismatched response session attributes
+  tpm: tpm_tis: Avoid redundant TPM_STS reads after waiting for VALID
+  tpm: tpm_tis: Defer the relinquish settling period
+  tpm: Look up command attributes once per TPM space command
+  tpm: Copy only modified data in tpm2_save_space()
+  tpm: Make chip->dev the parent of the /dev/tpmrmX cdev
+  tpm: Simplify TPM2 space setup and /dev/tpmrmX cleanup
+  tpm: Allocate work_space only for /dev/tpmrmX
+  tpm2-sessions: Resolve handle names before building commands
+  tpm: Reuse a per-chip command buffer
+  tpm2-sessions: Drop TPM2_NAME_SIZE
+  tpm: Use a static parameter body in tpm2_create_primary()
+  tpm-buf: Remove sized buffer support
+  tpm-buf: Remove buf->handles
+  tpm-buf: Make tpm_buf_read*() fallible
+  tpm2-sessions: Trim away the out-of-date documentation
+  tpm: Do HMAC computation in tpm_transmit_cmd()
+  tcg: Move algorithm identifiers to linux/tcg.h
+  MAINTAINERS: Add an entry for the TCG headers
+
+ MAINTAINERS                               |  10 +
+ drivers/char/tpm/st33zp24/st33zp24.c      |   4 +-
+ drivers/char/tpm/tpm-buf.c                | 208 ++----
+ drivers/char/tpm/tpm-chip.c               |  52 +-
+ drivers/char/tpm/tpm-dev.c                |  11 +
+ drivers/char/tpm/tpm-interface.c          |  73 +-
+ drivers/char/tpm/tpm-sysfs.c              |  78 +-
+ drivers/char/tpm/tpm.h                    |  74 +-
+ drivers/char/tpm/tpm1-cmd.c               |  90 +--
+ drivers/char/tpm/tpm2-cmd.c               | 357 +++------
+ drivers/char/tpm/tpm2-sessions.c          | 867 ++++++++++------------
+ drivers/char/tpm/tpm2-space.c             | 298 +++-----
+ drivers/char/tpm/tpm_ibmvtpm.c            |  51 +-
+ drivers/char/tpm/tpm_tis_core.c           |  80 +-
+ drivers/char/tpm/tpm_tis_core.h           |   1 +
+ drivers/char/tpm/tpm_vtpm_proxy.c         | 120 +--
+ drivers/char/tpm/tpmrm-dev.c              |  14 +-
+ include/linux/tcg.h                       |  24 +
+ include/linux/tcg_hash.h                  | 157 ++++
+ include/linux/tpm.h                       |  78 +-
+ include/linux/tpm_buf.h                   |  44 +-
+ include/linux/tpm_command.h               |  44 +-
+ lib/crypto/Kconfig                        |   9 +
+ security/integrity/ima/ima_crypto.c       |   4 +-
+ security/keys/trusted-keys/trusted_tpm1.c | 138 ++--
+ security/keys/trusted-keys/trusted_tpm2.c | 172 ++---
+ 26 files changed, 1393 insertions(+), 1665 deletions(-)
+ create mode 100644 include/linux/tcg.h
+ create mode 100644 include/linux/tcg_hash.h
+
+
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+-- 
+2.47.3
+
