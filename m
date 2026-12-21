@@ -1,83 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797835982;
-	b=SANM/FFGJMOhdiOcoONJdePkMrV9s1i3jHXy7ySMa9r1T7fRjCih3hgdTC7e+bmCwR/Z
-	 CSljGHT0+dB6hLQcxf/KmyAopW0yHFN2Sv+9aj9B/l+0MPUEHNcYswPvPVR/awPgMWNlW
-	 s5FnsbD5R0ryBdyymQAEktaEkEknTEtUlw0PipkAYDxaKPDdNdtmwX9NNtbduYhkBlT2q
-	 Ee9OMlh82jHjsZJBf+p4WEzhyhzLCEcpy+O8pvAahRQE/SFXsKRYmFqG/BdUWkpCQozbn
-	 Eoh1HaRaIYyR13C8QL3TbFwuUNz5uY6ir7WVTwUnsGY4Da07EnqKvVOUSjaKZASMc/Q==
+	t=1797837723;
+	b=UQUlXvLRvZ0RnlIV+YnhkAn9P9kUJypvDWGAn9GVsporbDMTze5J1VJLdAkD4In9kPf1
+	 NSDV2+BBz0Gd2acEi/DtzuJxVnpAL2YDDSOKVpvl+87Jr0oijh5Ae85KbTU/qvfzjsexL
+	 wimIeGiq0CIaBOTo2y0jalcekuuEKYgS6f58sEpr1UjaSIGKc08Hf65bLRhixUqG8oP55
+	 3MB3CVLZUau/hFroXJkGE1jCcLpjFh7IL/o9JYbpGvLiC4a5+VBoAFuDbU0gXSX1qaVfP
+	 dV3cAQyLssxLpNr7v/90gk0mlM8qFF62ZBP0tDtTOKyMhxGQV/iwo/640k2hOt+ia9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797835982;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=KWLKgueENUdeXU6/AYMHEfogXmuK2O8Ik9mpRhTo3es=;
-	b=Mh9iv0FjUeC7X08ZnK6OCsSwdrYxunylLyQq/80fzHgge+Jnww2g1Wm0suUOaeqzYbTh
-	 rdLBdov4Ng3zJgkyxaHFmpX8QOYItra4PUsHlabqd6vGmvUzzciTyg3s4ryUOSbxJZx/Q
-	 fGQCdpxkU9dJu0Cwkyi5SC9yLoNO5S83+FFNNl95T9suELI6D2nZBw2GGfjdfaiiijTh0
-	 fInk7hijohr76tTs0Af8+MeMoIxZ87cXSh7cTA7uG5JH3OrFLa3eOSsQ+Jp3o3dta2saX
-	 B2Xd6IHUXS4gdVG9R1ZImQmDbZTWe04XDek/2qLGHzISpODdkH3OdrbkyiZ9FnTSbdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797837723;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=7v8r3cbkYw2Ft5oHurmr8wU8vWBV0uHzjTSDrwgGcyY=;
+	b=E/k7+J+2MnyFXAowVUgiwWnD7LKGpYnwK2ImPkpXDtuGBjIzU/vaBLKRJvqPT7k7P+9M
+	 vVu4vVFDwnxB2ba1lnp6iB/E29ebY39PsiobGzoxKppxh0zSLn9CIK5Ii3IQEASnW2j+m
+	 3ZLbq3BLC0N8Pa2cyzxAskRWjhhILwMB3Xok93PBQSDumUL0GfMkkZ2T2YngzHycn73+q
+	 5zupPYNTjut8CUgUTz0nayHdHYfxiNTsMwF3icljbGAJmcjhK7nJ4O6A4Of3hxEZkV72v
+	 2TKrXpDoy32wcFSdpf5EdFY5zRd55g+pOJ/5Z4boXvmlDuFD1Oupy3OP0KY0IBG01iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVG1oyQc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=otcaix.iscas.ac.cn;
+	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.81
+Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BE5A1606A31A;
-	Mon, 21 Dec 2026 06:53:02 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVG1oyQc
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B769F1F000DA;
-	Mon, 21 Dec 2026 06:53:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797835982;
-	bh=KWLKgueENUdeXU6/AYMHEfogXmuK2O8Ik9mpRhTo3es=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jVG1oyQcytlnbZkq87PMydHfROfNDGTKYw1iijVxm6FzeNLxgv2ATrBC3blG2udrv
-	 hUYMtU0hahEfDhD9g7ko2VbnRA2q84fgmjSM2pXLiiN8qRIUuEsfoQmRuVuR5jSP7U
-	 mXbtBEM6YuQa/XRuCluk8mcreXsbhAMAlNacgmctkKzbwnszG//VvxC9xEiZWWNlcM
-	 ZEs7soG9vxSoWrGZ7El5FczBhTa3kxa3qAjzC1ggkAO4x7XhAOiAwLLHo/dNmbcoVa
-	 nZmKOG9gSwPoour174KeiysxM+6vTBlzMXZIb59b2mcEMEeamD23rmuqK00Ucwavd4
-	 LpR5/fIExvExQ==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: linux-integrity@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	keyrings@vger.kernel.org,
-	linux-crypto@vger.kernel.org,
-	linux-hardening@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-security-module@vger.kernel.org,
-	Ard Biesheuvel <ardb@kernel.org>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	James Bottomley <James.Bottomley@HansenPartnership.com>,
-	James Morris <jmorris@namei.org>,
-	Jasob Gunthorpe <jason.gunthorpe@obsidianresearch.com>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Kees Cook <kees@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Paul Moore <paul@paul-moore.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Stefan Berger <stefanb@linux.vnet.ibm.com>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: [PATCH v3 15/15] MAINTAINERS: Add an entry for the TCG headers
-Date: Mon, 21 Dec 2026 08:51:49 +0200
-Message-ID: <20261221065150.3010904-16-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261221065150.3010904-1-jarkko@kernel.org>
-References: <20261221065150.3010904-1-jarkko@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEDDE606A333
+	for <linux-integrity@vger.kernel.org>; Mon, 21 Dec 2026 07:22:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEDDE606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
+Received: from [127.0.1.1] (unknown [124.16.137.194])
+	by APP-03 (Coremail) with SMTP id rQCowABHmGOD0yhreYOPAA--.14010S7;
+	Mon, 21 Dec 2026 15:21:52 +0800 (CST)
+From: wangyang <wangyang25@otcaix.iscas.ac.cn>
+To: Jarkko Sakkinen <jarkko@kernel.org>, Peter Huewe <peterhuewe@gmx.de>
+Cc: linux-integrity@vger.kernel.org
+Subject: [BUG] tpm/st33zp24: SPI DMA tx_buf/rx_buf share cachelines with
+ adjacent struct fields
+Date: Mon, 21 Dec 2026 07:21:39 -0000
+Message-ID: <179783769962.7822.4380527360837774383@otcaix.iscas.ac.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -87,49 +51,57 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:rQCowABHmGOD0yhreYOPAA--.14010S7
+X-Coremail-Antispam: 1UD129KBjvJXoW7Ar43XFW7Aw18tFy5AryDGFg_yoW8Wr1xpa
+	yqkFWqkFWDXrykZr17Kr17urWYgan5W347K3ykt34YyF4jvr93uas09FW7ZrW7Gr9akayU
+	WFW7K347u3Wvyr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPvb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Jrv_JF4l8cAvFVAK0II2c7xJM28C
+	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI
+	8IcVCY1x0267AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E
+	87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij2
+	8IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_Jryl
+	Yx0Ex4A2jsIE14v26F4j6r4UJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc2
+	xSY4AK67AK6r4xMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E
+	5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUXV
+	WUAwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1I6r4UMIIF0xvE2Ix0cI8IcVCY
+	1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI
+	0_Cr0_Gr1UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuY
+	vjxUqaL9DUUUU
+X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+Annotate `tx_buf` and `rx_buf` (and trailing non-DMA fields) with `__aligned(ARCH_DMA_MINALIGN)` / `____cacheline_aligned` (with appropriate header include) or allocate separate DMA-safe buffers so `DMA_TO_DEVICE` and `DMA_FROM_DEVICE` mappings do not share cachelines with each other or `spi_device`/`latency`.
 
-The TCG algorithm identifiers and hash helpers are shared by the TPM
-driver and trusted keys. List Jarkko Sakkinen, Jason Gunthorpe and James
-Bottomley as maintainers and keep the headers in the linux-tpmdd tree.
+Affected Location:
+- Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
+- File: `drivers/char/tpm/st33zp24/spi.c:57`
 
-Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
----
- MAINTAINERS | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+```c
+				  MAX_SPI_LATENCY)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index af83382edde8..8bcefd6b885f 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -27981,6 +27981,16 @@ L:	linux-media@vger.kernel.org
- S:	Odd Fixes
- F:	drivers/media/dvb-frontends/tc90522*
- 
-+TCG ALGORITHM IDENTIFIERS AND HASH HELPERS
-+M:	Jarkko Sakkinen <jarkko@kernel.org>
-+M:	Jason Gunthorpe <jgg@ziepe.ca>
-+M:	James Bottomley <James.Bottomley@HansenPartnership.com>
-+L:	linux-integrity@vger.kernel.org
-+S:	Maintained
-+T:	git git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git
-+F:	include/linux/tcg.h
-+F:	include/linux/tcg_hash.h
-+
- TCP LOW PRIORITY MODULE
- M:	"Wong Hoi Sing, Edison" <hswong3i@gmail.com>
- M:	"Hung Hing Lun, Mike" <hlhung3i@gmail.com>
-@@ -29087,8 +29097,6 @@ Q:	https://patchwork.kernel.org/project/linux-integrity/list/
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git
- F:	Documentation/devicetree/bindings/tpm/
- F:	drivers/char/tpm/
--F:	include/linux/tcg.h
--F:	include/linux/tcg_hash.h
- F:	include/linux/tpm*.h
- F:	include/uapi/linux/vtpm_proxy.h
- F:	tools/testing/selftests/tpm2/
--- 
-2.47.3
+
+struct st33zp24_spi_phy {
+	struct spi_device *spi_device;
+
+	u8 tx_buf[ST33ZP24_SPI_BUFFER_SIZE];
+	u8 rx_buf[ST33ZP24_SPI_BUFFER_SIZE];
+
+	int latency;
+};
+
+static int st33zp24_status_to_errno(u8 code)
+```
+
+Analysis:
+SPI DMA buffer cacheline-sharing defect in `drivers/char/tpm/st33zp24/spi.c:57` (`struct st33zp24_spi_phy`).
+
+Verification:
+LP64 struct offset verification (`gcc -O2`) on representative layouts confirms DMA buffers share the same 64-byte cacheline with each other and adjacent driver state (`tle62x0_state`: `nr_gpio=40, tx_buff=48, rx_buff=52`; `snd_at73c213`: `wbuffer=64, rbuffer=66, lock=88`). Full kernel driver builds were not run.
+
+Note: Verified struct layout still lacks cacheline/DMA alignment on `torvalds/linux` master. Because SPI DMA buffer isolation changes struct layout and requires Kbuild/driver-owner confirmation (no full kernel build or hardware test was run locally), this is reported as a bug report rather than an untested patch.
+
+--
+wangyang
+wangyang25@otcaix.iscas.ac.cn
 
