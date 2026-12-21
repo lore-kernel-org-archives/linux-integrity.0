@@ -1,64 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873335;
-	b=TWPu2eAv2w8foMyyJd6HeQf4zSWXKNuACYdUkhlRGyRCDwUApfGOwu5fvtvKO2RiCElO
-	 SlRp0xqEethYWrb3f4UkG16On31dZgjpUK8ED6ZwrbhWJ9HfVPvyuu7VBZ1pJtN3w6IKa
-	 FpPvFhh3zl2u9OqztNar71IYbvT+uFtrtu+wozup07e57je+dz27bcbJOfuefjujEw3rx
-	 o0zlNONEOpxrfZ9Hen4bBPz/ttw1WUk9AHIH5KaweFKEyp8gSFE7qhsTY86D60zhv/LWd
-	 4nXasxXvIeoJmBWTVnW6ilP2laUcZsRpAbqDB5jeHTKIguo4e7aao4W+dCkrFo4UXBA==
+	t=1797873964;
+	b=OIoGO2HxAy1FLrUzc4tegupL8RH0lgjZFLkYAr4Q6E2VzksbTSHMJYt19PhkJwUmA8bj
+	 YTeI7B3pqpD0AKHAs5z0VuQXv1FmNTXcCgLNA6Jq5AjPnYptCHyI8dwqfypEmtQTJ+coK
+	 +YXal4IC/9LzCRJDWx3sFdlwt5ht18FBQZWig8/QBmBf0F4fAdyVx1n6JqBW+A4v7c+qg
+	 ov+Lh11Ivw8guLvLQANZ3tP/Y1HS0UGPrzTB9Q0P8MdWAGM2H04Mu5dD5G9gyL2oQqiMS
+	 kKhAJH8vajjtJUwMgcRPyKetxd6F7mGAFnE5+G6ReRQwgZGLw//fuSsbgGsS9ALqE4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873335;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873964;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=lGQQ2rMVw+iw1uIxn2ysSTdyDs1HZC9ghG5UpmitAWA=;
-	b=Cp/gpHtvfw/0+fK1SHvSRnRdnDL5uYHQP/xfahOKCKdBH1IYAu9asXH1LiwwjBxKLclO
-	 u4awToIhw51DbguNuE0ijuPcr6Kxj5gY4MtW0oHR161yhV0OGKE77FFYGPLiDwiIPI+mC
-	 AHT30FK0opccGou+QH5W6VhbSaya/JfeCm8jGvZhUyPOC0P7Nmfx8oIQTIquPRgRUTIYa
-	 w9Ndat4xk+h6adPTM7QSXru0+spUBQCB4ZI12IgaaF6X7RyoRrJafYds85Z1xlgjk9qdg
-	 YwyBWDI4V2/xuJ8Mm2Mb4KvnQ9nCjlNUR2pctbWX615PRb/QqimcwOO8QDsp/e28Ucw==
+	bh=mCF92Nz9T/2gcFxI2mmur3w76eBaMP1pzSpdIsvt5Eg=;
+	b=X7SOA4nxafxbw2TlvVJ/uFwsfLn5XL/Ik+97gHpipF+pu7c0/qa6EwvjQVZNkVL19XsK
+	 N1NeTAAprB0g90vh93aKA2Mq+PrGJRP2FBaXhsIJQYw4i9Xyxot0mG738CDE+z4GDAvcz
+	 a/o4RHziRUwHH85S1m6ERUCYJklREpn+yjc0AdvY6HVOv5rfMJ2S3I06617U+XXeuxW30
+	 MDe4FpLF3dRAfmUTpk469FetirPdAa2cMtU80b2LcgvPYHgQBkbepVInPP+lPr5TrK2cH
+	 XkUh/2Z79kr+6zrhacrB8rbojAKUe/ejJZhBMF5CCMC9sjFDN0ahw1YwsK2ML/T3KRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oissqxaj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I04JjU+j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 819A9606A33B;
-	Mon, 21 Dec 2026 17:15:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C483E60D1453;
+	Mon, 21 Dec 2026 17:26:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oissqxaj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C93D71F000E7;
-	Mon, 21 Dec 2026 17:15:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I04JjU+j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1A8B1F000DA;
+	Mon, 21 Dec 2026 17:26:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873335;
-	bh=lGQQ2rMVw+iw1uIxn2ysSTdyDs1HZC9ghG5UpmitAWA=;
+	s=k20260515; t=1797873964;
+	bh=mCF92Nz9T/2gcFxI2mmur3w76eBaMP1pzSpdIsvt5Eg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Oissqxajjp9d1xMnZZqNUpqCY449BTIRxArka61SJBKibmkhlVrntVsnU1tGxwVA6
-	 xKpzsJ9teDCsctEdn97USJBll2sLoMyqNP5peJuI1SsBKDrcQur//WsC0PEIGidws4
-	 PHGgnhVImJzhKMvGwK/oN2w5VQ7KQs5mdLV4SDHo/vFYZXM/D91YmnfMwwfkiAEKfX
-	 BTXOhU5YMK0L4C2AKovlBQb5jaTgYipT7624SCXiNVtCtGAjAeNWkOqAJzhhLLXgIA
-	 4lUJ8+ke/RjRXSkYwpK5baO6wuEJuIAB0ZkvLubqvHgHlQ3ULS76q+6V+Y6ax5qRpB
-	 L7X1idVpspaxg==
+	b=I04JjU+juhIrEd9mWYyxyX0o3NXRGFPG6C5SCYorE6hu/N5XwxAafwuz3pDEWhsOg
+	 lwQwR11slYPbynTatgX/l6WEFLAAnA8fsCDBpmPhR7Ef5uBL+Z9Fz88MCOTa1rLloI
+	 0g535I9INbSxraLUvTWSQ3fpiWJna8xcHGRmkrhKeC06xO4hfgzd8RImyBWklLB/jl
+	 kVJhbD6+ud/VsQ7kxfrzEhSEBxWxoE4b9JqejfNiY1KMrndIs0y5gzo2rHPsXHOF4v
+	 HU8opPXNjEfb6QF3bkEU+Rg9+BB3UQ5ggdtesl00SmHWqHDB393TUUuhFXR+z7nPqg
+	 e0sQXTGTN22/A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Srish Srinivasan <ssrish@linux.ibm.com>,
+Cc: Yuqi Xu <xuyuqiabc@gmail.com>,
+	Ren Wei <weir@nebusec.ai>,
 	Jarkko Sakkinen <jarkko@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	jejb@linux.ibm.com,
-	zohar@linux.ibm.com,
-	dhowells@redhat.com,
-	paul@paul-moore.com,
-	jmorris@namei.org,
-	serge@hallyn.com,
+	peterhuewe@gmx.de,
 	linux-integrity@vger.kernel.org,
-	keyrings@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] keys/trusted/tpm2: Validate TPM2_Create object sizes separately
-Date: Mon, 21 Dec 2026 11:49:50 -0500
-Message-ID: <20261221171316.1184659-75-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] tpm: reject duplicate PCR banks in tpm2_get_pcr_allocation
+Date: Mon, 21 Dec 2026 11:55:25 -0500
+Message-ID: <20261221171316.1184659-410-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,367 +71,276 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Srish Srinivasan <ssrish@linux.ibm.com>
+From: Yuqi Xu <xuyuqiabc@gmail.com>
 
-[ Upstream commit 9dbaf2346de978331f202d1a700b07af84c5795b ]
+[ Upstream commit 071aa806f00cf2948ce8082102d5f64515f53215 ]
 
-TPM2_Create returns outPrivate, outPublic, creationData, creationHash and
-creationTicket in its response parameter area. However, only outPrivate and
-outPublic are included in the trusted key blob. The size of the blob is
-therefore not determined by the size of the complete response parameter
-area.
+The TPM2_CAP_PCRS response is external input. tpm2_get_pcr_allocation()
+adds every active selection to allocated_banks, while
+tpm_sysfs_add_device() has one group slot per distinct hash algorithm.
+Eight duplicate selections can therefore write past chip->groups[].
 
-tpm2_seal_trusted() currently compares the size of the complete response
-parameter area against MAX_BLOB_SIZE. This can reject a valid response
-when the remaining response outputs cause the entire response parameter
-area to exceed MAX_BLOB_SIZE, even though the outPrivate and outPublic
-TPM2B structures consumed by tpm2_key_encode() remain small enough to be
-encoded in the key blob.
+The TPM protocol does not allow a hash algorithm to appear twice in
+this capability response. Treat a duplicate as a broken TPM and return
+-EIO so the chip is not enabled, instead of silently dropping the
+extra selection.
 
-This is observed when creating larger trusted keys using the swtpm TPM 2.0
-emulator backed by libtpms.
-
-For example, requesting a 113-byte key succeeds, 114 fails.
-
-~$ keyctl add trusted trusted_key1 "new 113 keyhandle=0x81000001" @u
-520504613
-~$ keyctl add trusted trusted_key2 "new 114 keyhandle=0x81000001" @u
-add_key: Argument list too long
-~$
-
-Remove the MAX_BLOB_SIZE check on the complete response parameter area.
-Instead, use the response length passed to tpm2_key_encode() to validate
-that the outPrivate and outPublic TPM2B structures are fully contained
-in the response before accessing them.
-
-Previously, a response parameter area larger than MAX_BLOB_SIZE was
-rejected with -E2BIG before ASN.1 encoding. With this change, if the
-resulting encoded blob does not fit in payload->blob, the error returned by
-asn1_encode_sequence() is propagated instead.
-
-Also, use scope-based cleanup to simplify resource management.
-
-Signed-off-by: Srish Srinivasan <ssrish@linux.ibm.com>
-Link: https://lore.kernel.org/r/20260926184203.479203-1-ssrish@linux.ibm.com
+Assisted-by: LLM
+Signed-off-by: Yuqi Xu <xuyuqiabc@gmail.com>
+Reviewed-by: Ren Wei <weir@nebusec.ai>
 Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Link: https://lore.kernel.org/r/9d27c4513a3c6fc32f9574ba192cd3bfcb2bac98.1790568982.git.xuyuqiabc@gmail.com
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to v7.3.6 (YES). It isn't a crash fix. It
-fixes a documented key-creation request that fails, and it adds bounds
-checks on data returned by the TPM. It needs a small context change to
-apply.
+**Recommendation: backport (YES).** This closes a real memory-corruption
+bug that a malicious or broken TPM can trigger. Be aware that the
+maintainer, Jarkko Sakkinen, asked for the stable tags to be removed
+before merging, so expect pushback in AUTOSEL review.
 
 ## Phase 1: Commit message
 
-- **1.1** Record: subsystem `keys/trusted/tpm2`. Verb "Validate", which
-  here is a correctness fix. The intent is to stop rejecting valid
-  TPM2_Create responses, and to check the outPrivate/outPublic sizes
-  against the actual response length.
-- **1.2** Record: tags are `Signed-off-by: Srish Srinivasan` (IBM),
-  `Link: lore 20260926184203.479203-1-ssrish@linux.ibm.com`, `Reviewed-
-  by: Jarkko Sakkinen` (TPM/KEYS-TRUSTED maintainer), and `Signed-off-
-  by: Jarkko Sakkinen`. There are no Reported-by, Tested-by, Fixes or
-  Cc: stable tags.
-- **1.3** Record:
-  - **Bug:** `tpm2_seal_trusted()` compares the size of the whole
-    TPM2_Create response parameter area against MAX_BLOB_SIZE (512).
-    That area includes outPrivate, outPublic, creationData, creationHash
-    and creationTicket, but only outPrivate and outPublic go into the
-    blob.
-  - **Symptom:** `keyctl add trusted k "new 114 keyhandle=..."` fails
-    with E2BIG ("Argument list too long"); 113 works. The documented
-    range is 32–128 bytes.
-  - **Where seen:** swtpm/libtpms. No kernel version is named.
-- **1.4** Record: this is an open bug fix (wrongly rejected valid
-  input). It also hides a hardening change: the TPM-supplied TPM2B sizes
-  are now checked against the response length before being dereferenced.
+- **1.1 Subject:** `tpm:`, verb "reject". It adds a check that refuses
+  duplicate PCR banks reported by the TPM at probe time.
+- **1.2 Tags (as merged):** Assisted-by: LLM; SoB from Yuqi Xu;
+  Reviewed-by from Ren Wei and from Jarkko Sakkinen (the TPM
+  maintainer); Link to lore; SoB from Jarkko.
+  - The v2 submission also carried `Fixes: aab73d952402`, `Cc:
+    stable@vger.kernel.org` and `Reported-by: Vega <vega@nebusec.ai>`.
+  - Jarkko removed all three on purpose (Phase 4).
+- **1.3 Body:** The TPM2_CAP_PCRS response is untrusted input, and every
+  active selection lands in `allocated_banks`. `tpm_sysfs_add_device()`
+  has only one `groups[]` slot per distinct algorithm, so 8 duplicate
+  selections write past `chip->groups[]`.
+- **1.4 Hidden fix?** No need to dig: the bug (an out-of-bounds write)
+  is stated plainly.
 
-## Phase 2: Diff analysis
+## Phase 2: Diff
 
-- **2.1** Record: one file, `security/keys/trusted-keys/trusted_tpm2.c`,
-  +24/−18. Two functions change, `tpm2_key_encode()` and
-  `tpm2_seal_trusted()`. It is a single-file surgical change.
-- **2.2** Record, before → after per hunk:
-  - **`tpm2_key_encode()`, before:** `priv_len` (a u16) is read from the
-    TPM data without any check against `len`. `get_unaligned_be16(src +
-    priv_len)` can read up to about 64 KB past the 4096-byte response
-    buffer. A size of 0xFFFE or 0xFFFF wraps the u16 when 2 is added.
-  - **`tpm2_key_encode()`, after:** `len < 4` returns -EINVAL. `priv_len
-    + 2 > len` and `priv_len + pub_len > len` return -EIO. The lengths
-    are now u32. Scratch memory uses `__free(kfree)`, which replaces the
-    goto/kfree error path.
-  - **`tpm2_seal_trusted()`:** the `blob_len > MAX_BLOB_SIZE` check is
-    dropped. The TPM_BUF_INVALID check and the `buf->length - offset <
-    blob_len` check stay.
-- **2.3** Record: two things are fixed. The main one is a logic fix: a
-  size check applied to the wrong quantity. The second is memory safety:
-  TPM-provided sizes were not validated before access. That second issue
-  (a 2-byte out-of-bounds read) is only reachable with a malformed or
-  malicious TPM response.
-- **2.4** Record: the output is still bounded. `asn1_encode_sequence()`
-  limits writes to `sizeof(payload->blob)`, and the scratch-size WARN
-  check is unchanged. No new write path. Low regression risk. One
-  caveat: on 64-bit, a response whose `blob_len` has the top bit set
-  becomes negative as an `int`. That passed the old check and still
-  passes after this patch, so it is neither fixed nor introduced here.
+- **2.1 Scope:** One file, `drivers/char/tpm/tpm2-cmd.c`, +18 lines in
+  `tpm2_get_pcr_allocation()`. A surgical fix.
+- **2.2 Before:** every bank with a non-zero select mask was added,
+  whatever its `alg_id`. **After:** the function scans the banks already
+  accepted; if the algorithm repeats it logs an error and returns
+  `-EIO`, so the chip is not registered.
+- **2.3 Mechanism:** a missing input check that leads to an out-of-
+  bounds write.
+  - `struct tpm_chip` has `groups[3 + TPM_MAX_HASHES]`, which is 8 slots
+    (`include/linux/tpm.h:145`).
+  - `tpm_sysfs_add_device()` uses one slot for the device group, then
+    one per allocated bank with a known algorithm (`tpm-
+    sysfs.c:514-531`). `tpm_add_ppi()` can add one more
+    (`tpm_ppi.c:429`).
+  - With up to 8 duplicate SHA1 banks (allowed by the 8-bank cap), the
+    writes reach `groups[8]`. That overwrites `groups_cnt` and
+    `nr_allocated_banks`, which sit right after the array, and leads to
+    further wild writes.
+  - With 7 duplicates, the array loses its NULL terminator, which
+    `dev.groups` needs.
+  - The `WARN_ON` at `tpm-sysfs.c:550` only fires after the damage is
+    done.
+- **2.4 Quality:** Obviously correct. The loop is bounded by
+  `nr_alloc_banks` (at most 8), and the error path reuses the existing
+  `rc`/`break` handling.
+  - Regression risk is essentially nil. Today a TPM reporting the same
+    known algorithm twice already fails to register: `device_add()` hits
+    `-EEXIST` on the duplicate `pcr-<alg>` sysfs directory
+    (`fs/sysfs/group.c:179-180`).
+  - The only behaviour change for a currently working TPM is one that
+    duplicates an algorithm the kernel doesn't know. That violates the
+    spec and is hypothetical.
 
 ## Phase 3: Git history
 
-- **3.1** Record:
-  - The parsing in `tpm2_key_encode()` comes from f2219745250f ("use
-    ASN.1 TPM2 key format", v5.13).
-  - The E2BIG check goes back to 2e19e10131a08 (2019), reworked by
-    3d9e043dab0a0.
-  - Since v5.13 only priv and pub are stored, but the whole-area check
-    was kept. It has been overly strict ever since.
-- **3.2** Record: there is no Fixes: tag. The logical origin is
-  f2219745250f, which is in this tree.
-- **3.3** Record: the mainline parent is d909d83901496 ("move TPM-
-  specific fields into struct trusted_key_tpm"). It is part of the PKWM
-  refactor series and is not in this tree. That causes only a context
-  difference: `private->` versus `options->`. No mainline follow-up
-  fixes to 9dbaf2346de97 exist.
-- **3.4** Record: the author (IBM) is an active contributor to trusted
-  keys (the PKWM series, f92d0ccb05bf9). The maintainer reviewed the
-  patch over three revisions.
-- **3.5** Record: there is no functional prerequisite. `__free()`
-  already exists and is used in this file.
+- **3.1 Blame:** The loop dates from 1db15344f874 (2017), bcfff8384f6c
+  and 879b589210a9 (2019). `groups[3 + TPM_MAX_HASHES]` and the per-bank
+  sysfs groups come from aab73d952402 (2021, v5.12). This tree has all
+  of them.
+- **3.2 Fixes: target:** The original v2 tag pointed at aab73d952402,
+  which is in this tree.
+- **3.3 Related commits:** faf07e611dfa4 ("tpm: Cap the number of PCR
+  banks") is in this tree. Jarkko himself tagged it `Cc: stable #
+  v5.10+` so that "out of bounds values coming from external I/O cause
+  only limited harm". That cap still allows 8 duplicate banks against 8
+  group slots, and this commit closes that remaining hole.
+  - A sibling fix for the same kind of bad TPM response, 9b522400bf5c0
+    (off-by-four bounds check in `tpm2_get_random()`), is also tagged
+    for stable.
+- **3.4 Author:** An outside contributor (nebusec bug tracker). It was
+  reviewed and applied by the subsystem maintainer.
+- **3.5 Dependencies:** None. Upstream is 071aa806f00cf (in v7.4-rc5).
+  It is not in this tree, and `git apply --check` succeeds cleanly on
+  v7.3.6.
 
 ## Phase 4: Mailing list
 
-- **4.1** Record: `b4 dig -a` found three revisions, v1 (09-02), v2
-  (09-10) and v3 (09-27). The applied version is v3, the latest. Jarkko
-  asked for simpler checks, for -EIO instead of -EFAULT, and for
-  `__free`. He then gave Reviewed-by: "leaves the tree to cleaner
-  state". There were no NAKs. The Sashiko bot made one Low-severity
-  style remark about mixing goto and `__free` in `tpm2_seal_trusted()`,
-  which was not acted on. No one asked for stable.
-- **4.2** Record: the TPM maintainer (Jarkko) reviewed it on linux-
-  integrity.
-- **4.3** Record: there is no separate bug report. The commit message
-  has a reproducer.
-- **4.4** Record: this is a standalone patch, not part of a series.
-- **4.5** Record: there is no thread on the stable list.
+- **4.1** `b4 dig`: v2 0/1 + 1/1, posted 2026-09-28. In v1 the patch
+  silently skipped duplicates; Jarkko asked for `-EIO` instead.
+  - The cover letter includes a proof of concept: an swtpm-protocol
+    backend behind QEMU `-device tpm-tis`. It produced a UBSAN out-of-
+    bounds report at `tpm-sysfs.c:517` on 7.3.0-rc3.
+  - On 2026-10-20 Jarkko wrote: *"this is not a bug fix, unless you can
+    show from TCG specifications that this is possible spec allowed
+    behaviour… It is essentially hardening and safety measure but not a
+    bug fix."*
+  - The author agreed to drop Fixes:, Cc: stable and Reported-by:.
+    Jarkko added: *"This was just a question of taxonomy. I think it is
+    otherwise useful to have this validation in place."*
+- **4.2** Jarkko's Reviewed-by is the maintainer's review.
+- **4.3** The bug report is on a bug tracker that requires sign-in, so I
+  could not read it. The reproducer in the cover letter is detailed.
+- **4.4** A standalone single patch.
+- **4.5** Beyond Jarkko's reclassification above, my lei search found no
+  stable-list discussion; it only returned unrelated noise.
 
-## Phase 5: Code semantics
+## Phase 5: Code paths
 
-- **5.1** Record: `tpm2_key_encode()` and `tpm2_seal_trusted()`.
-- **5.2** Record: `tpm2_seal_trusted()` is the TPM2 `seal` operation of
-  trusted keys. It runs from `trusted_instantiate()` on
-  `add_key("trusted", "new N ...")`. `tpm2_key_encode()` has only this
-  one caller.
-- **5.3** Record: the callees are the `asn1_encode_*` helpers and
-  `kmalloc`. The data comes from `tpm_transmit_cmd()` into a kzalloc'd
-  TPM_BUFSIZE buffer.
-- **5.4** Record: the path is reachable from userspace via `keyctl add
-  trusted`. The E2BIG failure is deterministic for key sizes above the
-  TPM's overhead threshold.
-- **5.5** Record: the load path (`tpm2_key_decode()`) already limits
-  priv+pub to MAX_BLOB_SIZE, so blobs from the patched seal path stay
-  loadable. The sibling bounds fixes 114f00d738f15 and 11077cbcc2695 are
-  in this tree; the latter was tagged Cc: stable (v5.13+).
+- **Call chain:** `tpm_chip_register()` → `tpm_chip_bootstrap()` →
+  `tpm_get_pcr_allocation()` → `tpm2_get_pcr_allocation()`, then
+  `tpm_sysfs_add_device()` (`tpm-chip.c:558-595`). This runs at probe
+  time for every TPM2 chip.
+- **Who controls the response:**
+  - a physical TPM, or a bus interposer;
+  - a hypervisor-emulated vTPM, which is untrusted in a confidential-
+    computing guest;
+  - `/dev/vtpmx` (`tpm_vtpm_proxy.c:629`, requires
+    `capable(CAP_SYS_ADMIN)`; `vtpm_proxy_work` calls
+    `tpm_chip_register`).
+- **Not reachable by unprivileged users.**
+- **The kernel already treats the TPM bus as hostile:** the
+  `TCG_TPM2_HMAC` Kconfig help names "bus snooping and interposer
+  attacks".
 
-## Phase 6: Local tree
+## Phase 6: This tree
 
-- **6.1** Record: the tree is v7.3.6. The buggy check (line 339) and the
-  unchecked parsing (lines 34–40) are both present.
-- **6.2** Record: as-is, `git apply --check` fails on the `private->`
-  context. After changing `private->blobauth_len`/`keyhandle` to
-  `options->` and dropping the `private` declaration line, `git apply
-  --recount --check` succeeds on all 5 hunks.
-- **6.3** Record: no equivalent fix is in this tree.
+- **6.1** v7.3.6 has exactly the vulnerable code (`tpm2-cmd.c:559-586`,
+  `tpm-sysfs.c:514-531`).
+- **6.2** The patch applies cleanly.
+- **6.3** The fix is not already in this tree.
 
 ## Phase 7: Subsystem
 
-- **7.1** Record: `security/keys`, TPM2 trusted keys. IMPORTANT (used
-  for EVM, encrypted keys and dm-crypt key material on TPM systems).
-- **7.2** Record: actively maintained, with several 2026 fixes in this
-  file.
+TPM (`drivers/char/tpm`) is an important subsystem: TPM2 chips are
+present on most modern x86 machines and on many VMs. It is actively
+maintained.
 
 ## Phase 8: Impact and risk
 
-- **8.1** Record: users of TPM2 trusted keys, including VMs whose vTPM
-  is swtpm/libtpms.
-- **8.2** Record: triggered on any trusted-key creation whose full
-  TPM2_Create response exceeds 512 bytes. With swtpm that means 114–128
-  byte keys.
-  - A policy digest (outPublic) or blobauth (outPrivate sensitive area)
-    lowers that threshold byte for byte. This follows from the template
-    the kernel sends, but I did not test it.
-  - Triggering needs permission to add trusted keys.
-- **8.3** Record: a documented operation fails with E2BIG. Severity
-  MEDIUM, with no crash. The hardening part covers a LOW-severity out-
-  of-bounds read from a malformed TPM response.
-- **8.4** Record: moderate benefit, low risk (42 lines in one file,
-  maintainer-reviewed, output still bounded, in mainline since v7.4-rc1
-  with no follow-ups).
+- **8.1 Affected:** every TPM2 user whose TPM or emulated TPM responses
+  can be tampered with.
+- **8.2 Trigger:** a malicious or broken TPM, or a malicious host or
+  root via vtpm. Not unprivileged.
+- **8.3 Failure mode:** an out-of-bounds write inside `struct tpm_chip`
+  that corrupts the counter fields and cascades into wild writes.
+  Severity HIGH.
+- **8.4 Balance:** moderate benefit against very low risk (18 lines; any
+  TPM it rejects already fails to register).
 
-## Phase 9: Synthesis
+## Phase 9: Decision
 
-- **9.1** Record:
-  - **For:** documented key sizes don't work, and the reproducer is
-    deterministic. The fix adds validation of untrusted TPM sizes (u16
-    wrap, out-of-bounds header read). It is small, reviewed by the
-    maintainer over three revisions, has no follow-ups, and blob
-    compatibility is kept.
-  - **Against:** no crash or corruption. The limitation has existed for
-    years. The `__free` cleanup is mixed in. A context adjustment is
-    needed.
-  - **Unresolved:** whether hardware TPMs hit the same threshold; only
-    swtpm is shown.
-- **9.2** Record:
-  1. Obviously correct and tested: PASS (reviewed; reproducer in the
-     commit message).
-  2. Real bug: PASS.
-  3. Important: borderline PASS (a valid documented request fails; also
-     hardening).
-  4. Small and contained: PASS.
-  5. No new features or APIs: PASS (it removes a wrong limit).
-  6. Applies here: PASS with a trivial context adaptation.
-- **9.3** Record: none of the exception categories apply.
-- **9.4** Record: YES.
+- **For:** a real out-of-bounds write with a working reproducer and a
+  UBSAN report; it finishes what faf07e611dfa4 set out to do, and the
+  same maintainer sent that one to stable for the same threat model; the
+  fix is tiny, correct, and applies cleanly.
+- **Against:** the maintainer explicitly called it hardening and dropped
+  `Cc: stable`; a spec-conformant TPM never triggers it.
+- **Unresolved:** the content of the nebusec report; whether Jarkko
+  would object to an AUTOSEL pick. He framed his objection as taxonomy,
+  not as backport risk.
+
+**Stable rules:**
+1. Obviously correct and tested: PASS (maintainer review, reproducer).
+2. Fixes a real bug: PASS. Out-of-bounds memory write from untrusted
+   device input.
+3. Important issue: PASS. Memory corruption, though only with a hostile
+   or broken device or root.
+4. Small and contained: PASS (+18 lines).
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS.
+
+No exception category (device ID, quirk, DT, build or doc fix) applies.
+
+The maintainer's objection is about labelling, and the technical case is
+solid. It is the same kind of fix he sent to stable with faf07e611dfa4,
+and the risk is close to zero.
 
 ## Verification
 
-- [Phase 1] Parsed the tags: there is no Fixes, Cc: stable or Reported-
-  by; Jarkko gave Reviewed-by and committed it.
-- [Phase 2] Read the mainline diff (`git show 9dbaf2346de97`): +24/−18
-  in one file.
-- [Phase 3] `git describe HEAD` = v7.3.6. Blame: the parsing comes from
-  f2219745250f (in v5.13) and the E2BIG lines go back to 2e19e10131a08
-  and 3d9e043dab0a0.
-- [Phase 3] `git merge-base --is-ancestor d909d83901496 HEAD` shows it
-  is not in this tree, and it is a refactor only.
-- [Phase 3] `git log 9dbaf2346de97..origin/master` on the file shows no
-  follow-up fixes. The commit is in v7.4-rc1 through rc5.
-- [Phase 4] `b4 dig -a` found v1/v2/v3. Fetched all three threads with
-  `lei`: Jarkko's review is as described above, with no NAK and no
-  stable request. The v1 base had no `private->`, which confirms the
-  context dependency is cosmetic.
-- [Phase 4] A stable-list search for the subject found nothing.
-- [Phase 5] Confirmed in the local file:
-  - `tpm2_key_encode()` has a single caller.
-  - The response buffer is `kzalloc(TPM_BUFSIZE)`.
-  - The load path keeps `priv_len + pub_len > MAX_BLOB_SIZE`.
-  - Documentation gives the 32–128 byte range, and trusted_core.c
-    enforces MAX_KEY_SIZE.
-- [Phase 6] `git apply --check` of the raw patch fails on context. The
-  adapted patch (`private->` changed to `options->`) passes `git apply
-  --recount --check` on all 5 hunks.
-- UNVERIFIED:
-  - Whether hardware TPMs hit the same 113-byte threshold.
-  - The exact threshold reduction with policy digests, blobauth or
-    larger hash algorithms. I had no swtpm or tpm2-tools to measure it.
+- [Phase 1] Ran `git show 071aa806f00cf`: the merged tags are as listed
+  in 1.2; the v2 posting had Fixes:, Cc: stable and Reported-by:.
+- [Phase 2] Read `include/linux/tpm.h:145-149`: `groups[8]`, then
+  `groups_cnt` and `nr_allocated_banks`, then `allocated_banks[8]`.
+  `TPM_MAX_HASHES` is 5 and `TPM2_MAX_PCR_BANKS` is 8
+  (`tpm_command.h:459,503`).
+- [Phase 2] Read `tpm-sysfs.c:499-551` and `tpm_ppi.c:429`: one group
+  slot per known-algorithm bank; the `WARN_ON` fires after the writes.
+- [Phase 2] Read `tpm-chip.c:322,595-604` and `fs/sysfs/group.c:179`: a
+  duplicate group already fails `device_add` with `-EEXIST`.
+- [Phase 3] Ran git blame on `tpm2-cmd.c:559-586`, `tpm.h:145` and `tpm-
+  sysfs.c:514`: commits 1db15344f874, bcfff8384f6c, 879b589210a9 and
+  aab73d952402, all in this tree.
+- [Phase 3] `git merge-base --is-ancestor`: faf07e611dfa4 is in this
+  tree; 071aa806f00cf is not. faf07e611dfa4 and 9b522400bf5c0 both carry
+  `Cc: stable`.
+- [Phase 3] `git apply --check` of the upstream patch on v7.3.6: applies
+  cleanly.
+- [Phase 4] Ran `b4 dig -a`: single v2 series. `b4 dig -m` fetched the
+  10-message thread with Jarkko's reclassification, the author's
+  agreement, and the proof of concept and UBSAN details.
+- [Phase 4] lei search turned up no other relevant postings.
+- [Phase 5] Read `tpm-chip.c:523-600` (register flow) and
+  `tpm_vtpm_proxy.c:454,629` (vtpm path, `CAP_SYS_ADMIN`). The
+  `TCG_TPM2_HMAC` Kconfig help names interposer attacks.
+- [Phase 6] `git describe` gives v7.3.6; the buggy code is present and
+  unchanged.
+- UNVERIFIED: whether any real TPM firmware reports duplicate banks. The
+  author says the TCG reference implementation never does. I did not see
+  the content of the nebusec report.
 
 **YES**
 
- security/keys/trusted-keys/trusted_tpm2.c | 42 +++++++++++++----------
- 1 file changed, 24 insertions(+), 18 deletions(-)
+ drivers/char/tpm/tpm2-cmd.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
-index a9b8a31a637ce..2b5d26a0a38d1 100644
---- a/security/keys/trusted-keys/trusted_tpm2.c
-+++ b/security/keys/trusted-keys/trusted_tpm2.c
-@@ -24,24 +24,36 @@ static int tpm2_key_encode(struct trusted_key_payload *payload,
- 			   u8 *src, u32 len)
- {
- 	const int SCRATCH_SIZE = PAGE_SIZE;
--	u8 *scratch = kmalloc(SCRATCH_SIZE, GFP_KERNEL);
--	u8 *work = scratch, *work1;
--	u8 *end_work = scratch + SCRATCH_SIZE;
-+	u8 *scratch __free(kfree) = NULL;
-+	u8 *work, *work1;
-+	u8 *end_work;
- 	u8 *priv, *pub;
--	u16 priv_len, pub_len;
-+	u32 priv_len, pub_len;
- 	int ret;
+diff --git a/drivers/char/tpm/tpm2-cmd.c b/drivers/char/tpm/tpm2-cmd.c
+index 119c73a603e65..4b2bb2ddc321a 100644
+--- a/drivers/char/tpm/tpm2-cmd.c
++++ b/drivers/char/tpm/tpm2-cmd.c
+@@ -528,6 +528,7 @@ ssize_t tpm2_get_pcr_allocation(struct tpm_chip *chip)
+ 	u32 rsp_len;
+ 	int rc;
+ 	int i = 0;
++	int j;
  
-+	if (len < 4)
-+		return -EINVAL;
+ 	struct tpm_buf *buf __free(kfree) = kzalloc(TPM_BUFSIZE, GFP_KERNEL);
+ 	if (!buf)
+@@ -570,6 +571,23 @@ ssize_t tpm2_get_pcr_allocation(struct tpm_chip *chip)
+ 		pcr_select_offset = memchr_inv(pcr_selection.pcr_select, 0,
+ 					       pcr_selection.size_of_select);
+ 		if (pcr_select_offset) {
++			for (j = 0; j < nr_alloc_banks; j++) {
++				if (chip->allocated_banks[j].alg_id == hash_alg)
++					break;
++			}
 +
- 	priv_len = get_unaligned_be16(src) + 2;
--	priv = src;
-+	if (priv_len + 2 > len)
-+		return -EIO;
- 
-+	priv = src;
- 	src += priv_len;
- 
- 	pub_len = get_unaligned_be16(src) + 2;
-+	if (pub_len + priv_len > len)
-+		return -EIO;
++			/*
++			 * The TPM protocol does not allow the same hash
++			 * algorithm twice.  A duplicate means this device
++			 * is not behaving; do not enable it.
++			 */
++			if (j != nr_alloc_banks) {
++				pr_err("tpm: duplicate PCR bank for algorithm 0x%04x\n",
++				       hash_alg);
++				rc = -EIO;
++				break;
++			}
 +
- 	pub = src;
+ 			chip->allocated_banks[nr_alloc_banks].alg_id = hash_alg;
  
-+	scratch = kmalloc(SCRATCH_SIZE, GFP_KERNEL);
- 	if (!scratch)
- 		return -ENOMEM;
- 
-+	work = scratch;
-+	end_work = scratch + SCRATCH_SIZE;
-+
- 	work = asn1_encode_oid(work, end_work, tpm2key_oid,
- 			       asn1_oid_len(tpm2key_oid));
- 
-@@ -49,10 +61,9 @@ static int tpm2_key_encode(struct trusted_key_payload *payload,
- 		unsigned char bool[3], *w = bool;
- 		/* tag 0 is emptyAuth */
- 		w = asn1_encode_boolean(w, w + sizeof(bool), true);
--		if (WARN(IS_ERR(w), "BUG: Boolean failed to encode")) {
--			ret = PTR_ERR(w);
--			goto err;
--		}
-+		if (WARN(IS_ERR(w), "BUG: Boolean failed to encode"))
-+			return PTR_ERR(w);
-+
- 		work = asn1_encode_tag(work, end_work, 0, bool, w - bool);
- 	}
- 
-@@ -64,8 +75,7 @@ static int tpm2_key_encode(struct trusted_key_payload *payload,
- 	 */
- 	if (WARN(work - scratch + pub_len + priv_len + 14 > SCRATCH_SIZE,
- 		 "BUG: scratch buffer is too small")) {
--		ret = -EINVAL;
--		goto err;
-+		return -EINVAL;
- 	}
- 
- 	work = asn1_encode_integer(work, end_work, options->keyhandle);
-@@ -78,15 +88,10 @@ static int tpm2_key_encode(struct trusted_key_payload *payload,
- 	if (IS_ERR(work1)) {
- 		ret = PTR_ERR(work1);
- 		pr_err("BUG: ASN.1 encoder failed with %d\n", ret);
--		goto err;
-+		return ret;
- 	}
- 
--	kfree(scratch);
- 	return work1 - payload->blob;
--
--err:
--	kfree(scratch);
--	return ret;
- }
- 
- struct tpm2_key_context {
-@@ -336,10 +341,11 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
- 		goto out;
- 
- 	blob_len = tpm_buf_read_u32(buf, &offset);
--	if (blob_len > MAX_BLOB_SIZE || buf->flags & TPM_BUF_INVALID) {
-+	if (buf->flags & TPM_BUF_INVALID) {
- 		rc = -E2BIG;
- 		goto out;
- 	}
-+
- 	if (buf->length - offset < blob_len) {
- 		rc = -EFAULT;
- 		goto out;
+ 			rc = tpm2_init_bank_info(chip, nr_alloc_banks);
 -- 
 2.53.0
 
