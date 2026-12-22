@@ -1,56 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797971353;
-	b=Gns7TvxVR3AsxnCd6f0s/HIVyDiNiUdhMOnKeCR2yJFvTa9w5TX30IlbUT+BrEcOP/Sa
-	 ycMCgE7oA4Do5zdrd9Pyg5xxT/4/E8oQhQRHy611VIi+zkn37jzp5Vet/ccua9MplrVj7
-	 Hc8dcg7V+lgLXyKpVXCmvUh6tOUBvZvGcIe+cxl5f6GENi8qwsjsDForI9aZZWfNFV60T
-	 cY+5guaX6Ws9ukQtKYO41PWXDIFexbBoJtQHQd51ZythJFxuu9hhT5XNNIxYEdq3srxZX
-	 MoSBJYvhyhqhG0OoU50MUL3aq+CAUNmQD+0LNhP0DWZt30iE+9qEc6J2vFVaGXt0Gcg==
+	t=1797971586;
+	b=odFiMvFi7LG6+Xv+UTXXY9X/cG0G7s5rzofqcSQa02ghsr1Xh9jI9EaVfat3kpWIL8k0
+	 QPS9/1AnwP5XUBAeyVrqbuPCHXq8RG/ZJCXhJwnG3IT9NdSawI8G6a4NlMDceTIAHIzbB
+	 ua4CxEKpiZ+cLVS7O2edK4Li4KSSsSYBBQj6Hcy8KVvOqGkWuMxo6a/T6BoFS2mgg8VSR
+	 hRKTt16a4DtC2Jn9kxz3H4Ue0fNf97NP8EY673nraM14JPxKaOQ776p3f1v2yi/WzGGkR
+	 t8MurKNIfEGh9cJqqLI6JlZEISS3S2uIpRbt3pZ2L2icGm0+23jVGpPPI4fL/KS7x/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797971353;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+lpn1xktFO0s3J1tKEEmXfnt8jD40OwqsOcx79mXKtI=;
-	b=wVqqDqFq6FUxxTmIU5WvYUX1YaOnC+4smS0myIGL8kR7uooxtlatlDab/JtggEBQ4o07
-	 UaPgyvWDZv67hLPl9Y/eQqZJ/dqY7OgoLozjXI912/2v2mbAHPd/RrV9V1FGXb83GiW0W
-	 FCkjX1S8X0PtE9gF9WCn9EGPFuXjp3tKr8qENiCSNiNvmH+oLmmjO7ZpSTT9u/Dq2M2R6
-	 CD1EBZpasXXy4NvD+JwwobhmC4N8RNaXsoFAwW11qrB5o+B+Pck/2qrFGO0wb+nTxST5x
-	 eO8NOISj5hUODYuoRcSqvRdxlK/67Km3IRHVEKXiwX9d8DILa7VzQ66dqI6D4fKXC3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797971586;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Be80XnqCELdyWKkXHsclgLWBYrsDPbXQ11jSTFWOtx4=;
+	b=hPVozAVniaA/dldYSPa2Q+3Q2mB3gIzVTxWV2AQDv4q35V8h7tjcuXntRZ0EuCPExPD3
+	 9bl5UU+5u4i85oCGTFoVVQtdbaNWdxEYC9Cc7sm3Br1mFQjDhgoAH2PEJxWNz9zJJCY4L
+	 TsIqTKszfCVnwO9WcMjvy/zIDGBL4Hl7ycb8vu4Q1ayJbaMwnYj/3l4vMFl58MiouXEjX
+	 XSmxM3c1XlJTKuh5y29E08rYm2erYoE//AS49Y0idaeegRxyRhJyvNe2RdJqDImPTCjSY
+	 STjsQ6FWfLLc2iN0dd+twd3EPR2wOjkah4tvSMuJQPYL14SCZaPQIqpAuvC4JxSAzfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TfMHXYsV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DVFaBXo3;
+	arc=none smtp.remote-ip=209.85.210.47
+Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 10A7E606A337;
-	Tue, 22 Dec 2026 20:29:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 931E8606A339
+	for <linux-integrity@vger.kernel.org>; Tue, 22 Dec 2026 20:33:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 931E8606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TfMHXYsV
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 649C01F000D9;
-	Tue, 22 Dec 2026 20:29:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797971352;
-	bh=+lpn1xktFO0s3J1tKEEmXfnt8jD40OwqsOcx79mXKtI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TfMHXYsV2ugHl8u1JCgq+9iw7pA3R8KJyUQGAHUIYeEfUklC3hHYNrMVo+/FZ37Vt
-	 W8RUcWgjSMud2m31HMZOpRnK1T1cewknIjDCM8uFpX50jY1s+Uz7T3lDPQksAZrZkF
-	 qfHrUX86ch9HAptN+bm09a2qPFx3IWsRVD2IrJmYm0NsZ4KpLbWcanux6Espo2VOXA
-	 oQm8YK7DYvC7V7MkqZXfk8V+6+ZMBxjw/PeSYiI5Kx5EKVVf88e/QBLpTdxGQdlky1
-	 fuka/DiICfoFft7JB4nRL6Qb1ylyn/nbM2BbgDMUqEwDf8k6hB7YAb7X9Task48Anz
-	 5JfzKvfxFeYWQ==
-Date: Tue, 22 Dec 2026 22:29:09 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Guo Zihao <guozh23@xiaopeng.com>
-Cc: Peter Huewe <peterhuewe@gmx.de>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Matthew Garrett <matthewgarrett@google.com>,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3] tpm: efi: reject a final events table with an
- oversized preboot log
-Message-ID: <ayrdlYw8mk4KiKWW@kernel.org>
-References: <20261218032848.791385-1-guozh23@xiaopeng.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DVFaBXo3
+Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-86672d0adb5so718341a34.1
+        for <linux-integrity@vger.kernel.org>; Tue, 22 Dec 2026 12:33:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797971584; x=1798576384; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Be80XnqCELdyWKkXHsclgLWBYrsDPbXQ11jSTFWOtx4=;
+        b=DVFaBXo3Bt1UQopADjMbP/THDqUdmyYOQ/hBR13KgfRnxXB+m41CZlZ+tnnEdum+aQ
+         orpLOMEJMRo2MPgNhVbXmj52u0skZVkLxBE9ckTwXx4KuCJzxfP2kuFQyUCREG6nVsnP
+         ITfA6nRNNDqeEzLnJ3Ca67mP6foTwvAmODy+4Wd4ILGOtcFOww2Wl8NkyJUuL3qio1b6
+         rrywpczc+51B0ZMOqOLpNrAVw1q8w+RdzquXCWGQWjGV4XPeSh8nmrccKUDjiDVlCF9U
+         pcUMJTt+ewLlsWxrmYli/rvbpbvT7kadK1PcxP+/HLU5pGJJBFcmiBRLBaVwhhP4FalG
+         rIRQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797971584; x=1798576384;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Be80XnqCELdyWKkXHsclgLWBYrsDPbXQ11jSTFWOtx4=;
+        b=EpUTcJ7WoaPPp28kkAX425Y9o26wnpPYAEbZ2RbIhUJqRMhG0TsQl2K7xL96oV1e0X
+         EhdnxDbKxzzy1eXkQdAyZJNlwlphtFf7Ad9hyk/14n15nykd9DX9/pe3Uv4Q9amrZoLV
+         gJ+VKSLWwE0XJ5JjzJ7Er/+JKZk2imBM7YUOj4RzZzjlgySdmOYof41eiYV8tdcT27Uq
+         GjRIA8XegaA9i/HYfq8fN8uCEkN4k6Wxq75JJxF7QRoRp2Xo1soq7PZjLhoCEdjLDnww
+         fv/CLbxEV8qN+nr4+0elJ8sHp3R8BUQZ9J6jtrwItfAKvPFORANopljmBP3XfdAFX+ej
+         yYLQ==
+X-Forwarded-Encrypted: i=1; AL+hErEDLH7JBvDeRrV08rjEv4ZpfYw68A+xg3FDJ/40yqOlR5A/qzL67wG89ZqLG6YiUiG1GXjdAfx/WpyglMKj1sA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG6JDELEx6qzHB9PQu/cvueYsMzvCcFlCvMfNoZmVGI04gs8c4h
+	tZF18Qhm/26zn7uxrLpFSXt4QOB4urWxxYQXCwBXauJh+n7XMnsnDFxl
+X-Gm-Gg: AZFdTZcFZZqwhUkjuElqatHJy1JIzB126TmbX0G4kV2c7tqWLCVah2acGszVqMkq0su
+	F5w4eOhaPA+pnP02D/KShk6Tb0f/FuBOi0KRhFOVOqk4DY+5f/xYz49LtK6lZV7oePpVkf95bUX
+	0wnEkTttSvJGAqwcHSQqGxxXeIhk3PJ596V3MYFsBbUevXXvLQKKPwCoSA+hdmaTBmyqzXFlb9I
+	TS32aJv8wG4rdTZUzgzyEUSKl5B7ChtODMza5Inr1eTJ+xN5GHJSdUbMCpQjIpP/xDgH9slkClw
+	b3RvhkVcfAmU1P3I0ppJysTy6b7i0+PoLBGJ4NRLKdDg86JgeUr+gjlhiRFzH8QGU0cJWh1FczD
+	fNlY17k7i1zF6whHnQvS0niQ6Q1fbZTHsq+52sgTCSjU0D2UwHZZohf8PyEAVlu0kwakNN+j/GN
+	zs8xkifIk5rvbCtIe8fWLTXVP+OBRLBW4RrpvfecrO2lLHwmj5I+x1JHoZ2b9DM8K5CP3aLMm11
+	IIkbOIyVaCDSINPFyvl4b/LuGJ3gCxKSIOR3QQFCyETHaVSbcMj3pPErlw+np2tlQeFsFGFvH+t
+	OypRDVEVqhP71Vill9p3ximJibvCDcLsbR5XSeNos7ftqd0fW41XcFXUkr/66v2vB55vv9Cug1L
+	HUteu/GSVMtdFQE/W9OTFTpcG3vZBbI2AyhY4HDw=
+X-Received: by 2002:a05:6808:6415:b0:580:4df0:4650 with SMTP id 5614622812f47-5899c7bb2d9mr2834572b6e.17.1797971584488;
+        Tue, 22 Dec 2026 12:33:04 -0800 (PST)
+Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-585669e8674sm7621590b6e.13.2026.12.22.12.33.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 12:33:04 -0800 (PST)
+From: Luyao Bai <bailuyao1997@gmail.com>
+To: Peter Huewe <peterhuewe@gmx.de>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Jasob Gunthorpe <jason.gunthorpe@obsidianresearch.com>,
+	Stefan Berger <stefanb@linux.vnet.ibm.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] tpm: tpm_i2c_infineon: Fix locality leak on registration failure
+Date: Tue, 22 Dec 2026 20:32:52 +0000
+Message-ID: <20261222203253.2452010-1-bailuyao1997@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -60,90 +99,55 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218032848.791385-1-guozh23@xiaopeng.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 11:28:48AM +0800, Guo Zihao wrote:
-> The preboot portion recorded in the main event log is subtracted from
-> the size of the final events table taken from the firmware:
-> 
-> /*
->  * The 'final events log' size excludes the 'final events preboot log'
->  * at its beginning.
->  */
-> final_events_log_size -= log_tbl->final_events_preboot_size;
-> 
-> Both sizes come from EFI configuration tables and are not validated
-> against each other. A final events table claiming a preboot portion
-> larger than the table itself makes final_events_log_size go negative.
-> The size passed to the following devm_krealloc() is computed in
-> unsigned arithmetic and wraps, and the memcpy() that appends the final
-> events log uses the negative value as its length, running far past the
-> buffer.
-> 
-> This is not pure hardening. The subtraction is a regression from
-> 166a2809d65b: before that commit the preboot size was never subtracted,
-> so a malformed table was harmless. The same underflow is not
-> hypothetical either: commit 48cff270b037 ("tpm: efi: Use local variable
-> for calculating final log size") fixed it for the repeated-load case,
-> with an __memcpy() oops in the commit message, and went to stable with
-> the same Fixes tag. That change moved the size to a local variable but
-> kept the subtraction, so a single call with a self-contradictory table
-> still underflows. Firmware tables in this function have needed fixes
-> repeatedly (05c8c1ff81ed, b4f1874c6216, 80a6c216b16d), and nothing in
-> the TCG spec constrains the two sizes against each other.
-> 
-> The boot path has no way to fix up such a table, so fail the final
-> events log instead of appending from it. Warn before dropping it, so
-> a malformed firmware table leaves a trace instead of a silently
-> missing final events log.
-> 
-> Fixes: 166a2809d65b ("tpm: Don't duplicate events from the final event log in the TCG2 log")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
-> ---
-> 
-> v3: Explain why this is a bug fix and not pure hardening, as asked by
->     Jarkko Sakkinen. No code changes.
-> v2: Add a pr_warn() before dropping the final events log, as suggested
->     by Ard Biesheuvel, so a malformed firmware table leaves a trace.
-> 
-> Sorry for the delay on this one: Jarkko's reply ended up in a mail
-> folder I do not watch, and I only found it when I went back over the
-> thread.
-> 
->  drivers/char/tpm/eventlog/efi.c | 7 +++++++
->  1 file changed, 7 insertions(+)
-> 
-> diff --git a/drivers/char/tpm/eventlog/efi.c b/drivers/char/tpm/eventlog/efi.c
-> index 4e9d7c2bf32ee..76860f9a25de4 100644
-> --- a/drivers/char/tpm/eventlog/efi.c
-> +++ b/drivers/char/tpm/eventlog/efi.c
-> @@ -82,6 +82,13 @@ int tpm_read_log_efi(struct tpm_chip *chip)
->  		goto out;
->  	}
->  
-> +	if (log_tbl->final_events_preboot_size > final_events_log_size) {
-> +		pr_warn("UEFI TPM final events table has an oversized preboot log: %u > %d\n",
-> +			log_tbl->final_events_preboot_size,
-> +			final_events_log_size);
-> +		goto out;
-> +	}
-> +
->  	/*
->  	 * The 'final events log' size excludes the 'final events preboot log'
->  	 * at its beginning.
-> -- 
-> 2.50.1
-> 
+tpm_tis_i2c_init() requests locality 0. The error paths after that
+release it at the out_release label. The last step, however, returns
+the result of tpm_chip_register() directly. If the registration fails,
+for example because the first command times out, locality 0 stays
+active until the device is probed again.
 
-LGTM
+Go to out_release when tpm_chip_register() fails, like the other error
+paths.
 
-I think it is good to discuss matters through in such a critical piece
-of code; down to be exactly sure whether it is a bug fix or not. Now
-we know.
+Fixes: afb5abc262e9 ("tpm: two-phase chip management functions")
+Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
+---
+ drivers/char/tpm/tpm_i2c_infineon.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Changes in v2:
+- Rewrote the commit message; no code change. Thanks to Jarkko for the
+  feedback.
 
-Br, Jarkko
+v1: https://lore.kernel.org/r/20261221235609.1020626-1-bailuyao1997@gmail.com
+
+I found the missing release with static analysis, and an AI coding
+assistant drafted the code change. I don't have this TPM. I tested in
+QEMU with a test module (also written with AI help) that emulates the
+chip on a fake I2C adapter and makes tpm_chip_register() time out.
+Without the patch locality 0 stays active after the failed probe. With
+the patch it is released.
+
+diff --git a/drivers/char/tpm/tpm_i2c_infineon.c b/drivers/char/tpm/tpm_i2c_infineon.c
+index fffa235068df..55b9e52059d5 100644
+--- a/drivers/char/tpm/tpm_i2c_infineon.c
++++ b/drivers/char/tpm/tpm_i2c_infineon.c
+@@ -655,7 +655,11 @@ static int tpm_tis_i2c_init(struct device *dev)
+ 
+ 	tpm_dev.chip = chip;
+ 
+-	return tpm_chip_register(chip);
++	rc = tpm_chip_register(chip);
++	if (rc)
++		goto out_release;
++
++	return 0;
+ out_release:
+ 	release_locality(chip, tpm_dev.locality, 1);
+ 	tpm_dev.client = NULL;
+
+base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
+-- 
+2.43.0
+
