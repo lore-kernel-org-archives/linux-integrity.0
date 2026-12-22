@@ -1,62 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797971247;
-	b=To4Uyuxce4HiF6eE5q7Be2f+NOIFtEWSuowW/zE/wjTPYT7hny242JwsGVCzCaJJiJqO
-	 EH8MBwLM9/r5V7SfqO5xCDOD8bds7PeOrsUXE+rMFeiUYaF12UtMKEbkoIge/rgt3cKVG
-	 NC7J1RzIahCj9M1lVZkbW+Tzcxj+Zos/95WwmDX1XnypwtKK7p1y0RgAM0ci36KTzs1kV
-	 mXG5ZkePGJLgV/db29B2xTVO/88h2J8GkqUPDDbLWjIReUYvIDoPsv4obuHOjhol6Nnx4
-	 6jsZY+WeWjFy/bxsyCwMgaaZRHRe/iQYu8bL8+uaPhtcIcDqiv1s/znLHbP2Edxa2+w==
+	t=1797971353;
+	b=Gns7TvxVR3AsxnCd6f0s/HIVyDiNiUdhMOnKeCR2yJFvTa9w5TX30IlbUT+BrEcOP/Sa
+	 ycMCgE7oA4Do5zdrd9Pyg5xxT/4/E8oQhQRHy611VIi+zkn37jzp5Vet/ccua9MplrVj7
+	 Hc8dcg7V+lgLXyKpVXCmvUh6tOUBvZvGcIe+cxl5f6GENi8qwsjsDForI9aZZWfNFV60T
+	 cY+5guaX6Ws9ukQtKYO41PWXDIFexbBoJtQHQd51ZythJFxuu9hhT5XNNIxYEdq3srxZX
+	 MoSBJYvhyhqhG0OoU50MUL3aq+CAUNmQD+0LNhP0DWZt30iE+9qEc6J2vFVaGXt0Gcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797971247;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797971353;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gE/dq8n/urBXDU0tH/pLgxArZjrpClq/CBauSNeoTM8=;
-	b=nAZ+jgNtDvVaUkPxttKWYwmdRS5V1CAF4WHJYI+JKc+fsdofJG4d9rE9wdG1pzL5e5fk
-	 UFLirW7e3fu1KYE54wdzQPDBXd/icpr6w0UnPyW945MauR+eQMeDM5dP51f4SOITjMAbw
-	 sP9HbU2LLGOIXuYbCo6mkL2unYboY6lRKwfYLaKowXrS0UlIQte62al1+wH45lRWpm4md
-	 Yc/z5xjjF2Rd9DmcfUV270Kg0dnvdBuH6JEy1ha7Hpr3SDv6qL2VMPjN0Rc7F0yxVYCwb
-	 56nv38RY0o2JBztLYVVacq+7gX3MKBaPM6tzsQh4gr0wt6AREMxDRwCwpRb0UpIDfiQ==
+	bh=+lpn1xktFO0s3J1tKEEmXfnt8jD40OwqsOcx79mXKtI=;
+	b=wVqqDqFq6FUxxTmIU5WvYUX1YaOnC+4smS0myIGL8kR7uooxtlatlDab/JtggEBQ4o07
+	 UaPgyvWDZv67hLPl9Y/eQqZJ/dqY7OgoLozjXI912/2v2mbAHPd/RrV9V1FGXb83GiW0W
+	 FCkjX1S8X0PtE9gF9WCn9EGPFuXjp3tKr8qENiCSNiNvmH+oLmmjO7ZpSTT9u/Dq2M2R6
+	 CD1EBZpasXXy4NvD+JwwobhmC4N8RNaXsoFAwW11qrB5o+B+Pck/2qrFGO0wb+nTxST5x
+	 eO8NOISj5hUODYuoRcSqvRdxlK/67Km3IRHVEKXiwX9d8DILa7VzQ66dqI6D4fKXC3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnmdAq1O;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TfMHXYsV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 459E6606A31A;
-	Tue, 22 Dec 2026 20:27:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 10A7E606A337;
+	Tue, 22 Dec 2026 20:29:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnmdAq1O
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8FFFC1F000DB;
-	Tue, 22 Dec 2026 20:27:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TfMHXYsV
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 649C01F000D9;
+	Tue, 22 Dec 2026 20:29:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797971247;
-	bh=gE/dq8n/urBXDU0tH/pLgxArZjrpClq/CBauSNeoTM8=;
+	s=k20260515; t=1797971352;
+	bh=+lpn1xktFO0s3J1tKEEmXfnt8jD40OwqsOcx79mXKtI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HnmdAq1OfIuQFo7qEUrbH047ytAheBvPgDTQfhAOjyGngl25TUW5OtwsZez/jfKpw
-	 D/ASVTLEu5ocbzLIm0uub2HOoHPo+FrjASDGhNc5dDsmYHB0ARQ/N2v5Hl+zMu7bW+
-	 kG9bjsc3whlpf/zOahfY3Y+npaHHNvdF7ohKdLfL7FIS4lybQP/bf5rYQWvUXmq5lD
-	 QulPWg2HOU5NRZUWjhNDKH2sQkw/Ix7tL7+xZP6LM10SvzV6yX14bZo1AyNmAKsCkW
-	 3Z0YbDZJxFjcGWs3cQdOv9tcIf0FI+OBIwSAtWyF82sTyAarAqR7NGllMwFkcYshdY
-	 AATiYZLyf1OPg==
-Date: Tue, 22 Dec 2026 22:27:23 +0200
+	b=TfMHXYsV2ugHl8u1JCgq+9iw7pA3R8KJyUQGAHUIYeEfUklC3hHYNrMVo+/FZ37Vt
+	 W8RUcWgjSMud2m31HMZOpRnK1T1cewknIjDCM8uFpX50jY1s+Uz7T3lDPQksAZrZkF
+	 qfHrUX86ch9HAptN+bm09a2qPFx3IWsRVD2IrJmYm0NsZ4KpLbWcanux6Espo2VOXA
+	 oQm8YK7DYvC7V7MkqZXfk8V+6+ZMBxjw/PeSYiI5Kx5EKVVf88e/QBLpTdxGQdlky1
+	 fuka/DiICfoFft7JB4nRL6Qb1ylyn/nbM2BbgDMUqEwDf8k6hB7YAb7X9Task48Anz
+	 5JfzKvfxFeYWQ==
+Date: Tue, 22 Dec 2026 22:29:09 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Weiming Shi <bestswngs@gmail.com>
-Cc: Peter Huewe <peterhuewe@gmx.de>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	linux-integrity@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org, Xiang Mei <xmei5@asu.edu>,
-	co+f1852cd9e7afa305@bugs.sh, stable@vger.kernel.org
-Subject: Re: [PATCH] tpm: ibmvtpm: Initialize waitqueue before enabling CRQ
- interrupts
-Message-ID: <ayrdK_V5BGsc-SIc@kernel.org>
-References: <20261217184504.3315792-3-bestswngs@gmail.com>
+To: Guo Zihao <guozh23@xiaopeng.com>
+Cc: Peter Huewe <peterhuewe@gmx.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Matthew Garrett <matthewgarrett@google.com>,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3] tpm: efi: reject a final events table with an
+ oversized preboot log
+Message-ID: <ayrdlYw8mk4KiKWW@kernel.org>
+References: <20261218032848.791385-1-guozh23@xiaopeng.com>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -68,91 +62,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261217184504.3315792-3-bestswngs@gmail.com>
+In-Reply-To: <20261218032848.791385-1-guozh23@xiaopeng.com>
 
-On Thu, Dec 17, 2026 at 10:45:06AM -0800, Weiming Shi wrote:
-> tpm_ibmvtpm_probe() registers the CRQ, installs ibmvtpm_interrupt(), and
-> calls vio_enable_interrupts() before initializing ibmvtpm->wq. A
-> VTPM_TPM_COMMAND_RES entry arriving in that window (such as a stale
-> completion after ibmvtpm_reset_crq() re-registers the queue across
-> kexec) makes ibmvtpm_crq_process() wake the zeroed waitqueue:
+On Fri, Dec 18, 2026 at 11:28:48AM +0800, Guo Zihao wrote:
+> The preboot portion recorded in the main event log is subtracted from
+> the size of the final events table taken from the firmware:
 > 
->   BUG: Kernel NULL pointer dereference on read at 0x00000000
->   Oops: Kernel access of bad area, sig: 11 [#1]
->   NIP: __wake_up (kernel/sched/wait.c:106 kernel/sched/wait.c:132 kernel/sched/wait.c:153)
->   Call Trace:
->    ibmvtpm_interrupt (drivers/char/tpm/tpm_ibmvtpm.c:551 drivers/char/tpm/tpm_ibmvtpm.c:579)
-
-I guess this would be enough, or?
-
->    __handle_irq_event_percpu (kernel/irq/handle.c:209)
->    handle_irq_event (kernel/irq/handle.c:246 kernel/irq/handle.c:263)
->    handle_fasteoi_irq (kernel/irq/chip.c:768)
->    generic_handle_irq (include/linux/irqdesc.h:188 kernel/irq/irqdesc.c:687 kernel/irq/irqdesc.c:702)
->    __do_irq (arch/powerpc/kernel/irq.c:259)
->    do_IRQ (arch/powerpc/kernel/irq.c:269 arch/powerpc/kernel/irq.c:308 arch/powerpc/kernel/irq.c:315 arch/powerpc/kernel/irq.c:313)
->    hardware_interrupt_common_virt (arch/powerpc/kernel/exceptions-64s.S:1652)
->    ---- interrupt: 500 at plpar_hcall_norets (arch/powerpc/platforms/pseries/hvCall.S:126)
->    LR: vio_enable_interrupts (arch/powerpc/platforms/pseries/vio.c:1712)
->    tpm_ibmvtpm_probe (drivers/char/tpm/tpm_ibmvtpm.c:655)
->    vio_bus_probe (arch/powerpc/platforms/pseries/vio.c:1240)
->    really_probe (drivers/base/dd.c:707)
->    __driver_probe_device (drivers/base/dd.c:869)
->    device_driver_attach (drivers/base/dd.c:1211)
->    bind_store (drivers/base/bus.c:267)
->    drv_attr_store (drivers/base/bus.c:125)
->    sysfs_kf_write (fs/sysfs/file.c:145)
->    kernfs_fop_write_iter (fs/kernfs/file.c:351)
->    vfs_write (fs/read_write.c:575 fs/read_write.c:667)
->    ksys_write (fs/read_write.c:719)
->    system_call_exception (arch/powerpc/kernel/syscall.c:42)
->    system_call_common (arch/powerpc/kernel/interrupt_64.S:289)
->   Kernel panic - not syncing: Aiee, killing interrupt handler!
+> /*
+>  * The 'final events log' size excludes the 'final events preboot log'
+>  * at its beginning.
+>  */
+> final_events_log_size -= log_tbl->final_events_preboot_size;
 > 
-> Initialize ibmvtpm->wq and crq_q->index alongside crq_q->wq before
-> registering the CRQ, which also avoids resetting crq_q->index after an
-> early interrupt advances it.
+> Both sizes come from EFI configuration tables and are not validated
+> against each other. A final events table claiming a preboot portion
+> larger than the table itself makes final_events_log_size go negative.
+> The size passed to the following devm_krealloc() is computed in
+> unsigned arithmetic and wraps, and the memcpy() that appends the final
+> events log uses the negative value as its length, running far past the
+> buffer.
 > 
-> This change was developed with assistance from an LLM.
+> This is not pure hardening. The subtraction is a regression from
+> 166a2809d65b: before that commit the preboot size was never subtracted,
+> so a malformed table was harmless. The same underflow is not
+> hypothetical either: commit 48cff270b037 ("tpm: efi: Use local variable
+> for calculating final log size") fixed it for the repeated-load case,
+> with an __memcpy() oops in the commit message, and went to stable with
+> the same Fixes tag. That change moved the size to a local variable but
+> kept the subtraction, so a single call with a self-contradictory table
+> still underflows. Firmware tables in this function have needed fixes
+> repeatedly (05c8c1ff81ed, b4f1874c6216, 80a6c216b16d), and nothing in
+> the TCG spec constrains the two sizes against each other.
 > 
-> Fixes: 132f76294744 ("drivers/char/tpm: Add new device driver to support IBM vTPM")
-> Fixes: b56665027008 ("drivers/char/tpm: remove tasklet and cleanup")
-> Reported-by: <co+f1852cd9e7afa305@bugs.sh>
-> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+> The boot path has no way to fix up such a table, so fail the final
+> events log instead of appending from it. Warn before dropping it, so
+> a malformed firmware table leaves a trace instead of a silently
+> missing final events log.
+> 
+> Fixes: 166a2809d65b ("tpm: Don't duplicate events from the final event log in the TCG2 log")
 > Cc: stable@vger.kernel.org
+> Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
 > ---
->  drivers/char/tpm/tpm_ibmvtpm.c | 6 ++----
->  1 file changed, 2 insertions(+), 4 deletions(-)
 > 
-> diff --git a/drivers/char/tpm/tpm_ibmvtpm.c b/drivers/char/tpm/tpm_ibmvtpm.c
-> index 51c7e2add3d2..08efc48a5a5c 100644
-> --- a/drivers/char/tpm/tpm_ibmvtpm.c
-> +++ b/drivers/char/tpm/tpm_ibmvtpm.c
-> @@ -625,7 +625,9 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+> v3: Explain why this is a bug fix and not pure hardening, as asked by
+>     Jarkko Sakkinen. No code changes.
+> v2: Add a pr_warn() before dropping the final events log, as suggested
+>     by Ard Biesheuvel, so a malformed firmware table leaves a trace.
+> 
+> Sorry for the delay on this one: Jarkko's reply ended up in a mail
+> folder I do not watch, and I only found it when I went back over the
+> thread.
+> 
+>  drivers/char/tpm/eventlog/efi.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
+> 
+> diff --git a/drivers/char/tpm/eventlog/efi.c b/drivers/char/tpm/eventlog/efi.c
+> index 4e9d7c2bf32ee..76860f9a25de4 100644
+> --- a/drivers/char/tpm/eventlog/efi.c
+> +++ b/drivers/char/tpm/eventlog/efi.c
+> @@ -82,6 +82,13 @@ int tpm_read_log_efi(struct tpm_chip *chip)
+>  		goto out;
 >  	}
 >  
->  	crq_q->num_entry = CRQ_RES_BUF_SIZE / sizeof(*crq_q->crq_addr);
-> +	crq_q->index = 0;
->  	init_waitqueue_head(&crq_q->wq);
-> +	init_waitqueue_head(&ibmvtpm->wq);
->  	ibmvtpm->crq_dma_handle = dma_map_single(dev, crq_q->crq_addr,
->  						 CRQ_RES_BUF_SIZE,
->  						 DMA_BIDIRECTIONAL);
-> @@ -658,10 +660,6 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
->  		goto init_irq_cleanup;
->  	}
->  
-> -	init_waitqueue_head(&ibmvtpm->wq);
-> -
-> -	crq_q->index = 0;
-> -
->  	dev_set_drvdata(&chip->dev, ibmvtpm);
->  
->  	spin_lock_init(&ibmvtpm->rtce_lock);
-> 
-> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> +	if (log_tbl->final_events_preboot_size > final_events_log_size) {
+> +		pr_warn("UEFI TPM final events table has an oversized preboot log: %u > %d\n",
+> +			log_tbl->final_events_preboot_size,
+> +			final_events_log_size);
+> +		goto out;
+> +	}
+> +
+>  	/*
+>  	 * The 'final events log' size excludes the 'final events preboot log'
+>  	 * at its beginning.
 > -- 
-> 2.56.1
+> 2.50.1
 > 
+
+LGTM
+
+I think it is good to discuss matters through in such a critical piece
+of code; down to be exactly sure whether it is a bug fix or not. Now
+we know.
+
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
 
 Br, Jarkko
