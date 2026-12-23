@@ -1,58 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797992039;
-	b=wHsLyQPxwzMug+5RX2XgZzD4SmhIb+OcZv/VqMzXT6e404n7xLsfnrO7sRTKGNQNEryz
-	 fXEHkhNteVtkuSC0IXBdKP5WgTAypSazJDhGLTyK8tbq0f6VJmpM8V/C6QRdoErM19iOT
-	 B6MDcng0FhQkSB0uywa27wwuTgpl6i8snu5SIUU4fpdm43p/QrUnbii/tcq/a50zSmYBU
-	 h5sf1KHIKCbDe1A7oBq6FqBXI0lQdPwQds7Tlacg4ZsZ58dPCrGZXtCkKtGpEGCJsZT99
-	 ibQabdm3yZ5PscJSLVv/cGgTjbk9rRNCUc+VzStd/D6FSZwaf4vbg259iNnCM9DHgoA==
+	t=1797996075;
+	b=mAVvlkV7+kZtYCBcaO+D+v6HcQX/me3CAkmxk2SVbPqJMS03HeBQyFZvxSQ77gX8evbR
+	 iswPQvL3JfAcIjztB46kv5sGI5Xi3dVSFK99n5Ugaj77ATvf2LcsRPLoTJzV5u+gs2ks8
+	 Fg2CLCQ0EBlvGLwTtFleSdKqaJpowWZPsS33oyUZEV9LaMMEbk5icmDrV2X2R9rFetiEp
+	 SEea1fx+eRhOdEZJM6igjgkSLl3kP79GIyHMa88fmBybMRZsZkS8UJlzROa5XZOeRY5G4
+	 rJuYfOB+TunE1DOj42ZoES5z3ayhv3HVMtqJ6sNRBueUtj8o3DnvzQEWFKiQhaQVuSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797992039;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zUmk3jeIzpu8VpOpK+P2nBFzdo9KjwKE6A2D4ULwf3Y=;
-	b=bnDHr2vGbrZ67EwvfLDVTG4oFKwesPDHR9/uscpcT3phRBj6xyJc1yDuiVYvo2X3cvO3
-	 2H+X4wHBonYVfL73jUEisSBbRhPfNhbzLOK73JaKUas8XvXbg4ga2COMjwpY9ZfxAJmRA
-	 EOCcXIJMrz3cuFYiz1JKUsfk4k9MphYbyNa7N/4Q3BCtZ/ZkP3pm8RHzfaNvWalgGZQMs
-	 ThnADEEVyW7sBOaLuHyATiEzX/PKeRgPpm+dMmTnJutZq4sYcJKwa0k0o0G/djAfKVQIp
-	 OQ2IjyMFncPplu37ci6ImTCI+o5PleeKNxSVgK4TUAsqs8MG/E1gGaEG4GK7dpVeULw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996075;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=cBtp/Sn7mZIxiT9NaZG/A9HjXye5LymiQ2xAS4zBOGA=;
+	b=kcVozE0/Q3yHtMB/5DQeU1fU4uNUh47s6xqytlAdJ0mFy20URHJ3inpz89RT9sdL1T3f
+	 KghcDIWDR8w53IbuaYsp1P062SKjDgF5EqRQ2s1f1kcHP70VCfXL09jdrKxJGM2FByNxz
+	 2FW3EbG766+befum2GzOL845+fRbsQy9F0JJV7GFfgNRoiZYc5Ah9/XqxIGMkKp/z2MZ9
+	 /5tVfgZfweEJ41FNSaSqvcXBuWKdh+LCSSdPNsJ/0ajT6sAfxwNFV4OpzBnc3JnZ7yPSJ
+	 1aVAO7rop/XUJNlAtLqXYRNM5TeMRoSAsYa/uebPjPWtKUWfU6ZEff9Ew9XEbicLjcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dbeAvMKp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="Yn2/SmDf";
+	arc=none smtp.remote-ip=115.124.30.112
+Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3F90E606A336;
-	Wed, 23 Dec 2026 02:13:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B245606A31A
+	for <linux-integrity@vger.kernel.org>; Wed, 23 Dec 2026 03:21:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B245606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dbeAvMKp
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 816A61F000D9;
-	Wed, 23 Dec 2026 02:13:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797992039;
-	bh=zUmk3jeIzpu8VpOpK+P2nBFzdo9KjwKE6A2D4ULwf3Y=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dbeAvMKpPCl5BUnTLgjTZmJMUFBmqaFVeS2JK3f3a/+MTXv9I/FtP5ntfHT3ZoVbE
-	 /OF/gVIbMlkqi7Z28OD9lFbRSrd+lkj5iN0bfqmqOZfnXVZRuZB8ntXSfHR/WMEp8i
-	 ss7nQWv1YIG9y8zksq2inTxw1rU2byavJmZtwZwyMuh7OIxQ3VZP+bR8g7mUvTNOUl
-	 Akij0/DL3KyNgVV0ZikAC/fwY9HjZ2zfEpYJjca6pkmZtVnOegURREfTRmUkkBk4o/
-	 FVz70W03lSONloFPVZdBYYpKMbH+EjpIkzsOo2SEZ/L/hI4VlVeGt65Q3+tBn6zNkT
-	 OpMakzqtbRPyw==
-Date: Wed, 23 Dec 2026 04:13:55 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Brian Cardozo Unrein <cardozounreinbrian@gmail.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Peter Huewe <peterhuewe@gmx.de>, linux-acpi@vger.kernel.org,
-	linux-integrity@vger.kernel.org, regressions@lists.linux.dev,
-	Thorsten Leemhuis <linux@leemhuis.info>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Len Brown <lenb@kernel.org>
-Subject: Re: [REGRESSION] tpm_crb: missing /dev/tpm0 on MSFT0101 with _CID
- PNP0C31 after platform_driver conversion
-Message-ID: <aysuYwNC4RNZ8VVR@kernel.org>
-References: <CA+WDs20cUSM48PMf5yFuEpot1-Mz6v3FDpCkpnuj7nMSSrUagw@mail.gmail.com>
- <ayr0ZezQFInyqjLb@kernel.org>
- <CA+WDs22wgKgT3D2XN6JF54RY43R_qKh0WAQThGrddjAA-LPDgQ@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Yn2/SmDf
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797996071; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=cBtp/Sn7mZIxiT9NaZG/A9HjXye5LymiQ2xAS4zBOGA=;
+	b=Yn2/SmDfailiFYw9xkILzJ/PuuUDLrp88jcXkb7GS/0SeVgk5K2RC6FLDVm6X2PqbcZ7U1ytWt2xDGHYQrmemGZaBiy2AwHOcXvSLbqCJt2J4di9vBQmCtU5y6ArCF9lzD5mVdOc1xo/PxIpv8rDP/2NtmknFVly56mybZOvcL8=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R711e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037045043;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XICTQIt_1797996068;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XICTQIt_1797996068 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 23 Dec 2026 11:21:11 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: jarkko@kernel.org,
+	peterhuewe@gmx.de
+Cc: jgg@ziepe.ca,
+	sudeep.holla@kernel.org,
+	stuart.yoder@arm.com,
+	linux-integrity@vger.kernel.org,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH 1/2] tpm: tpm_crb_ffa: Fail unavailable FF-A operations
+Date: Wed, 23 Dec 2026 11:20:56 +0800
+Message-ID: <20261223032057.129860-2-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261223032057.129860-1-jiangtianfeng@linux.alibaba.com>
+References: <20261223032057.129860-1-jiangtianfeng@linux.alibaba.com>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -62,35 +65,47 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CA+WDs22wgKgT3D2XN6JF54RY43R_qKh0WAQThGrddjAA-LPDgQ@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 22, 2026 at 09:49:36PM -0300, Brian Cardozo Unrein wrote:
-> Sorry about the previous email, English is not my first language so I
-> used an LLM to write it. Here is a short summary translated from
-> Spanish:
-> 
-> On 6.18.66-2-cachyos-lts my TPM 2.0 (Intel PTT) works and creates
-> /dev/tpm0. On 7.3.x (and Arch 7.3.6-arch1-2) /dev/tpm0 is missing and
-> there is nothing from tpm_crb in dmesg, so I can't use the
-> linux-cachyos-eac kernel (eac-setup fails with no TPM 2.0 found).
-> 
-> My hardware is a Gigabyte H110M-H (BIOS F28a, i5-7600) with Intel PTT
-> enabled. In sysfs, MSFT0101:00 has hid MSFT0101 and cid PNP0C31, and
-> points to pnp0/00:00 with no driver. Booting with pnpacpi=off still
-> doesn't create /dev/tpm0.
-> 
-> Other users on Intel 100-series boards (H110/Z170) reported the same
-> thing in my CachyOS issue:
-> https://github.com/CachyOS/linux-cachyos/issues/1200
-> 
-> Thanks,
-> Brian
+When TCG_CRB is built in and TCG_ARM_CRB_FFA is a module,
+IS_REACHABLE() is false for the built-in CRB driver. The inline
+init and start stubs return zero, so probe treats an unavailable
+transport as ready and later commands silently skip FF-A.
 
-Thank you.
+Return -EOPNOTSUPP instead. crb_acpi_add() only translates -ENOENT
+into a probe retry, so the misconfiguration now fails explicitly.
+Other TPM start methods do not call these helpers and are unaffected.
 
-This clarifies a lot. I'll look at this after the holidays and put it
-to my TODO-folder.
+Fixes: eb93f0734ef1 ("tpm_crb: ffa_tpm: Implement driver compliant to CRB over FF-A")
+Qoder, an AI coding assistant, helped identify the issue and validate
+the configuration semantics. Real TPM hardware was not tested.
 
-Br, Jarkko
+Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+---
+ drivers/char/tpm/tpm_crb_ffa.h | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/char/tpm/tpm_crb_ffa.h b/drivers/char/tpm/tpm_crb_ffa.h
+index d7e1344ea003..7c5947f2e64c 100644
+--- a/drivers/char/tpm/tpm_crb_ffa.h
++++ b/drivers/char/tpm/tpm_crb_ffa.h
+@@ -9,12 +9,14 @@
+ #ifndef _TPM_CRB_FFA_H
+ #define _TPM_CRB_FFA_H
+ 
++#include <linux/errno.h>
++
+ #if IS_REACHABLE(CONFIG_TCG_ARM_CRB_FFA)
+ int tpm_crb_ffa_init(void);
+ int tpm_crb_ffa_start(int request_type, int locality);
+ #else
+-static inline int tpm_crb_ffa_init(void) { return 0; }
+-static inline int tpm_crb_ffa_start(int request_type, int locality) { return 0; }
++static inline int tpm_crb_ffa_init(void) { return -EOPNOTSUPP; }
++static inline int tpm_crb_ffa_start(int request_type, int locality) { return -EOPNOTSUPP; }
+ #endif
+ 
+ #define CRB_FFA_START_TYPE_COMMAND 0
+-- 
+2.47.3
+
