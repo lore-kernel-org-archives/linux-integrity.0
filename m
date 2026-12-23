@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798042833;
-	b=v5KKer6wKPaLr8chLx4CXkP0xE3rgA7IrnJkusTKcOvwxlrubWbmNYiR8FPoHpzufor7
-	 2qwlkhdLcqOCA+gISHi0d2nZzxKKf3CZR6NpIfbSZvSHeP2NaFVgdS1UTC0UePLBRfaxp
-	 AeF3FiSwO5FQa5clHVj5td5FkxCDhcr2aE9E8JV7JDMXOvJEnXLBqRD/P6454YN5887x2
-	 Rq9c7H8WEoqxXxEbFZ8RywyLBTqnufRadm0EnYkGCyTEfo7TgRolWjHxBwhGoPl4jizue
-	 WFfSXdu/FuxXkNPSpRzft9KRf1FGdh3uEd8rPCfkZ41OuaGjfGF4SB11BA3IoX8JlFg==
+	t=1798042834;
+	b=jvqYd4vex/iNL5/XOhAECf1TTE2dsWJvm0xyBxuGtyolkNUtmTFL+lBdJBVEf6COdqos
+	 zBxhMgK7mxyzEtEczIBkYE3Q7gyT+rcdEGSIFJNRmtUOBmD60GAg6SGqCP68Lbs6ox5R2
+	 /ucE4UmzqMRQd/3zls5b3WsV7a6zzh4K3bpbvVLjQ9JgXkD10cHdq60jKFGigPXZ2YZIh
+	 um4MQMA2cEbbxvTibhGfb1THzpiO15PAdTQnofakep3976s0o0WmRUZaOL535vot6hOXk
+	 /kabN1yw/ScKzYkkF0oeptocnZTmeZrjBOUT6fZ7oA5O9KDKsI7Z4oeV7IutIcCVIkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798042833;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798042834;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=j3We4KnldgFp+xuj2YwBUP+dRitU0J6oZWJTHf/QBa8=;
-	b=1N/Ni017owix7OFgUZey3j6gbs3Lcprcn13/+eOjDBDm+3kAXgwf/rS5d3OrONHnT+aC
-	 T/AyqwCmcpb8Q3UAn+AFeMHarQSJkzqyYZB9bexcO6BZMZuEvjez1g9VRDZcjihacwnXF
-	 h17SMDUvNYmM2rKPpgqLwckLNhlE4KsAbx7MMa4LAHZszdJJiabZBnOkYSbcBU1zoSVpW
-	 cvKuyhEiaM6/Ihm+8ueIuK77sNXnsfHXfsY0v+1yK4wQDuQUNtW8A8oRUPTLAUhla4rGv
-	 L6iUrGp794r0QIONyUFlyGwkX0pzABLhEXMnW0Hyp2nkh8kP0ks7gWePCGJOdm1TDGA==
+	bh=sbUUNNVJzzPkOjTK+ZWvIhXWvTw7UlqmWM1HGnyB3Ss=;
+	b=3QMbMCf+s2DdPVzhHQRhf72uOGsU+1C+ukcoGGW5XDXU6JknOyWF0YAvQ3Mf1Q91SjOR
+	 m34ieLwb6FbBXOU9arYSF9Afy6ofNW9SrfEJ4P8wA/SSVoq8BVI/YLob/C0vhmcc3oWHj
+	 ZyDK76vyKz8fmuLRFDXIxtJiKE3fmMgaHEBqtRMpYcMMgUXnDBieJNAQ+2Fk+7ud25kro
+	 rpfxxujl4433KrEpL7TvtZDovma4cfQbH406AXPb59i7Lb31e7qxSnbnGg4ceNNRArbIM
+	 /GM0M8SN1otsmAx3/5S0vRFKGYVSFs1/7KFbwELMUJ1IrTXB7AguMDzTlQ0+GlnQHAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=yaLkEt33;
-	arc=none smtp.remote-ip=115.124.30.110
-Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=c33jQR6M;
+	arc=none smtp.remote-ip=115.124.30.99
+Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22232606A686
-	for <linux-integrity@vger.kernel.org>; Wed, 23 Dec 2026 16:20:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22232606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EDE5606A33B
+	for <linux-integrity@vger.kernel.org>; Wed, 23 Dec 2026 16:20:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EDE5606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=yaLkEt33
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=c33jQR6M
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1798042827; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=j3We4KnldgFp+xuj2YwBUP+dRitU0J6oZWJTHf/QBa8=;
-	b=yaLkEt33AisfDIbiyUJfDXLaXvjTHRqEmoSrTHIdd1tlMkd5SQ9uWAQGnRwszQbbyiNohcZcUuL4aMa1BzmId3ABTZLXCtAoGDQx6LpN5KrNQSTafeEScGRD0fZPbQfQUKaEyZ5WzujnaxMBZPTUHR9QGmQbKdn8ZSb+ufqFZfs=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XIINyXQ_1798042817;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIINyXQ_1798042817 cluster:ay36)
+	t=1798042829; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=sbUUNNVJzzPkOjTK+ZWvIhXWvTw7UlqmWM1HGnyB3Ss=;
+	b=c33jQR6MdUyAw8Bs0EOjluP7h1gydJJfym+pXb7inKxBMg5Yz7mz/ekbHxmoM4HV7SyZtgj6TdfDNHQ00sqGMfBzu2To2t8lt44ywC/LsC1MRFnE56obNxgQW3G6/7Zdo5LfWiZi/rvK7yuT3/OU82SOgjfyLiYhJvDwcUYkYKg=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065140142;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XIINyad_1798042827;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIINyad_1798042827 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Thu, 24 Dec 2026 00:20:26 +0800
+          Thu, 24 Dec 2026 00:20:28 +0800
 From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 To: jarkko@kernel.org,
 	peterhuewe@gmx.de
@@ -50,12 +50,12 @@ Cc: jgg@ziepe.ca,
 	stuart.yoder@arm.com,
 	linux-integrity@vger.kernel.org,
 	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v4 0/2] tpm: tpm_crb_ffa: Fix removal and unavailable transport
-Date: Thu, 24 Dec 2026 00:20:13 +0800
-Message-ID: <cover.1798039460.git.jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v4 1/2] tpm: tpm_crb_ffa: Fail unavailable FF-A operations
+Date: Thu, 24 Dec 2026 00:20:14 +0800
+Message-ID: <2f728990f836e1f9478f20fbbda36ccbaa5ad226.1798039460.git.jiangtianfeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261223080148.1076766-1-jiangtianfeng@linux.alibaba.com>
-References: <20261223080148.1076766-1-jiangtianfeng@linux.alibaba.com>
+In-Reply-To: <cover.1798039460.git.jiangtianfeng@linux.alibaba.com>
+References: <cover.1798039460.git.jiangtianfeng@linux.alibaba.com>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -67,55 +67,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Patch 1/2 is unchanged in code and now carries Jarkko's Reviewed-by.
-Patch 2/2 is reworked to keep the lifetime fix small and explicit.
+When TCG_CRB is built in and TCG_ARM_CRB_FFA is a module,
+IS_REACHABLE() is false for the built-in CRB driver. The inline
+init and start stubs return zero, so probe treats an unavailable
+transport as ready and later commands silently skip FF-A.
 
-Earlier versions mixed unrelated helper and probe rewrites with the
-command/remove lifetime fix and did not explain the locking design
-adequately. That was my mistake. This version uses one global instance
-mutex and leaves the message helpers and probe structure unchanged.
-The patch is now 14 insertions and 8 deletions instead of the previous
-115-line change.
+Return -EOPNOTSUPP instead. crb_acpi_add() only translates -ENOENT
+into a probe retry, so the misconfiguration now fails explicitly.
+Other TPM start methods do not call these helpers and are unaffected.
 
-The global mutex covers init, start, probe and remove, including the
-request/response buffers and busy retries. Remove waits for active
-operations, clears the global pointer and FF-A drvdata, then frees the
-instance. Later init/start calls return -ENOENT.
-
-Jiangtian Feng (2):
-  tpm: tpm_crb_ffa: Fail unavailable FF-A operations
-  tpm: tpm_crb_ffa: Synchronize commands with device removal
-
+Fixes: eb93f0734ef1 ("tpm_crb: ffa_tpm: Implement driver compliant to CRB over FF-A")
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 ---
-Changes since v3:
-- Limit patch 2/2 to the command/remove lifetime fix.
-- Use one global instance mutex instead of rewriting helpers and probe.
-- Remove the redundant per-instance msg_data_lock.
-- Add Jarkko's Reviewed-by to the unchanged patch 1/2.
-- Clarify the earlier scope and explanation mistake in the cover letter.
+ drivers/char/tpm/tpm_crb_ffa.h | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Validation:
-- The original mainline command/remove race produced a direct KASAN
-  use-after-free in the production message path.
-- The same 268-line direct-production KUnit fixture passes all three
-  cases with this version: direct-v1 remove/command, direct-v2 busy
-  remove/command, and remove/reprobe (3/3 PASS, 0 FAIL, 0 SKIP).
-- The KASAN/lockdep QEMU run completed normally with no kernel
-  anomalies. An independent production ARM64 W=1 Image build also passed.
-- The fixture uses synthetic FF-A transport timing only. Real TPM/SP
-  hardware and physical device removal were not tested.
-- A pre-existing probe-failure drvdata cleanup issue is outside this
-  minimal fix and is not claimed to be resolved.
-
-Qoder, an AI coding assistant, helped analyze the race and prepare the
-smaller implementation and validation.
-
- drivers/char/tpm/tpm_crb_ffa.c | 22 ++++++++++++++--------
- drivers/char/tpm/tpm_crb_ffa.h |  6 ++++--
- 2 files changed, 18 insertions(+), 10 deletions(-)
-
-
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+diff --git a/drivers/char/tpm/tpm_crb_ffa.h b/drivers/char/tpm/tpm_crb_ffa.h
+index d7e1344ea003..7c5947f2e64c 100644
+--- a/drivers/char/tpm/tpm_crb_ffa.h
++++ b/drivers/char/tpm/tpm_crb_ffa.h
+@@ -9,12 +9,14 @@
+ #ifndef _TPM_CRB_FFA_H
+ #define _TPM_CRB_FFA_H
+ 
++#include <linux/errno.h>
++
+ #if IS_REACHABLE(CONFIG_TCG_ARM_CRB_FFA)
+ int tpm_crb_ffa_init(void);
+ int tpm_crb_ffa_start(int request_type, int locality);
+ #else
+-static inline int tpm_crb_ffa_init(void) { return 0; }
+-static inline int tpm_crb_ffa_start(int request_type, int locality) { return 0; }
++static inline int tpm_crb_ffa_init(void) { return -EOPNOTSUPP; }
++static inline int tpm_crb_ffa_start(int request_type, int locality) { return -EOPNOTSUPP; }
+ #endif
+ 
+ #define CRB_FFA_START_TYPE_COMMAND 0
 -- 
 2.47.3
 
