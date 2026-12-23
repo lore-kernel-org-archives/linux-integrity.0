@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798022052;
-	b=i8Mqdo1ojiaqP0eXMdt9lbq5npW+0nxRlHNbtdeW/ZMQjWHsPCDx2zoYqnkzSRuxdLGx
-	 Yw/xZj8DYOgunOa7SpCyeq+eDOkpH8r0cv2jlG7NkMPu+Qp1eWpWO+jbRXmT331mNp1vz
-	 kBhqib6UHBldEOuE3vL/q4RtUphjAfvgmrR/ohz4LmWmZgvhUD9ZgQvntF9G3qcJDSy5b
-	 a4+g8+m0VeuKdvyQhLIh8A3NF4n0IjOmwCL17HZ4Gq6tOmADmzXBqd3xiUaXvUsxi/YNX
-	 OdIr13Ma1gzgMjM9qAlAATy4N+XrHarpKRuXqaY7919NGj0OFIh4WJbuYnKSlHx7crA==
+	t=1798022218;
+	b=mLg7SmWAzH671AUGERGp363q2LoY09yFJB/zeQy5UICIC7ZtUhotPCQ9tQ9JfQh9UNDx
+	 rDYml3f7n/oNyfuYy76347foVdPXhGv3JqPFOSJ3XAhhzu+ScvTE5biYU6CvHH5DHPb7O
+	 dT5cQi3pR8s4d2SMzYQeaCi1umESkq47scj3eTXVAc/4Tjn9MInqqhYohMnDQnMvwxmFy
+	 iK/m8trplLav1t7ugJYkKu006HS9hx6ZSyjJM496CN2WbvkQf0yOCp+0CMX8yqqGdz7Nx
+	 6mp/rsUVX8gOAc5aAPcKlxJfvzsvg/fnyydXJBoysM5LJiqrRIHxwZxkjgMXTvzJa3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798022052;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798022218;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gw3VX3usfpl96JI1iSUnLrwkOwrs9dIOKFWn5zUWXiw=;
-	b=RN6Ij2sqj3FmUaMPWELM6xSIjHWBrVIQjR+nlpVUXyT64ZF90jK0FNCknoYxTf1O0GUi
-	 +jAFcbV+r9egVK5luCfV/w6l4wldVk61GPuxOlUlNr5oiLS1reig4uM/8cQZyUj/kv+wE
-	 i3fEJx07nzpyjGj/fObFhpTz0/MIJGtm12nJJOYN0dbMX4Qrhj9bcOC9mpHRU6Bzct2Rd
-	 k7WeUG6TPhoHQqPMit0+SDT9rcv6YGvWRSB2kV276lJuw+YtElF5kj3Sr+eX/pVE+RKyf
-	 iym3NPiLHZIBxjxaa5rTFRAYo3RrPEEA7bKin6QeBMOxp6zGe5lKbHw+R9fOLKhVDTA==
+	bh=vYDYqcCCtm64w2XA6+5J2EX8gfen4W0mQuYR262AhUI=;
+	b=MTXb0+B+HDyZYrR0gWpPZ8AzqA4uMoiyON73QmB5ODegkW4AN2IlehvisrJolOOh0hAb
+	 uHDG9ldZ6jHRvTGc7WCnI/sSAhAnUHMZFM1Jk0gEzIvoa7qC8DkeNOP4p/AQgCZJXEymv
+	 D3IQ2f7Bq4IQcXO6DTDQUjbvBnCBCmufup7CYHgVUDtNWo3bkeJN+GB9cTbKOa7ID+j+p
+	 p1QNyQKSEmuZ5s+2MQizirXGlS80JbXHWKkhVkxa+MUf8ojPMeDIM9lz2ZJlk5WUlLPha
+	 bJssNNZbimJr5PR91BO3ZQO5JSWDiKbsR5qKPUKsUTl0NagC178pCekYRNJH65A8mXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJFMZIMH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RzQQjT68;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A374B606A31A
-	for <linux-integrity@vger.kernel.org>; Wed, 23 Dec 2026 10:34:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D529A606A31A
+	for <linux-integrity@vger.kernel.org>; Wed, 23 Dec 2026 10:36:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJFMZIMH
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9A0D61F000DC;
-	Wed, 23 Dec 2026 10:34:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RzQQjT68
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E0A111F000DA;
+	Wed, 23 Dec 2026 10:36:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798022052;
-	bh=gw3VX3usfpl96JI1iSUnLrwkOwrs9dIOKFWn5zUWXiw=;
+	s=k20260515; t=1798022218;
+	bh=vYDYqcCCtm64w2XA6+5J2EX8gfen4W0mQuYR262AhUI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EJFMZIMHO0zmr+xFWfQ8jWlh9qe2Qzxykn0nzIOC9sMus9xXw99mYromyO5Ich2WF
-	 hR9IyeuvuiqbbesubhFODZBbBIFU7umskFLrf+QjMOOkdutF7CrAOHhbOVuxXSbuYX
-	 rNqvH/FXbbNw2PSV3if+qTneDoXJ6BJpw5Q6potVZp1QR+A0ZxOiCPUM5zIqu+0RhH
-	 inH/Wpiu4y1jsMkIPMj/DdM8DnblykgRCmNOf9dMckT102/SU83vMTg7N1GU5inst6
-	 muT9G8cO3lySnBKp/u7CU4W1xe+sqEmeKas7DMMZhYdBwQ/nxwMChf5Rs76bwFXHHA
-	 jkj3OyWVE7YZA==
-Date: Wed, 23 Dec 2026 12:34:08 +0200
+	b=RzQQjT68ejPOkVPpS9rr2P20dOekSIKr/m66xiQATwMCax+LqjE7eKeFIYtbWDuJW
+	 cOhc7fwzmdXmDeBlxLIHgg7zkFhMI9J6ZlzSwmROBXdaglSCNNoRBi7nOuzUPwEjkv
+	 zbw3qB1PSBZGVkzdhaRpazbW2Cpjc+ZyUbmIkr8mNqaeRvRP5O2iZIvMHFTpiKyZqm
+	 4ksjVuuVQn+g0oZqM1IY7Iwf+xpTIUKuOh8Qp6fP6s7wIxHCCMZVz0fLkBuq827TrW
+	 njB7oZJ3kIWp6ru05z+Vyd9i7pamqHs4z0q/qghPQ4Mewx9kgxG3xguMMvGKHouYGy
+	 rY10EasNatXGg==
+Date: Wed, 23 Dec 2026 12:36:55 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Cc: peterhuewe@gmx.de, jgg@ziepe.ca, sudeep.holla@kernel.org,
-	stuart.yoder@arm.com, linux-integrity@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] tpm: tpm_crb_ffa: Synchronize commands with
- device removal
-Message-ID: <ayujoCasWp_2HfA_@kernel.org>
-References: <20261223080148.1076766-1-jiangtianfeng@linux.alibaba.com>
- <20261223080148.1076766-3-jiangtianfeng@linux.alibaba.com>
+To: Zhenwen Liang <zhenwenliang@google.com>
+Cc: linux-integrity@vger.kernel.org, Peter Huewe <peterhuewe@gmx.de>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Eddie James <eajames@linux.ibm.com>
+Subject: Re: [PATCH] tpm: eventlog: do not read the log after the chip is
+ unregistered
+Message-ID: <ayukR8pWVUjVLGYP@kernel.org>
+References: <20261223093040.447725-1-zhenwenliang@google.com>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -60,37 +59,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261223080148.1076766-3-jiangtianfeng@linux.alibaba.com>
+In-Reply-To: <20261223093040.447725-1-zhenwenliang@google.com>
 
-On Wed, Dec 23, 2026 at 04:01:48PM +0800, Jiangtian Feng wrote:
-> The direct_msg_data and direct_msg_data2 fields hold the FF-A direct
-> request and response registers for each instance. tpm_crb_ffa_start() and
-> probe-time interface version queries use these buffers while a command is
-> in flight or being retried. If tpm_crb_ffa_remove() frees that instance,
-> these paths can access freed memory. Later tpm_crb_ffa_init() and
-> tpm_crb_ffa_start() callers can also dereference the freed global
-> tpm_crb_ffa pointer.
+On Wed, Dec 23, 2026 at 09:30:39AM +0000, Zhenwen Liang wrote:
+> Since commit 441b7152729f ("tpm: Use managed allocation for bios event
+> log") the event log is device-managed on chip->dev, and since
+> commit 699fb50d9903 ("drivers: base: Free devm resources when
+> unregistering a device") tpm_chip_unregister() frees it in device_del().
+> An open binary_bios_measurements file survives securityfs_remove() and
+> holds only a reference on chip->dev, so a read() after the driver is
+> unbound walks the freed log.
 > 
-> Replace the per-instance msg_data_lock with tpm_crb_ffa_lock and take it in
-> tpm_crb_ffa_init(), tpm_crb_ffa_start(), tpm_crb_ffa_probe() and
-> tpm_crb_ffa_remove(). Pass the locked instance through the send, receive
-> and version helpers instead of dereferencing the global pointer there.
+> Clear the log pointers in tpm_bios_log_teardown() under a new rwsem,
+> and hold it for reading from the seq_file start() to stop().
 > 
-> Remove now waits for in-flight commands and busy retries before clearing
-> the global pointer and ffa drvdata and freeing the instance. Later
-> init/start calls get -ENOENT instead of a stale pointer.
+> Reproduced on next-20261210 in a QEMU guest with swtpm and KASAN:
+> reading an open binary_bios_measurements after unbinding tpm_tis hit a
+> use-after-free in tpm2_bios_measurements_start() (10 of 10); with this
+> patch the read returns the buffered data and then EOF (10 of 10).
+
+Remove this AI test env slop.
+
 > 
-> Fixes: eb93f0734ef1 ("tpm_crb: ffa_tpm: Implement driver compliant to CRB over FF-A")
-> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+> This problem was found with AI-assisted search for siblings of recent
+> fixes; I have reviewed the analysis and the patch.
 
-Yet another prompted gibberish.
+Remove AI crap as it won't change anything.
 
-You are doing quite an intrusive change without probably understanding
-what you are doing other than being a mediator for LLM.
+Explain your change properly because it  is wide and perhaps consider
+if it is the best possible way to fix he issue
 
-Please stop spamming these, go to the drawing board, and be sure that
-this is *exactly the right change*.
-
-Did not read the code.
+I skip reading the code until I get a decent explanation.
 
 Br, Jarkko
