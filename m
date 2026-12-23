@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798004385;
-	b=SfgEOStBlpPNc+A/ZRLOCzGmmHGBz4TXha6p5IKMmlmdMHc4iZ2aHXGnBVr2+n4NapL+
-	 7r56sAQHbidINneqSpMPNlZJx0YZtf5hmD7KeCl3Zzmd0K2RBH3o2jjlJGj5Ti6Fln7VP
-	 bfr8bn6mL5vBDDJKqMvbBfk3SoB/7ESFsTZb2Qzv4OvFfJ2I7PVyYt684RAET0MRQhILD
-	 rsPOmdRFkrVVzQ8kd/I5dQnh8AhoibKxsxD//iGMpHig7T9XqI1RB6ObBY0VUtMA7NYBh
-	 k2p5H0x+tq6as6G0+ie5W3g9MuAuD/FG4QPUFtY/HoRCVtc3CMpuhmqukekg+p8dDog==
+	t=1798007349;
+	b=To0Fn49aI5RHlgdA3UWZYBofgrY3HmeKT8iNCjHtjkJuSPAupvgD5WDF9gYk28bvGUWU
+	 1Bfm8JOCc77FPVjkG0eL4nPB98ggVw/JGWxrckLofk2fj4Z+5RxHV7C4hMAVqu6Dz4KLT
+	 2i5QVzFJUrFhrxjpuOTNLpzBcv3zKiAvQsKcUDUZ5mIdagEV+Y1OJYMrdTBsgyR90XNjK
+	 K1M/IpzgVqVTeJXdeOAaQZvDShgEI6NoEoJEdBXgSYKagbQJxqO21UBadsOjJlcKzIgXY
+	 qTPsaEPiH6oOly/1CbPl73pfCGIZAbVw6//JqxRG53+S+BYmdjEf0M/xpSR3zYv0lNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798004385;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=OpF2934Y+JPvzd0uGyjRQo9nTTO1hYABojonJJkwJzE=;
-	b=BwxTMeQckC2vcKxkPrguPDTpFE4czKMOonc70abjGqOmJsmgJ/MnsKHWHQPK9mdTjd2T
-	 bJzIVGJcBwSFRdeRiEwGi+GWJiO2DOKyjm0szpWGgV5KRNUSPq52F/aU3t5fVWiAc80D3
-	 eDm0i0OUe2raSd6usP2MYwL/Qx8LZIes35xnEf4xc/muRxs/0E3WsYwmwW6awkrw1QbS/
-	 KgFZwRm4u07y5Hnp4WYU6FicVh2kxAhuiCcBPYf106JelRfJd6iwfvikUkr5hVGqgz2Wa
-	 AOuzWlpqVI32p07PiM3SYxSzxoio1LrFfkqn+lz9+mzFxa7P/5CoS3P7r5S9p0XMCgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798007349;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=aT0GSwmhGfV5zFrr8UynWT2ULp7ClG3C6nhJ59Hnuvs=;
+	b=0ipcjhei4KnfDPJwQYBjlL1JRPzbhBekeZseyV3EMBmgXHk2TXJTOc6mBJX1jMOY4mZK
+	 OSY1I+Y3n5+xylsnUn80yJsPXqkgtBd5i6MvCPEnSrQPu8foP8LqLppujwDfipgsO/i51
+	 IEg/YKqMfMoz3u9YJZ1ZOZuaV8EqiI5BPwBFeJrxZehYULc525D/qS7d+iPSHzO24pBrw
+	 ND4MrZrU4eA2J/lkquLAIvHGVmFJsl/Jsm9WfdtCR6p0oX6mzhdMeGg44MBeyRoC8BZKQ
+	 05nq/46goJ/odUwr26KRlacxHVZSY8qmnAKODNRlPWK8jRzxU+HsBoqOzKeGvLYTo6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HfKdBcTr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=HvBwK51y;
+	arc=none smtp.remote-ip=115.124.30.113
+Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B1F07606A333
-	for <linux-integrity@vger.kernel.org>; Wed, 23 Dec 2026 05:39:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A99F3606A31A
+	for <linux-integrity@vger.kernel.org>; Wed, 23 Dec 2026 06:29:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A99F3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HfKdBcTr
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B6E401F000D9;
-	Wed, 23 Dec 2026 05:39:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798004385;
-	bh=OpF2934Y+JPvzd0uGyjRQo9nTTO1hYABojonJJkwJzE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HfKdBcTr2KTgmFTB7wGVQgwF9b7NTJOl4O00nA55eQIer70mxzuNjZHgBHaTemr4y
-	 UJtWnaNwq8CgaIzrRI9lBJMDHQrAPxoxIpHfFbTg24q9/0khmxu1s6ZsqVjRhCGaZ+
-	 ebCw8i04s5P8csFLs7wAjYcuR0T3KdyIKJDJOwB7kVCJQtvHeV5WdCr4zH+I5akXfz
-	 HQ9a2cD8wzwo+xFR1E3jnlnF+SfJVYcA9ZN06/ZUX50Ze/wDbzKXMI3evjYmKCJA6q
-	 9NSbIBP7Uymumaf1iWGEivwAoOAaDnM//9xd+cXsAmJTACpoJDPXMFz4RbWIvWxuaj
-	 9qM8/rATjLGiQ==
-Date: Wed, 23 Dec 2026 07:39:41 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Cc: peterhuewe@gmx.de, jgg@ziepe.ca, sudeep.holla@kernel.org,
-	stuart.yoder@arm.com, linux-integrity@vger.kernel.org
-Subject: Re: [PATCH 2/2] tpm: tpm_crb_ffa: Synchronize commands with device
- removal
-Message-ID: <aytenTC6osLRPz65@kernel.org>
-References: <20261223032057.129860-1-jiangtianfeng@linux.alibaba.com>
- <20261223032057.129860-3-jiangtianfeng@linux.alibaba.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=HvBwK51y
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1798007344; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=aT0GSwmhGfV5zFrr8UynWT2ULp7ClG3C6nhJ59Hnuvs=;
+	b=HvBwK51yEUF118tpIBghU8186HHe2tmeCWkXkmnPHxhLrrqXQwkvO2rq4rItjQTvg9gbTyv5L/N+qE6FNnWGWTgCRmKHzdd5s9o4kyDN6PBl9IE0qiWMlfRANAZtQpW4hEERSIhvWxydbFh9D1ZKzXDov3v6iX1y5Z8UkuFTYaY=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037045043;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XIE7mPz_1798007342;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIE7mPz_1798007342 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 23 Dec 2026 14:29:04 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: jarkko@kernel.org,
+	peterhuewe@gmx.de
+Cc: jgg@ziepe.ca,
+	sudeep.holla@kernel.org,
+	stuart.yoder@arm.com,
+	linux-integrity@vger.kernel.org,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v2 0/2] tpm: tpm_crb_ffa: Fix removal and unavailable transport
+Date: Wed, 23 Dec 2026 14:28:58 +0800
+Message-ID: <20261223062900.736594-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -58,30 +63,43 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223032057.129860-3-jiangtianfeng@linux.alibaba.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 23, 2026 at 11:20:57AM +0800, Jiangtian Feng wrote:
-> The global FF-A instance, shared message buffers, probe and remove
-> are not protected by one lifetime lock. Remove can free the instance
-> while a command or busy retry still uses it, and it leaves the device
-> drvdata pointing at freed memory.
-> 
-> Protect the global instance, message buffers, probe and remove with
-> one mutex. Pass the local instance through internal helpers so an
-> in-flight command cannot dereference a freed global object.
-> 
-> Remove now waits for active commands and retries before clearing the
-> published instance and freeing it; later callers fail cleanly.
-> 
-> Fixes: eb93f0734ef1 ("tpm_crb: ffa_tpm: Implement driver compliant to CRB over FF-A")
-> Qoder, an AI coding assistant, helped identify the race and adapt
-> the fix. The unpatched driver was reproduced with a synthetic
-> direct-message lifecycle test under KASAN.
-> 
-> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Two correctness fixes for TPM CRB over FF-A.
 
-Ditto.
+The first patch prevents built-in CRB from treating an unavailable
+modular FF-A transport as operational. The second serializes commands,
+busy retries, probe and remove so remove cannot free an active instance.
 
-Br, Jarkko
+Validation on the base and patched trees:
+- The unpatched direct-v1 lifecycle test reproduces a KASAN
+  slab-use-after-free after remove completes during a command.
+- The patched direct-v1, direct-v2 busy and reprobe tests pass 3/3
+  under KASAN and lockdep with no kernel anomalies.
+- An ARM64 W=1 Image builds successfully with built-in FF-A/TPM support.
+- The reverse configuration with built-in CRB and modular FF-A also
+  builds its Image and all affected modules.
+
+Jiangtian Feng (2):
+  tpm: tpm_crb_ffa: Fail unavailable FF-A operations
+  tpm: tpm_crb_ffa: Synchronize commands with device removal
+
+---
+Changes since v1:
+- Move the AI-assistance disclosure below this separator and remove the
+  blank line between tags in both patches.
+- No code changes.
+
+Qoder, an AI coding assistant, helped inspect the code, adapt the fixes
+and validate them with synthetic direct-message transport. Real TPM or
+FF-A secure-partition hardware was not tested.
+
+ drivers/char/tpm/tpm_crb_ffa.c | 115 +++++++++++++++------------------
+ drivers/char/tpm/tpm_crb_ffa.h |   6 +-
+ 2 files changed, 56 insertions(+), 65 deletions(-)
+
+
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+-- 
+2.47.3
+
