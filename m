@@ -1,64 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798054789;
-	b=TnbbhUddGcmd6juoUZRuW8xxujIrbd3QmHIa8xw8SCFL4ORaLNykEcJMVppf3ZH0U75t
-	 wMTZX1rWtdFcG9IuDPHOc5cFSjr4ilxEtKs4Ru42jfTm7Rl/iQhVo7xCh0cCKicf65ezK
-	 9XJgmfqxJpN+PS2BofQ37vXVESbcGkWRwi/9oe56ZJGeMpPszCGE9Glo5F3IVlXNeGDbr
-	 ee4MboE0GUmCkUkcvoZxg2HjLrIvpdFzwqd67yXAGWTdWwCl7OxdYIuFG66Q1+QuEiJCn
-	 XLyEmMjaba7ECHD/Fp9l24xlfhnDeeaAMhEv16DIV9Hb9sGbHfsOWOMOmlHkpR83tEA==
+	t=1798067308;
+	b=w6AmuWjrw6TDZ6Z2gAAY0YTKwPTIzmVsDwHdpp+cOJEYylFKmTfwxLi4bO4ldDXStimQ
+	 EtiXu/2d9AlhvOa2HM90eVIwbbnz6NlbTkUdmMCISYaFq2iII9KvHGUTzq4YyuVHMb4wR
+	 LPQeW8RWXLM3gx8RbvV4B2Z/zaEvGK0/UWjA5UALXqbe7YTdjRT1DwRHuN33rbHVxWZXQ
+	 OdhLs/fRt1AlhhbKknijAnXeOoBcwS4dFuCv+MBfPovMWN2GSsR22yGDRdCOoJlXgpxq4
+	 r85rQQ9X8vv8ZfD6BTKlwbv97mqVwyRG8f0GtyI+e0Xnal9qYzaJh60vZ5m7zKnk79Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798054789;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=P3+kgYMpgdtHq5rKHxsOPoyQ8z82rJhc77QTArLJM8Q=;
-	b=RW1ZakbHypxfUlnz++ZHYJvWemzMQwmL1p7kSEQh1HQ/g64Dks4wR6iYF1BcUY4+oZUg
-	 yVd+kXzG4yHpMFHBn5sm4sbrnhQyzOv+WSxcg/eFN1gGUghz690jg7Q8eVemBqlfqQ3bn
-	 shjJPBRY5vIkflLRNjhOAu4Jol5iHqj2A4qr2i3GEAimvQRjjNyX0d1R56HQ8KnK/Mo0J
-	 mFrZIdKdgwR6nWmMMr5yi1QiNrSiFaysDae7W3prV+wp5LhFAGP6pfmcSfwYNZdOTLUTr
-	 B5CV+q3w8kX8lAff2EdzfIc640lPzDXUwGIPlZtAFpd7LPB8vGLNVPup9dzv5fUE0aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798067308;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=j6ILo5CoBPeyH3tbpWyiJxLnGXeu1xUaXko2m2YO9vA=;
+	b=DZWqZKSfpS0hbsppdBCedLFJs5P6jQ7zRpQVbB802tWMzKHCxdW9aFqb0vDr2INU+l04
+	 nQHyb/gmnfPHOxsCkh5FQkSLeE3X8TpFKxU6CpL75p9gIMWVoqiJ367G0/T6j7v8pWhs6
+	 07tx5sjGiGXmhF9qJUBEiBuJXwQ9AhseQESTqZ0DTMotqI7if9jKyaDvaG48PH85VP2T7
+	 pPCxzKMm9SCexmcRJmK8VFMSBMMmTTtz2zswdYfAiTfQ/M6PK4kvLKkHNmZ45j332MCOa
+	 +Op2a2+5hlpWX189saGfGv61jxJ0PXIvE++mxo6dlDg1u4HUeE4FELOeYncLR72kj4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnwEHnbN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eOBRYzT6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D3BA606A31A;
-	Wed, 23 Dec 2026 19:39:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0B60F606A31A
+	for <linux-integrity@vger.kernel.org>; Wed, 23 Dec 2026 23:08:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnwEHnbN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F30EF1F000DA;
-	Wed, 23 Dec 2026 19:39:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eOBRYzT6
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 565F11F000D9;
+	Wed, 23 Dec 2026 23:08:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798054789;
-	bh=P3+kgYMpgdtHq5rKHxsOPoyQ8z82rJhc77QTArLJM8Q=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=lnwEHnbNaNiDOoKyXNad4Vf2rqk7XbHgRy+CCMOD4AAUiW9KszsimJ9g3vB9odXjY
-	 b3sxp2PXMoFqjIyK+uCx2byjW8v9xgLFNOJ+Xv4fFmMufRx3lyihrNZRfC+5gc1n1E
-	 tkDc4UulYZbdxaCKil2I5aQd79M6a879KV5aSElMvOrQqHabAc8xHCPg/FrZZWDqGN
-	 4StnB2pmyX/1bwfPqjztO3hhFsLpfU1kxKzD3XVlHMRxm8ospzHeHEHx2t8CqC/Bp6
-	 k2zkM9XOrHNB49gYGFbRHw07ddRu2VBZcbSlFdkJYpHCGlJmqDrA6hLRIyiQ9MWNr/
-	 uaFxKc9RnUKag==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9D023808236;
-	Wed, 23 Dec 2026 19:39:48 +0000 (UTC)
-Subject: Re: [GIT PULL] integrity: subsystem updates for v7.5
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <01caf239c381cbf4c536949d3c205c6266670691.camel@linux.ibm.com>
-References: <01caf239c381cbf4c536949d3c205c6266670691.camel@linux.ibm.com>
-X-PR-Tracked-List-Id: <linux-integrity.vger.kernel.org>
-X-PR-Tracked-Message-Id: <01caf239c381cbf4c536949d3c205c6266670691.camel@linux.ibm.com>
-X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/zohar/linux-integrity.git/ tags/integrity-v7.5
-X-PR-Tracked-Commit-Id: fc113587386e1db82c95d9cc8e638b4284c34d88
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: be3ef4e8a41c3cd987d83a4e04f1c26d1aeec347
-Message-Id: <179805478743.1912100.10257759560287329526.pr-tracker-bot@kernel.org>
-Date: Wed, 23 Dec 2026 19:39:47 +0000
-To: Mimi Zohar <zohar@linux.ibm.com>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-integrity <linux-integrity@vger.kernel.org>, linux-kernel <linux-kernel@vger.kernel.org>, Roberto Sassu <roberto.sassu@huaweicloud.com>
+	s=k20260515; t=1798067307;
+	bh=j6ILo5CoBPeyH3tbpWyiJxLnGXeu1xUaXko2m2YO9vA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eOBRYzT6zR7uGVG2Zwfo9NPI/KtFNzckrAxtvkv/oUSiPbUnsmjreISWLXmjqIFPP
+	 5RaaT8ebvIjycvMhgG+4+TI5dcTR1MZJXnAMUTCqrwLk4Obf0KcNfp5pQmzQ+8rrrc
+	 PT9MFGzr4biUsiJwUoFE7DR8SELKZWTJ1pjJw3kA4/tGLOhxiNuDbxbLKi2DV4ZBkQ
+	 fQBOUXjQ9RYq9eiiK0unHWQIzugGHBSznL4TTXBfKulcNC4P2PuzIAFWCM714UR0sB
+	 kv+67/GydL+BOt/T1myQBif2KXy4xE04wZxDml4waKh/nw/byimAYxpynaDxLN2oUy
+	 Ebdb446uUFxAw==
+Date: Thu, 24 Dec 2026 01:08:23 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: linux-integrity@vger.kernel.org
+Cc: David Howells <dhowells@redhat.com>, Eric Biggers <ebiggers@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Stefan Berger <stefanb@linux.ibm.com>
+Subject: Re: [PATCH v3 0/8] tpm: Refurbish the vTPM proxy driver
+Message-ID: <ayxUZ0LS23wGz-Sr@kernel.org>
+References: <20261220174406.2545901-1-jarkko@kernel.org>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -67,16 +59,48 @@ List-Subscribe: <mailto:linux-integrity+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261220174406.2545901-1-jarkko@kernel.org>
 
-The pull request you sent on Tue, 22 Dec 2026 19:28:49 -0500:
+On Sun, Dec 20, 2026 at 07:43:58PM +0200, Jarkko Sakkinen wrote:
+> OVERVIEW
+> ========
+> 
+> I ran into long TPM initialization times a few years ago while working
+> on a RISC-V SoC prototyped on an FPGA [1].
+> 
+> VTPM_PROXY_IOC_NEW_DEV on /dev/vtpmx returns a file descriptor. Userspace
+> reads TPM commands from it and writes the responses back to it. For each
+> command issued by tpm_chip_register(), the following can happen:
+> 
+> 1. tpm_try_transmit() finds no response and calls tpm_msleep().
+> 2. Userspace writes the response. vtpm_proxy_fops_write() wakes up the
+>    waiters on proxy_dev->wq but not the task in tpm_msleep().
+> 3. The response sits in proxy_dev->buffer until the next status poll.
+> 
+> With TPM_CHIP_FLAG_SYNC set, vtpm_proxy_tpm_op_send() waits on
+> proxy_dev->wq. A write() on the same file descriptor wakes it up.
 
-> https://git.kernel.org/pub/scm/linux/kernel/git/zohar/linux-integrity.git/ tags/integrity-v7.5
+I wrote a benchmark that I represent better later but:
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/be3ef4e8a41c3cd987d83a4e04f1c26d1aeec347
+============================================================  ========  =============  =========
+Commit                                                        Startup   GetCapability  Shutdown 
+============================================================  ========  =============  =========
+204d9a62039b ("Merge tag 'liveupdate-v7.5-rc1' of git:/...")  21271.21  1142.71        254910.28 
+e4e5b77aee4e ("tpm: vtpm_proxy: Use atomic bit operatio...")  12558.34  1061.06        251683.88
+2a34877da3b3 ("tpm: vtpm_proxy: Allow /dev/vtpmx after...")   17013.07  1112.14        252103.75
+6e0d334fbebe ("tpm: vtpm_proxy: Honor O_NONBLOCK in vtp...")  22289.57  1135.54        251821.02
+0c4c6bf39400 ("tpm: vtpm_proxy: Gate EPOLLOUT on STATE_...")  13388.28  1094.05        251855.85
+663c6c02da0f ("tpm: vtpm_proxy: Cancel proxy_dev->work...")   12596.94  1064.61        251911.65
+743ba3465f6f ("tpm: vtpm_proxy: Queue proxy_dev->work a...")  12583.84  1063.96        251633.75
+a1a983ed5cde ("tpm: vtpm_proxy: Wait for the response i...")  4549.09     6.98         251755.59
+66f9ac8f4eb2 ("tpm: vtpm_proxy: Queue proxy_dev->work o...")  4764.94     8.61         251660.05
+============================================================  ========  =============  =========
 
-Thank you!
+Based on this I'll drop 08. 01-06 are all bug fixes.
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+Times are median us times.
+
+Br, Jarkko
