@@ -1,58 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798042187;
-	b=DIfh2ev6P3VjFh4N7Mjn9fbtFI782qehRWlrp6Ndax3gj/IBqhrcfs6JE4I5VSr3+MPv
-	 TtLXXpx1fI48EkIAkX8oV5HSjwqrkVmpOTSymrafBFSQkme5bF7jyuDJsP6jNUDfQiV5G
-	 NUyvJMC789b9F9cepHPi46gufal1IHlM/LTObDjLbZ+yM8Q8yuTCh87UjRGG/aoGelQCb
-	 cLZguBjzGBLhcG5JywOI9PX6yr2mztAOYZSmD8yU45RRybd1veEWeK/mcUElrcniKYmin
-	 pKUjqZ4bz/oCtAjCSkAqDz4VYe/x/eszCvWT4XMowIZFKs0/GnzGHGvyy8YKw4D9eaw==
+	t=1798042833;
+	b=v5KKer6wKPaLr8chLx4CXkP0xE3rgA7IrnJkusTKcOvwxlrubWbmNYiR8FPoHpzufor7
+	 2qwlkhdLcqOCA+gISHi0d2nZzxKKf3CZR6NpIfbSZvSHeP2NaFVgdS1UTC0UePLBRfaxp
+	 AeF3FiSwO5FQa5clHVj5td5FkxCDhcr2aE9E8JV7JDMXOvJEnXLBqRD/P6454YN5887x2
+	 Rq9c7H8WEoqxXxEbFZ8RywyLBTqnufRadm0EnYkGCyTEfo7TgRolWjHxBwhGoPl4jizue
+	 WFfSXdu/FuxXkNPSpRzft9KRf1FGdh3uEd8rPCfkZ41OuaGjfGF4SB11BA3IoX8JlFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798042187;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=H8IUU2McVm8EMbPdibfHTjcW17IC++3jWcqq9xWabNo=;
-	b=mkGSuk0oplUBLcGPaC88IMDTsNB/tyTS7TFdI1BmT7crLcfftaJNIV3Nyb6OW8ZmXG4g
-	 B9kNKudbM9SNlmlguFqjQIVmHfVbp5Ih1z9NqKzmppYQqbH5+P77oFNz5hKGyfNtm8PbK
-	 z6gAJhhhoccrsG7QfAe3fBfrATsVefiMYrSNOLGdgQjbZNyI/ozdMAte0PgEKxUw1rPxm
-	 RQwPRNtIatox8xctTo6tOWDWurgc02UQyqGoqgYPteAtkQOIXdxHvyoDG/R/4rFzUSTvQ
-	 DnG+B++tkrrjTxxsLnRvcQjXHLcE7/Lr9hAWLEQPyE6Wn+sDwljR3F3lTOlIBTI1YRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798042833;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=j3We4KnldgFp+xuj2YwBUP+dRitU0J6oZWJTHf/QBa8=;
+	b=1N/Ni017owix7OFgUZey3j6gbs3Lcprcn13/+eOjDBDm+3kAXgwf/rS5d3OrONHnT+aC
+	 T/AyqwCmcpb8Q3UAn+AFeMHarQSJkzqyYZB9bexcO6BZMZuEvjez1g9VRDZcjihacwnXF
+	 h17SMDUvNYmM2rKPpgqLwckLNhlE4KsAbx7MMa4LAHZszdJJiabZBnOkYSbcBU1zoSVpW
+	 cvKuyhEiaM6/Ihm+8ueIuK77sNXnsfHXfsY0v+1yK4wQDuQUNtW8A8oRUPTLAUhla4rGv
+	 L6iUrGp794r0QIONyUFlyGwkX0pzABLhEXMnW0Hyp2nkh8kP0ks7gWePCGJOdm1TDGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jwqn08tp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=yaLkEt33;
+	arc=none smtp.remote-ip=115.124.30.110
+Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E8CF9606A31A;
-	Wed, 23 Dec 2026 16:09:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22232606A686
+	for <linux-integrity@vger.kernel.org>; Wed, 23 Dec 2026 16:20:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22232606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jwqn08tp
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 37B7E1F000D9;
-	Wed, 23 Dec 2026 16:09:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798042186;
-	bh=H8IUU2McVm8EMbPdibfHTjcW17IC++3jWcqq9xWabNo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Jwqn08tp4H5erR6Qjww7KJ5h1+x7mdy4Du2fSNDzk10BludHLzRmUUtygrCbeygxp
-	 E7KpueEEz4EPJn8ml+uloCltE9TSVL3By6nYq6d1Wjo5nglRkqTSpNKQtyC5W7MOWb
-	 9Gnx+R5Kt2crBMZ27iJLq+W4fWBR0lHPqVgtZqVFqc8rEZNta9WhaFiP4qvabhVLqj
-	 O62lEmFDvJ5CRGnktCvatY5AzcK+iaV/CC/44AKI6M2FvtB1OzQ1FP/ZVOt8w4wWh9
-	 nR80P2Enkvb0ULlfJIWttrc3r1IltLmcS5rZSNv6l1w4I9Oa+7nixIPohm8ZhxjeFQ
-	 85RdC94dlxlgQ==
-Date: Wed, 23 Dec 2026 18:09:43 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Li Zao <l1za0.sec@gmail.com>
-Cc: peterhuewe@gmx.de, jgg@ziepe.ca, ae878000@gmail.com, mhun512@gmail.com,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
-Subject: Re: [PATCH] tpm: nuvoton: balance IRQ disable after a raced interrupt
-Message-ID: <ayvyR6vufmwkMiyb@kernel.org>
-References: <20261219081937.720847-1-l1za0.sec@gmail.com>
- <ayr5VmdfX23zpobN@kernel.org>
- <CAAwbnpfy7H6x0ZSpE6bGr3-fD6KWk+Z5BxiwYSLu4ZmHqzR73A@mail.gmail.com>
- <ayvxZYWqiM_gV4GK@kernel.org>
- <ayvxpTCxC6f7Onhx@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=yaLkEt33
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1798042827; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=j3We4KnldgFp+xuj2YwBUP+dRitU0J6oZWJTHf/QBa8=;
+	b=yaLkEt33AisfDIbiyUJfDXLaXvjTHRqEmoSrTHIdd1tlMkd5SQ9uWAQGnRwszQbbyiNohcZcUuL4aMa1BzmId3ABTZLXCtAoGDQx6LpN5KrNQSTafeEScGRD0fZPbQfQUKaEyZ5WzujnaxMBZPTUHR9QGmQbKdn8ZSb+ufqFZfs=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XIINyXQ_1798042817;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIINyXQ_1798042817 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 24 Dec 2026 00:20:26 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: jarkko@kernel.org,
+	peterhuewe@gmx.de
+Cc: jgg@ziepe.ca,
+	sudeep.holla@kernel.org,
+	stuart.yoder@arm.com,
+	linux-integrity@vger.kernel.org,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v4 0/2] tpm: tpm_crb_ffa: Fix removal and unavailable transport
+Date: Thu, 24 Dec 2026 00:20:13 +0800
+Message-ID: <cover.1798039460.git.jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261223080148.1076766-1-jiangtianfeng@linux.alibaba.com>
+References: <20261223080148.1076766-1-jiangtianfeng@linux.alibaba.com>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -62,84 +65,57 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <ayvxpTCxC6f7Onhx@kernel.org>
 
-On Wed, Dec 23, 2026 at 06:07:05PM +0200, Jarkko Sakkinen wrote:
-> On Wed, Dec 23, 2026 at 06:06:01PM +0200, Jarkko Sakkinen wrote:
-> > On Wed, Dec 23, 2026 at 10:46:01PM +0800, Li Zao wrote:
-> > > On Wed, Dec 23, 2026 at 6:27 AM Jarkko Sakkinen <jarkko@kernel.org> wrote:
-> > > >
-> > > > On Sat, Dec 19, 2026 at 04:19:37PM +0800, l1za0.sec@gmail.com wrote:
-> > > > > From: Haocheng Yu <l1za0.sec@gmail.com>
-> > > > >
-> > > > > An interrupt can arrive after the wait expires but before disable_irq().
-> > > > > The handler also disables the IRQ, leaving its disable depth at two.
-> > > > > After synchronizing with the handler, detect this race and balance the
-> > > > > extra disable so future commands can enable interrupts.
-> > > > >
-> > > > > Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-> > > > > Fixes: 705c4ed06433 ("tpm: tpm_i2c_nuvoton: disable IRQ on wait timeout")
-> > > > > Cc: stable@vger.kernel.org
-> > > > > Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
-> > > >
-> > > > I checked this through in detail because your resource manager change
-> > > > was unconsidered.
-> > > >
-> > > > I think this holds but this would help:
-> > > >
-> > > >   Caller                       IRQ                    IRQ depth
-> > > >
-> > > >   enable_irq()                                        0
-> > > >   Wait expires                                        0
-> > > >                                priv->intrs++          0
-> > > >                                disable_irq_nosync()   1
-> > > >   disable_irq()                                       2
-> > > >   enable_irq()                                        1
-> > > >
-> > > > Also, check that I got it right at first. Did not spend enormous
-> > > > amount of time so mistakes are possible.
-> > > >
-> > > > > ---
-> > > > > diff --git a/drivers/char/tpm/tpm_i2c_nuvoton.c b/drivers/char/tpm/tpm_i2c_nuvoton.c
-> > > > > --- a/drivers/char/tpm/tpm_i2c_nuvoton.c
-> > > > > +++ b/drivers/char/tpm/tpm_i2c_nuvoton.c
-> > > > > @@ -184,6 +184,10 @@
-> > > > >                       return 0;
-> > > > >
-> > > > >               disable_irq(priv->irq);
-> > > > > +             if (priv->intrs != cur_intrs) {
-> > > > > +                     enable_irq(priv->irq);
-> > > > > +                     return 0;
-> > > > > +             }
-> > > > >               if (rc < 0)
-> > > > >                       return rc;
-> > > > >       } else {
-> > > > >
-> > > > > base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
-> > > > > --
-> > > > > 2.43.0
-> > > >
-> > > >
-> > > > Br, Jarkko
-> > > 
-> > > Thanks for checking this. I agree with your analysis.
-> > > 
-> > > I added a deterministic runtime reproducer and testing notes to verify the fix.
-> > 
-> > Please keep these to your own.
-> 
-> Because it is totally irelevant piece of information.
-> 
-> I'm never gonna run it or read it or do anything else with it.
+Patch 1/2 is unchanged in code and now carries Jarkko's Reviewed-by.
+Patch 2/2 is reworked to keep the lifetime fix small and explicit.
 
-I.e., please find backing for your rationale from your own brains.
-These LLM slop reproduceers are only code pollution. That was the
-whole point.
+Earlier versions mixed unrelated helper and probe rewrites with the
+command/remove lifetime fix and did not explain the locking design
+adequately. That was my mistake. This version uses one global instance
+mutex and leaves the message helpers and probe structure unchanged.
+The patch is now 14 insertions and 8 deletions instead of the previous
+115-line change.
 
-Same goes for AI model you used, Debian version that LLM and QEMU
-etc.
+The global mutex covers init, start, probe and remove, including the
+request/response buffers and busy retries. Remove waits for active
+operations, clears the global pointer and FF-A drvdata, then frees the
+instance. Later init/start calls return -ENOENT.
 
-Br, Jarkko
+Jiangtian Feng (2):
+  tpm: tpm_crb_ffa: Fail unavailable FF-A operations
+  tpm: tpm_crb_ffa: Synchronize commands with device removal
+
+---
+Changes since v3:
+- Limit patch 2/2 to the command/remove lifetime fix.
+- Use one global instance mutex instead of rewriting helpers and probe.
+- Remove the redundant per-instance msg_data_lock.
+- Add Jarkko's Reviewed-by to the unchanged patch 1/2.
+- Clarify the earlier scope and explanation mistake in the cover letter.
+
+Validation:
+- The original mainline command/remove race produced a direct KASAN
+  use-after-free in the production message path.
+- The same 268-line direct-production KUnit fixture passes all three
+  cases with this version: direct-v1 remove/command, direct-v2 busy
+  remove/command, and remove/reprobe (3/3 PASS, 0 FAIL, 0 SKIP).
+- The KASAN/lockdep QEMU run completed normally with no kernel
+  anomalies. An independent production ARM64 W=1 Image build also passed.
+- The fixture uses synthetic FF-A transport timing only. Real TPM/SP
+  hardware and physical device removal were not tested.
+- A pre-existing probe-failure drvdata cleanup issue is outside this
+  minimal fix and is not claimed to be resolved.
+
+Qoder, an AI coding assistant, helped analyze the race and prepare the
+smaller implementation and validation.
+
+ drivers/char/tpm/tpm_crb_ffa.c | 22 ++++++++++++++--------
+ drivers/char/tpm/tpm_crb_ffa.h |  6 ++++--
+ 2 files changed, 18 insertions(+), 10 deletions(-)
+
+
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+-- 
+2.47.3
+
