@@ -1,61 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798042846;
-	b=D8JUSZqgaJA1twD0DNYi/+IFu8djo1bzrE/zUD/Rs8gI0acMC4rYFLcvRmTlsB6cFlBU
-	 JSwPfA3mlwcQH2c2JaXYwjMAAV9iz+quRj9MLmjlF13HTLNqdIZr/o4F35hWFsoS+UyZL
-	 2g+/Hlo0Rz244bw+pfCrHER6ZeCThwGyptHwVB0LryU4+qIUDlGt38R26MdtCJC65RLAg
-	 GQVgk2iPMsxswcI24M85pY+31+iCqON3S/+HeAoR4nrKU3hWN7e5AssB1YXUFTAciBFCj
-	 5PjeXIXd3xDSwy6f8iqFXVSiK/Kr5tQg2j1+0Gn7evzXDSdZpHn1HBxVldXICUi3e0Q==
+	t=1798043824;
+	b=KckiqDV91HiHXF6IdRSqSr4bount1OSeYVgEss7YukD9mqzOCrU+SaTuRWOCNIp5I6xx
+	 9HiltaABYNHsDXR/Hg+bIVLLMHXsf0L2AmLBDIBdH2LxSSX52Ggvce0l191B9j7D1Y6sh
+	 qCybW8t8HQavxGhvX0Rr3M+Sg0bvc0T51/uBL0Ek2hINHnPz9KII0/9mynpHDHGel/g6m
+	 OF4cVv1OzWCjmrG+9RzEdZLiw9ub0+yLjtD/PCp/G4Ko1xmYSiiahBVtzRlDfsPPs+Aeo
+	 6h2gSaAR0HNxEPSCVoGy5QrrdWWjB/ICLd3CYz3ZGhU9HowMFcigpGo4qrId6VUf3bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798042846;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=GlQvLQjEeR2Bat6J1cN7FrOR/DAuGX20D+R03wzR++s=;
-	b=fttXrpBh7RCDfX2jhgaNccZoSflIEXDpO7xsLYpyY+pWKmD0i+UUWG1y6jBgOItEHhSa
-	 kB3qvV/VAlp+9k3SAhZdQ9vcoVwGSeATTBz05XHgorWfyEXR1jWAa4m7svqU68qxhROFd
-	 4kU8l7RciVGgAYyZA7ToikbWbRexB/pC/dbhZsbfQ452ysIPgt6/DGpdKefuojTuZ4msn
-	 d6F9waLp7RXJftNAIO/enM774xu40KcNNMu2YE8fjE/zhLQYgwO8p/UFbiGRWUgkVDYOa
-	 lxlSnfd0qxw0Rs7DU3RhjJDmQoSlfghPtL6Z0TVCmupULnUNyZsGmhMFtyRcXddqKUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798043824;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Ag+/0dL+88YSuT0YczU3tfR+Ht8rfsO8WsAEfS/G2Kc=;
+	b=U4v6cNbCSi0PMfGaHf/uN18FysmKPHzSPAxKYO7mKTRj7IZoizLRWAV07Mddu0oSW3Ic
+	 WnRScfqTzu3OVtdQQSpMXkOoqv2HCn682eYtRK6wMzm5Gu9B5yLtjMSGiXzbWYAnzHofu
+	 dDz/IACnoFkqSGiUXsgnWc6dUuvNDuNlsIJJ9gkXRlYrSCphgUOLYsTGfGytVruzAhNZe
+	 itY+J2tey7aVQHcsWFxKoIYryneAsCzN39kjPtik2t04bIemymfZ3Ul5Pw29vSM2vZUhG
+	 fLdLrAEf4oROUBIyHon+IqB6Aujz42IX0/v1O45sBR90eyEDv7X07JNIf1LI8ra8RKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=AAZsBmQi;
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TdqDmgyq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CDD4606A685
-	for <linux-integrity@vger.kernel.org>; Wed, 23 Dec 2026 16:20:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CDD4606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E82B0606A683
+	for <linux-integrity@vger.kernel.org>; Wed, 23 Dec 2026 16:37:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=AAZsBmQi
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798042830; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=GlQvLQjEeR2Bat6J1cN7FrOR/DAuGX20D+R03wzR++s=;
-	b=AAZsBmQiiBCCDceQp6eBZXXd8Zl4TEcqllglrugC+uVur7pBChb7PFRZ3wyzNG4HjeZpuL14wFmumstthMW9wd+2Iz48bvjDxmiI7JlHOvL/yl7ek3OgBEcjNroipNsDi7tnwiYrU0IFtTSzh2fMFoW4HnIKti9P7Xd1HRrgO6U=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R351e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038125;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XIINybF_1798042829;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIINybF_1798042829 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 24 Dec 2026 00:20:29 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: jarkko@kernel.org,
-	peterhuewe@gmx.de
-Cc: jgg@ziepe.ca,
-	sudeep.holla@kernel.org,
-	stuart.yoder@arm.com,
-	linux-integrity@vger.kernel.org,
-	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v4 2/2] tpm: tpm_crb_ffa: Synchronize commands with device removal
-Date: Thu, 24 Dec 2026 00:20:15 +0800
-Message-ID: <ade69c1c279bd35da570024549a694b5128d59fb.1798039460.git.jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1798039460.git.jiangtianfeng@linux.alibaba.com>
-References: <cover.1798039460.git.jiangtianfeng@linux.alibaba.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TdqDmgyq
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 381031F000DA;
+	Wed, 23 Dec 2026 16:37:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798043823;
+	bh=Ag+/0dL+88YSuT0YczU3tfR+Ht8rfsO8WsAEfS/G2Kc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TdqDmgyqP4GKU7jzJtjlAEBO1+uixz5IzKwgvhxR9TVlBjSqF8QSXWta08WBvYT3y
+	 l6ykCoXeq/E/8Vga9jKxw+E8KJKZTDfXu252r0yNfaUJkbAko+yoYLHZ7vMBHdKa8v
+	 mbacuMC5EVmGzU5iWXIfuObZs7jEoRgmMiStH4P8GFd+k/T2jlb2rWay6ZT4lW8BGp
+	 qW0ePSlm4ncO4kiMHaR9JC9AUdDx09TpcI5Yy8Mo9tijIjfq/SKZW5FP+7b6u0AXMQ
+	 lF+0Zls/l9773qs9f6pFJIHqjavqu5M8XNKr/CphVLStejJ273EZ/Yq3zvI5LGI8p9
+	 CI7OsQKwoeQCQ==
+Date: Wed, 23 Dec 2026 18:36:56 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Zhenwen Liang <zhenwenliang@google.com>
+Cc: linux-integrity@vger.kernel.org, Peter Huewe <peterhuewe@gmx.de>,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH] tpm: free the command attribute table when the chip is
+ released
+Message-ID: <ayv4qA7vRQc5bcUo@kernel.org>
+References: <20261223110354.587783-1-zhenwenliang@google.com>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -65,138 +57,88 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223110354.587783-1-zhenwenliang@google.com>
 
-tpm_crb_ffa_start() and probe-time interface version queries use the
-global instance's FF-A request and response buffers. If
-tpm_crb_ffa_remove() frees that instance while a command or busy retry
-is active, these paths can access freed memory.
+On Wed, Dec 23, 2026 at 11:03:54AM +0000, Zhenwen Liang wrote:
+> tpm2_get_cc_attrs_tbl() allocates chip->cc_attrs_tbl with
+> devm_kcalloc() on chip->dev. Since
+> commit 699fb50d9903 ("drivers: base: Free devm resources when
+> unregistering a device") it is freed by device_del(), which
+> tpm_del_char_device() calls before it takes ops_sem for writing.
+> A /dev/tpmrmN command that already holds ops_sem for reading keeps
+> using the table in tpm2_prepare_space() and when its response is
+> mapped, both through tpm2_find_cc(), and reads freed memory.
+> 
+> Allocate the table with kcalloc() and free it in tpm_dev_release(),
+> like the other per-chip buffers.
+> 
+> Reproduced on next-20261210 in a QEMU guest with swtpm and KASAN: with
+> four processes sending TPM2_CreatePrimary on /dev/tpmrm0 while tpm_tis
+> is unbound, KASAN reported a slab-use-after-free in tpm2_find_cc()
+> called from tpm2_prepare_space() in 14 of 20 runs; with this patch
+> there were no reports in 20 of 20 runs.
+> 
+> This problem was found with AI-assisted search for siblings of recent
+> fixes; I have reviewed the analysis and the patch.
+> 
+> Fixes: 699fb50d9903 ("drivers: base: Free devm resources when unregistering a device")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+> ---
+>  drivers/char/tpm/tpm-chip.c | 1 +
+>  drivers/char/tpm/tpm2-cmd.c | 3 +--
+>  2 files changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/char/tpm/tpm-chip.c b/drivers/char/tpm/tpm-chip.c
+> index 0be5dbfaa72e..db490659f935 100644
+> --- a/drivers/char/tpm/tpm-chip.c
+> +++ b/drivers/char/tpm/tpm-chip.c
+> @@ -222,6 +222,7 @@ static void tpm_dev_release(struct device *dev)
+>  
+>  	kfree(chip->work_space.context_buf);
+>  	kfree(chip->work_space.session_buf);
+> +	kfree(chip->cc_attrs_tbl);
+>  #ifdef CONFIG_TCG_TPM2_HMAC
+>  	kfree_sensitive(chip->auth);
+>  #endif
+> diff --git a/drivers/char/tpm/tpm2-cmd.c b/drivers/char/tpm/tpm2-cmd.c
+> index d58c306f7d93..f4ad7d4b75e4 100644
+> --- a/drivers/char/tpm/tpm2-cmd.c
+> +++ b/drivers/char/tpm/tpm2-cmd.c
+> @@ -627,8 +627,7 @@ int tpm2_get_cc_attrs_tbl(struct tpm_chip *chip)
+>  		goto out;
+>  	}
+>  
+> -	chip->cc_attrs_tbl = devm_kcalloc(&chip->dev, 4, nr_commands,
+> -					  GFP_KERNEL);
+> +	chip->cc_attrs_tbl = kcalloc(nr_commands, 4, GFP_KERNEL);
+>  	if (!chip->cc_attrs_tbl) {
+>  		rc = -ENOMEM;
+>  		goto out;
+> -- 
+> 2.98.0.rc2.307.g244b56dba8-goog
+> 
 
-Replace the per-instance msg_data_lock with a global instance mutex and
-take it in tpm_crb_ffa_init(), tpm_crb_ffa_start(), tpm_crb_ffa_probe()
-and tpm_crb_ffa_remove(). All message helpers are reached under this
-lock, so remove waits for active commands and busy retries before
-freeing the instance. After waiting, remove clears the global pointer
-and FF-A drvdata, then frees the instance so later init/start calls
-return -ENOENT.
+This looks solid.
 
-Fixes: eb93f0734ef1 ("tpm_crb: ffa_tpm: Implement driver compliant to CRB over FF-A")
-Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
----
-Changes since v3:
-- Limit patch 2/2 to the command/remove lifetime fix.
-- Use one global instance mutex instead of rewriting helpers and probe.
-- Remove the redundant per-instance msg_data_lock.
-- Reduce the implementation to 14 insertions and 8 deletions.
+Reviewed-by: Jarkko Sakkinen <jarkko.sakkinen@iki.fi>
 
-Validation:
-- The original mainline command/remove race produced a direct KASAN
-  use-after-free in the production message path.
-- The same 268-line direct-production KUnit fixture passes all three
-  cases with this version: direct-v1 remove/command, direct-v2 busy
-  remove/command, and remove/reprobe (3/3 PASS, 0 FAIL, 0 SKIP).
-- The KASAN/lockdep QEMU run completed normally with no kernel
-  anomalies. An independent production ARM64 W=1 Image build also passed.
-- The fixture uses synthetic FF-A transport timing only. Real TPM/SP
-  hardware and physical device removal were not tested.
-- A pre-existing probe-failure drvdata cleanup issue is outside this
-  minimal fix and is not claimed to be resolved.
+When it comes to AI, I'm not anti-AI. I'm for 3X quantitative benefit
+aka 3X "some entities" check the code.
 
-Qoder, an AI coding assistant, helped analyze the race and prepare the
-smaller implementation and validation.
+It's the only AI benchmark that objectively holds (by a fact).
 
- drivers/char/tpm/tpm_crb_ffa.c | 22 ++++++++++++++--------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+And also as per AI policy, I'm 100% acceptance for AI with one
+condition: 0% decrease on quality what I'm used to see before LLMs came
+along. It should go other way around.
 
-diff --git a/drivers/char/tpm/tpm_crb_ffa.c b/drivers/char/tpm/tpm_crb_ffa.c
-index da676da6f3f0..182f62c4a6ba 100644
---- a/drivers/char/tpm/tpm_crb_ffa.c
-+++ b/drivers/char/tpm/tpm_crb_ffa.c
-@@ -116,8 +116,6 @@ struct tpm_crb_ffa {
- 	struct ffa_device *ffa_dev;
- 	u16 major_version;
- 	u16 minor_version;
--	/* lock to protect sending of FF-A messages: */
--	struct mutex msg_data_lock;
- 	union {
- 		struct ffa_send_direct_data direct_msg_data;
- 		struct ffa_send_direct_data2 direct_msg_data2;
-@@ -125,6 +123,7 @@ struct tpm_crb_ffa {
- };
- 
- static struct tpm_crb_ffa *tpm_crb_ffa;
-+static DEFINE_MUTEX(tpm_crb_ffa_lock);
- static struct ffa_driver tpm_crb_ffa_driver;
- 
- static int tpm_crb_ffa_to_linux_errno(int errno)
-@@ -179,6 +178,8 @@ static int tpm_crb_ffa_to_linux_errno(int errno)
-  */
- int tpm_crb_ffa_init(void)
- {
-+	guard(mutex)(&tpm_crb_ffa_lock);
-+
- 	if (!tpm_crb_ffa)
- 		return -ENOENT;
- 
-@@ -278,8 +279,6 @@ static int tpm_crb_ffa_get_interface_version(u16 *major, u16 *minor)
- 	if (!major || !minor)
- 		return -EINVAL;
- 
--	guard(mutex)(&tpm_crb_ffa->msg_data_lock);
--
- 	rc = __tpm_crb_ffa_send_receive(CRB_FFA_GET_INTERFACE_VERSION, 0x00, 0x00, 0x00);
- 	if (!rc) {
- 		if (ffa_partition_supports_direct_req2_recv(tpm_crb_ffa->ffa_dev)) {
-@@ -309,14 +308,14 @@ static int tpm_crb_ffa_get_interface_version(u16 *major, u16 *minor)
-  */
- int tpm_crb_ffa_start(int request_type, int locality)
- {
-+	guard(mutex)(&tpm_crb_ffa_lock);
-+
- 	if (!tpm_crb_ffa)
- 		return -ENOENT;
- 
- 	if (IS_ERR_VALUE(tpm_crb_ffa))
- 		return -ENODEV;
- 
--	guard(mutex)(&tpm_crb_ffa->msg_data_lock);
--
- 	return __tpm_crb_ffa_send_receive(CRB_FFA_START, request_type, locality, 0x00);
- }
- EXPORT_SYMBOL_GPL(tpm_crb_ffa_start);
-@@ -329,6 +328,8 @@ static int tpm_crb_ffa_probe(struct ffa_device *ffa_dev)
- 	if (tpm2_acpi_start_method != ACPI_TPM2_CRB_WITH_ARM_FFA)
- 		return -ENODEV;
- 
-+	guard(mutex)(&tpm_crb_ffa_lock);
-+
- 	/* only one instance of a TPM partition is supported */
- 	if (tpm_crb_ffa && !IS_ERR_VALUE(tpm_crb_ffa))
- 		return -EEXIST;
-@@ -346,7 +347,6 @@ static int tpm_crb_ffa_probe(struct ffa_device *ffa_dev)
- 		return -ENOMEM;
- 	tpm_crb_ffa = p;
- 
--	mutex_init(&tpm_crb_ffa->msg_data_lock);
- 	tpm_crb_ffa->ffa_dev = ffa_dev;
- 	ffa_dev_set_drvdata(ffa_dev, tpm_crb_ffa);
- 
-@@ -382,8 +382,14 @@ static int tpm_crb_ffa_probe(struct ffa_device *ffa_dev)
- 
- static void tpm_crb_ffa_remove(struct ffa_device *ffa_dev)
- {
--	kfree(tpm_crb_ffa);
-+	struct tpm_crb_ffa *p;
-+
-+	guard(mutex)(&tpm_crb_ffa_lock);
-+
-+	p = tpm_crb_ffa;
- 	tpm_crb_ffa = NULL;
-+	ffa_dev_set_drvdata(ffa_dev, NULL);
-+	kfree(p);
- }
- 
- static const struct ffa_device_id tpm_crb_ffa_device_id[] = {
--- 
-2.47.3
+I don't think people actually "hate AI"; they hate more like "AI
+excuse".
 
+It's good to state these out while all of this is still new, so
+excuse me :-)I.e. early encounter friction is better than slow
+cooked frustration.
+
+Br, Jarkko
