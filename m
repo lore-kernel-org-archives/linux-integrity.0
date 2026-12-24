@@ -1,59 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798115278;
-	b=YFyi+MGG7M6x61d2xhcYczU7tVosdS7un5JvLGrzAQVCNc6XgcP+cKt2gO3Wt6GNKskX
-	 R57AdRB4fenHX+K9t8NVnj3gCn4IenWq2b96Fp3h5FTPMoHwitBsPp+tYP3UZGM/ShKsf
-	 maXLp9LJAZiBJoSRw0AYk8Prw6TSQUwtCDu648qDDUdgaHkuIGxzs9++x89CxExXCdYHu
-	 XP0maAn0JS8t6wa5flmwd/m2sb171HlxU6Z3jJ0xhVIm5Yu3wleeQCopKpl3t4bYu1h3u
-	 cY/qO+DVXMFP++ecYk/2dH21S8rC1sa5nd6ktUB99EMFs+UOX1OSEVDFzp5qdSH5+CA==
+	t=1798122267;
+	b=SF7rSi2Nn03jQj7VCDXdlC/GI9RBZkSBR9LmSZt1sOX+dnCCKXDFycCjcEYGtkn0Mbxj
+	 93BZkWueSkN+l4/3uLVUooGhFgBuzhPJbPBZt33p5+/OWydwV1yp/6HJiLRqJ6b8TZBjy
+	 ATcDzDqG56bAPWCfrZ0hgjP8NaFFBJ3vrz1+mVz1fcT5jSiJQB8C1NctZBl7sv+zyIzBS
+	 BB81DfAMYqiInzLivrZ6XwHfmbA9Vc40AjJjAkuLl5mt9dFyzspzipZlsn5zXe/ZZmP5p
+	 VWIb6/dGxF20qwS7dBwsUpQtPnPhtp420saQw4MAr7w4QuWIlLh5PElcHoAoGk7zrNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798115278;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3UZ82aDg9cnABDF6sQG6NUAt085RAUE5nz7W56CU1Aw=;
-	b=p8wMganIV8c9A3n2JBSXYoytilSzx5fVxkzsdaSs8G2J2xXJLaNlFe1DmMNvIgnGI9Nl
-	 cnWK1XbCuo/qzPuw05agOj6KIGZ7XIZCMYqq6srMm71x96ABHbZF6hhT2adm7wmm1v9SJ
-	 2jHeLUphmk7+4VuvLQD5+le7/0rtiku+KAA2Qao1nXodV6c+BuXs7IVoVzE7BHaGHVFTW
-	 3fGGOaKhxOacobTfeqa/Q+61187UJOuePXqoCcqVlbOy+OIbo/EdctUb0wrnMLPsFLhH4
-	 lXtPL1o/SUC67thTEl/5B7pOB82hLXHr9+CIeOhjDS2SUDX4e53mXX2kFI244LnbRfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798122267;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=XSCdY0LBRDIYJN1Nn7+U5JjzLJEsD6SdI5ieK6DGGLA=;
+	b=nbigK9ECV2zNRt+0VQGIzz3vn5Qd9NTOmjrMua8aJUEhBQaXxNn5VvLfH6GMRrD30iGD
+	 ZmwOHz4TcdsIJWoyaOittZSeYLVFz6WPtm+QAAErTv1sAyMfvstCT8aHFtHkUYvu0wLkt
+	 ORi/YjhYJeYgMEgdldTaXru9GW7e5Nm4YuF5u2Mfa7DIPoUyE6IDQm4vJPee4z7I4vye1
+	 UnC/gAVnBFqQy4VFqMssroch+3sG7HPNA2kIP99xm4f6S1T+4CWo85OoknC84OvpY+2Kg
+	 BMQsss6xOWqMDScPzY8A/CTxjQqd+eiz6Ctzq3yjhfanC1p/zVtogsCJPg4BGMSiC/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UnPBTNC9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=AdpqADfS;
+	arc=none smtp.remote-ip=185.70.43.22
+Received: from mail-4322.protonmail.ch (mail-4322.protonmail.ch [185.70.43.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 8AB03606A31A;
-	Thu, 24 Dec 2026 12:27:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C749606A31F;
+	Thu, 24 Dec 2026 14:24:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C749606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UnPBTNC9
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8FF491F000D9;
-	Thu, 24 Dec 2026 12:27:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798115278;
-	bh=3UZ82aDg9cnABDF6sQG6NUAt085RAUE5nz7W56CU1Aw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UnPBTNC9FfNTacIN++dzqorBv3HumyLgIcawnUM7uIY+fIQhJrc+hx780w36tQthG
-	 ioq0ka4UmBktHDFC5hskmPvPSvvQDMsW34T3Y6aFCQiolyiEt0+SBOGm4QZi4rkuDk
-	 4RVCahdwOR22IJtZiaSVX9BD1CiO06Lnq2nFXExtni0pBU0uatlyCjsrMbNlcWWa+d
-	 fhSP1M+xjExf7fcCgNmkV8nDEzYOMmJLfE9gFXNorFQBVmP16wco0hKXkGD5roMNU/
-	 +6veOWH0GTjM2vZENow4iHcYIRv1Qp1q8LdFSCUoEDUuoEiUL5rhg4Sux/LCoicLIC
-	 tWczSqagkbCWw==
-Date: Thu, 24 Dec 2026 14:27:54 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: linux-integrity@vger.kernel.org
-Cc: David Howells <dhowells@redhat.com>, Eric Biggers <ebiggers@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Stefan Berger <stefanb@linux.ibm.com>, linux-doc@vger.kernel.org,
-	linux-efi@vger.kernel.org, linux-hardening@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
-	x86@kernel.org
-Subject: Re: [PATCH v4 00/10] tpm: vtpm_proxy: vTPM proxy driver refurbishment
-Message-ID: <ay0PyrDg-mtS-eJM@kernel.org>
-References: <20261224122500.2024904-1-jarkko@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=AdpqADfS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798122263; x=1798381463;
+	bh=XSCdY0LBRDIYJN1Nn7+U5JjzLJEsD6SdI5ieK6DGGLA=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=AdpqADfS6wrkZ4NAzWafGaBwlD7aylUAnJ7z260geqqgwHzy7fMTfKjSpFsRPnGSr
+	 Dz3U4SpVoGK6tYSzIFg8VRGcm1qewW9qXWC/bfGLl2VVCVtjquM1UP4y3G25sMgVyG
+	 IsT7+ehi0ijKGJM+gN2RLeNQG2z7qFPyRtnqUk+y6GkQ32piTY4pHgpTPuFahmWW5x
+	 Mb7DkU+c3dkE6TGRz2OXXyvfEjT38mmog8bbLDxJ71XWAYRmIzKpWaq991YS4buOaB
+	 cQbK6PQbOP9aHJNNFMaFWGI0ZcIRn4gE10uPuqp0lBsZFn04pyEfpajW+nBqDS1EKz
+	 BlGTnGsBVv1fw==
+Date: Thu, 24 Dec 2026 14:24:17 +0000
+To: David Howells <dhowells@redhat.com>, Mimi Zohar <zohar@linux.ibm.com>
+From: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: Ryan Prinz <rc4d5a@protonmail.com>, Lukas Wunner <lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>, Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric Snowberg <eric.snowberg@oracle.com>, Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>, keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH 0/2] pkcs7/ima: Fix ML-DSA modsign blacklist fail-open and digest export
+Message-ID: <20261224142355.3088919-1-rc4d5a@protonmail.com>
+Feedback-ID: 190731814:user:proton
+X-Pm-Message-ID: 8d74bb7752b8f065149a68de30c95509580c20f6
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -63,25 +61,41 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261224122500.2024904-1-jarkko@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 24, 2026 at 02:24:50PM +0200, Jarkko Sakkinen wrote:
-> OVERVIEW
-> ========
-> 
-> The first part contains only fixes to functional and performance
-> regressions. The second part demonstrated one possible solution for
-> initializing tpm_vtpm_proxy at boot time.
-> 
-> While developing a RISC-V SoC, which at FPGA preproduction phase,a TPM can
-> run sometimes in machine mode, hosted by OpenSBI. Firmware uses then the
-> Physical Memory Protection (PMP) registers to keep kernel away from
-> accessing the TPM's private memory.
+Hi,
 
-Sorry for the extra noise. My laptop battery literally died in the
-middle of git send-email.
+Commit f3eccecd782d ("pkcs7: Allow the signing algo to do whatever
+digestion it wants itself") repurposed sinfo->sig->m from "digest of the
+content" to "data to be verified" for signature algorithms that digest
+the data themselves, such as ML-DSA.  pkcs7_get_digest() still assumed
+the old meaning, which breaks it for ML-DSA modsigns in two
+complementary ways:
 
-Br, Jarkko
+  1. With authenticatedAttrs, it returns the re-tagged signedAttrs blob
+     instead of the content digest (patch 1).
+
+  2. Without authenticatedAttrs, it returns -EINVAL.
+     ima_collect_modsig() ignores the return code, so
+     ima_check_blacklist() calls is_binary_blacklisted(NULL, 0) and
+     hash-based revocation fails open: a module whose file hash is on
+     the system blacklist passes the check (patch 2).
+
+The patches are independent: each fixes one of the two cases and neither
+depends on the other to apply or to help.  Together they cover both
+failure modes -- with patch 1, the signedAttrs case stops reaching the
+fallback in patch 2 at all; with patch 2, the no-attrs case is checked
+even though patch 1 cannot produce a digest there.  They can also be
+routed separately -- patch 1 through keyrings/crypto, patch 2 through
+integrity.
+
+Base-commit: 86d355d34e65
+
+ crypto/asymmetric_keys/pkcs7_verify.c | 16 ++++++++++++++--
+ security/integrity/ima/ima_appraise.c | 11 +++++++++++
+ 2 files changed, 25 insertions(+), 2 deletions(-)
+
+--=20
+2.51.2
 
