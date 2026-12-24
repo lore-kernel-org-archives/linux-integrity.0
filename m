@@ -1,58 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798127542;
-	b=FAe5OOowcJYukq3+otMiw0N4wPWl8KADUvjWXRPhn+eRHhau966HWd9nFtXqD0q3ia3g
-	 Lb+Il5V0gLAOAYNvGv+GO+NYgtO6z7aG9kPKmIp9R3yxARtQGAY7YPdY7w/8vAN2aq+X0
-	 XcJcN2uPtI04+l5aJadxQU/aVmG499ua/v6qBIS4C4i9CX5TItkThPt7+U3Gn5MDBF33f
-	 ygaoSRDzJ9ODyV1wIKHo6Kad+hyEFtMbhs1T2ZUb9CwT5DfXKMzUejeY/OwJ+F9rc05Wp
-	 qYQ+zma8maxCUZq0I5EbOtA0mPwvANSSlXkymLj4zC45V8vLf7sKDqFPIiJ2uA64zTA==
+	t=1798128706;
+	b=opNjV5Q6IwF+FBV3eIIzkEz2Dcu/BPgg82+ERxncNQMdVGuGXHCF7Tw2z801WGQYlvcT
+	 Zzd1Kbob+yNoQ7UTkWyJdiuDOrydxO6zgbGo8dnO0pxbGpgA9uv2NBwUlngxMRRqydKWV
+	 M2oy09+fqb7PG46aSTRyern15aQEnsgcxke8bo510Pk7effLS6YEkh2LyHv3bR8DypauI
+	 50zZ+gjpK4ksQlc1HeRsc9KDQZH7NixZBF14xBeFiScHVwrrR/QXMSNG97vy8E84CfLt0
+	 +oEfFQq1y3KxVzit5fjv85ZsWHB5Sk1zTyRMrtm2g66rKI7gbj2asPxlFWvshpMa2jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798127542;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=e4e+x2ZKk6TaK1zPvZ0SWGeZGpUBn99yjme/fYgRUYs=;
-	b=295djuKvPjOGVB8vPspZlsrBqtwfG5FbnnQdkysYPI4aRi60j+7T+IuIB2Q01deZrFaz
-	 535JTlYOgycjZx9hiShISfRCQYnPcuhn7BEdthkMq1dGBJB1Gz/vDte/YEZcGhUUg74x8
-	 lLHRQ0mzpfP96hr/ER+bWaP1hfjOHk8ccOm7zvpFq3X+Af6iorPqk4xAb6cX0YB5L3VpJ
-	 RZ30gAAAgXUUg69eaRvT8yuCREoG4IlBomeWTaJ24ETLQmOm2ZZ8eEE41eKMWzQBDGuaK
-	 gBjFCwq+tVm2Esudn2PoV6syjviPp48e4YiEyBS/VI8S3QSGOBcE89ZG3ZyJRFVKf6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798128706;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=O99wBKJMb7JfVpddVpQb4GI48jcb6k31oQWCxqUqA2Q=;
+	b=zyiFeFkBDuhkfF64gG+Kkwl4isCVVM5pDBZdjb50WWR8PGIe8Y1VwObLzbAEmh//scQH
+	 RTtN6z7C3pUTEw5L/2hnUovPaUh3XXz9JNJI211pQc/aIAlqoZQ26mzXmzDOCdA0/AsYE
+	 sdkHj2Zfp/72a0+vPUnIMu/jnDeD3o57/FlSFDhPJL/dzAJ3bTqqf3fxiE3WMjFKOWTRG
+	 RO8vxZPy0KWJkC4tlmFzzwY1u465FQQZf3DoYPotVSpLBnjZl1bEqD/k6jAKpOE9SB6TJ
+	 lJnyr0t0ORNRR/FA88evVvYUoWDB1Z0cOyjaBfVXBW7s0jqsjgUxcl/xxqEqKQ1LG4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NeEV9HOs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=RBStWbrM;
+	arc=none smtp.remote-ip=79.135.106.119
+Received: from mail-106119.protonmail.ch (mail-106119.protonmail.ch [79.135.106.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B5FC606A31A;
-	Thu, 24 Dec 2026 15:52:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52FE3606A31A;
+	Thu, 24 Dec 2026 16:11:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52FE3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NeEV9HOs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 833241F000D9;
-	Thu, 24 Dec 2026 15:52:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798127541;
-	bh=e4e+x2ZKk6TaK1zPvZ0SWGeZGpUBn99yjme/fYgRUYs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NeEV9HOsnRywGod/REMXFDbCcEGjeWc0TTdE6DqhECfkxN0AXjSqnEyMWYvNqIcIY
-	 u6F517EAW1fIuudzmQHfyd6sy3NqGbuwkFk9Rys+IQ7daxMDAm/vdfZe62GwIPv9fP
-	 piokhJZ1BV5SO5ZG5JzSqEm4/AeSPUy79dutvpEF9DGPd5e0OE5i8CuD0c3V1K6dHO
-	 OhJzbimmo0tezWMwl9bDxiiAxPuzDutuJ6xybboBDtzJ4u/2QdXhAIHFAanfSKOyjj
-	 UUMoRsX69gh2jB9e1uYalFojxjK0AtEBb2rr1Ha7ksAlR2gzKQFB4ED7KXiJ3R9yIB
-	 fbFBYNg1OOmRw==
-Date: Thu, 24 Dec 2026 17:52:14 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Mimi Zohar <zohar@linux.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>
-Cc: linux-integrity@vger.kernel.org, linux-doc@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Konstantin Ryabitsev <konstantin@linuxfoundation.org>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC] Pathwork guidelines for linux-integrity
-Message-ID: <ay0_rvZ3hNkL61NU@kernel.org>
-References: <aygAotEWWHdMcfcn@kernel.org>
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=RBStWbrM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798128704; x=1798387904;
+	bh=O99wBKJMb7JfVpddVpQb4GI48jcb6k31oQWCxqUqA2Q=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=RBStWbrMtm/c2FfOABJWzOS6E9CsmPuOeXgRAbZ3gwNp+ZI/M4OI5KPnqvcOl/Bcm
+	 zu0QZRqGx8Ch6BFbEyd3RU19GClPnl2HEHoJEqZnAHMxuMXpJ2QqXjHoF4+DQ7Gosu
+	 yVrpz63gRfODfvnNrMD89Zp2PSxWurwPDmx+ERCR552h22GRxz3jqo7o/i1F14z5b3
+	 v3Fczd9RDYBlWqWRBDf69rKSxMJqcZlLpxbCYLlWZpwrnyO4ExegyE6G/571qzUzi4
+	 34RzSz2TdRuPUSF0p7YyLdJXJqu2GYoMrRPixbFbQ0MW2/0AnobDi/Plo5sO8ie60f
+	 fnePFSfBY1bFA==
+Date: Thu, 24 Dec 2026 16:11:35 +0000
+To: Mimi Zohar <zohar@linux.ibm.com>, Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
+From: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: Ryan Prinz <rc4d5a@protonmail.com>, David Howells <dhowells@redhat.com>, Eric Snowberg <eric.snowberg@oracle.com>, keyrings@vger.kernel.org, linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH v2 2/2] ima: Fix blacklist fail-open for ML-DSA modsigns
+Message-ID: <20261224161103.3154473-2-rc4d5a@protonmail.com>
+In-Reply-To: <20261224161103.3154473-1-rc4d5a@protonmail.com>
+References: <20261224161103.3154473-1-rc4d5a@protonmail.com>
+Feedback-ID: 190731814:user:proton
+X-Pm-Message-ID: 847f129d79448cfa45f7b78a6e64e8d96d72a1af
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -62,169 +64,103 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <aygAotEWWHdMcfcn@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 20, 2026 at 06:21:54PM +0200, Jarkko Sakkinen wrote:
-> I thought I open this up in public because I studied the topic, and
-> want to expose what I learned in order to learn more; not as much
-> to express any opinion. I just peeked and poked until I ended up
-> to an usable mixture of tools.
-> 
-> Discarded tools:
-> 
-> - git-pw: Literally even curl provides more ergonomic access to
->   patchwork than this tool. I tried both and curl is across the
->   board more user friendly interface.
-> - patchwork-cli: I don't know what this is but it looks broken.
-> 
-> Here's my best practices. Thanks to Konstantin for pointing me out
-> to b4's pathwork features. They do help making something reasonable
-> out of this mess.
-> 
-> Managing kernel patches with Patchwork
-> ======================================
-> 
-> b4
-> --
-> 
-> Starting with v0.15, b4 provides a terminal user interface for browsing
-> outstanding patch series, updating patch states, archiving patches and
-> tracking series for review.
-> 
-> Unfortunately Debian Trixie ships with a relatively old b4 v0.14.2. A
-> newer version with terminal user interface support can be installed
-> with::
-> 
->     pipx install 'b4[tui]'
-> 
-> Configuration
-> ~~~~~~~~~~~~~
-> 
-> Configure Patchwork integration in ``.git/config``. For example, for
-> the linux-usb project::
-> 
->     [b4]
->         pw-url = https://patchwork.kernel.org/
->         pw-project = linux-usb
->         pw-key = YOUR_API_TOKEN
-> 
-> The API token can be obtained from the Patchwork user profile.
-> 
-> Start the Patchwork terminal user interface with::
-> 
->     b4 review pw
-> 
-> Automatic state transitions
-> ~~~~~~~~~~~~~~~~~~~~~~~~~~~
-> 
-> Automatic Patchwork state transitions are also supported by earlier
-> versions of b4.
-> 
-> The following configuration enables automatic state transitions::
-> 
->     [b4]
->         pw-review-state = under-review
->         pw-accept-state = accepted
->         pw-discard-state = rejected
-> 
-> The configuration maps b4 commands to Patchwork states as follows:
-> 
-> ==================  ===============
-> Command             Patchwork state
-> ==================  ===============
-> ``b4 am``           Under Review
-> ``b4 shazam``       Under Review
-> ``b4 ty``           Accepted
-> ``b4 ty -d``        Rejected
-> ==================  ===============
-> 
-> Leave ``pw-review-state`` unset if patches are routinely retrieved for
-> testing without starting a review.
-> 
-> Patchwork bot
-> -------------
-> 
-> Kernel.org provides Patchwork bot integration for Git repositories
-> hosted on git.kernel.org.
-> 
-> The bot monitors configured branches for newly applied patches and
-> updates the corresponding Patchwork entries. It can also notify
-> contributors when their patches have been applied.
-> 
-> Integration can be requested by sending an email to
-> helpdesk@kernel.org.
-> 
-> When using the Patchwork bot, leave ``pw-accept-state`` unset to defer
-> the transition to the Accepted state until the commits have been
-> pushed to a monitored branch.
-> 
-> Maintainer workflow
-> -------------------
-> 
-> #. Browse outstanding patch series with ``b4 review pw``.
-> #. Review the patches and update their Patchwork state as appropriate.
-> #. Apply the patches with ``b4 shazam``.
-> #. Push the commits to a branch monitored by the Patchwork bot.
-> #. Let the Patchwork bot mark the corresponding patches as accepted
->    and notify the contributors.
-> 
-> References
-> ----------
-> 
-> * `b4 configuration
->   <https://b4.docs.kernel.org/en/latest/config.html>`_
-> * `b4 review
->   <https://b4.docs.kernel.org/en/latest/reviewer/getting-started.html>`_
-> * `Requesting Patchwork integration
->   <https://korg.docs.kernel.org/patchwork/index.html>`_
-> * `Git Patchwork Bot
->   <https://korg.docs.kernel.org/patchwork/pwbot.html>`_
+ima_collect_modsig() asks pkcs7_get_digest() for the digest of the
+signed content but ignores its return code.  The return code is -EINVAL
+for an ML-DSA modsig without authenticatedAttrs -- the content is signed
+directly and no intermediate digest exists -- and -EBADMSG for
+multi-signer messages.  modsig->digest stays NULL.
 
-I wrote some tools with a compact Rust-idiom free codebase using libcurl
-and libcrypto (no unit tests, no async, or any other crazy stuff):
+ima_check_blacklist() then calls is_binary_blacklisted(NULL, 0), which
+builds the key description "bin:"; no blacklist entry can match it.
+Hash-based revocation therefore fails open for ML-DSA modsigns: a module
+whose payload hash is on the system blacklist still passes the blacklist
+check, and no blacklisted-hash measurement entry can be produced.
+Appraisal and signature verification themselves are unaffected.
 
-	https://gitlab.com/jarkkojs/kernel-mcp
+Fix by hashing the detached payload directly with IMA's configured
+hash algorithm when pkcs7_get_digest() fails.  ima_collect_modsig() has
+already stripped the appended signature, so the buffer it holds is
+exactly the data the blacklist entries cover, provisioned under the
+same algorithm.  Modsigns that provide a digest are checked exactly as
+before.
 
-I wrote patchwork-mcp and sashiko-mcp originally as cli's but then I
-thought that it is better mark the words sashiko-mcp and patchwork-mcp
-so that they don't end up to a bad actor.
+Fixes: f3eccecd782d ("pkcs7: Allow the signing algo to do whatever digestio=
+n it wants itself")
+Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+---
+v2:
+ - The v1 fallback hashed iint->ima_hash, which covers the whole signed
+   file rather than the payload the blacklist entries store, may be a
+   compressed-module or fs-verity digest from an earlier collection, and
+   wrote to hash_algo without ever reading it.  Compute the digest in
+   ima_collect_modsig() instead, from the detached payload bytes it
+   already holds.  (Sashiko's automated review.)
 
-So thus, I implemented also 'serve' subcommand, which serves them
-through MCP. It's there for anyone who cares (I personally do not).
+Verified dynamically in QEMU with an IMA-enabled kernel
+(CONFIG_IMA_APPRAISE_MODSIG=3Dy, ima_hash=3Dsha256), a detached ML-DSA-65
+modsig without authenticatedAttrs, and the payload's sha256 compiled
+into the system blacklist.  finit_module() of the modsigned file is
+denied at the blacklist check, and a blacklisted-hash entry carrying
+the payload digest appears in the measurement list.  The same file with
+a modified payload passes the blacklist check and fails later at
+signature verification.  Repeating the same test on a pre-fix build of
+the same tree: is_binary_blacklisted() ran over no digest, the
+blacklisted module was denied only later at signature verification, and
+no blacklisted-hash entry was produced.
 
-Use of Rust was also a choice of governance because it seems to
-always happen ;-)
+AI Disclosure: An AI assistant was used to assist with the analysis
+and testing. I have verified the issue, the fix, and the test results
+myself and take responsibility for this contribution, per
+Documentation/process/coding-assistants.rst.
 
-There's three GPL-2.0-or-later licensed crates, one of which is
-'kernel-mcp'. I created it maintain compatibility with things
-like making sure that URL's are processed the same way:
+ security/integrity/ima/ima_modsig.c | 21 ++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-https://docs.rs/kernel-mcp/0.4.2/kernel_mcp/
+diff --git i/security/integrity/ima/ima_modsig.c w/security/integrity/ima/i=
+ma_modsig.c
+index e640a9a53508..fdc240986ff6 100644
+--- i/security/integrity/ima/ima_modsig.c
++++ w/security/integrity/ima/ima_modsig.c
+@@ -23,6 +23,7 @@ struct modsig {
+ =09/* This digest will go in the 'd-modsig' field of the IMA template. */
+ =09const u8 *digest;
+ =09u32 digest_size;
++=09u8 payload_digest[IMA_MAX_DIGEST_SIZE];
+=20
+ =09/*
+ =09 * This is what will go to the measurement list if the template require=
+s
+@@ -118,6 +119,26 @@ bool ima_collect_modsig(struct modsig *modsig, const v=
+oid *buf, loff_t size)
+ =09/* Ask the PKCS7 code to calculate the file hash. */
+ =09rc =3D pkcs7_get_digest(modsig->pkcs7_msg, &modsig->digest,
+ =09=09=09      &modsig->digest_size, &modsig->hash_algo);
++=09if (rc) {
++=09=09/*
++=09=09 * No content digest exists for ML-DSA without
++=09=09 * authenticatedAttrs or for multi-signer messages; hash
++=09=09 * the detached payload instead.
++=09=09 */
++=09=09struct ima_max_digest_data hash;
++=09=09struct ima_digest_data *hash_hdr =3D container_of(&hash.hdr,
++=09=09=09=09=09=09struct ima_digest_data, hdr);
++
++=09=09hash.hdr.algo =3D ima_hash_algo;
++=09=09hash.hdr.length =3D hash_digest_size[ima_hash_algo];
++=09=09if (ima_calc_buffer_hash(buf, size, hash_hdr))
++=09=09=09return true;
++=09=09modsig->hash_algo =3D hash_hdr->algo;
++=09=09modsig->digest_size =3D hash_hdr->length;
++=09=09memcpy(modsig->payload_digest, hash_hdr->digest,
++=09=09       hash_hdr->length);
++=09=09modsig->digest =3D modsig->payload_digest;
++=09}
+=20
+ =09return true;
+ }
+--=20
+2.51.2
 
-Example: sashiko-mcp map https://sashiko.dev/#/patchset/20261223001652.3530561-1-jarkko%40kernel.org
-
-entry dismissed:1
-[PATCH v2] vdso/timens: Publish frozen offsets after vvar initialization
-Review #316870 · Reviewed
-No issues found.
-https://sashiko.dev/#/map/316870
-
-Dismissed concerns
-  dismissed:1   In commit_nsset(), timens_commit() calls vdso_join_timens() to zap the VVAR VMA before switch_task_namespaces() installs the new nsproxy, which could allow a concurrent fault to re-map the old time namespace VVAR page before the switch completes.
-
-  reasoning: 1. Before commit_nsset() runs, timens_install() calls current_is_single_threaded(), which checks both signal->live == 1 and scans tasks when mm->mm_users != 1 to verify no other thread or process shares current->mm, so no local concurrent thread can fault the VVAR VMA during setns().
-    2. Any remote fault against the task's mm (such as /proc/$pid/mem or process_vm_readv) is explicitly rejected in vvar_fault() via FAULT_FLAG_REMOTE returning VM_FAULT_SIGBUS, and find_timens_vvar_page() additionally enforces vma->vm_mm == current->mm.
-    3. Therefore the VVAR VMA cannot be re-faulted until the calling task returns to userspace after switch_task_namespaces() has installed the new time_namespace whose vvar_page was already initialized and published by timens_set_vvar_page().
-
-    ...
-
-Transcript is not from the very latest version.
-
-The latest AppImage's: https://gitlab.com/jarkkojs/kernel-mcp/-/tags/0.4.2
-
-I'll write v2 of my workflow doc with these tools included.
-
-Br, Jarkko
