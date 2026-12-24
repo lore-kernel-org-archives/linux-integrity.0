@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798122267;
-	b=SF7rSi2Nn03jQj7VCDXdlC/GI9RBZkSBR9LmSZt1sOX+dnCCKXDFycCjcEYGtkn0Mbxj
-	 93BZkWueSkN+l4/3uLVUooGhFgBuzhPJbPBZt33p5+/OWydwV1yp/6HJiLRqJ6b8TZBjy
-	 ATcDzDqG56bAPWCfrZ0hgjP8NaFFBJ3vrz1+mVz1fcT5jSiJQB8C1NctZBl7sv+zyIzBS
-	 BB81DfAMYqiInzLivrZ6XwHfmbA9Vc40AjJjAkuLl5mt9dFyzspzipZlsn5zXe/ZZmP5p
-	 VWIb6/dGxF20qwS7dBwsUpQtPnPhtp420saQw4MAr7w4QuWIlLh5PElcHoAoGk7zrNQ==
+	t=1798122285;
+	b=zmtB0wq1T/5SB9OS8HInXeP0fbl/hcD50V2LNkPquL+fb5KhXpkLpyKLre+bUSfK/KcV
+	 D0Uv1knOYkKUHPfArvyeKPlzXCIGxszBiauJO7VU8CgyvlI1Bed1i55OR1pfXDK1boBw+
+	 nwik4EMwqugydQw1biEljfDq/nyu0H518vPsjlPF5OM7ZytpKQYwyWlh242wmyTLfZHBd
+	 Kcd0Wj7ERPCO6K0DYQn+rrdT4XybymfdudmzBwt5jAQfuadD9QW+sHCzJbF0u7n54QM/6
+	 /FL5+a488AnYu4P8EbBt9hnJaFGyDJFbr+7VMKvDB4RZxarVJdv8EYzNPpzkV5HI8KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798122267;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798122285;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=XSCdY0LBRDIYJN1Nn7+U5JjzLJEsD6SdI5ieK6DGGLA=;
-	b=nbigK9ECV2zNRt+0VQGIzz3vn5Qd9NTOmjrMua8aJUEhBQaXxNn5VvLfH6GMRrD30iGD
-	 ZmwOHz4TcdsIJWoyaOittZSeYLVFz6WPtm+QAAErTv1sAyMfvstCT8aHFtHkUYvu0wLkt
-	 ORi/YjhYJeYgMEgdldTaXru9GW7e5Nm4YuF5u2Mfa7DIPoUyE6IDQm4vJPee4z7I4vye1
-	 UnC/gAVnBFqQy4VFqMssroch+3sG7HPNA2kIP99xm4f6S1T+4CWo85OoknC84OvpY+2Kg
-	 BMQsss6xOWqMDScPzY8A/CTxjQqd+eiz6Ctzq3yjhfanC1p/zVtogsCJPg4BGMSiC/Q==
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=KIKHD1dR9MF8dqIIY5v4DRBNY3P2vL8n91RujFOTP58=;
+	b=aK22c5bAoTYtNQHerSXepVUqK5yI51BJdky8Om0CZKcIetodBMGVRsnMf2cqQyJZ/r9m
+	 Cpow+pSm3a15mVW/EOVpXC94IEZnGfOqTMn7UWRALzhLgmnlx/EEZS8Ds8djARwZLjirh
+	 BrLRwSxuJ9ZWXmdGwCxZalbO2uzw9y9W7xHt9CRte/WBkrb4NAmn/fjnj/XOXOO5PPxrC
+	 PQ6QpJFBsrBm4IHqp6G8hF9QoAbhCD+GGX+T6x/B1rBQsKMHOsUfmoztvig5u+rVylPDa
+	 Zy64C9L+f1Kqq6Pgy11oC3+LxVjl74g8SKFOlhfdiM6/5SSaULNJrIqd8hPe/Febejw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=protonmail.com;
 	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=AdpqADfS;
-	arc=none smtp.remote-ip=185.70.43.22
-Received: from mail-4322.protonmail.ch (mail-4322.protonmail.ch [185.70.43.22])
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=a9atmVyX;
+	arc=none smtp.remote-ip=109.224.244.16
+Received: from mail-24416.protonmail.ch (mail-24416.protonmail.ch [109.224.244.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C749606A31F;
-	Thu, 24 Dec 2026 14:24:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C749606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D624C606A31F;
+	Thu, 24 Dec 2026 14:24:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D624C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=AdpqADfS
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=a9atmVyX
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798122263; x=1798381463;
-	bh=XSCdY0LBRDIYJN1Nn7+U5JjzLJEsD6SdI5ieK6DGGLA=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=AdpqADfS6wrkZ4NAzWafGaBwlD7aylUAnJ7z260geqqgwHzy7fMTfKjSpFsRPnGSr
-	 Dz3U4SpVoGK6tYSzIFg8VRGcm1qewW9qXWC/bfGLl2VVCVtjquM1UP4y3G25sMgVyG
-	 IsT7+ehi0ijKGJM+gN2RLeNQG2z7qFPyRtnqUk+y6GkQ32piTY4pHgpTPuFahmWW5x
-	 Mb7DkU+c3dkE6TGRz2OXXyvfEjT38mmog8bbLDxJ71XWAYRmIzKpWaq991YS4buOaB
-	 cQbK6PQbOP9aHJNNFMaFWGI0ZcIRn4gE10uPuqp0lBsZFn04pyEfpajW+nBqDS1EKz
-	 BlGTnGsBVv1fw==
-Date: Thu, 24 Dec 2026 14:24:17 +0000
-To: David Howells <dhowells@redhat.com>, Mimi Zohar <zohar@linux.ibm.com>
+	s=protonmail3; t=1798122282; x=1798381482;
+	bh=KIKHD1dR9MF8dqIIY5v4DRBNY3P2vL8n91RujFOTP58=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=a9atmVyX31uf6GWPJgPkTpJiApPJacRUkaUeVbhgOiKURGzLpWayGfOGlIdcQ4qgz
+	 MPCjzsu+eobCKXD8asNGfn7+JX4zZClMAfnamwnRI5bx5oLreTy6AhchVeL0KvZL7L
+	 cgJkCswZntZZwHUCB1+9MpdMO5E1MWCYQcHx7R8exZS41l/js5Js7RCddQXrPJQrM5
+	 iFLrXiUfwt8vVrcc5t0gpYB2GWPVJfghdLg8M2hUHpIw+vCsFRAsK/oxOJPsUQhpTn
+	 +mmbATUPQR18uipUQfToDHv3lyoLl5NlfEZLkp2kVZcHId4yraWp6Tfj4jW8Jdsjaz
+	 O+WIaPxNuNLJw==
+Date: Thu, 24 Dec 2026 14:24:34 +0000
+To: Mimi Zohar <zohar@linux.ibm.com>, Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
 From: Ryan Prinz <rc4d5a@protonmail.com>
-Cc: Ryan Prinz <rc4d5a@protonmail.com>, Lukas Wunner <lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>, Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric Snowberg <eric.snowberg@oracle.com>, Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>, keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH 0/2] pkcs7/ima: Fix ML-DSA modsign blacklist fail-open and digest export
-Message-ID: <20261224142355.3088919-1-rc4d5a@protonmail.com>
+Cc: Ryan Prinz <rc4d5a@protonmail.com>, David Howells <dhowells@redhat.com>, Eric Snowberg <eric.snowberg@oracle.com>, keyrings@vger.kernel.org, linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH 2/2] ima: Fix blacklist fail-open for ML-DSA modsigns
+Message-ID: <20261224142355.3088919-3-rc4d5a@protonmail.com>
+In-Reply-To: <20261224142355.3088919-1-rc4d5a@protonmail.com>
+References: <20261224142355.3088919-1-rc4d5a@protonmail.com>
 Feedback-ID: 190731814:user:proton
-X-Pm-Message-ID: 8d74bb7752b8f065149a68de30c95509580c20f6
+X-Pm-Message-ID: b7bb4a4dce112629f81b046bf409eb6f9a39afef
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -64,38 +67,64 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Hi,
+ima_collect_modsig() asks pkcs7_get_digest() for the digest of the
+signed content but ignores its return code, which is -EINVAL for an
+ML-DSA modsig without authenticatedAttrs: the content is signed
+directly and no intermediate digest exists.  modsig->digest stays NULL.
 
-Commit f3eccecd782d ("pkcs7: Allow the signing algo to do whatever
-digestion it wants itself") repurposed sinfo->sig->m from "digest of the
-content" to "data to be verified" for signature algorithms that digest
-the data themselves, such as ML-DSA.  pkcs7_get_digest() still assumed
-the old meaning, which breaks it for ML-DSA modsigns in two
-complementary ways:
+ima_check_blacklist() then calls is_binary_blacklisted(NULL, 0), which
+builds the key description "bin:"; no blacklist entry can match it.
+Hash-based revocation therefore fails open for ML-DSA modsigns: a
+module whose file hash is on the system blacklist still passes
+appraisal, and no blacklisted-hash measurement entry can be produced.
+Appraisal and signature verification themselves are unaffected.
 
-  1. With authenticatedAttrs, it returns the re-tagged signedAttrs blob
-     instead of the content digest (patch 1).
+Fall back to the file digest IMA collected itself when the modsig does
+not provide a digest.  Modsigns that do provide one are checked exactly
+as before.
 
-  2. Without authenticatedAttrs, it returns -EINVAL.
-     ima_collect_modsig() ignores the return code, so
-     ima_check_blacklist() calls is_binary_blacklisted(NULL, 0) and
-     hash-based revocation fails open: a module whose file hash is on
-     the system blacklist passes the check (patch 2).
+Fixes: f3eccecd782d ("pkcs7: Allow the signing algo to do whatever digestio=
+n it wants itself")
+Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+---
+Verified by inspection of ima_collect_modsig()'s ignored return value
+and dynamically in QEMU against the current tree with a detached
+ML-DSA-65 modsig without authenticatedAttrs: pkcs7_get_digest() returns
+-EINVAL and is_binary_blacklisted(NULL, 0) returns 0, so no blacklist
+entry can match.
 
-The patches are independent: each fixes one of the two cases and neither
-depends on the other to apply or to help.  Together they cover both
-failure modes -- with patch 1, the signedAttrs case stops reaching the
-fallback in patch 2 at all; with patch 2, the no-attrs case is checked
-even though patch 1 cannot produce a digest there.  They can also be
-routed separately -- patch 1 through keyrings/crypto, patch 2 through
-integrity.
+AI Disclosure: An AI assistant was used to assist with the analysis
+and testing. I have verified the issue, the fix, and the test results
+myself and take responsibility for this contribution, per
+Documentation/process/coding-assistants.rst.
 
-Base-commit: 86d355d34e65
-
- crypto/asymmetric_keys/pkcs7_verify.c | 16 ++++++++++++++--
  security/integrity/ima/ima_appraise.c | 11 +++++++++++
- 2 files changed, 25 insertions(+), 2 deletions(-)
+ 1 file changed, 11 insertions(+)
 
+diff --git i/security/integrity/ima/ima_appraise.c w/security/integrity/ima=
+/ima_appraise.c
+index 134174d2e3f0..f0952ae65314 100644
+--- i/security/integrity/ima/ima_appraise.c
++++ w/security/integrity/ima/ima_appraise.c
+@@ -439,6 +439,17 @@ int ima_check_blacklist(struct ima_iint_cache *iint,
+ =09if (iint->flags & IMA_MODSIG_ALLOWED && modsig) {
+ =09=09ima_get_modsig_digest(modsig, &hash_algo, &digest, &digestsize);
+=20
++=09=09/*
++=09=09 * ML-DSA modsigns carry no intermediate digest for IMA to
++=09=09 * use when signedAttrs are absent, so fall back to the file
++=09=09 * digest IMA collected itself in that case.
++=09=09 */
++=09=09if (!digest && iint->ima_hash) {
++=09=09=09hash_algo =3D iint->ima_hash->hdr.algo;
++=09=09=09digest =3D iint->ima_hash->digest;
++=09=09=09digestsize =3D iint->ima_hash->hdr.length;
++=09=09}
++
+ =09=09rc =3D is_binary_blacklisted(digest, digestsize);
+ =09} else if (iint->flags & IMA_DIGSIG_REQUIRED && iint->ima_hash)
+ =09=09rc =3D is_binary_blacklisted(iint->ima_hash->digest, iint->ima_hash-=
+>length);
 --=20
 2.51.2
 
