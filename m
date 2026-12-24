@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798097195;
-	b=JNs0iAPbLMon5suIMP7XmbugrhaoYQxThTNdGyefxe50QFowIXM0ygAXv6sSPiWP8YlW
-	 t5kUDJOcd9I/exhbAzp9gWN8ZzM6zIbHeNcRX1lsnQSYgCsRq3/0RvWI4cX8npKCSOKg4
-	 iwug54UvKpVZKppNKC15XuC+tYVGuUwMmlIDgp7FZ6fZ61uDb1KAKizH94LT4K/8Mvd/I
-	 uNuxMEHP6RFPZS6pCIdYm1ftEYuPmUnNOO576MIBA50pHyx+jAaGZgPbAs1d3fwgQ3gPB
-	 iLKTE0tLiJwjMUdXgr/NGSHFY6EbQ4uMPyucQdc+rmRzq2ocU/082licXdNVawDdABg==
+	t=1798102538;
+	b=GIldMKYg6bB2Q+R1qb3jeQOn2SbG7/iLnw6ct1rnAQNuT+uAv1wlDXpfw0eCVFBFxBr0
+	 Gi5ga97lHRiC5szEwkO/cMCQ7rpJm41qJhHXfAefdE5dkMm6TMBZZd8YSptSwW/OIXLcy
+	 7s03pkrOBJE8cT+5nuRYNrwqXVhOZ0o2SjcASQ9v+bpytlSGHs/Ahg/sMAdvWQgcH22z/
+	 NdNRNGBpfFl7a74YRspkKhoNEJ8LwtZKW9gGbRzMQ2yvqScsx/dO9nCA5Q//lKPvHlj4t
+	 lDAI7oqLVjIQJAvXAvauhZuQcBnhink/qmemE1c37iC+hFm6kTuGpoQXgNiA8lRlv1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798097195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798102538;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
 	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
 	 Subject:From:To:Content-Type;
-	bh=HQ3ThWQPzdUEVc/ec2o24wceT2t3VpYH4KFrbljSPIc=;
-	b=LsauN4SgmvQfnNa9CL+qTm0VKBDxFoQ2NYatN+aSoT9CqeZVXJIvTmooOYrpJMrS7AV3
-	 bU5J9QYYGE+9HzoxxdBUdmPJ2FSNMyUQ9qMBfTiBZ2w5UJKRWXk41uv3ETEY837oEF3/9
-	 NcECrkgGnhq6xRnNQNz8izzVV6G1D0i3JrvR4SJvzd7ErW19Wro79eRAyJGd1cScoEBve
-	 hNNAcSLcGzo1DpobK82E5Zf6MG7jWy/my7bL6ASoHTqfIStYe08YoKseiswCuRDFpiJQ2
-	 cCTri2vfRHNf0z5MHhZLdNpH/HAjMwkHnPbDbtALq/iO2QmwWFj8ywyWBaoZU7sVgaw==
+	bh=QfKH6lKFt8K0UpsawKEYFBJWgSzQUhpLZJXTbWsUlkg=;
+	b=ZwQFuoQOSZUcH1D3rfAorKDjwA1UPVpdZ79kZ+NaC5IdOqNWo9INs9tM881rHG1S36nw
+	 R4H3BIVJQvMCbqYrhSLDzfza37mTV/1DqdxRWHpVdfmAeuH2nqfaeP74Ned4I42IiQ/O2
+	 PnIu61NHegqi2Ex3d5YgFe/2NNgzuBESHOnp+5eC7nIE0q+20Hl7SLd55iZhJvku9pGng
+	 VTrMzK9L+g+SdzxtDBufii1r+rKm+xI0iWssoYa0s6EKcxQWyMvWbW/5om1SunJ31C05U
+	 b5+o0DuMWiLXDdonSIKiM8wHyinPC8HqvgVq60j37Q8dVt89A0HEFVws9NnXYfzeT4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=syzkaller.appspotmail.com;
 	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.203
-Received: from mail-oi2-f11.google.com (mail-oi2-f11.google.com [74.125.231.203])
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D893606A31F
-	for <linux-integrity@vger.kernel.org>; Thu, 24 Dec 2026 07:26:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D893606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD46606A31A
+	for <linux-integrity@vger.kernel.org>; Thu, 24 Dec 2026 08:55:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFD46606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f11.google.com with SMTP id 5614622812f47-58b2e1bbb7aso615682b6e.1
-        for <linux-integrity@vger.kernel.org>; Wed, 23 Dec 2026 23:26:34 -0800 (PST)
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4c7f887ac6bso2376774b6e.3
+        for <linux-integrity@vger.kernel.org>; Thu, 24 Dec 2026 00:55:37 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798097194; x=1798701994;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HQ3ThWQPzdUEVc/ec2o24wceT2t3VpYH4KFrbljSPIc=;
-        b=bdn0Gafg96qKYnLrfUNuIxlCmZC7C8tB22cwHFpD9ttv3BfHWEIhcB5VevSbH8hxzK
-         AUdZ4K8HydoxekGAKkwjGW6guo23SoixbqND86FAs0KDYX6RiTdG6lRZVLE2gO6hlnUe
-         ubiiI9tkYvuBpowto9oheGHMC3ivhOkZk7RdfM5eBCO3u4pEzwD8CInJOYGGZkaNhs8m
-         NYqxdz+iK4jCxTO4jvyjM2jgjSS91PrAcEZISeP3y2oR20avOm7xX6U0iUEMnkvXBTbG
-         xrFckBaj0o/GmwC0Uola4T9ypRUs4kkWrJn/S1v0gW6DCxvl0tOLd+CD8eAoNbLQDu3z
-         llyg==
-X-Forwarded-Encrypted: i=1; AL+hErE6mKZVpmKJZfv1jyHdxi3UPQYHiz4gXkMp1UVk9PUUui+u1MyVm6FcSxBYKT1DCtHu5Ca4FhsVrSiUCn/AbYk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGJh6RkKhTE2CEtPvMZgz+zl5YcKXGRC0UQqwhSfHITvIWmbdfn
-	mLhu159c5BvG+rXMJ/OeH9PcYKmNftH3iRgMsNnfc7er6JYEVCZpIt/tqXOnGH0O+mrfqjNTXZI
-	yWkra5mJzSW4xuDAof7EWiTswJnsRHqMO4YToYmONUz8UUR3g83KWI+ms+BI=
+        d=1e100.net; s=20260707; t=1798102537; x=1798707337;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=QfKH6lKFt8K0UpsawKEYFBJWgSzQUhpLZJXTbWsUlkg=;
+        b=dvRU32avQ+G/KlPP/AvOO/t6lLVdJJV2EthsolQbogqwJjUma3GJi8pAu2ADXWEuZ6
+         r1PTB7RbPY1eOXZD+r3/7gfyGz8DM6pR8rxNcDo0UmgUN+ELj3/wkAZMlcVSCcjE78Wq
+         HbnV/zBGbGvOk+eCpoDmNY2iy+02S3gYVCkwK//tUe6Aiacq9L5XmANxMI44gyr5enRJ
+         4j46oFFn2zNirqCJKYFSdgXqRFmXeYE7qIkJKVu8SPgagTEfiQ6MOJQoDnowd7lUsi7y
+         vCpwy36o8PqgGL9QgUY5jVGJxWXqPTunfCofh4AFtIKQGsIBAvoKfvrk/x5/YhjJhOZi
+         gf/Q==
+X-Forwarded-Encrypted: i=1; AL+hErEpH1eLamZte2D3xPTOyoSqwzQB/MZPh/S+2B17HgTFxcoDpf4k/ELIIhas6K3U/Db6NtPy0H/q/v6Uls5Mx6I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJ33Y7MjFsBZwKD22+VVfGOp1VZADXupG6LgiWTmsbWJ3KGa6v
+	6xSSQT5XGV42waVyvboO05pZQKiGLmEWf0NstwPbbGFIskIydJpZ6iEZKWixfnOPqrvzUWyKMgO
+	IPmBD7U0rRXX+qIgiz6P/9xWENDYMbEuZhRaOhgtzahR1LdEzji8fT6BcRsc=
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -58,14 +58,15 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1905:b0:57f:446f:836d with SMTP id
- 5614622812f47-589a2d3c51bmr6914867b6e.27.1798097193997; Wed, 23 Dec 2026
- 23:26:33 -0800 (PST)
-Date: Wed, 23 Dec 2026 23:26:33 -0800
+X-Received: by 2002:a05:6808:1907:b0:573:d802:fb0 with SMTP id
+ 5614622812f47-589a2a2abe3mr6938304b6e.13.1798102536727; Thu, 24 Dec 2026
+ 00:55:36 -0800 (PST)
+Date: Thu, 24 Dec 2026 00:55:36 -0800
+In-Reply-To: <6b2cc929.649a30c8.2d8e6e.055b.GAE@google.com>
 X-Google-Appengine-App-Id: s~syzkaller
 X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2cc929.649a30c8.2d8e6e.055b.GAE@google.com>
-Subject: [syzbot] [nvme?] [integrity?] [lsm?] possible deadlock in
+Message-ID: <6b2cde08.2b5b5d80.356c7.0a23.GAE@google.com>
+Subject: Re: [syzbot] [nvme?] [lsm?] [integrity?] possible deadlock in
  process_measurement (7)
 From: syzbot <syzbot+b1fbeeb94ad1e9725112@syzkaller.appspotmail.com>
 To: chaitanya.kulkarni@wdc.com, hch@lst.de, kch@nvidia.com, 
@@ -74,23 +75,15 @@ To: chaitanya.kulkarni@wdc.com, hch@lst.de, kch@nvidia.com,
 	sagi@grimberg.me, syzkaller-bugs@googlegroups.com
 Content-Type: text/plain; charset="UTF-8"
 
-Hello,
+syzbot has found a reproducer for the following issue on:
 
-syzbot found the following issue on:
-
-HEAD commit:    f0457033b41d Merge tag 'wq-for-7.5' of git://git.kernel.or..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=107eaa87580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=dd37a710e817b5b9
+HEAD commit:    c4a6ad67fcaf Merge tag 'perf-tools-for-v7.5-2026-12-21' of..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=106241ff980000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=b944fa01dfa41a84
 dashboard link: https://syzkaller.appspot.com/bug?extid=b1fbeeb94ad1e9725112
 compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-
-Unfortunately, I don't have any reproducer for this issue yet.
-
-Downloadable assets:
-disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-f0457033.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/db15058cc78f/vmlinux-f0457033.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/ebc50b753a0d/bzImage-f0457033.xz
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=146241ff980000
 
 The issue was bisected by AI to:
 
@@ -129,18 +122,16 @@ The bisection result may be wrong.
 If you agree with it, please also add:
 Fixes: d5eff33ee6f8 ("nvmet: add simple file backed ns support")
 
-bridge0: port 2(bridge_slave_1) entered disabled state
-bridge0: port 1(bridge_slave_0) entered disabled state
 nvmet: adding nsid 1 to subsystem testsubsys
 ======================================================
 WARNING: possible circular locking dependency detected
-syzkaller #0 Tainted: G             L     
+syzkaller #0 Not tainted
 ------------------------------------------------------
-syz.5.324/7437 is trying to acquire lock:
-ffff888026af6270 (&ima_iint_mutex_key[depth]){+.+.}-{4:4}, at: process_measurement+0x5ab/0x23c0 security/integrity/ima/ima_main.c:319
+syz-executor586/6084 is trying to acquire lock:
+ffff888035af09a8 (&ima_iint_mutex_key[depth]){+.+.}-{4:4}, at: process_measurement+0x5ab/0x23c0 security/integrity/ima/ima_main.c:319
 
 but task is already holding lock:
-ffff88804cc49868 (&subsys->lock){+.+.}-{4:4}, at: nvmet_ns_enable+0x4f/0x660 drivers/nvme/target/core.c:592
+ffff88803233a868 (&subsys->lock){+.+.}-{4:4}, at: nvmet_ns_enable+0x4f/0x8c0 drivers/nvme/target/core.c:746
 
 which lock already depends on the new lock.
 
@@ -174,7 +165,7 @@ the existing dependency chain (in reverse order) is:
        ima_collect_measurement+0xa8b/0xcd0 security/integrity/ima/ima_api.c:309
        process_measurement+0xea8/0x23c0 security/integrity/ima/ima_main.c:427
        ima_file_check+0xbf/0x110 security/integrity/ima/ima_main.c:688
-       security_file_post_open+0xc4/0x210 security/security.c:2785
+       security_file_post_open+0xc4/0x210 security/security.c:2810
        do_open fs/namei.c:4975 [inline]
        path_openat+0x16af/0x2640 fs/namei.c:5138
        do_file_open+0x20e/0x430 fs/namei.c:5167
@@ -198,15 +189,15 @@ the existing dependency chain (in reverse order) is:
        __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
        process_measurement+0x5ab/0x23c0 security/integrity/ima/ima_main.c:319
        ima_file_check+0xbf/0x110 security/integrity/ima/ima_main.c:688
-       security_file_post_open+0xc4/0x210 security/security.c:2785
+       security_file_post_open+0xc4/0x210 security/security.c:2810
        do_open fs/namei.c:4975 [inline]
        path_openat+0x16af/0x2640 fs/namei.c:5138
        do_file_open+0x20e/0x430 fs/namei.c:5167
        file_open_name+0x1eb/0x490 fs/open.c:1459
        filp_open+0x2e/0x50 fs/open.c:1476
        nvmet_file_ns_enable+0x97/0x460 drivers/nvme/target/io-cmd-file.c:41
-       nvmet_ns_enable+0x44e/0x660 drivers/nvme/target/core.c:610
-       nvmet_ns_enable_store+0x11e/0x160 drivers/nvme/target/configfs.c:748
+       nvmet_ns_enable+0x5f7/0x8c0 drivers/nvme/target/core.c:764
+       nvmet_ns_enable_store+0x11e/0x160 drivers/nvme/target/configfs.c:792
        flush_write_buffer fs/configfs/file.c:207 [inline]
        configfs_write_iter+0x302/0x4e0 fs/configfs/file.c:229
        new_sync_write fs/read_write.c:580 [inline]
@@ -232,18 +223,16 @@ Chain exists of:
 
  *** DEADLOCK ***
 
-locks held by syz.5.324/7437: 6, on CPU#3:
- #0: ffff88803a1360f0 (&f->f_pos_lock){+.+.}-{4:4}, at: fdget_pos+0x2aa/0x380 fs/file.c:1435
- #1: ffff888025e7a478 (sb_writers#24){.+.+}-{0:0}, at: ksys_write+0x12a/0x250 fs/read_write.c:724
- #2: ffff88803cdb2280 (&buffer->mutex#2){+.+.}-{4:4}, at: configfs_write_iter+0x76/0x4e0 fs/configfs/file.c:226
- #3: ffff88803ee55e70 (&p->frag_sem){.+.+}-{4:4}, at: flush_write_buffer fs/configfs/file.c:205 [inline]
- #3: ffff88803ee55e70 (&p->frag_sem){.+.+}-{4:4}, at: configfs_write_iter+0x218/0x4e0 fs/configfs/file.c:229
- #4: ffffffff91192188 (nvmet_config_sem){+.+.}-{4:4}, at: nvmet_ns_enable_store+0xa5/0x160 drivers/nvme/target/configfs.c:746
- #5: ffff88804cc49868 (&subsys->lock){+.+.}-{4:4}, at: nvmet_ns_enable+0x4f/0x660 drivers/nvme/target/core.c:592
+locks held by syz-executor586/6084: 5, on CPU#1:
+ #0: ffff888023cd4478 (sb_writers#14){.+.+}-{0:0}, at: ksys_write+0x12a/0x250 fs/read_write.c:724
+ #1: ffff888038421880 (&buffer->mutex){+.+.}-{4:4}, at: configfs_write_iter+0x76/0x4e0 fs/configfs/file.c:226
+ #2: ffff888025656570 (&p->frag_sem){.+.+}-{4:4}, at: flush_write_buffer fs/configfs/file.c:205 [inline]
+ #2: ffff888025656570 (&p->frag_sem){.+.+}-{4:4}, at: configfs_write_iter+0x218/0x4e0 fs/configfs/file.c:229
+ #3: ffffffff913b4da8 (nvmet_config_sem){+.+.}-{4:4}, at: nvmet_ns_enable_store+0xa5/0x160 drivers/nvme/target/configfs.c:790
+ #4: ffff88803233a868 (&subsys->lock){+.+.}-{4:4}, at: nvmet_ns_enable+0x4f/0x8c0 drivers/nvme/target/core.c:746
 
 stack backtrace:
-CPU: 3 UID: 0 PID: 7437 Comm: syz.5.324 Tainted: G             L      syzkaller #0 PREEMPT(full) 
-Tainted: [L]=SOFTLOCKUP
+CPU: 1 UID: 0 PID: 6084 Comm: syz-executor586 Not tainted syzkaller #0 PREEMPT(full) 
 Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
 Call Trace:
  <TASK>
@@ -261,15 +250,15 @@ Call Trace:
  __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
  process_measurement+0x5ab/0x23c0 security/integrity/ima/ima_main.c:319
  ima_file_check+0xbf/0x110 security/integrity/ima/ima_main.c:688
- security_file_post_open+0xc4/0x210 security/security.c:2785
+ security_file_post_open+0xc4/0x210 security/security.c:2810
  do_open fs/namei.c:4975 [inline]
  path_openat+0x16af/0x2640 fs/namei.c:5138
  do_file_open+0x20e/0x430 fs/namei.c:5167
  file_open_name+0x1eb/0x490 fs/open.c:1459
  filp_open+0x2e/0x50 fs/open.c:1476
  nvmet_file_ns_enable+0x97/0x460 drivers/nvme/target/io-cmd-file.c:41
- nvmet_ns_enable+0x44e/0x660 drivers/nvme/target/core.c:610
- nvmet_ns_enable_store+0x11e/0x160 drivers/nvme/target/configfs.c:748
+ nvmet_ns_enable+0x5f7/0x8c0 drivers/nvme/target/core.c:764
+ nvmet_ns_enable_store+0x11e/0x160 drivers/nvme/target/configfs.c:792
  flush_write_buffer fs/configfs/file.c:207 [inline]
  configfs_write_iter+0x302/0x4e0 fs/configfs/file.c:229
  new_sync_write fs/read_write.c:580 [inline]
@@ -278,35 +267,12 @@ Call Trace:
  do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
  do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7feb46fa9c99
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007feb47ebe028 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 00007feb47235fa0 RCX: 00007feb46fa9c99
-RDX: 0000000000000001 RSI: 00002000000003c0 RDI: 0000000000000007
-RBP: 00007feb4703d203 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007feb47236038 R14: 00007feb47235fa0 R15: 00007fff4ca57538
+RIP: 0033:0x7fd90378d077
+Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
+RSP: 002b:00007ffe21417e80 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+RAX: ffffffffffffffda RBX: 0000555572670400 RCX: 00007fd90378d077
+RDX: 0000000000000002 RSI: 00007fd9037c8181 RDI: 0000000000000003
+RBP: 00007fd9037caaf0 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000202 R12: 00007fd9037c8161
+R13: 00007fd9037c8181 R14: 00007fd9037c8171 R15: 0000000000000002
  </TASK>
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
