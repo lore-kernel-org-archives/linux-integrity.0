@@ -1,68 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798632596;
-	b=Cd1AL+nsnhfpEz3OMpBtb0NTBG97Z8fEiZeifW/G/XL42yUUmJSBa2bVestkIH/+V7E6
-	 53LP95eFuhTNIZqFnitNVv8O+7U7KIdFv5O0LzD3weg1BR8XIHaIaw9YZevC46ErY8jC9
-	 sOeIr/zdeR8G4gbhFOODgjsJDt0ABHOrZKl9OOhuFoH7EKNDBM6HfkKpYjFUjVHUKsyub
-	 +N0RTJYWEWPy0RPmY5B7nqWdMQTPSb+n5i1TYdKKm6932JPVdtRDcWhXNAd3wQJ378qnP
-	 MKepQ0YkffMwnV0IoWiBQgUhElAHtzRJkicgTnDRivEFs5oFpAnR+UWAT1lMYtY/9Hw==
+	t=1798638713;
+	b=g2/oBPaVsLsDmSg7otGi05RYpZYnlRYNLGU2qYYuvE2GJEcfkVSNYKQ5ELl9jzM5ZOGu
+	 vYSnqP4IMJGxNoAQorJrT/EVAm1Rs3M6WSn1c/eQpa3sm1+8u5zNXbQVPpMdMXaDPavQ2
+	 IRhFsFwRYnbOFKsFTgqrJaph0h12+PGXcrxi5yL/MMuk5rXLWGXfbp7onBlmRrT/ajO7V
+	 2MT3FsFew96Py+4ww5hpwzB+PDZmrN4HrypdautwR6ooFiYgc5J9qTZrfr53RqrN86aWk
+	 IOwoYwcU4oiue5HkcapiHYjS3BUgo1vGE7JXHiCUskuPn4EBNzJwhIKujUfcHJpFYug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798632596;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=19f3BDBjwXkVNRFD6S1+sMJaMifErZVQNpeTdT/RtSs=;
-	b=yYT9GPzH49SyZzQ/qVYIU7v1BSP1GPxoRmOMIweQzqlrXzVVe7QrgNFHgOpWlvqkHS24
-	 mz82QRUNSCUkDlXshx9Pv6tqE8eBHbix9rl7nVS/rMaqVGJXwER6LGfv3Ro/XG8oT1sPn
-	 rg6LQHcAW0FXnerP5G4dq5AEcEXooT3ZF8ZMzSNoZ9SJ3yonRGwj97CNkmFh4IS1nB9v3
-	 SJfiAqx05ol8v3izEnDPvL/NKF/eFQE9G5xneQIjpYPx47Vg7yvMHF4G++JbVK32C1n2j
-	 fXcAVTT27V6+V5LZO8PzXdpIp3kgQI/G9khoMMg5+NvgyZaUFdn4Hxu97zaB3kax8Pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798638713;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=qLatmJO7dGCU/uyLJTHRwqD6WJT2445C/jP5TDP67TQ=;
+	b=xUCIVByuMCUEcQK81g4+HY63lNya63XPrp8rm7X0iYdO/i9RtrZWGpGRAKWlvyQ7Dqis
+	 qmLUuA0B80JkRjwdrsoGww/CjB5LRtYZuGcnM7SK8tZawv4yDhwcwhgVrpcLyCcg15MzR
+	 chj5VlX8CDo3SFdNd9IWdPihipDVjfSLUkqHLO92xwtaAF1q2egbk9bCh4liWkWEe4Zl0
+	 b3/XsS4BgH/G6776J2p1hEatubmj+OCF0xgWRW0QgwWcpZ2tE1d8EP9Uz6KtEBwCNbAJm
+	 MVxPCWMY2gouWzU0Oj4drErenhik40nWHPQkQiMIFiY9mYXHqzgkFdqpGdiqLIGuU2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=anonq3Xp;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dmarc=pass header.from=HansenPartnership.com;
+	spf=pass smtp.mailfrom=HansenPartnership.com;
+	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=a8X1UNEa;
+	arc=none smtp.remote-ip=198.37.111.173
+Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2621606A31F;
-	Wed, 30 Dec 2026 12:09:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2621606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97E7D606A31F
+	for <linux-integrity@vger.kernel.org>; Wed, 30 Dec 2026 13:51:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97E7D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=anonq3Xp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=19
-	f3BDBjwXkVNRFD6S1+sMJaMifErZVQNpeTdT/RtSs=; b=anonq3Xp8b6x0pv6yW
-	ka1SWRQn8HWPVE3nUNdc1c8RJCYBtPtK2fCqnSPfyVU4bQj7U/MMVAH0qwIYJFvn
-	b/4BxWejiV1jWkkrI/lWD0qjHpPl5UDh6U8KUbY3VtTDV47cXGXYJ1YHU3KqKTYM
-	btQUcZkiWe6knKKCVWpEL2cwY=
-Received: from ubuntu.. (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgCHpiT18zRrNikJPA--.60459S4;
-	Wed, 30 Dec 2026 20:07:29 +0800 (CST)
-From: Ma Ke <make_ruc2021@163.com>
-To: maddy@linux.ibm.com,
-	mpe@ellerman.id.au,
-	npiggin@gmail.com,
-	chleroy@kernel.org,
-	ritesh.list@gmail.com,
-	sshegde@linux.ibm.com,
-	peterhuewe@gmx.de,
-	jarkko@kernel.org,
-	jgg@ziepe.ca,
-	stefanb@linux.vnet.ibm.com,
-	jason.gunthorpe@obsidianresearch.com
-Cc: linuxppc-dev@lists.ozlabs.org,
-	linux-integrity@vger.kernel.org,
-	akpm@linux-foundation.org,
-	Ma Ke <make_ruc2021@163.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] tpm: ibmvtpm: Fix IRQ and resource leaks on probe failure
-Date: Wed, 30 Dec 2026 20:07:15 +0800
-Message-ID: <20261230120715.1005297-1-make_ruc2021@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=a8X1UNEa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=hansenpartnership.com; s=20151216; t=1798638711;
+	bh=0//jnzFWs5EbAUP2vS5fbXsRhkGD9cfKimd4VdqYZDc=;
+	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
+	b=a8X1UNEaFv15+f7aG/FIkcqutk6EHUu+D6fljxAtPlquZT/xqEEKLjDqd+04FwBFb
+	 I5X2talH9CFgYSCnHmakEbHqFfDOnwfFuk0NQFijZzgImBWPVJItSgUbYmFdO9Ksbr
+	 dXgLNvneQ560pe6KLurwJ19iPIctQd3ZCaptuUj4=
+Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:8521::8309])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id F217C1C0212;
+	Wed, 30 Dec 2026 08:51:50 -0500 (EST)
+Message-ID: <be7c5162d3dc10ea3d44a4df5bb20f9750adacf8.camel@HansenPartnership.com>
+Subject: Re: [PATCH] tpm: Fix use-after-free by delaying character device
+ removal
+From: James Bottomley <James.Bottomley@HansenPartnership.com>
+To: Nandan Desai <nandan.recruit@gmail.com>
+Cc: peterhuewe@gmx.de, jarkko@kernel.org, jgg@ziepe.ca, 
+	linux-integrity@vger.kernel.org
+Date: Wed, 30 Dec 2026 08:51:50 -0500
+In-Reply-To: <CAPWkg35K48ALaPVYPU0Yh4rk9OJgcNUK7pq16u-eUd0xjo6aKw@mail.gmail.com>
+References: <20261229044130.2930603-1-nandan.recruit@gmail.com>
+	 <4056f31cf52597187ca3ec525b86af1ee97bc9cf.camel@HansenPartnership.com>
+	 <CAPWkg35K48ALaPVYPU0Yh4rk9OJgcNUK7pq16u-eUd0xjo6aKw@mail.gmail.com>
+Autocrypt: addr=James.Bottomley@HansenPartnership.com;
+ keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
+ lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
+ 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
+ RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
+ X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
+ HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
+ MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
+ FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
+ 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
+ K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
+ tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
+ 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
+ dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
+ QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
+ 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
+ 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
+ rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
+ L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
+ BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
+ yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
+ CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
+ jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
+ e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
+ ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
+ a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
+ L2jzOsA5663bw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2 
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -72,98 +97,73 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgCHpiT18zRrNikJPA--.60459S4
-X-Coremail-Antispam: 1Uf129KBjvJXoWxXF1kXr45ZF1Duw4fGw18AFb_yoW5Ar4kpF
-	4vgF90yrW0qanYgrsIq3WkuF1xGFWIgrW0krW2kwnrZFn0kr4F9r18Ary2vF4UJrWkCF4k
-	W39YvF4fuFyDuF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pi8hLrUUUUU=
-X-CM-SenderInfo: 5pdnvshuxfjiisr6il2tof0z/xtbC1AElMGs09AGbowAA3S
 
-tpm_ibmvtpm_probe() requests the VIO IRQ and stores ibmvtpm as the
-handler cookie. If probe fails after request_irq(), the error path
-jumps to init_irq_cleanup. This happens in vio_enable_interrupts(),
-the CRQ init/version/RTCE-size commands, or the CRQ response timeout.
-The cleanup frees CRQ memory and kfree()s ibmvtpm. It does not call
-free_irq(). The IRQ handler can then run with a dangling pointer.
-This causes a use-after-free. A failed tpm_chip_register() also
-returns without running any cleanup.
+On Tue, 2026-12-29 at 13:45 -0800, Nandan Desai wrote:
+> (Resending the email in plain text; the list rejected the HTML
+> version.)
+>=20
+> Hi James,
+>=20
+> Thanks for taking a look.
+>=20
+> > Hey, you omit a critical fact here: the cdev_device_del is only the
+> > final put of chip->dev *if* there's been a final put of the pdev
+>=20
+> You're right that cdev_device_del() need not drop the final reference
+> to chip->dev. The observed free does not depend on that final put:
+> cdev_device_del() calls device_del(&chip->dev), which calls
+> devres_release_all(&chip->dev) regardless of the device reference
+> count. The command attribute table is allocated with
+> devm_kcalloc(&chip->dev, ...). The KASAN free stack is:
+>=20
+> =C2=A0=C2=A0 devres_release_all+0x10d/0x190
+> =C2=A0=C2=A0 device_del+0x63d/0xe80
+> =C2=A0=C2=A0 cdev_device_del+0x1d/0x100
+> =C2=A0=C2=A0 tpm_chip_unregister+0xa1/0x290
+> =C2=A0=C2=A0 tpm_tis_plat_remove+0x39/0x60
+> =C2=A0=C2=A0 platform_remove+0x5c/0x80
+> =C2=A0=C2=A0 device_remove+0xc2/0x160
+> =C2=A0=C2=A0 device_release_driver_internal+0x333/0x530
+>=20
+> I can make this distinction clearer in a v2 changelog.
+>=20
+> > this doesn't fix it because all the driver resources have already
+> > gone because the devm removals on the pdev have triggered
+>=20
+> In the tested platform unbind path, tpm_tis_plat_remove() calls
+> tpm_chip_unregister() inside ->remove(). The driver core calls
+> device_remove() before device_unbind_cleanup(), which releases the
+> pdev devres. Thus the parent resources are still present while
+> tpm_chip_unregister() drains admitted operations on ops_sem. With
+> the patch, that drain also completes before device_del() frees
+> cc_attrs_tbl.
 
-Route all post-request_irq failures through a new label. This includes
-tpm_chip_register() failure. The new label calls free_irq() before
-releasing the CRQ, DMA mapping, RTCE buffer and ibmvtpm. Keep the
-request_irq() failure path free of free_irq().
+That's not the problem.  The problem is that the pdev devm reservations
+are all gone ... as I said above, that's why cdev_device_del causes a
+final put, which it shouldn't in device lifetimes.
 
-Fixes: afb5abc262e9 ("tpm: two-phase chip management functions")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ma Ke <make_ruc2021@163.com>
----
-Changes in v2:
-- Drop the last sentence as suggested by Jarkko.
----
- drivers/char/tpm/tpm_ibmvtpm.c | 22 +++++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+> > The correct way to fix it would be to make chip->dev take a
+> > reference to its parent (the pdev), dump the devm triggered put and
+> > do the final put as the last statement in tpm_chip_unregister
+>=20
+> A parent reference would not change when device_del(&chip->dev)
+> releases cc_attrs_tbl. Moving the final chip->dev put into
+> tpm_chip_unregister() also needs care: tpm_tis_remove() uses chip
+> after tpm_chip_unregister() returns.
 
-diff --git a/drivers/char/tpm/tpm_ibmvtpm.c b/drivers/char/tpm/tpm_ibmvtpm.c
-index 98e0fea94b59..f0b6d573d5f3 100644
---- a/drivers/char/tpm/tpm_ibmvtpm.c
-+++ b/drivers/char/tpm/tpm_ibmvtpm.c
-@@ -662,7 +662,7 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
- 	rc = vio_enable_interrupts(vio_dev);
- 	if (rc) {
- 		dev_err(dev, "Error %d enabling interrupts\n", rc);
--		goto init_irq_cleanup;
-+		goto free_irq_cleanup;
- 	}
- 
- 	init_waitqueue_head(&ibmvtpm->wq);
-@@ -675,15 +675,15 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
- 
- 	rc = ibmvtpm_crq_send_init(ibmvtpm);
- 	if (rc)
--		goto init_irq_cleanup;
-+		goto free_irq_cleanup;
- 
- 	rc = ibmvtpm_crq_get_version(ibmvtpm);
- 	if (rc)
--		goto init_irq_cleanup;
-+		goto free_irq_cleanup;
- 
- 	rc = ibmvtpm_crq_get_rtce_size(ibmvtpm);
- 	if (rc)
--		goto init_irq_cleanup;
-+		goto free_irq_cleanup;
- 
- 	if (!wait_event_timeout(ibmvtpm->crq_queue.wq,
- 				ibmvtpm->rtce_buf != NULL,
-@@ -697,7 +697,14 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
- 	if (!strcmp(id->compat, "IBM,vtpm20"))
- 		chip->flags |= TPM_CHIP_FLAG_TPM2;
- 
--	return tpm_chip_register(chip);
-+	rc = tpm_chip_register(chip);
-+	if (rc)
-+		goto free_irq_cleanup;
-+
-+	return 0;
-+
-+free_irq_cleanup:
-+	free_irq(vio_dev->irq, ibmvtpm);
- init_irq_cleanup:
- 	do {
- 		rc1 = plpar_hcall_norets(H_FREE_CRQ, vio_dev->unit_address);
-@@ -707,6 +714,11 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
- 			 DMA_BIDIRECTIONAL);
- cleanup:
- 	if (ibmvtpm) {
-+		if (ibmvtpm->rtce_buf) {
-+			dma_unmap_single(dev, ibmvtpm->rtce_dma_handle,
-+					ibmvtpm->rtce_size, DMA_BIDIRECTIONAL);
-+			kfree(ibmvtpm->rtce_buf);
-+		}
- 		if (crq_q->crq_addr)
- 			free_page((unsigned long)crq_q->crq_addr);
- 		kfree(ibmvtpm);
--- 
-2.43.0
+devres reservations have nothing to do with visibility, they're
+released on final put of the holding device.  So killing the devm put
+of chip->dev, and doing a final put at the end of tpm_chip_unregister
+fixes the problem you noticed.  Then adding a reference to its parent
+pdev (which is released on final put) fixes the pdev devm release
+problem.
 
+In device lifetimes, the visibility is removed first (the
+cdev_device_delete) before the final put, so the region between is only
+existing references.  Moving the cdev_device_del would allow new
+references as stuff is being torn down, which is a huge recipe for
+races.
+
+Regards,
+
+James
