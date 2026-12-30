@@ -1,97 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798657285;
-	b=kcpK5Z9zhKazCgMwUxFT28S/MenkSpIvwE1L6kCFlkJ806bzv4STS7Wspqby1HT+yg1z
-	 2z0L9SWIr/F+WKMDm9EyAySfeW9AFdnG0yXNnDKCjR1V1PzacL2lJyA/pZSq6Ur+QgVle
-	 kZVvONskJbUW1JS8fQh2MHFubqujE4GAFpriDW5rdzgeOmKqzFYz4ReJbUQpco4cEljuI
-	 nbnFrYG8m/8yXVxbgnFEGM/ynYQHYMUTd4yPAdj/deWQpIlOOrlw9rcMWmvkDx3Or2J34
-	 C7UHLe3abRFhf4iCrtDwnlUqTnPGMS56O8tX7u1lIE3b1cFOq973Cv27k4dxDThMyWw==
+	t=1798659538;
+	b=Z0QDLOJ9AnlsPhidG9tRbNMGhgAsB0mmfBZbugK7BBpVChI829LBTg5ZJOR6CLR8IP8C
+	 /JV5Y6PxC12SjCfS/mDB1ZvSe8rdfvGZ/LVFTCdeZXjtd32W6KJ/O6IW7l0klPA2904k6
+	 o8fWsJ2YpTZTo97U2wliaqrWmsHYgw9bPczWiRC8GskYt1eunYGoAHqwGqODfghEKGmKx
+	 6SP76OI0qGLeKIKiP0+piAzMaEo9g+c3QRmKmuNQf0kdFn5wqxjQtqP/XHMudgW7hx+2r
+	 yG0TjETQ3feYqFYh0eotcOC2aYw28lRcEN6tB1n1rnN+87xeYWS6uo2gVrvz1dBKa4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798657285;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=gMzY97cr6DAzB1bRqjp2698Ud0dbzjqRAVIis7HE6P8=;
-	b=xN0sFc0cpu7h5EXHFUS1WdUkYt8/9pCZJl/aZMjuPHJorzYhMy+/2AaRRB2Vt6QG0Gg0
-	 gsSihTDqgpYw1uh+F0j1EdAQ/xDNYPLdY1ve9Z4O2l3pzD1/8jWkBQ+hWR3wweU63dWW9
-	 L8sUlB5zeKFpRXEYIbho/3voV7Yt5hA9hRi5SzwaVLEoEg9eT8RVQ+UVYYbwkVkyiT3XD
-	 kN8oqlX6VU8N+jHKBENaWVsPhn5f61iDtgtI6+y7plMjB3xWjCJOUWOsxFQpExqN3I+3Q
-	 XUGjSj1hNR2x/+sDor0ueUa93ItT+6m+EhvXxXDLbQS9vwgamrbmw11iIX4j34HJONA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659538;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=hP+XS4I92aKX6h8auxrahO9xjoCn6C69+9eV3kQ4Iqc=;
+	b=nbtHg0vG8qYv0YI/GaWOmofbhMIa3sfCVCrB+Bdotul1ky6Cls7JItRMVNB1H34kfvHd
+	 BlYDkvqBvHCGrP2QvM+puLxGA1rnda4zBEXj0YGXHHn9/x7E15MNNEPQvCCNVN/R/3ktN
+	 mMzxoxf7s1bsU0YgYf3h5e1L1FbhJhO/b9Noc269UBBagUThZ40jv95G7Epv4wNhNy0tw
+	 e82Z29BIbe3tW9a7crMah3aCxQUhFKxdhPXUNLO5ykzArP6YUk4aZp96TsAhAbIpysYhI
+	 k2PtoEUDTBiNb1WUhzv69z9imYfrFZ6nks0eCtT1xfc/D+5c3aRO7sgOSG2dTmj8p+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=HwpGv6c6;
-	arc=none smtp.remote-ip=209.85.160.180
-Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gclf66jB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11782606A31F
-	for <linux-integrity@vger.kernel.org>; Wed, 30 Dec 2026 19:01:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11782606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 6E044606A31F;
+	Wed, 30 Dec 2026 19:38:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=HwpGv6c6
-Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-560a9616537so56739381cf.3
-        for <linux-integrity@vger.kernel.org>; Wed, 30 Dec 2026 11:01:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1798657284; x=1799262084; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=gMzY97cr6DAzB1bRqjp2698Ud0dbzjqRAVIis7HE6P8=;
-        b=HwpGv6c6jnOnYpGzdnexX/+BkbQ7bZbJ3wR2byz5tKsPqxxQzc+acH1I5ULK8vQoh9
-         EZ3oQuVRfW3Z0Omm2+ItHHjw9/bxwei8P8rcP/4ykrx38TTmsDZghc9Lur5H0jWy/8A3
-         3wHT6AXz99J7uCC6uC6jpZutR6WcR7ebLTqP4lWN1GZkKRPKhAGL63pHHn1h97tLPWS9
-         5sl4LrfSnRXzNyxHZ62opQ+oR+s8AuvQtOshC7bbGpf7wO6u8rUufZ047NrFi9S5+5Co
-         FSIyQpJqvRIRytgqneFDRIL+l7ha3vEe9lrcyb/3zf0Sn1hEgeZqnIwWcxRlRCBOCtY+
-         uaiA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798657284; x=1799262084;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gMzY97cr6DAzB1bRqjp2698Ud0dbzjqRAVIis7HE6P8=;
-        b=i2xs+YZ5kX6KPY1zf51S8dw0tP0QGEiCuprQAYkozIZFyFFx2BwDHH2tkU7Z9KEJNj
-         6VlNmkNk2XnDGw/YZ11NDEm1ge7qVSJMn4X4hAQY8kOAJ8xxjHr1baYCYnulx9AXnFqk
-         6g0DTaj4vVihGQmZuqu+h3lyPvzhLxZfbQYSdMMOLSk5lOnPit9OPNWxR4s5nshlyG9G
-         QpJNAmSymhO5xkS0UZZ73ssGe1ot5aXV48lKLEInQVRTBTdjiKsn2P7BG7RFBwmKJwgZ
-         c58IfF1SUs6e+6XidKXtPw+gEqeJf3as+um0Ou3s8fMM7xsfptPMiiN/B3hjOz8oif0f
-         tnUA==
-X-Forwarded-Encrypted: i=1; AL+hErEU8HtKCD+l0IAlmTyRCQ/seVKETure90q2h18lnBIWOWwZFI8Y8lJ9QavQAtSMms2IrSwr3V/GsqyXUesYfoo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHNJoYS64gIFB6VZL4FE4h2t1zXg6/N2SESpDl0P6/S64QDLUMY
-	frvJcXAHn/bDGSGf+AB8Uq5YQg8YfrGdJShCqwM+BTTs5RDxkl3ET33XfYcCr+zn+O4=
-X-Gm-Gg: AZFdTZcTFvvFG7kmV1lZvzJL8xXNXS80kenfanOkWAfajaSZZlNHW41WUNvAin3Hg72
-	aZPLmqTMfKhbZMMJaLGjmpzsZ3dctVQAoGgi1+FyQk3VuhGFnu5Cz8olB54KXLf9eftIJ5a5lj7
-	oO/wj98MShLP01kPhtX4u01/u77Qg/XegzrzAGcOnVediUAgmFb6psY864MZTIVFV+8afyqNDRS
-	Uq8p8juyoVdqXEdv2FkuQZzSCZJvfZzO9KZGYLSQkn36fCHk95P9g4pApMCio5g4p0RZiy7y7C5
-	R++rnR+jKoRkpZXp2kiV10MJnmqFw2UrbmAZqbeQPPKCx1Fs5XvBRULaE1XidRkrEADHoMuV/Ib
-	RceLvIJeY+em6a6BhSTsvowncTVTZi3+AV2Hqpl9z6ftuJ5tj1mt02Y7s9WwMBmecHNzoswCLAI
-	XecCUp9aCtWF6EVrych/fFGxyVZu/svg3WxpCkVhzkLjLVRoHbC762pZBfqTN0ZWPsvQIzHZbd4
-	Lq95CsMeFHOEiTbHR8kRrQYTvcpZJ14FwzhpYSLFskcUWrrQSifzC1pwAhsqYcGwsHSXcpJyClZ
-	EXBqIBykdFV4+pCu2PyIxRInZ25R0ufl8Ns0hxtq1EhPVaBOYST479vOO65TsWzuqmUkzCgd1Sp
-	gAssGZF0eWAJYyy0gXWaP/OBeKr/LomAa
-X-Received: by 2002:a05:6214:850c:10b0:926:87e3:d7a5 with SMTP id 6a1803df08f44-92687e3dd87mr122184576d6.1.1798657283850;
-        Wed, 30 Dec 2026 11:01:23 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef15f56sm291699986d6.10.2026.12.30.11.01.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 11:01:23 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xiyvK-00000009xzY-1wYF;
-	Wed, 30 Dec 2026 15:01:22 -0400
-Date: Wed, 30 Dec 2026 15:01:22 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Nandan Desai <nandan.recruit@gmail.com>
-Cc: peterhuewe@gmx.de, jarkko@kernel.org, linux-integrity@vger.kernel.org
-Subject: Re: [PATCH] tpm: Fix use-after-free by delaying character device
- removal
-Message-ID: <20261230190122.GK134039@ziepe.ca>
-References: <20261229044130.2930603-1-nandan.recruit@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gclf66jB
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 31BBE1F000DA;
+	Wed, 30 Dec 2026 19:38:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798659537;
+	bh=hP+XS4I92aKX6h8auxrahO9xjoCn6C69+9eV3kQ4Iqc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Gclf66jBOeND1ucMN2E5n20Ie6JhcOxtEjJZnHWwI2THZE4MaQOumCxcy4/1yD2vT
+	 gOjANnMxbKuzqaEdrlYvFdGN3tL9G9yE3+y0u30HeHrt2FgkGRadksS5qpF3nf/iAS
+	 tYXKL29u/9WZ+mmaURT5XPghsVzB5oxnh9TyDgOkR2qDglpuYlhkovLokAKaBwzH2w
+	 sAo0sgV4n5V1jFB0PHInjrhGvoxtD340nOoNUOkmNpiJrRs2YbC+2+3rnOonTt+t8t
+	 5x/c92bOVq4VY8B1K0OpUrltl/F+3L3q4o5LqSf+36vcY+PXjru1xzEJzebotix6x1
+	 favnLXvr72/rQ==
+Date: Wed, 30 Dec 2026 21:38:54 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Ma Ke <make_ruc2021@163.com>
+Cc: maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
+	chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com,
+	peterhuewe@gmx.de, jgg@ziepe.ca, stefanb@linux.vnet.ibm.com,
+	jason.gunthorpe@obsidianresearch.com, linuxppc-dev@lists.ozlabs.org,
+	linux-integrity@vger.kernel.org, akpm@linux-foundation.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] tpm: ibmvtpm: Fix IRQ and resource leaks on probe
+ failure
+Message-ID: <azVdzvKLS4LytogX@kernel.org>
+References: <20261230120715.1005297-1-make_ruc2021@163.com>
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -103,53 +63,104 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261229044130.2930603-1-nandan.recruit@gmail.com>
+In-Reply-To: <20261230120715.1005297-1-make_ruc2021@163.com>
 
-On Mon, Dec 28, 2026 at 08:41:30PM -0800, Nandan Desai wrote:
-> tpm_del_char_device() calls cdev_device_del() before removing the chip
-> from the idr and draining operations under ops_sem. device_del() then
-> releases devres attached to chip->dev, including the TPM 2.0 command
-> attribute table allocated by tpm2_get_cc_attrs_tbl() with devm_kcalloc().
+On Wed, Dec 30, 2026 at 08:07:15PM +0800, Ma Ke wrote:
+> tpm_ibmvtpm_probe() requests the VIO IRQ and stores ibmvtpm as the
+> handler cookie. If probe fails after request_irq(), the error path
+> jumps to init_irq_cleanup. This happens in vio_enable_interrupts(),
+> the CRQ init/version/RTCE-size commands, or the CRQ response timeout.
+> The cleanup frees CRQ memory and kfree()s ibmvtpm. It does not call
+> free_irq(). The IRQ handler can then run with a dangling pointer.
+> This causes a use-after-free. A failed tpm_chip_register() also
+> returns without running any cleanup.
 > 
-> An operation admitted earlier by tpm_try_get_ops() holds a chip->dev
-> reference and ops_sem for reading. Neither prevents devres release. If
-> the operation is waiting for tpm_mutex while the chip is unbound, it can
-> later read the freed table. An asynchronous /dev/tpmrm0 command queued
-> behind a long-running /dev/tpm0 command reproduces:
+> Route all post-request_irq failures through a new label. This includes
+> tpm_chip_register() failure. The new label calls free_irq() before
+> releasing the CRQ, DMA mapping, RTCE buffer and ibmvtpm. Keep the
+> request_irq() failure path free of free_irq().
 > 
->   BUG: KASAN: slab-use-after-free in tpm2_find_cc+0x10b/0x130
->   Workqueue: tpm_dev_wq tpm_dev_async_work
->   Call Trace:
->    tpm2_find_cc+0x10b/0x130
->    tpm2_prepare_space+0x142/0x8a0
->    tpm_dev_transmit.constprop.0+0x7b/0x260
->    tpm_dev_async_work+0x11c/0x230
->   Allocated by task 1:
->    devm_kmalloc+0x73/0x230
->    tpm2_get_cc_attrs_tbl+0xb7/0x610
->   Freed by task 85:
->    devres_release_all+0x10d/0x190
->    device_del+0x5dc/0xd50
->    cdev_device_del+0x1d/0x100
->    tpm_chip_unregister+0xa1/0x290
+> Fixes: afb5abc262e9 ("tpm: two-phase chip management functions")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ma Ke <make_ruc2021@163.com>
 
-This patch is wrong, the cdev has to be blocked early, like it is.
+Much better.
 
-The bug here is that something has put devm on the cdev. devm should
-only be used on devices that are part of a probed driver. That used to
-be the only thing that worked...
+> ---
+> Changes in v2:
+> - Drop the last sentence as suggested by Jarkko.
+> ---
+>  drivers/char/tpm/tpm_ibmvtpm.c | 22 +++++++++++++++++-----
+>  1 file changed, 17 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/char/tpm/tpm_ibmvtpm.c b/drivers/char/tpm/tpm_ibmvtpm.c
+> index 98e0fea94b59..f0b6d573d5f3 100644
+> --- a/drivers/char/tpm/tpm_ibmvtpm.c
+> +++ b/drivers/char/tpm/tpm_ibmvtpm.c
+> @@ -662,7 +662,7 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+>  	rc = vio_enable_interrupts(vio_dev);
+>  	if (rc) {
+>  		dev_err(dev, "Error %d enabling interrupts\n", rc);
+> -		goto init_irq_cleanup;
+> +		goto free_irq_cleanup;
+>  	}
+>  
+>  	init_waitqueue_head(&ibmvtpm->wq);
+> @@ -675,15 +675,15 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+>  
+>  	rc = ibmvtpm_crq_send_init(ibmvtpm);
+>  	if (rc)
+> -		goto init_irq_cleanup;
+> +		goto free_irq_cleanup;
+>  
+>  	rc = ibmvtpm_crq_get_version(ibmvtpm);
+>  	if (rc)
+> -		goto init_irq_cleanup;
+> +		goto free_irq_cleanup;
+>  
+>  	rc = ibmvtpm_crq_get_rtce_size(ibmvtpm);
+>  	if (rc)
+> -		goto init_irq_cleanup;
+> +		goto free_irq_cleanup;
+>  
+>  	if (!wait_event_timeout(ibmvtpm->crq_queue.wq,
+>  				ibmvtpm->rtce_buf != NULL,
+> @@ -697,7 +697,14 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+>  	if (!strcmp(id->compat, "IBM,vtpm20"))
+>  		chip->flags |= TPM_CHIP_FLAG_TPM2;
+>  
+> -	return tpm_chip_register(chip);
+> +	rc = tpm_chip_register(chip);
+> +	if (rc)
+> +		goto free_irq_cleanup;
+> +
+> +	return 0;
+> +
+> +free_irq_cleanup:
+> +	free_irq(vio_dev->irq, ibmvtpm);
+>  init_irq_cleanup:
+>  	do {
+>  		rc1 = plpar_hcall_norets(H_FREE_CRQ, vio_dev->unit_address);
+> @@ -707,6 +714,11 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+>  			 DMA_BIDIRECTIONAL);
+>  cleanup:
+>  	if (ibmvtpm) {
+> +		if (ibmvtpm->rtce_buf) {
+> +			dma_unmap_single(dev, ibmvtpm->rtce_dma_handle,
+> +					ibmvtpm->rtce_size, DMA_BIDIRECTIONAL);
+> +			kfree(ibmvtpm->rtce_buf);
+> +		}
 
-Looks like it is this:
+Can you explain this part?
 
- chip->cc_attrs_tbl = devm_kcalloc(&chip->dev, 4, nr_commands,
- 				  GFP_KERNEL);
+The commit message addresses only free_irq().
 
-Just get rid of the devm here like James said, the core code can't use
-devm since there are virtual device cases where we don't have a parent
-driver to hang the devm's off. Manually free cc_attrs_tbl in the
-remove function.
 
-An explain it this way in a future commit message, not the AI slop
-about ops_sem.
+>  		if (crq_q->crq_addr)
+>  			free_page((unsigned long)crq_q->crq_addr);
+>  		kfree(ibmvtpm);
+> -- 
+> 2.43.0
+> 
 
-Jason
+Br, Jarkko
