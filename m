@@ -1,55 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798745594;
-	b=Zseb2iKh6J4FD6VflDZ9UwM+J0DqjFSagTMLoU7YXEP5U/CJHyovZrF4SAsP2WxHCJKs
-	 562I6PD5vaP0WAL4gRqPckZAbCMTDpLX9XKZztAl3mk9r2HIEK5H8/TI0Gh7LlWlI9eW/
-	 oP78G5ppEplnZcjQ3jvvbwQ521guXpGgl4oY5wbgxZhOwSfRZv43ReUqy0s8mp95CTZbI
-	 khzFMQmvQGYv3qo1dy/hhsMCIDj9J2MqYCKkUZT0dPY+75cPNmNTG2b4BMQUgHamxGLf5
-	 WGW6PwZTJba3BD/IIkdfHkdKMxtTb7KWL78yik3+dhTqUgiB7JUKELVsUMmoI2Xukdg==
+	t=1798749034;
+	b=iCnbAJ+YAq/Y3BQqnrAou4egB58TQe6R+iEv37+TApYtTZtkpdPpEnNjDReg91YjtJON
+	 qY+k5laRrtsT9KXXar+uce/1oLj6KWhXZw7mmtzAO4lbm7WMNmv9mDbsEVNJt/qAn0mlT
+	 PlF6mDTc/+pEeppOeYju37YmqgvCaJB62q6nEUQWFfot2tkRkT3/d/ShKwQYca2MXnJLB
+	 cwDOjKYBTpq8wTC8L28EizbXUhGYnIDttyMFXz7cjq5i7mn0P24ViC7lSMoSHGZslZHWS
+	 HvIRBZnJ+d9/1fzS9Gy0Y40yW1AhSRsN7j+1BgpnWJ26u24WwhhupSKo2RYVe+Ui27Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798745594;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=8mComv1a/7+eIymEYi48rqqYrpdbNhIXBLPyBYsnjTY=;
-	b=V3gLeYRzAPUHrdNScstG9JiNIfq5dXX48lx4T6HMmyWrdBbijqVXuM2ZTNdOWz9beGbE
-	 PAcJ8D04d7YhjjxtGEl5fUtjyRvHUmlJHrzrGPY9sYflxkhxuy9zaFwSrI1pPeeniVuDj
-	 K/feu1xZp6nXHYHR4WuO71or6CYQK+cVD3P02VpX2YioTgtpm5etJ0Vesxhz5kgHR7ZoQ
-	 NOuUnzAbX5lACmyRmnbq8eKVWsQ0hINAx50xsPyTawcP5wQrfI+PLeP4FesU24607vwP/
-	 zPRlWzQH9k6zOrOU5YOUgnjPv+ewsm6LgRrgiHI453zc6k+t95q3NJ6izzkRAvBqSYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798749034;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=IVgRw1dYiWFt/vGhBl/a0LwYhY9p8YZhNsWPCrIcnY8=;
+	b=AF+fQKpxLcN0KE/EzbHGJ3RuLUwbHIOdnTlMKLOiX3iRDGOVIf3lcHWvzkSEFrrf1cdi
+	 VT2kGFcdBhQ1ThE8z+J7gxfq3bOLMHvPCqT8RkXeHOHY5MffURf5R2M0zzrefWgIu7BV0
+	 tbijJxK2kZ8YxT+2ZBwE5iOVqXF2rXSGh0Kdn/3ay289bvXiO8QXfakgTbzXil8EnwDoC
+	 yMXuD3y9iP5x6K0IEsR6uIvTP1Enn32ey9r6LHKLYcCKl7b7jPXl5yjIuj7ITwal/AZBN
+	 PM16L6b2ievF63jfM+Gl0SQ6U1mx8xBcSWFlwFKFFAyz2f4iMCYfcI1kSl+oWHbTTqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjBS+lci;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qFjYEeZH;
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D9CC606A683
-	for <linux-integrity@vger.kernel.org>; Thu, 31 Dec 2026 19:33:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ED16606A683
+	for <linux-integrity@vger.kernel.org>; Thu, 31 Dec 2026 20:30:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ED16606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjBS+lci
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D95671F000D1
-	for <linux-integrity@vger.kernel.org>; Thu, 31 Dec 2026 19:33:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798745593;
-	bh=8mComv1a/7+eIymEYi48rqqYrpdbNhIXBLPyBYsnjTY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=OjBS+lciRtc51XkyE7l3AZh5/katRMrll4aBEWbCaMD9ZWX/a7+MFfKk/jQrUN7pk
-	 xiK1vnDkv3kgGEgOM61ZA9KfKpCt/4oi3TvyuH1+Y9gbcnEgawTkYbscsQ9IcbjclS
-	 NriiEhNHEP0U/SnA6P17gw6j++3lC18zITkrW2a77Qjk5aqiH+xY9NetzKSOWiJoes
-	 rAWF8OfLy9UVeuunZdtZ/GxVTeuXZoztWEfmEJLKx9vkPSTIfMGLj2U+eJF+puekBV
-	 +1ZvIJ6y3FKaEfQGC/OrVwLnt5u4+K7hsbPadRIof0nT1oNwXrpsVjAJNNk9nYipGT
-	 0haB5kMcqo7aw==
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c56afafd76so7253611e87.0
-        for <linux-integrity@vger.kernel.org>; Thu, 31 Dec 2026 11:33:13 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH1h2RkK82+WHXi40XZxu6XOLh/2Yqp9p8JGDVqMYEbzIoj6hyoybNwLhdesibxrNCzHRR0EhedwN+7t1s8MlM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGzdlqJKlK/y75k65qoS8eM3lDIIJ7xg5imCFlCMVBeh0GAE/tm
-	uwR7kyPI34G2HYaWwyZky6B9gvhPtrLgG2Y00pJ+VCecsU5jvktsHuQiGO7sYjsSaqR5M93hb/g
-	pVbzNv6fhQHx1vwgUkCDAJb5FIN4/woI=
-X-Received: by 2002:a05:6512:b07:b0:5c7:53f2:4985 with SMTP id
- 2adb3069b0e04-5c753f24aebmr1763505e87.7.1798745592255; Thu, 31 Dec 2026
- 11:33:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qFjYEeZH
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso4353214a12.0
+        for <linux-integrity@vger.kernel.org>; Thu, 31 Dec 2026 12:30:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798749033; x=1799353833; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IVgRw1dYiWFt/vGhBl/a0LwYhY9p8YZhNsWPCrIcnY8=;
+        b=qFjYEeZHQCWuYaqrz60uL6liV7uTdqA7UP+DBGWARIW2OKRn17TKv35kPU5Sw77jB+
+         EMediBhXnMmeFtqoEESpebfv+ago6mDfEz32v12hHGuFcWyI2RlJ+1EvsAAVYGiS83vw
+         X21+jVDIhA7aKKriWJHgaXBYXdTcEtwUQ2yf3QInrEltfhNEvv6A3jOC6V1pjF26gwHx
+         jWPA4bffZCILkQt/O6IQGnUGUAqY3zLA8z6e2MthL0jZkEe4XGGdgjLZydMJjm2KOSdp
+         /ciH/WtO6RvUL5FG3z7VPQ0RvYFRrOEKvgzS9lDw/cIsjMOyhN7W5GA5c5zQaNHYhRVw
+         AYUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798749033; x=1799353833;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IVgRw1dYiWFt/vGhBl/a0LwYhY9p8YZhNsWPCrIcnY8=;
+        b=0secTqAoy8TXHn+nJq9BNJMpcUJLHIlnX0IrelHTonadNgY5SBaROXF+yULZ9jVWwk
+         tkQOd4Y+NAG//yrbOwEGXT1zMPJdg4vXJPS8GarV3A80IYGyDe+ebLrMRLy1tptaVh7R
+         xRupghrE4JcCsX/IvXRCzTHFPgR+mPCuVvk0TUVdD+whzUSFJLjeMFs9CqiP6MFGjwim
+         iOVx9dj9pflGk/vijc7zqKoKzqyPlnHDt/JbWNi4EEZprtBX+dNQys5SSR9F/aL504nQ
+         2PNTvD8FWinw5RTFVo1nmEHErF8KfOvhyU9AgVCj7umBXTFQnffQVpbB3c193Ec/CoD8
+         zjVg==
+X-Forwarded-Encrypted: i=1; AL+hErH2Seks3B6mg2togavWQwUCDAcXTlFOFp9WT6ONSZXWsxSRxkv62vJ6rQZm8quV/73FCcV5OeHwV8w3IN7G4oI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFrvo2P27/y1TFC2r0X8A4+xG92ZNuSWz/vVNMRI6i8lGi44/kP
+	17p8Tp+/G5yvY1XHdCbdFouvoXCLdi6KBo6DrAcjOGqte5oZCZG//IrJ
+X-Gm-Gg: AZFdTZcpUGXWEI/BlYFUeA5jgbluTMMlsUh4Apq8VNrJ5q3uaeIRlVUXwY9gKuyzpNR
+	rqPFDn4zFrgJ4giE5qu1hxLwOGqulkUl+8LSs5g/LeQvLYAhnxwGcLmO1NEyLYoieiHabDH7PA+
+	Nl4ei/YjuXBio3CsS9jhnejkL30udGS8vC3IVqfQ/Y1xr8/UcgsCsUvaFIECbms+waiOSjqVI3h
+	idQo9cjt7PCBkc91q8mPam8hAqoVozt6ba/tnSMd76lgWt6IfiJXzlJtodjfAVo2efGEBI3H+SV
+	yOSnFvuFUIbr5QM9MXll7ULos8xRUQ+zcw82MohPucN4dwkCQUx7rKSUVFXrh5WG0p/xMLp3TuJ
+	4OlgF/rbehC4qPB+081lMJbh4HEnKL4O6NvZfI62Yw2IhJ5CgaRPB408qL/Hl+9uZo8NYT1NMwl
+	P2gRUrhuNK6iPHzC9Ea5CFPVpFKtpDAuQM7byLRJvH6GORI7HwZ3SV7LPMHJOUZrGjjT/Tj7gFI
+	JsNWlSX2sxqY7zLZjlFYEGSICeQdYpnQbPsS3WqwYi0rJeeSWtrGW1WEkSpnD5F163rUiZCeBb7
+	IPyPvCCAGmHdrPenYGFpjbRqrn0/hr7ZB2mI
+X-Received: by 2002:a17:90a:ec87:b0:3bb:e710:32f9 with SMTP id 98e67ed59e1d1-3bbe710343dmr20238711a91.27.1798749032783;
+        Thu, 31 Dec 2026 12:30:32 -0800 (PST)
+Received: from dell ([82.117.226.23])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb91874e2sm16769313a91.7.2026.12.31.12.30.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 12:30:32 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Peter Huewe <peterhuewe@gmx.de>,
+	Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>,
+	linux-integrity@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] tpm_tis_core: free the IRQ before flushing free_irq_work
+Date: Fri,  1 Jan 2027 04:30:27 +0800
+Message-ID: <20261231203027.3227386-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -59,112 +96,38 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CA+WDs20cUSM48PMf5yFuEpot1-Mz6v3FDpCkpnuj7nMSSrUagw@mail.gmail.com>
- <ayr0ZezQFInyqjLb@kernel.org> <CA+WDs22wgKgT3D2XN6JF54RY43R_qKh0WAQThGrddjAA-LPDgQ@mail.gmail.com>
- <aysuYwNC4RNZ8VVR@kernel.org> <CAJZ5v0ipvau+qJ-ievph_+rGDstAn5X_tbcwqU0tebFWh9L1Xw@mail.gmail.com>
- <azRe543QHs_DKaTv@kernel.org>
-In-Reply-To: <azRe543QHs_DKaTv@kernel.org>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Thu, 31 Dec 2026 20:32:59 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0hSegFvrhgruX_o1iXAg5=uFc=v+0WYXi-V1YcspU85Dg@mail.gmail.com>
-X-Gm-Features: Aa3M54qu4ywLOMt9xam7ng4yWopcJO0ZTFo6LwWk-ai-A72nWvdTTVizgPXacP8
-Message-ID: <CAJZ5v0hSegFvrhgruX_o1iXAg5=uFc=v+0WYXi-V1YcspU85Dg@mail.gmail.com>
-Subject: Re: [REGRESSION] tpm_crb: missing /dev/tpm0 on MSFT0101 with _CID
- PNP0C31 after platform_driver conversion
-To: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, Brian Cardozo Unrein <cardozounreinbrian@gmail.com>, 
-	Peter Huewe <peterhuewe@gmx.de>, linux-acpi@vger.kernel.org, 
-	linux-integrity@vger.kernel.org, regressions@lists.linux.dev, 
-	Thorsten Leemhuis <linux@leemhuis.info>, Jason Gunthorpe <jgg@ziepe.ca>, Len Brown <lenb@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 30, 2026 at 2:31=E2=80=AFAM Jarkko Sakkinen <jarkko@kernel.org>=
- wrote:
->
-> On Wed, Dec 23, 2026 at 08:06:07PM +0100, Rafael J. Wysocki (Intel) wrote=
-:
-> > On Wed, Dec 23, 2026 at 3:13=E2=80=AFAM Jarkko Sakkinen <jarkko@kernel.=
-org> wrote:
-> > >
-> > > On Tue, Dec 22, 2026 at 09:49:36PM -0300, Brian Cardozo Unrein wrote:
-> > > > Sorry about the previous email, English is not my first language so=
- I
-> > > > used an LLM to write it. Here is a short summary translated from
-> > > > Spanish:
-> > > >
-> > > > On 6.18.66-2-cachyos-lts my TPM 2.0 (Intel PTT) works and creates
-> > > > /dev/tpm0. On 7.3.x (and Arch 7.3.6-arch1-2) /dev/tpm0 is missing a=
-nd
-> > > > there is nothing from tpm_crb in dmesg, so I can't use the
-> > > > linux-cachyos-eac kernel (eac-setup fails with no TPM 2.0 found).
-> > > >
-> > > > My hardware is a Gigabyte H110M-H (BIOS F28a, i5-7600) with Intel P=
-TT
-> > > > enabled. In sysfs, MSFT0101:00 has hid MSFT0101 and cid PNP0C31, an=
-d
-> >
-> > If PNP0C31 is listed by _CID, acpi_pnp_handler will prevent a platform
-> > device from being created for the device object in question.
-> >
-> > There are a few different things that can be done to work around this
-> > issue, but I'd prefer to start with adding a list of device IDs for
-> > which there is a known platform driver in the tree, including MSFT0101
-> > for starters, to acpi_pnp.c and making acpi_pnp_attach() return false
-> > if the given device matches that list.
-> >
-> > I rather won't be able to get to that before Jan 10 though.
-> >
-> > > > points to pnp0/00:00 with no driver. Booting with pnpacpi=3Doff sti=
-ll
-> > > > doesn't create /dev/tpm0.
-> >
-> > Definitely a mistake.  The attached (untested) patch should at least
-> > make this work.
-> >
-> > > > Other users on Intel 100-series boards (H110/Z170) reported the sam=
-e
-> > > > thing in my CachyOS issue:
-> > > > https://github.com/CachyOS/linux-cachyos/issues/1200
->
-> > From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-> > Subject: [PATCH] ACPI: PNP: Do not use acpi_pnp_handler unnecessarily
-> >
-> > Do not build acpi_pnp.c if CONFIG_PNP is unset and do not add
-> > acpi_pnp_handler in acpi_pnp_init() if pnpacpi_disabled is set.
-> >
-> > Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-> > ---
-> >  drivers/acpi/Makefile   |    2 +-
-> >  drivers/acpi/acpi_pnp.c |    3 +++
-> >  2 files changed, 4 insertions(+), 1 deletion(-)
-> >
-> > --- a/drivers/acpi/Makefile
-> > +++ b/drivers/acpi/Makefile
-> > @@ -51,7 +51,7 @@ acpi-$(CONFIG_PCI)          +=3D pci_root.o pci_li
-> >  obj-$(CONFIG_ACPI_MCFG)              +=3D pci_mcfg.o
-> >  acpi-y                               +=3D acpi_apd.o
-> >  acpi-y                               +=3D acpi_platform.o
-> > -acpi-y                               +=3D acpi_pnp.o
-> > +acpi-$(CONFIG_PNP)           +=3D acpi_pnp.o
-> >  acpi-y                               +=3D power.o
-> >  acpi-y                               +=3D event.o
-> >  acpi-y                               +=3D evged.o
-> > --- a/drivers/acpi/acpi_pnp.c
-> > +++ b/drivers/acpi/acpi_pnp.c
-> > @@ -359,5 +359,8 @@ EXPORT_SYMBOL_GPL(acpi_is_pnp_device);
-> >
-> >  void __init acpi_pnp_init(void)
-> >  {
-> > +     if (pnpacpi_disabled)
-> > +             return;
-> > +
-> >       acpi_scan_add_handler(&acpi_pnp_handler);
-> >  }
->
-> LGTM, are you planning to send this to LKML, or?
+tpm_tis_remove() flushes priv->free_irq_work but leaves the shared IRQ
+registered until devres teardown.  An IRQ arriving after the flush can
+schedule free_irq_work again, and the work item then runs after the
+caller has freed priv/chip, dereferencing freed memory.
 
-Posted:
+Free the IRQ with devm_free_irq() before flushing the work item so no new
+work can be scheduled.
 
-https://lore.kernel.org/linux-acpi/13049360.O9o76ZdvQC@rafael.j.wysocki/T/#=
-u
+Fixes: 481c2d14627d ("tpm,tpm_tis: Disable interrupts after 1000 unhandled IRQs")
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+---
+ drivers/char/tpm/tpm_tis_core.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/char/tpm/tpm_tis_core.c b/drivers/char/tpm/tpm_tis_core.c
+index 143ef16..43d64a6 100644
+--- a/drivers/char/tpm/tpm_tis_core.c
++++ b/drivers/char/tpm/tpm_tis_core.c
+@@ -1047,6 +1047,10 @@ void tpm_tis_remove(struct tpm_chip *chip)
+ 		interrupt = 0;
+ 
+ 	tpm_tis_write32(priv, reg, ~TPM_GLOBAL_INT_ENABLE & interrupt);
++	if (priv->irq) {
++		devm_free_irq(chip->dev.parent, priv->irq, chip);
++		priv->irq = 0;
++	}
+ 	if (priv->free_irq_work.func)
+ 		flush_work(&priv->free_irq_work);
+ 
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+-- 
+2.53.0
+
