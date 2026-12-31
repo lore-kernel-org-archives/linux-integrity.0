@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659538;
-	b=Z0QDLOJ9AnlsPhidG9tRbNMGhgAsB0mmfBZbugK7BBpVChI829LBTg5ZJOR6CLR8IP8C
-	 /JV5Y6PxC12SjCfS/mDB1ZvSe8rdfvGZ/LVFTCdeZXjtd32W6KJ/O6IW7l0klPA2904k6
-	 o8fWsJ2YpTZTo97U2wliaqrWmsHYgw9bPczWiRC8GskYt1eunYGoAHqwGqODfghEKGmKx
-	 6SP76OI0qGLeKIKiP0+piAzMaEo9g+c3QRmKmuNQf0kdFn5wqxjQtqP/XHMudgW7hx+2r
-	 yG0TjETQ3feYqFYh0eotcOC2aYw28lRcEN6tB1n1rnN+87xeYWS6uo2gVrvz1dBKa4w==
+	t=1798745594;
+	b=Zseb2iKh6J4FD6VflDZ9UwM+J0DqjFSagTMLoU7YXEP5U/CJHyovZrF4SAsP2WxHCJKs
+	 562I6PD5vaP0WAL4gRqPckZAbCMTDpLX9XKZztAl3mk9r2HIEK5H8/TI0Gh7LlWlI9eW/
+	 oP78G5ppEplnZcjQ3jvvbwQ521guXpGgl4oY5wbgxZhOwSfRZv43ReUqy0s8mp95CTZbI
+	 khzFMQmvQGYv3qo1dy/hhsMCIDj9J2MqYCKkUZT0dPY+75cPNmNTG2b4BMQUgHamxGLf5
+	 WGW6PwZTJba3BD/IIkdfHkdKMxtTb7KWL78yik3+dhTqUgiB7JUKELVsUMmoI2Xukdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659538;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hP+XS4I92aKX6h8auxrahO9xjoCn6C69+9eV3kQ4Iqc=;
-	b=nbtHg0vG8qYv0YI/GaWOmofbhMIa3sfCVCrB+Bdotul1ky6Cls7JItRMVNB1H34kfvHd
-	 BlYDkvqBvHCGrP2QvM+puLxGA1rnda4zBEXj0YGXHHn9/x7E15MNNEPQvCCNVN/R/3ktN
-	 mMzxoxf7s1bsU0YgYf3h5e1L1FbhJhO/b9Noc269UBBagUThZ40jv95G7Epv4wNhNy0tw
-	 e82Z29BIbe3tW9a7crMah3aCxQUhFKxdhPXUNLO5ykzArP6YUk4aZp96TsAhAbIpysYhI
-	 k2PtoEUDTBiNb1WUhzv69z9imYfrFZ6nks0eCtT1xfc/D+5c3aRO7sgOSG2dTmj8p+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798745594;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=8mComv1a/7+eIymEYi48rqqYrpdbNhIXBLPyBYsnjTY=;
+	b=V3gLeYRzAPUHrdNScstG9JiNIfq5dXX48lx4T6HMmyWrdBbijqVXuM2ZTNdOWz9beGbE
+	 PAcJ8D04d7YhjjxtGEl5fUtjyRvHUmlJHrzrGPY9sYflxkhxuy9zaFwSrI1pPeeniVuDj
+	 K/feu1xZp6nXHYHR4WuO71or6CYQK+cVD3P02VpX2YioTgtpm5etJ0Vesxhz5kgHR7ZoQ
+	 NOuUnzAbX5lACmyRmnbq8eKVWsQ0hINAx50xsPyTawcP5wQrfI+PLeP4FesU24607vwP/
+	 zPRlWzQH9k6zOrOU5YOUgnjPv+ewsm6LgRrgiHI453zc6k+t95q3NJ6izzkRAvBqSYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gclf66jB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjBS+lci;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 6E044606A31F;
-	Wed, 30 Dec 2026 19:38:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D9CC606A683
+	for <linux-integrity@vger.kernel.org>; Thu, 31 Dec 2026 19:33:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gclf66jB
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 31BBE1F000DA;
-	Wed, 30 Dec 2026 19:38:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjBS+lci
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D95671F000D1
+	for <linux-integrity@vger.kernel.org>; Thu, 31 Dec 2026 19:33:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659537;
-	bh=hP+XS4I92aKX6h8auxrahO9xjoCn6C69+9eV3kQ4Iqc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Gclf66jBOeND1ucMN2E5n20Ie6JhcOxtEjJZnHWwI2THZE4MaQOumCxcy4/1yD2vT
-	 gOjANnMxbKuzqaEdrlYvFdGN3tL9G9yE3+y0u30HeHrt2FgkGRadksS5qpF3nf/iAS
-	 tYXKL29u/9WZ+mmaURT5XPghsVzB5oxnh9TyDgOkR2qDglpuYlhkovLokAKaBwzH2w
-	 sAo0sgV4n5V1jFB0PHInjrhGvoxtD340nOoNUOkmNpiJrRs2YbC+2+3rnOonTt+t8t
-	 5x/c92bOVq4VY8B1K0OpUrltl/F+3L3q4o5LqSf+36vcY+PXjru1xzEJzebotix6x1
-	 favnLXvr72/rQ==
-Date: Wed, 30 Dec 2026 21:38:54 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Ma Ke <make_ruc2021@163.com>
-Cc: maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
-	chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com,
-	peterhuewe@gmx.de, jgg@ziepe.ca, stefanb@linux.vnet.ibm.com,
-	jason.gunthorpe@obsidianresearch.com, linuxppc-dev@lists.ozlabs.org,
-	linux-integrity@vger.kernel.org, akpm@linux-foundation.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] tpm: ibmvtpm: Fix IRQ and resource leaks on probe
- failure
-Message-ID: <azVdzvKLS4LytogX@kernel.org>
-References: <20261230120715.1005297-1-make_ruc2021@163.com>
+	s=k20260515; t=1798745593;
+	bh=8mComv1a/7+eIymEYi48rqqYrpdbNhIXBLPyBYsnjTY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=OjBS+lciRtc51XkyE7l3AZh5/katRMrll4aBEWbCaMD9ZWX/a7+MFfKk/jQrUN7pk
+	 xiK1vnDkv3kgGEgOM61ZA9KfKpCt/4oi3TvyuH1+Y9gbcnEgawTkYbscsQ9IcbjclS
+	 NriiEhNHEP0U/SnA6P17gw6j++3lC18zITkrW2a77Qjk5aqiH+xY9NetzKSOWiJoes
+	 rAWF8OfLy9UVeuunZdtZ/GxVTeuXZoztWEfmEJLKx9vkPSTIfMGLj2U+eJF+puekBV
+	 +1ZvIJ6y3FKaEfQGC/OrVwLnt5u4+K7hsbPadRIof0nT1oNwXrpsVjAJNNk9nYipGT
+	 0haB5kMcqo7aw==
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c56afafd76so7253611e87.0
+        for <linux-integrity@vger.kernel.org>; Thu, 31 Dec 2026 11:33:13 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH1h2RkK82+WHXi40XZxu6XOLh/2Yqp9p8JGDVqMYEbzIoj6hyoybNwLhdesibxrNCzHRR0EhedwN+7t1s8MlM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGzdlqJKlK/y75k65qoS8eM3lDIIJ7xg5imCFlCMVBeh0GAE/tm
+	uwR7kyPI34G2HYaWwyZky6B9gvhPtrLgG2Y00pJ+VCecsU5jvktsHuQiGO7sYjsSaqR5M93hb/g
+	pVbzNv6fhQHx1vwgUkCDAJb5FIN4/woI=
+X-Received: by 2002:a05:6512:b07:b0:5c7:53f2:4985 with SMTP id
+ 2adb3069b0e04-5c753f24aebmr1763505e87.7.1798745592255; Thu, 31 Dec 2026
+ 11:33:12 -0800 (PST)
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -61,106 +59,112 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261230120715.1005297-1-make_ruc2021@163.com>
+References: <CA+WDs20cUSM48PMf5yFuEpot1-Mz6v3FDpCkpnuj7nMSSrUagw@mail.gmail.com>
+ <ayr0ZezQFInyqjLb@kernel.org> <CA+WDs22wgKgT3D2XN6JF54RY43R_qKh0WAQThGrddjAA-LPDgQ@mail.gmail.com>
+ <aysuYwNC4RNZ8VVR@kernel.org> <CAJZ5v0ipvau+qJ-ievph_+rGDstAn5X_tbcwqU0tebFWh9L1Xw@mail.gmail.com>
+ <azRe543QHs_DKaTv@kernel.org>
+In-Reply-To: <azRe543QHs_DKaTv@kernel.org>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Thu, 31 Dec 2026 20:32:59 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0hSegFvrhgruX_o1iXAg5=uFc=v+0WYXi-V1YcspU85Dg@mail.gmail.com>
+X-Gm-Features: Aa3M54qu4ywLOMt9xam7ng4yWopcJO0ZTFo6LwWk-ai-A72nWvdTTVizgPXacP8
+Message-ID: <CAJZ5v0hSegFvrhgruX_o1iXAg5=uFc=v+0WYXi-V1YcspU85Dg@mail.gmail.com>
+Subject: Re: [REGRESSION] tpm_crb: missing /dev/tpm0 on MSFT0101 with _CID
+ PNP0C31 after platform_driver conversion
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, Brian Cardozo Unrein <cardozounreinbrian@gmail.com>, 
+	Peter Huewe <peterhuewe@gmx.de>, linux-acpi@vger.kernel.org, 
+	linux-integrity@vger.kernel.org, regressions@lists.linux.dev, 
+	Thorsten Leemhuis <linux@leemhuis.info>, Jason Gunthorpe <jgg@ziepe.ca>, Len Brown <lenb@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 30, 2026 at 08:07:15PM +0800, Ma Ke wrote:
-> tpm_ibmvtpm_probe() requests the VIO IRQ and stores ibmvtpm as the
-> handler cookie. If probe fails after request_irq(), the error path
-> jumps to init_irq_cleanup. This happens in vio_enable_interrupts(),
-> the CRQ init/version/RTCE-size commands, or the CRQ response timeout.
-> The cleanup frees CRQ memory and kfree()s ibmvtpm. It does not call
-> free_irq(). The IRQ handler can then run with a dangling pointer.
-> This causes a use-after-free. A failed tpm_chip_register() also
-> returns without running any cleanup.
-> 
-> Route all post-request_irq failures through a new label. This includes
-> tpm_chip_register() failure. The new label calls free_irq() before
-> releasing the CRQ, DMA mapping, RTCE buffer and ibmvtpm. Keep the
-> request_irq() failure path free of free_irq().
-> 
-> Fixes: afb5abc262e9 ("tpm: two-phase chip management functions")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ma Ke <make_ruc2021@163.com>
+On Wed, Dec 30, 2026 at 2:31=E2=80=AFAM Jarkko Sakkinen <jarkko@kernel.org>=
+ wrote:
+>
+> On Wed, Dec 23, 2026 at 08:06:07PM +0100, Rafael J. Wysocki (Intel) wrote=
+:
+> > On Wed, Dec 23, 2026 at 3:13=E2=80=AFAM Jarkko Sakkinen <jarkko@kernel.=
+org> wrote:
+> > >
+> > > On Tue, Dec 22, 2026 at 09:49:36PM -0300, Brian Cardozo Unrein wrote:
+> > > > Sorry about the previous email, English is not my first language so=
+ I
+> > > > used an LLM to write it. Here is a short summary translated from
+> > > > Spanish:
+> > > >
+> > > > On 6.18.66-2-cachyos-lts my TPM 2.0 (Intel PTT) works and creates
+> > > > /dev/tpm0. On 7.3.x (and Arch 7.3.6-arch1-2) /dev/tpm0 is missing a=
+nd
+> > > > there is nothing from tpm_crb in dmesg, so I can't use the
+> > > > linux-cachyos-eac kernel (eac-setup fails with no TPM 2.0 found).
+> > > >
+> > > > My hardware is a Gigabyte H110M-H (BIOS F28a, i5-7600) with Intel P=
+TT
+> > > > enabled. In sysfs, MSFT0101:00 has hid MSFT0101 and cid PNP0C31, an=
+d
+> >
+> > If PNP0C31 is listed by _CID, acpi_pnp_handler will prevent a platform
+> > device from being created for the device object in question.
+> >
+> > There are a few different things that can be done to work around this
+> > issue, but I'd prefer to start with adding a list of device IDs for
+> > which there is a known platform driver in the tree, including MSFT0101
+> > for starters, to acpi_pnp.c and making acpi_pnp_attach() return false
+> > if the given device matches that list.
+> >
+> > I rather won't be able to get to that before Jan 10 though.
+> >
+> > > > points to pnp0/00:00 with no driver. Booting with pnpacpi=3Doff sti=
+ll
+> > > > doesn't create /dev/tpm0.
+> >
+> > Definitely a mistake.  The attached (untested) patch should at least
+> > make this work.
+> >
+> > > > Other users on Intel 100-series boards (H110/Z170) reported the sam=
+e
+> > > > thing in my CachyOS issue:
+> > > > https://github.com/CachyOS/linux-cachyos/issues/1200
+>
+> > From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+> > Subject: [PATCH] ACPI: PNP: Do not use acpi_pnp_handler unnecessarily
+> >
+> > Do not build acpi_pnp.c if CONFIG_PNP is unset and do not add
+> > acpi_pnp_handler in acpi_pnp_init() if pnpacpi_disabled is set.
+> >
+> > Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+> > ---
+> >  drivers/acpi/Makefile   |    2 +-
+> >  drivers/acpi/acpi_pnp.c |    3 +++
+> >  2 files changed, 4 insertions(+), 1 deletion(-)
+> >
+> > --- a/drivers/acpi/Makefile
+> > +++ b/drivers/acpi/Makefile
+> > @@ -51,7 +51,7 @@ acpi-$(CONFIG_PCI)          +=3D pci_root.o pci_li
+> >  obj-$(CONFIG_ACPI_MCFG)              +=3D pci_mcfg.o
+> >  acpi-y                               +=3D acpi_apd.o
+> >  acpi-y                               +=3D acpi_platform.o
+> > -acpi-y                               +=3D acpi_pnp.o
+> > +acpi-$(CONFIG_PNP)           +=3D acpi_pnp.o
+> >  acpi-y                               +=3D power.o
+> >  acpi-y                               +=3D event.o
+> >  acpi-y                               +=3D evged.o
+> > --- a/drivers/acpi/acpi_pnp.c
+> > +++ b/drivers/acpi/acpi_pnp.c
+> > @@ -359,5 +359,8 @@ EXPORT_SYMBOL_GPL(acpi_is_pnp_device);
+> >
+> >  void __init acpi_pnp_init(void)
+> >  {
+> > +     if (pnpacpi_disabled)
+> > +             return;
+> > +
+> >       acpi_scan_add_handler(&acpi_pnp_handler);
+> >  }
+>
+> LGTM, are you planning to send this to LKML, or?
 
-Much better.
+Posted:
 
-> ---
-> Changes in v2:
-> - Drop the last sentence as suggested by Jarkko.
-> ---
->  drivers/char/tpm/tpm_ibmvtpm.c | 22 +++++++++++++++++-----
->  1 file changed, 17 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/char/tpm/tpm_ibmvtpm.c b/drivers/char/tpm/tpm_ibmvtpm.c
-> index 98e0fea94b59..f0b6d573d5f3 100644
-> --- a/drivers/char/tpm/tpm_ibmvtpm.c
-> +++ b/drivers/char/tpm/tpm_ibmvtpm.c
-> @@ -662,7 +662,7 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
->  	rc = vio_enable_interrupts(vio_dev);
->  	if (rc) {
->  		dev_err(dev, "Error %d enabling interrupts\n", rc);
-> -		goto init_irq_cleanup;
-> +		goto free_irq_cleanup;
->  	}
->  
->  	init_waitqueue_head(&ibmvtpm->wq);
-> @@ -675,15 +675,15 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
->  
->  	rc = ibmvtpm_crq_send_init(ibmvtpm);
->  	if (rc)
-> -		goto init_irq_cleanup;
-> +		goto free_irq_cleanup;
->  
->  	rc = ibmvtpm_crq_get_version(ibmvtpm);
->  	if (rc)
-> -		goto init_irq_cleanup;
-> +		goto free_irq_cleanup;
->  
->  	rc = ibmvtpm_crq_get_rtce_size(ibmvtpm);
->  	if (rc)
-> -		goto init_irq_cleanup;
-> +		goto free_irq_cleanup;
->  
->  	if (!wait_event_timeout(ibmvtpm->crq_queue.wq,
->  				ibmvtpm->rtce_buf != NULL,
-> @@ -697,7 +697,14 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
->  	if (!strcmp(id->compat, "IBM,vtpm20"))
->  		chip->flags |= TPM_CHIP_FLAG_TPM2;
->  
-> -	return tpm_chip_register(chip);
-> +	rc = tpm_chip_register(chip);
-> +	if (rc)
-> +		goto free_irq_cleanup;
-> +
-> +	return 0;
-> +
-> +free_irq_cleanup:
-> +	free_irq(vio_dev->irq, ibmvtpm);
->  init_irq_cleanup:
->  	do {
->  		rc1 = plpar_hcall_norets(H_FREE_CRQ, vio_dev->unit_address);
-> @@ -707,6 +714,11 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
->  			 DMA_BIDIRECTIONAL);
->  cleanup:
->  	if (ibmvtpm) {
-> +		if (ibmvtpm->rtce_buf) {
-> +			dma_unmap_single(dev, ibmvtpm->rtce_dma_handle,
-> +					ibmvtpm->rtce_size, DMA_BIDIRECTIONAL);
-> +			kfree(ibmvtpm->rtce_buf);
-> +		}
-
-Can you explain this part?
-
-The commit message addresses only free_irq().
-
-
->  		if (crq_q->crq_addr)
->  			free_page((unsigned long)crq_q->crq_addr);
->  		kfree(ibmvtpm);
-> -- 
-> 2.43.0
-> 
-
-Br, Jarkko
+https://lore.kernel.org/linux-acpi/13049360.O9o76ZdvQC@rafael.j.wysocki/T/#=
+u
