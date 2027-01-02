@@ -1,60 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798820653;
-	b=sQJOirIKKBzfRr5b2btIn3H+2jDGvH7kmHZZuXI9XXuJVakyzmiYdDRqnT6EHLCjqloK
-	 z7VWw/SFFOO/9s3Dug4xf/QlCVnjeHVaczLXLPD2DRwwVCqQpW7B7piKI1Hnno5mYXP/y
-	 KZ4e8qyzXxuGn1AfbsgdfeZdCJqmmYn/xmDovTNVW1QE7w1T1ZEIaYBStPBbXKYpjf7ZV
-	 zWJoVyB4EtYjWHUEP1Xl2ouDVR+3scJsyRW9knv4QzTzfK4tNdmEjSmQiS8D44f24K+E4
-	 QeMV2xcyGTFGgj8GKLRdKPbEJR3+8HbccuyZ7afaxqNyr5/2aeI//lpWjyOT3NcVAbw==
+	t=1798863511;
+	b=qrS+au9i/z0NzrrZydwQshLn1cN6biSK3KnIBJKAkVjgK81rGjKmNaRiNCxDGRVnlOK/
+	 bYIfDZT4QAxBd8a8Rgm8rj8CysTvWZGnBQln+K7mVge/RK/DSOVuptatzjyHx+2dFA9Ac
+	 rij5oroudD0ic5m61V7+tEB20tN+PXMIfJdsz/lOrU4vdjbjjdSkbsv6wblE/Wlv0PbR8
+	 lL81yGmnEbvdOvUooIQJ6VQL83QDc7/BCSHL6yxRjZnWq1RnkFbYkoc6xGN5+i3TnAyfi
+	 YcyM2Sk8DZK7q170R0vmSKGKarqubZK+hi2UBaxPGIyxeHvF++XfDDHs74CAKGtRWMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798820653;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=pHHZWPT/L6sTTEffJzbBAoytmkrrYNgk9kF0f4ktYqE=;
-	b=I1cLmI7egCJhi1xJh3z3ff7MU4XfYC6xWLyBsPow5CYpR6Y63NqJ4voGfX2zqLmd9d6L
-	 4LNURmyuKvCIK9s/NI3eSrVrhi15/ki5dqqNkTSflAqEEoGO0cs4apObdGBU/zVXAHybg
-	 drTKnGwy4WcZV4EB6U43mB7AThZt0SQRhcJ5dA3EgvHn+e1JQ2eBXM009CP0YdEQbeB/o
-	 3Wn9AoFIu6KkP2eEJJYueDnyWK7vbafqI1n9tgu25QxeLqusUYJlkvViZkAyey/fAk5nk
-	 eotGPujzzIbvKcn2+1aYAdAbPA8j7r23qLjb1JucB12ZvK7VmK678yTnG5yIu+tLnEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798863511;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ZSkm6TOjdQpkbTyIDLd2nKv7/32G44+N5j7ExipZfuE=;
+	b=TZsjowNrccD97om+ftmouRtELUOkJEKICVBfkou525MA5NKXdyrF9SzLpKmHQcKB/N+C
+	 ixSQE8E+peqM6/TNPLj9286I0iYdffbV2tZ0v0KroiU6MG1R/b1JOpDJedmJC/c4jNlNt
+	 Sjbn4V1gKdHakskvyjeyavHFrqJYFj5BTZJHIPxuyryLRLK7qUCis6IJoae7PMbfIwb58
+	 8Bf0dGxmVnU/W7EBRETMkkX3foLMnIhyaLVG+3rYWsVLdpjvLyDV6I84V1tLqk5/CgGEw
+	 18FrGU/GpOXEpzziBf9WvpHO138jujTxAgBmzf/soFl7BKGhMbLzc+eJFcPoV5hxd4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=h4T2Vufr;
-	arc=none smtp.remote-ip=185.70.43.22
-Received: from mail-4322.protonmail.ch (mail-4322.protonmail.ch [185.70.43.22])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZWjzZ1BW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D94C8606A31F;
-	Fri,  1 Jan 2027 16:24:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D94C8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 36F9E606A31F;
+	Sat,  2 Jan 2027 04:18:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=h4T2Vufr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798820651; x=1799079851;
-	bh=pHHZWPT/L6sTTEffJzbBAoytmkrrYNgk9kF0f4ktYqE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=h4T2VufrWhtv1KkId8CQYtYl0P6PAWBu/sdP4DuOVg/sd3XtpDBeGD14zL4MjkwBp
-	 Aq8gNFOyJXz+QSv5E1utNZrS8eHZksHpHsjP4buCpOeGHol9XgHWVtKkRtHlWCH43B
-	 cD7EpL+tHQuhIEa/q1B7MhYvJ6jYit2/Rr67mlJYzHaZbIOf6QljoIHqC6X/hb68+E
-	 e0gVVwigk4Ai/25e3r6F//Fv+5cK+nyJPF5xpVFIH7aANMvR6RBVGSGxWX5cWActCE
-	 U62bpXCsS1s1uGihBVzFa5h8YqglMtsXRos9olErE8CRQQeFM5+gsNdypr02m5PtjR
-	 rQEjpjQNGKLyA==
-Date: Fri, 01 Jan 2027 16:24:03 +0000
-To: Mimi Zohar <zohar@linux.ibm.com>, Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
-From: Ryan Prinz <rc4d5a@protonmail.com>
-Cc: Ryan Prinz <rc4d5a@protonmail.com>, David Howells <dhowells@redhat.com>, Eric Snowberg <eric.snowberg@oracle.com>, keyrings@vger.kernel.org, linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH v5 2/2] ima: Fix blacklist fail-open for ML-DSA modsigns
-Message-ID: <20270101162336.93537-2-rc4d5a@protonmail.com>
-In-Reply-To: <20270101162336.93537-1-rc4d5a@protonmail.com>
-References: <20270101162336.93537-1-rc4d5a@protonmail.com>
-Feedback-ID: 190731814:user:proton
-X-Pm-Message-ID: 808e0f626bffbef62b4f701df996a57f2c9a22bd
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZWjzZ1BW
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8B1411F000C4;
+	Sat,  2 Jan 2027 04:18:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798863510;
+	bh=ZSkm6TOjdQpkbTyIDLd2nKv7/32G44+N5j7ExipZfuE=;
+	h=From:To:Cc:Subject:Date;
+	b=ZWjzZ1BWOJmSLmGq7/POzE0z8qc/oQLtWPnskFozEpm/ZRkD8PK4WSj79IIhuAGhV
+	 9RQtyGZp5kJL0laQrZBKkU1tIwuV+XMQ49z+dj0vHPPbIMygWW0KesJMqlBxo5clF+
+	 nJsOscerdTyrNA2eYL28GAI6XRFXycYItHEhgBOzPDNB/7E4/1h0fxUmLNJKlptXzq
+	 w8jufXlhj/aQvfMjfGjGKlLh6ftq/CtZZJlkL8s25SMhRslfcZkCKUjcfJBnCW7EwW
+	 zfm5V22nkCAv0USoUQXhCUkyx93YrzyH+iw4Mxk1v+8E8b8YQk4xrHFW9QM7+K74bF
+	 Po+VNFy/SQXOA==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: linux-integrity@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	keyrings@vger.kernel.org,
+	linux-afs@lists.infradead.org,
+	linux-cifs@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-nfs@vger.kernel.org,
+	linux-nvme@lists.infradead.org,
+	linux-s390@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	netdev@vger.kernel.org,
+	samba-technical@lists.samba.org,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Anna Schumaker <anna@kernel.org>,
+	Benjamin Coddington <bcodding@hammerspace.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Christoph Hellwig <hch@lst.de>,
+	David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	James Morris <jmorris@namei.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Keith Busch <kbusch@kernel.org>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	=?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Simon Horman <horms@kernel.org>,
+	Sumit Garg <sumit.garg@kernel.org>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Tom Talpey <tom@talpey.com>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH v11 00/15] KEYS: Drop key_type_dead
+Date: Sat,  2 Jan 2027 06:18:08 +0200
+Message-ID: <20270102041823.1606873-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-integrity@vger.kernel.org
 List-Id: <linux-integrity.vger.kernel.org>
 List-Post: <mailto:linux-integrity@vger.kernel.org>
@@ -64,165 +102,291 @@ List-Unsubscribe: <mailto:linux-integrity+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-integrity+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-ima_collect_modsig() asks pkcs7_get_digest() for the digest of the
-signed content but ignores its return code.  The return code is -EINVAL
-for an ML-DSA modsig without authenticatedAttrs -- the content is signed
-directly and no intermediate digest exists -- and -EBADMSG for
-multi-signer messages.  modsig->digest stays NULL.
+When a module unregisters a key type, the garbage collector makes several
+passes over the serial tree to find live keys of that type, change their
+type to key_type_dead and destroy their payloads.
 
-ima_check_blacklist() then calls is_binary_blacklisted(NULL, 0), which
-builds the key description "bin:"; no blacklist entry can match it.
-Hash-based revocation therefore fails open for ML-DSA modsigns: a module
-whose payload hash is on the system blacklist still passes the blacklist
-check, and no blacklisted-hash measurement entry can be produced.
-Appraisal and signature verification themselves are unaffected.
+Let keys and keyring restrictions pin the module that provides their key
+type. This prevents module unload while the type is in use and removes
+the need for key_type_dead.
 
-Fix by hashing the detached payload directly with ima_hash_algo when
-pkcs7_get_digest() returns -EINVAL -- the case where no content digest
-exists by design.  ima_collect_modsig() has already stripped the
-appended signature, so the buffer it holds is exactly the data the
-blacklist entries cover.  The .blacklist entries must be generated in
-the algorithm IMA is configured to appraise with; a list generated in
-any other algorithm cannot match, and the check fails open.
+Release cached keys before module unload. Where keys can outlive their
+users, move the key type into a separate module so that the keys do not
+pin the client module.
 
-Every other pkcs7_get_digest() error (-EBADMSG, -ENOMEM, -ENOPKG,
--EKEYREJECTED) now discards the modsig, so appraisal fails closed
-instead of running a blacklist check against a digest in an algorithm
-the message never committed to.  This also changes the d-modsig
-template field: for modsigns without a content digest, IMA now records
-the payload digest under ima_hash_algo where it previously recorded
-nothing.
+CHANGES
+=======
 
-Fixes: f3eccecd782d ("pkcs7: Allow the signing algo to do whatever digestio=
-n it wants itself")
-Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
----
+v11:
+- Replaced the dedicated key_gc workqueue with system_dfl_long_wq, as a
+  serial tree scan can occupy a per-CPU worker for seconds. Dropped the
+  Reviewed-by and Tested-by tags of Guicai Ma from the rewritten patch.
+- Made the keyring_index workqueue unbound.
+- Revoked the authorisation key also after a failed request-key upcall.
+  This replaces the pass over authorisation keys and the two additional
+  RCU barriers in key_gc_flush().
+- Changed key_gc_flush() to collect all requested key types in one pass,
+  starting with the keys already detached by the collector. Dropped the
+  nested keyring teardown and serialized flushes with a single mutex.
+- Placed the allocation and final put counters on separate cache lines
+  and skipped both for permanent key types.
+- Moved the NFSv4 idmap key types into a separate module. The idmap
+  cache now survives the last unmount and is released on module exit.
+- Dropped the calling task's cached idmap key on every NFSv4 server
+  teardown, not only when the client is freed.
+- Fixed an authorisation key reference leak on failure to prepare a
+  legacy idmap upcall.
+- Skipped clearing the SMB caches when neither key type is in use.
+- Removed an unused include from s390/cert_store.
+- Added missing includes to nvme-keyring (kernel test robot).
+
+v10:
+- Pinned the module from key_type_lookup() to key_type_put() so that
+  callbacks such as preparse() cannot race with module exit.
+- Moved the GC request flags to a separate cache line and batched
+  counter updates for consecutive keys of the same type.
+- Moved keyring index teardown to a separate workqueue and dropped the
+  GC locks between chunks of the serial tree scan.
+- Reaped the requested key types first in key_gc_flush(). Limited
+  nested keyring teardown to the keyring search depth.
+- Drained request-key authorisation keys and the RCU callbacks that
+  release the target key and credentials after an upcall.
+- Dropped the calling task's cached key before decrementing the NFSv4
+  client or SMB session count. Rechecked the count before flushing.
+
+v9:
+- Split the quota fix out of the s390 patch and moved both fixes to the
+  start of the series. The quota update now holds a keyring reference
+  to prevent a double refund.
+- Avoided queueing another GC pass when one is already pending.
+- Changed key_gc_flush() to accept multiple key types and serialize
+  flushes per type. It now reaps keyrings first and waits for index
+  cleanup.
+- Limited last-user cache clearing to unloadable NFSv4 and SMB modules
+  and moved GC flushes outside the cache and session mutexes.
+- Distinguished -EPERM from an uninitialized s390 certificate store.
+- Detached the device from Turris signing keys on unbind.
+- Added cleanup of the trusted key type on TEE driver registration
+  failure.
+- Hid key types from lookup until module initialization completes.
+- Flushed pending keys in unregister_key_type().
+- Reserved the former 'D' column in /proc/keys.
+
+v8:
+- Updated the series for the switch from assoc_array to rhashtable.
+- Rebased on next-20261210.
+- Updated the keygcbench results.
+- Checked KEY_FLAG_USER_ALIVE before reading keyring restrictions in
+  key_gc_flush() to avoid racing with restriction changes (Guicai Ma).
+- Protected the restriction reference drop on keyring allocation failure
+  with RCU. In unregister_key_type(), wait for outstanding RCU readers
+  before warning about a nonzero key count (Guicai Ma).
+- Unlinked the s390 cert_store keyring from its parent before invalidating
+  it so that GC cannot remove the link first (Anastasia Eskova).
+- Refunded link quota in keyring_gc() when removing invalidated keys
+  (Anastasia Eskova). After 50 invalidations, an empty keyring no longer
+  accounts for an extra 200 bytes.
+
+v7:
+- Renamed the patch set to "keys: Drop key_type_dead".
+- Dropped the three KEYS: trusted TEE fixes merged in v7.4-rc5.
+- Reordered the dedicated key_gc workqueue (now WQ_PERCPU without
+  WQ_MEM_RECLAIM) and chunked key_garbage_collector() patches to the
+  front of the series.
+- Filtered key_gc_flush() by struct key_type (including keyring
+  restrictions) and serialized flushes in a single bounded pass.
+- Deferred NFSv4 and SMB client last-user cache clearing to work items so
+  client and noreclaim demux paths do not block on synchronize_rcu().
+- Split nvme_tls_psk_key_type into nvme-psk-key.ko, flushed key GC on
+  turris-signing-key release, and moved TEE key-type unregistration to
+  trusted_tee_exit().
+- Hardened rxrpc, s390/cert_store, and KEYS core module reference release
+  and dead-keytype cleanup based on pre-review findings.
+
+v6:
+- Split "KEYS: trusted: TEE: Synchronize session lifetime" into two
+  patches:
+  1. "KEYS: trusted: Update static calls before init"
+  2. "KEYS: trusted: TEE: Synchronize session lifetime"
+  No actual code changes.
+
 v5:
- - Resending unchanged together with a reworked patch 1/2 (Tested-by
-   tag added).
+- Moved TEE session lifetime synchronization before suppression of the
+  sysfs bind attributes.
+- Released conn->key in rxrpc_process_event() on failure of
+  init_connection_security().
+- Updated Documentation/networking/rxrpc.rst to reference
+  net/rxrpc/security.c instead of net/rxrpc/server_key.c.
+- Stored the delay-adjusted reap timestamp in gc->end in
+  key_garbage_collector() instead of recording unadjusted key->expiry and
+  adding key_gc_delay a second time.
 
 v4:
- - Restrict the fallback to -EINVAL, the case where no content digest
-   exists by design; every other error now discards the modsig and
-   fails closed.  (Sashiko's automated review.)
- - Note the d-modsig measurement change in the commit message.
- - Update the ima_collect_modsig() kernel-doc and the
-   ima_collect_measurement() caller comment to match the new return
-   contract.
+- Replaced WARN_ON() around fallible keyring_clear() in CIFS idmap and
+  SPNEGO cache-clearing helpers with pr_warn_ratelimited().
+- Moved key garbage collection from the shared events workqueue onto a
+  dedicated WQ_MEM_RECLAIM | WQ_PERCPU workqueue (key_gc), allocated in
+  key_init(), so WQ_MEM_RECLAIM workers (nfsiod/cifsiod) and reclaim paths
+  can flush key GC safely.
 
 v3:
- - Fail closed when hashing the detached payload fails, rather than
-   returning true with a NULL digest.
- - Note the provisioning constraint on the .blacklist algorithm.
- - Keep the fallback on every pkcs7_get_digest() error: in each one no
-   content digest was exported, so the detached payload hash is the only
-   digest available for the blacklist check.
+- Split dns_resolver and rxrpc key types into dedicated provider modules
+  (dns_resolver_key.ko and rxrpc_keys.ko) instead of client refcounting,
+  so cached or retained keys do not pin dns_resolver.ko or rxrpc.ko.
+- Dropped the standalone nvme-keyring fix as it was picked up by the
+  subsystem maintainers.
+- Hardened key_gc_flush() to serialize against chunked key_gc_work
+  continuations, and fixed a restriction module reference leak on failed
+  keyring instantiation.
 
 v2:
- - Hash the detached payload in ima_collect_modsig() rather than
-   reusing iint->ima_hash.
+- Adapted the client subsystems to module pinning.
 
-Verified dynamically in QEMU with an IMA-enabled kernel
-(CONFIG_IMA_APPRAISE_MODSIG=3Dy, ima_hash=3Dsha256), a detached ML-DSA-65
-modsig without authenticatedAttrs, and the payload's sha256 compiled
-into the system blacklist.  finit_module() of the modsigned file is
-denied at the blacklist check, and a blacklisted-hash entry carrying
-the payload digest appears in the measurement list; appraisal never
-runs for that file.  The same file with a modified payload passes the
-blacklist check and fails later at signature verification.  Repeating
-the same test on a pre-fix build of the same tree:
-is_binary_blacklisted() ran over no digest, the blacklisted module was
-denied only later at signature verification, and no blacklisted-hash
-entry was produced.
+VERSIONS
+========
 
-AI Disclosure: An AI assistant was used to assist with the analysis
-and testing. I have verified the issue, the fix, and the test results
-myself and take responsibility for this contribution, per
-Documentation/process/coding-assistants.rst.
+- v10:
+  https://lore.kernel.org/r/20261221000657.335245-1-jarkko@kernel.org/
+- v9:
+  https://lore.kernel.org/r/20261220200308.2963925-1-jarkko@kernel.org/
+- v8:
+  https://lore.kernel.org/r/20261212225653.4053928-1-jarkko@kernel.org/
+- v7:
+  https://lore.kernel.org/r/20261129170543.2915157-1-jarkko@kernel.org/
+- v6:
+  https://lore.kernel.org/r/20261112040242.247168-1-jarkko@kernel.org/
+- v5:
+  https://lore.kernel.org/r/20261108222719.304712-1-jarkko@kernel.org/
+- v4:
+  https://lore.kernel.org/r/20261107131512.3603168-1-jarkko@kernel.org/
+- v3:
+  https://lore.kernel.org/r/20261105005311.804098-1-jarkko@kernel.org/
+- v2:
+  https://lore.kernel.org/r/20261103030226.2685251-1-jarkko@kernel.org/
 
- security/integrity/ima/ima_api.c    |  3 ++-
- security/integrity/ima/ima_modsig.c | 27 ++++++++++++++++++++++++++-
- 2 files changed, 28 insertions(+), 2 deletions(-)
+Cc: keyrings@vger.kernel.org
+Cc: linux-afs@lists.infradead.org
+Cc: linux-cifs@vger.kernel.org
+Cc: linux-doc@vger.kernel.org
+Cc: linux-integrity@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-nfs@vger.kernel.org
+Cc: linux-nvme@lists.infradead.org
+Cc: linux-s390@vger.kernel.org
+Cc: linux-security-module@vger.kernel.org
+Cc: netdev@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Anna Schumaker <anna@kernel.org>
+Cc: Benjamin Coddington <bcodding@hammerspace.com>
+Cc: Bharath SM <bharathsm@microsoft.com>
+Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: Christoph Hellwig <hch@lst.de>
+Cc: David Howells <dhowells@redhat.com>
+Cc: "David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>
+Cc: Heiko Carstens <hca@linux.ibm.com>
+Cc: Jakub Kicinski <kuba@kernel.org>
+Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
+Cc: James Morris <jmorris@namei.org>
+Cc: Jens Axboe <axboe@kernel.dk>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Keith Busch <kbusch@kernel.org>
+Cc: Marc Dionne <marc.dionne@auristor.com>
+Cc: Marek Behún <kabel@kernel.org>
+Cc: Mimi Zohar <zohar@linux.ibm.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Paolo Abeni <pabeni@redhat.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: Sagi Grimberg <sagi@grimberg.me>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Shyam Prasad N <sprasad@microsoft.com>
+Cc: Simon Horman <horms@kernel.org>
+Cc: Sumit Garg <sumit.garg@kernel.org>
+Cc: Sven Schnelle <svens@linux.ibm.com>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Trond Myklebust <trondmy@kernel.org>
+Cc: Vasily Gorbik <gor@linux.ibm.com>
+Cc: Willem de Bruijn <willemb@google.com>
 
-diff --git i/security/integrity/ima/ima_api.c w/security/integrity/ima/ima_=
-api.c
-index 8aa419565c7b..d719ce0a299b 100644
---- i/security/integrity/ima/ima_api.c
-+++ w/security/integrity/ima/ima_api.c
-@@ -262,7 +262,8 @@ int ima_collect_measurement(struct ima_iint_cache *iint=
-, struct file *file,
- =09/*
- =09 * Always collect the modsig, because IMA might have already collected
- =09 * the file digest without collecting the modsig in a previous
--=09 * measurement rule.
-+=09 * measurement rule.  A false return also covers digest-collection
-+=09 * failures, which discard the modsig.
- =09 */
- =09if (modsig && *modsig && !ima_collect_modsig(*modsig, buf, size)) {
- =09=09ima_free_modsig(*modsig);
-diff --git i/security/integrity/ima/ima_modsig.c w/security/integrity/ima/i=
-ma_modsig.c
-index e640a9a53508..24b55c6426fc 100644
---- i/security/integrity/ima/ima_modsig.c
-+++ w/security/integrity/ima/ima_modsig.c
-@@ -23,6 +23,7 @@ struct modsig {
- =09/* This digest will go in the 'd-modsig' field of the IMA template. */
- =09const u8 *digest;
- =09u32 digest_size;
-+=09struct ima_max_digest_data payload_hash;
-=20
- =09/*
- =09 * This is what will go to the measurement list if the template require=
-s
-@@ -98,8 +99,12 @@ int ima_read_modsig(enum ima_hooks func, const void *buf=
-, loff_t buf_len,
-  * calculates a separate one for signature verification.
-  *
-  * Digest export is best-effort; not all signatures expose a single digest=
-.
-+ * When no digest can be exported (-EINVAL), the detached payload is hashe=
-d
-+ * with ima_hash_algo instead.  Every other error discards the modsig: the
-+ * caller treats the file as unsigned.
-  *
-- * Return: true if the file data was supplied, false otherwise.
-+ * Return: true if the file data was supplied and a digest is available,
-+ * false otherwise.
-  */
- bool ima_collect_modsig(struct modsig *modsig, const void *buf, loff_t siz=
-e)
- {
-@@ -118,6 +123,26 @@ bool ima_collect_modsig(struct modsig *modsig, const v=
-oid *buf, loff_t size)
- =09/* Ask the PKCS7 code to calculate the file hash. */
- =09rc =3D pkcs7_get_digest(modsig->pkcs7_msg, &modsig->digest,
- =09=09=09      &modsig->digest_size, &modsig->hash_algo);
-+=09if (!rc)
-+=09=09return true;
-+=09if (rc !=3D -EINVAL)
-+=09=09return false;
-+
-+=09/*
-+=09 * -EINVAL: no content digest exists by design -- ML-DSA without
-+=09 * authenticatedAttrs signs the data directly.  Hash the detached
-+=09 * payload with ima_hash_algo so the blacklist check still has a
-+=09 * digest to compare; fail closed if hashing itself fails.
-+=09 */
-+=09modsig->payload_hash.hdr.algo =3D ima_hash_algo;
-+=09modsig->payload_hash.hdr.length =3D hash_digest_size[ima_hash_algo];
-+=09if (ima_calc_buffer_hash(buf, size,
-+=09=09=09=09 container_of(&modsig->payload_hash.hdr,
-+=09=09=09=09=09      struct ima_digest_data, hdr)))
-+=09=09return false;
-+=09modsig->hash_algo =3D modsig->payload_hash.hdr.algo;
-+=09modsig->digest_size =3D modsig->payload_hash.hdr.length;
-+=09modsig->digest =3D modsig->payload_hash.digest;
-=20
- =09return true;
- }
---=20
-2.51.2
+Jarkko Sakkinen (15):
+  KEYS: Refund quota for links removed by keyring_gc()
+  rxrpc: Release conn->key when init_connection_security() fails
+  KEYS: Run garbage collection on system_dfl_long_wq
+  KEYS: key_garbage_collector(): process in chunks
+  KEYS: Add key_gc_flush() for draining RCU callbacks
+  dns_resolver: Move the key type into a separate module
+  NFSv4: Move idmap key types into a separate module
+  smb: client: Clear idmap/SPNEGO caches when the last session is
+    unloaded
+  s390/cert_store: Start tracking subsystem keys
+  rxrpc: Move key types to their own module
+  nvme-keyring: Move the PSK key type into a separate module
+  platform/cznic: turris-signing-key: Flush key GC on key release
+  KEYS: trusted: Unregister key type on module exit in TEE backend
+  KEYS: Pin the backing kernel module for a key type
+  KEYS: Remove key_type_dead
+
+ Documentation/networking/dns_resolver.rst   |   8 +-
+ Documentation/networking/rxrpc.rst          |   2 +-
+ Documentation/security/keys/core.rst        |  36 +-
+ arch/s390/kernel/cert_store.c               | 191 ++++----
+ drivers/nvme/common/Kconfig                 |   9 +-
+ drivers/nvme/common/Makefile                |   2 +
+ drivers/nvme/common/keyring.c               |  65 +--
+ drivers/nvme/common/psk_key.c               |  74 +++
+ drivers/platform/cznic/turris-signing-key.c |  24 +-
+ fs/nfs/Makefile                             |   2 +-
+ fs/nfs/nfs4client.c                         |   1 +
+ fs/nfs/nfs4idmap.c                          |  79 +---
+ fs/nfs/nfs4idmap.h                          |  11 +
+ fs/nfs/nfs4idmap_keys.c                     |  72 +++
+ fs/smb/client/cifs_spnego.c                 |   6 +
+ fs/smb/client/cifsacl.c                     |   8 +-
+ fs/smb/client/cifsfs.c                      |   4 +
+ fs/smb/client/cifsproto.h                   |  11 +
+ fs/smb/client/misc.c                        |  58 ++-
+ include/linux/key-type.h                    |  16 +-
+ include/linux/key.h                         |  15 +-
+ include/linux/nvme-keyring.h                |   4 +
+ net/Makefile                                |   4 +-
+ net/dns_resolver/Kconfig                    |  15 +
+ net/dns_resolver/Makefile                   |   4 +-
+ net/dns_resolver/dns_key.c                  |  65 +--
+ net/dns_resolver/dns_query.c                |  64 +++
+ net/dns_resolver/internal.h                 |   7 -
+ net/rxrpc/Kconfig                           |  20 +
+ net/rxrpc/Makefile                          |   7 +-
+ net/rxrpc/af_rxrpc.c                        |  19 +-
+ net/rxrpc/ar-internal.h                     |  53 +--
+ net/rxrpc/conn_event.c                      |   7 +-
+ net/rxrpc/key.c                             | 128 ++---
+ net/rxrpc/proc.c                            |   6 +-
+ net/rxrpc/rxgk.c                            |  69 +--
+ net/rxrpc/rxkad.c                           |  47 --
+ net/rxrpc/security.c                        | 185 ++++++++
+ net/rxrpc/server_key.c                      | 260 ++++++-----
+ security/keys/gc.c                          | 487 ++++++++++++--------
+ security/keys/internal.h                    |  22 +-
+ security/keys/key.c                         | 267 +++++------
+ security/keys/keyring.c                     |  95 ++--
+ security/keys/permission.c                  |   7 +-
+ security/keys/proc.c                        |   2 +-
+ security/keys/request_key.c                 |  21 +-
+ security/keys/trusted-keys/trusted_tee.c    |  30 +-
+ 47 files changed, 1477 insertions(+), 1112 deletions(-)
+ create mode 100644 drivers/nvme/common/psk_key.c
+ create mode 100644 fs/nfs/nfs4idmap_keys.c
+
+
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+--
+2.47.3
 
