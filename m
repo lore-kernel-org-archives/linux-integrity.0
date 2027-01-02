@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798894278;
-	b=gNvE02Ky/wqAzP6ZOttioZ/grqBkQ/8V6A2HaSXzeS/3shMTP1WluVtrUeKuYm2nRAy8
-	 Qf0Zgt7spahvBQKp4hLxwN/8GG6fWHA+5VJ0aTyxTbYLOiLH0uhf7AI3Dldpxozb5GvCJ
-	 vTDvne52ZVpkjRAFqVKweOSh+Lpb8eYaq9lkAJquEY3dzQoOK4AvDoolrUEawqZ/1Xv+D
-	 pXTC8oziY6Zlxtm9UqjhI87KCIAFhYEI8oxSBbe/Q86lvmMaiQDvfHOFrAOgvYQ5kmnTC
-	 nz17BFYW5Swusb4lRWWc4qQVGI8eVlGz0GTmQ52pJjPpVLLMWCSmZlMjW9GPsHf/JIg==
+	t=1798894273;
+	b=PanJ/aAWKnGCXtNSoWzxq0gkSgDL/CVWePwwZLpekUH+uHTHXHtWSERNy9+V3hD2Dqpc
+	 qVCunRWACBBZUVRBplPF7F2uhlBtMbr9Ta46LFjsBPPT54Bp0LWjif2mipTpuBWh2jclz
+	 pfQYCZjaW8jDWwbCh0dNLhM7K12YTpIfGpN52YBMLVyaOOIF+PkZF6ifOGcyf0znOgBRY
+	 YESHcz15qlTU0acAB0xDGHE6wRqpPVpyYivEC+ITR7OlHmINFCoF28Pwvj/Ovkle6HfIl
+	 8E9UsKPqO+FYjs1DtKpp93MnZcunRACXUdKhOVsa3I59Szag+gRAQP9VwZsvdkTiO1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798894278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798894273;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=uzcKbLoz+V299EHMTAEdv0Hj++Jn/jghesCnM9Y2r2w=;
-	b=fgRDyprDKn6wEM8uAXLqisG+Sq0J2aND48VZXTc/b19AYH9tPdrmnGxIn+QZosWEKgDs
-	 dEXrXktoYqcqXW0OcCmEDjhblHn7GZf+stQ1ZxS+9h2yydNyo9Uv3DLaDSDhmvamk28E2
-	 UOklm5XqmYK/KSZ+BouRyzzQpkXmh9P2WWWDYogcBtR3MULKreUS51AabFiod4plB+TIQ
-	 S0XkkNFZ3Qwc1Ym4hVsLmAkYaNl/XGqe3vq5CjNe2kvumQjjXZOidh4V0ctstwyuIqXV6
-	 QfLNUEc+aLrfI5o1jubqOAup3ZXTkzgsQr2hz+jzYIMuJFZUYIsKZZPIZ3/du8dhpXQ==
+	bh=kPNp9L+aXVouwIUZdv5JHum2x7l1M5dgvc/Dzk8/YfM=;
+	b=PEHKtSFtaD9OG0UvQCX3Zw+AGrI+PLVLFez/HQR93YzlbbCdubCjWuXxN25H77n7WCwH
+	 7Dxog/m/4h6gJFC2NBWXTKJUk8O1w9DlfY9XUSTlDRgl2VVfB1KVI8456hqnYKzHvhVOv
+	 5W4FHyzjUVwvt6ITgKPkFFNtQcLzLEcTh8ZpLQ3C6O41I9ENMkgKe5E7PVjfQj5EEd2OQ
+	 BjGgV80PGo6AEJR7NI59A//u0mlCOz54YJC+3OqnIaOghybocW1c2QcXbB9eBfPFr4SoN
+	 UWQ1Bn5oDSZqdcrYWn5h38er7Ft+SGVzB70cuSVxn7rj2vKFt1aeeTXSsF5Rv0wtBsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RK+LbIMf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kk1ZwWi7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EB554606A31F;
-	Sat,  2 Jan 2027 12:51:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9E76A606A683;
+	Sat,  2 Jan 2027 12:51:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RK+LbIMf
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E7E391F000CA;
-	Sat,  2 Jan 2027 12:51:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kk1ZwWi7
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id F1C771F000D1;
+	Sat,  2 Jan 2027 12:51:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798894277;
-	bh=uzcKbLoz+V299EHMTAEdv0Hj++Jn/jghesCnM9Y2r2w=;
+	s=k20260515; t=1798894273;
+	bh=kPNp9L+aXVouwIUZdv5JHum2x7l1M5dgvc/Dzk8/YfM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RK+LbIMf+fm9t3fnsDn0vSoDVk6LHasKl8Xhh5kPm0eZafprQEDs86cYdcgR0QJnM
-	 0Xi5CFsIqvWcvI02XFtYtsKLMvGPwL8yD4KMy6NFGOQ7Q+iqyrRuSijElkRrnQ+1/P
-	 LdUJiU2eKt8FupzdrcQmrgDu6uL8WMjMj0xRjyTcHkJqwXjcW++jVd3eZfvsXpm/KM
-	 0vqF9ni4dbJBpOYd0mt5E4cNbZY2GYdwReVzSIPFNf6BFXf8Xw7sMaXKavFj1KDkWR
-	 2lOX18M8pIp+X7+obZuAS9/EC0XwsqZ094m0vTafcQyakfIBmMxnoKUk5txRJUTDnk
-	 TPPzbjbQNx1Aw==
+	b=Kk1ZwWi7s5pf/jB7s9X+tAqz6MkfTnKWYiwmV+GPfM3gpAaMm+JmmTenmikxv298G
+	 ulInpemfCMRpJUqZB6P6JRwa0k5HWwBvRCtzams6asUmr838nngN/wBZ2PLlf93h46
+	 R6chsKp+C/TZRu8rbkExSAz910bO0wqjCNjpMEkr0eeqz5AVcYUHtegrNy2Z6yAoLt
+	 twYzaK99ypplZpE5ikUbq2cPXYv05dsTVA0rlsvxRzURRC0f/TqardZgoes1vkmW0s
+	 wiVJQ/ouEwPi9fSS0yQJmrd8LRt3xrTfRxFKVO7Jq+Cth+2kUtKr8zuiHRfClMD8ia
+	 BKcvbPgAsSFQA==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -59,9 +59,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Paul Moore <paul@paul-moore.com>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Stefan Berger <stefanb@linux.ibm.com>
-Subject: [PATCH RFC v6 10/10] tpm: vtpm_proxy: Register tpm0 synchronously in vtpm_module_init()
-Date: Sat,  2 Jan 2027 14:50:27 +0200
-Message-ID: <20270102125027.2306243-11-jarkko@kernel.org>
+Subject: [PATCH RFC v6 09/10] x86/efi: Reserve the pages allocated by efi_vtpm_proxy_load()
+Date: Sat,  2 Jan 2027 14:50:26 +0200
+Message-ID: <20270102125027.2306243-10-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20270102125027.2306243-1-jarkko@kernel.org>
 References: <20270102125027.2306243-1-jarkko@kernel.org>
@@ -76,314 +76,218 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Queuing proxy_dev->work from vtpm_module_init() would allow ima_init()
-to call tpm_default_chip() before tpm_chip_register() finishes.
+The kernel can reuse EFI_LOADER_DATA pages before vtpm_module_init()
+runs. These pages hold the TPM 2.0 emulator, a statically linked 64-bit
+ELF executable.
 
-Copy the statically linked 64-bit ELF executable from table->data to
-/vtpm_proxy on ramfs. Start the TPM 2.0 emulator with the file descriptor
-from vtpm_proxy_create_device() as fd 0. Call tpm_chip_register()
-synchronously.
+Reserve the pages containing struct linux_efi_vtpm_proxy and its data in
+two steps:
 
-Release the server file with __fput_sync(). If the emulator has already
-exited, fput() would keep a dead tpm0 registered until PID 1 returns to
-user mode, after init_ima().
+1. validate_vtpm_proxy() checks the table in efi_init(), as efi_init()
+   unmaps the EFI memory map when runtime services are disabled.
+2. efi_vtpm_proxy_reserve() calls memblock_reserve_kern() right after
+   e820__memblock_setup(). By then the E820 table has been trimmed, e.g.
+   by mtrr_trim_uncached_memory(), and .brk has been reserved, so pages
+   outside the direct map and overlaps with .brk are refused.
+
+Refuse a table below 1 MiB. reserve_real_mode() reserves that range
+permanently, but the driver would release the pages to the page allocator.
+
+Refuse the table when SME is active. The EFI stub writes it before memory
+encryption is enabled, so the kernel would read garbage through its
+encrypted mappings.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- Documentation/admin-guide/efi-stub.rst        |  31 +++-
- .../admin-guide/kernel-parameters.txt         |   9 +
- drivers/char/tpm/Kconfig                      |  14 ++
- drivers/char/tpm/tpm_vtpm_proxy.c             | 162 +++++++++++++++++-
- 4 files changed, 212 insertions(+), 4 deletions(-)
+ arch/x86/include/asm/efi.h  |  6 +++
+ arch/x86/kernel/setup.c     |  1 +
+ arch/x86/platform/efi/efi.c | 96 +++++++++++++++++++++++++++++++++++++
+ include/linux/efi.h         |  7 +++
+ 4 files changed, 110 insertions(+)
 
-diff --git a/Documentation/admin-guide/efi-stub.rst b/Documentation/admin-guide/efi-stub.rst
-index f8e7407698bd..6722c88d3817 100644
---- a/Documentation/admin-guide/efi-stub.rst
-+++ b/Documentation/admin-guide/efi-stub.rst
-@@ -51,9 +51,7 @@ The "initrd=" option
- --------------------
- 
- Like most boot loaders, the EFI stub allows the user to specify
--multiple initrd files using the "initrd=" option. This is the only EFI
--stub-specific command line parameter, everything else is passed to the
--kernel when it boots.
-+multiple initrd files using the "initrd=" option.
- 
- The path to the initrd file must be an absolute path from the
- beginning of the ESP, relative path names do not work. Also, the path
-@@ -83,6 +81,33 @@ is passed to bzImage.efi.
-    It is also possible to provide an initrd using a Linux-specific UEFI
-    protocol at boot time. See :ref:`pe-coff-entry-point` for details.
- 
-+The "vtpm_proxy_elf=" option
-+----------------------------
-+
-+On x86-64, a test kernel built with ``CONFIG_TCG_VTPM_PROXY_EFI=y`` can
-+start a TPM 2.0 emulator before IMA looks up the default TPM. Boot the
-+kernel through its EFI PE entry point with Secure Boot disabled and no
-+other TPM. For example::
-+
-+    fs0:\> bzImage.efi vtpm_proxy_elf=\EFI\Linux\vtpm_proxy
-+
-+Supply an absolute ASCII path on the same volume as the kernel. If the
-+option is repeated, the last path is used. The emulator must be a
-+statically linked 64-bit ELF executable for x86-64 no larger than 16 MiB.
-+It runs as UID 0 without capabilities, has a private ramfs root and
-+receives the read/write vTPM proxy server file descriptor as fd 0. It must
-+handle SetLocality and TPM 2.0 commands without opening ``/dev/vtpmx``. No
-+initramfs is required.
-+
-+Use a trusted emulator and boot volume. IMA cannot measure the emulator
-+before it starts. Its PCRs do not reflect firmware measurements. Check
-+that the emulator registered as ``tpm0`` before using the IMA results.
-+
-+The EFI stub stops the boot if it cannot load the file. Boot continues
-+without the emulator if AMD Secure Memory Encryption (SME) is active, or
-+if the kernel cannot execute the emulator or register the TPM within ten
-+seconds.
-+
- The "dtb=" option
- -----------------
- 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 5a93e125b70e..e02714202a7a 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -8612,6 +8612,15 @@ Kernel parameters
- 	vt.underline=	[VT] Default color for underlined text; 0-15.
- 			Default: 3 = cyan.
- 
-+	vtpm_proxy_elf=	[X86-64,EFI,TPM,EARLY]
-+			Format: <path>
-+			Absolute path to a TPM 2.0 emulator on the EFI volume
-+			holding the kernel. The EFI stub loads it, and the
-+			kernel registers it as tpm0 before IMA initializes.
-+			For testing only. Requires Secure Boot to be disabled
-+			and CONFIG_TCG_VTPM_PROXY_EFI=y.
-+			See Documentation/admin-guide/efi-stub.rst.
-+
- 	watchdog timers	[HW,WDT] For information on watchdog timers,
- 			see Documentation/watchdog/watchdog-parameters.rst
- 			or other driver-specific files in the
-diff --git a/drivers/char/tpm/Kconfig b/drivers/char/tpm/Kconfig
-index 35aff3003a32..9ee6e5bffa4e 100644
---- a/drivers/char/tpm/Kconfig
-+++ b/drivers/char/tpm/Kconfig
-@@ -237,6 +237,20 @@ config TCG_VTPM_PROXY
- 	  /dev/vtpmX and a server-side file descriptor on which the vTPM
- 	  can receive commands.
- 
-+config TCG_VTPM_PROXY_EFI
-+	bool "Start a vTPM proxy emulator from the EFI System Partition for testing"
-+	depends on TCG_VTPM_PROXY=y && X86_64 && EFI_STUB && DEBUG_KERNEL
-+	depends on BINFMT_ELF && !STATIC_USERMODEHELPER
-+	help
-+	  Use vtpm_proxy_elf= to specify the path to a TPM 2.0 emulator on
-+	  the kernel's EFI volume. Supply a statically linked 64-bit ELF
-+	  executable for x86-64. The emulator inherits the server file
-+	  descriptor as fd 0 and starts before IMA initializes.
-+
-+	  Use only on test systems with a trusted boot volume and Secure
-+	  Boot disabled. The emulator controls the TPM responses and is
-+	  not measured by IMA. If unsure, say N.
-+
- config TCG_FTPM_TEE
- 	tristate "TEE based fTPM Interface"
- 	depends on TEE && OPTEE
-diff --git a/drivers/char/tpm/tpm_vtpm_proxy.c b/drivers/char/tpm/tpm_vtpm_proxy.c
-index fddc79e917fb..79b70a85599a 100644
---- a/drivers/char/tpm/tpm_vtpm_proxy.c
-+++ b/drivers/char/tpm/tpm_vtpm_proxy.c
-@@ -21,6 +21,12 @@
- #include <linux/anon_inodes.h>
- #include <linux/poll.h>
- #include <linux/compat.h>
-+#include <linux/efi.h>
-+#include <linux/fs_struct.h>
-+#include <linux/init_syscalls.h>
-+#include <linux/major.h>
-+#include <linux/mount.h>
-+#include <linux/umh.h>
- 
- #include "tpm.h"
- 
-@@ -612,6 +618,136 @@ static struct miscdevice vtpmx_miscdev = {
- 	.fops = &vtpmx_fops,
- };
+diff --git a/arch/x86/include/asm/efi.h b/arch/x86/include/asm/efi.h
+index be58b7f5c806..8d595050b51b 100644
+--- a/arch/x86/include/asm/efi.h
++++ b/arch/x86/include/asm/efi.h
+@@ -393,6 +393,12 @@ static inline void efi_reserve_boot_services(void)
+ }
+ #endif /* CONFIG_EFI */
  
 +#ifdef CONFIG_TCG_VTPM_PROXY_EFI
-+struct vtpm_proxy_helper {
-+	struct file *server;
-+	struct pid *pid;
-+	struct delayed_work timeout;
-+};
++void efi_vtpm_proxy_reserve(void);
++#else
++static inline void efi_vtpm_proxy_reserve(void) {}
++#endif
 +
-+static int __init vtpm_proxy_prepare_root(const char *path)
+ extern int __init efi_memmap_alloc(unsigned int num_entries,
+ 				   struct efi_memory_map_data *data);
+ 
+diff --git a/arch/x86/kernel/setup.c b/arch/x86/kernel/setup.c
+index 268887ed06e6..099064cfa348 100644
+--- a/arch/x86/kernel/setup.c
++++ b/arch/x86/kernel/setup.c
+@@ -1079,6 +1079,7 @@ void __init setup_arch(char **cmdline_p)
+ 	cleanup_highmap();
+ 
+ 	e820__memblock_setup();
++	efi_vtpm_proxy_reserve();
+ 
+ 	/*
+ 	 * Needs to run after memblock setup because it needs the physical
+diff --git a/arch/x86/platform/efi/efi.c b/arch/x86/platform/efi/efi.c
+index fd4a5b35d249..d159697c4c03 100644
+--- a/arch/x86/platform/efi/efi.c
++++ b/arch/x86/platform/efi/efi.c
+@@ -32,6 +32,7 @@
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+ 
+ #include <linux/kernel.h>
++#include <linux/cc_platform.h>
+ #include <linux/init.h>
+ #include <linux/efi.h>
+ #include <linux/efi-bgrt.h>
+@@ -58,7 +59,89 @@ static unsigned long efi_runtime, efi_nr_tables;
+ 
+ unsigned long efi_fw_vendor, efi_config_table;
+ 
++#ifdef CONFIG_TCG_VTPM_PROXY_EFI
++static unsigned long vtpm_proxy_phys __initdata = EFI_INVALID_TABLE_ADDR;
++static bool vtpm_proxy_requested __initdata;
++struct efi_vtpm_proxy_image efi_vtpm_proxy __initdata;
++
++static int __init parse_vtpm_proxy(char *arg)
 +{
-+	const struct linux_efi_vtpm_proxy *table = __va(efi_vtpm_proxy.base);
-+	struct file_system_type *type;
-+	struct path root;
-+	struct file *file;
-+	loff_t pos = 0;
-+	ssize_t len;
-+	int rc;
++	vtpm_proxy_requested = arg && *arg;
++	return 0;
++}
++early_param("vtpm_proxy_elf", parse_vtpm_proxy);
 +
-+	type = get_fs_type("ramfs");
-+	if (!type)
-+		return -ENODEV;
-+	root.mnt = vfs_kern_mount(type, 0, "ramfs", NULL);
-+	put_filesystem(type);
-+	if (IS_ERR(root.mnt))
-+		return PTR_ERR(root.mnt);
-+	root.dentry = root.mnt->mnt_root;
-+	set_fs_root(current->fs, &root);
-+	set_fs_pwd(current->fs, &root);
-+	mntput(root.mnt);
-+
-+	rc = init_mkdir("/dev", 0755);
-+	if (rc)
-+		return rc;
-+	rc = init_mknod("/dev/null", S_IFCHR | 0666,
-+			new_encode_dev(MKDEV(MEM_MAJOR, 3)));
-+	if (rc)
-+		return rc;
-+	/* init_mknod() applies the umask. */
-+	rc = init_chmod("/dev/null", 0666);
-+	if (rc)
-+		return rc;
-+
-+	file = filp_open(path, O_WRONLY | O_CREAT | O_EXCL, 0500);
-+	if (IS_ERR(file))
-+		return PTR_ERR(file);
-+	len = kernel_write(file, table->data, efi_vtpm_proxy.size, &pos);
-+	/* Drop write access before kernel_execve() opens the executable. */
-+	__fput_sync(file);
-+	if (len < 0)
-+		return len;
-+	return len == efi_vtpm_proxy.size ? 0 : -EIO;
++static size_t __init vtpm_proxy_table_len(size_t size)
++{
++	return PAGE_ALIGN(struct_size_t(struct linux_efi_vtpm_proxy, data,
++					size));
 +}
 +
-+static int __init vtpm_proxy_init_helper(struct subprocess_info *info,
-+					 struct cred *cred)
++static int __init validate_vtpm_proxy(void)
 +{
-+	struct vtpm_proxy_new_dev dev = { .flags = VTPM_PROXY_FLAG_TPM2 };
-+	struct vtpm_proxy_helper *helper = info->data;
-+	struct file *file;
-+	int rc;
++	struct linux_efi_vtpm_proxy *table;
++	efi_memory_desc_t md;
++	size_t size;
 +
-+	rc = vtpm_proxy_prepare_root(info->path);
-+	if (rc)
-+		return rc;
++	/*
++	 * The EFI stub runs before SME is enabled. The kernel would read the
++	 * table through encrypted mappings and see garbage.
++	 */
++	if (cc_platform_has(CC_ATTR_HOST_MEM_ENCRYPT))
++		return -EOPNOTSUPP;
 +
-+	file = vtpm_proxy_create_device(&dev);
-+	if (IS_ERR(file))
-+		return PTR_ERR(file);
-+	if (dev.fd || dev.tpm_num) {
-+		put_unused_fd(dev.fd);
-+		fput(file);
-+		return -EBUSY;
-+	}
++	/* reserve_real_mode() keeps the first 1 MiB reserved for good. */
++	if (boot_params.secure_boot != efi_secureboot_mode_disabled ||
++	    vtpm_proxy_phys < SZ_1M || !PAGE_ALIGNED(vtpm_proxy_phys) ||
++	    efi_mem_desc_lookup(vtpm_proxy_phys, &md) ||
++	    md.type != EFI_LOADER_DATA)
++		return -EINVAL;
 +
-+	/* Pin the proxy until registration finishes even if the helper exits. */
-+	helper->server = get_file(file);
-+	fd_install(dev.fd, file);
-+	cred->cap_bset = CAP_EMPTY_SET;
-+	cred->cap_inheritable = CAP_EMPTY_SET;
-+	helper->pid = get_task_pid(current, PIDTYPE_PID);
++	table = early_memremap(vtpm_proxy_phys, sizeof(*table));
++	if (!table)
++		return -ENOMEM;
++	size = table->size;
++	early_memunmap(table, sizeof(*table));
++	if (!size || size > EFI_VTPM_PROXY_MAX_SIZE ||
++	    vtpm_proxy_table_len(size) > efi_mem_desc_end(&md) - vtpm_proxy_phys)
++		return -EINVAL;
++
++	efi_vtpm_proxy.base = vtpm_proxy_phys;
++	efi_vtpm_proxy.size = size;
 +	return 0;
 +}
 +
-+static void __init vtpm_proxy_timeout(struct work_struct *work)
++/*
++ * Memblock has to reflect the trimmed E820 table and the .brk reservation by
++ * now. The pages are still intact, as memblock only allocates below 1 MiB
++ * until init_mem_mapping().
++ */
++void __init efi_vtpm_proxy_reserve(void)
 +{
-+	struct vtpm_proxy_helper *helper = container_of(to_delayed_work(work),
-+						       struct vtpm_proxy_helper, timeout);
-+
-+	vtpm_proxy_fops_undo_open(helper->server->private_data);
-+}
-+
-+static int __init vtpm_proxy_register_efi_chip(struct vtpm_proxy_helper *helper)
-+{
-+	struct proxy_dev *proxy_dev = helper->server->private_data;
-+	struct tpm_chip *chip = proxy_dev->chip;
-+	bool timed_out;
++	phys_addr_t base = efi_vtpm_proxy.base;
++	size_t len;
 +	int rc;
 +
-+	INIT_DELAYED_WORK_ONSTACK(&helper->timeout, vtpm_proxy_timeout);
-+	schedule_delayed_work(&helper->timeout, 10 * HZ);
-+	rc = tpm_chip_register(chip);
-+	timed_out = !cancel_delayed_work_sync(&helper->timeout);
-+	destroy_delayed_work_on_stack(&helper->timeout);
-+	if (!rc && !timed_out && chip->nr_allocated_banks) {
-+		set_bit(STATE_REGISTERED_FLAG, &proxy_dev->state);
-+		dev_info(&chip->dev, "Registered EFI vTPM proxy emulator\n");
-+		return 0;
++	if (!efi_vtpm_proxy.size)
++		return;
++
++	len = vtpm_proxy_table_len(efi_vtpm_proxy.size);
++	if (!memblock_is_region_memory(base, len) ||
++	    memblock_is_region_reserved(base, len))
++		rc = -EINVAL;
++	else
++		rc = memblock_reserve_kern(base, len);
++	if (rc) {
++		pr_err("Cannot reserve vTPM proxy emulator: %d\n", rc);
++		efi_vtpm_proxy.size = 0;
 +	}
-+
-+	vtpm_proxy_fops_undo_open(proxy_dev);
-+	if (!rc)
-+		tpm_chip_unregister(chip);
-+	kill_pid(helper->pid, SIGKILL, 1);
-+	if (timed_out)
-+		return -ETIMEDOUT;
-+	return rc ?: -ENODEV;
-+}
-+
-+static int __init vtpm_proxy_start_helper(struct vtpm_proxy_helper *helper)
-+{
-+	static char *argv[] __initdata = { "/vtpm_proxy", NULL };
-+	struct subprocess_info *info;
-+
-+	info = call_usermodehelper_setup(argv[0], argv, NULL, GFP_KERNEL,
-+					 vtpm_proxy_init_helper, NULL, helper);
-+	if (!info)
-+		return -ENOMEM;
-+	return call_usermodehelper_exec(info, UMH_WAIT_EXEC);
 +}
 +#endif
 +
- static int __init vtpm_module_init(void)
- {
- 	int rc;
-@@ -619,7 +755,8 @@ static int __init vtpm_module_init(void)
- 	workqueue = create_workqueue("tpm-vtpm");
- 	if (!workqueue) {
- 		pr_err("couldn't create workqueue\n");
--		return -ENOMEM;
-+		rc = -ENOMEM;
-+		goto out;
- 	}
- 
- 	rc = misc_register(&vtpmx_miscdev);
-@@ -627,6 +764,29 @@ static int __init vtpm_module_init(void)
- 		pr_err("couldn't create vtpmx device\n");
- 		destroy_workqueue(workqueue);
- 	}
-+out:
+ static const efi_config_table_type_t arch_tables[] __initconst = {
 +#ifdef CONFIG_TCG_VTPM_PROXY_EFI
-+	if (efi_vtpm_proxy.size) {
-+		struct linux_efi_vtpm_proxy *table = __va(efi_vtpm_proxy.base);
-+		size_t len = PAGE_ALIGN(struct_size(table, data,
-+						    efi_vtpm_proxy.size));
-+		struct vtpm_proxy_helper helper = {};
-+		int err = rc ?: vtpm_proxy_start_helper(&helper);
++	{LINUX_EFI_VTPM_PROXY_GUID,	&vtpm_proxy_phys,	"vTPMProxy"	},
++#endif
+ #ifdef CONFIG_X86_UV
+ 	{UV_SYSTEM_TABLE_GUID,		&uv_systab_phys,	"UVsystab"	},
+ #endif
+@@ -448,6 +531,9 @@ static int __init efi_systab_init(unsigned long phys)
+  *   data, which is released to the page allocator once the kernel is up and
+  *   running, and so the table is stale by the time kexec boots the next kernel.
+  *
++ * - The vTPM proxy table holds the executable itself. The driver frees the
++ *   pages after copying it to ramfs.
++ *
+  * - The TPM event log table is installed by the EFI stub too. It is allocated
+  *   from EFI loader data rather than ACPI reclaim memory, as the latter would
+  *   create an E820 entry that may move around between boots, which breaks
+@@ -469,6 +555,7 @@ bool __init x86_efi_config_table_is_usable(const efi_guid_t *guid,
+ 
+ 	return efi_guidcmp(*guid, LINUX_EFI_INITRD_MEDIA_GUID) &&
+ 	       efi_guidcmp(*guid, LINUX_EFI_TPM_EVENT_LOG_GUID) &&
++	       efi_guidcmp(*guid, LINUX_EFI_VTPM_PROXY_GUID) &&
+ 	       efi_guidcmp(*guid, EFI_MEMORY_ATTRIBUTES_TABLE_GUID);
+ }
+ 
+@@ -522,6 +609,15 @@ void __init efi_init(void)
+ 	if (efi_config_init(arch_tables))
+ 		return;
+ 
++#ifdef CONFIG_TCG_VTPM_PROXY_EFI
++	if (vtpm_proxy_requested) {
++		int rc = validate_vtpm_proxy();
 +
-+		/* UMH_WAIT_EXEC has finished copying the executable to ramfs. */
-+		free_reserved_area(table, (void *)table + len, -1,
-+				   "vTPM proxy");
-+		if (!err)
-+			err = vtpm_proxy_register_efi_chip(&helper);
-+		if (err)
-+			pr_err("Cannot start EFI vTPM proxy emulator: %d\n",
-+			       err);
-+		/* fput() would defer the release until after init_ima(). */
-+		if (helper.server)
-+			__fput_sync(helper.server);
-+		put_pid(helper.pid);
++		if (rc)
++			pr_err("Invalid vTPM proxy emulator table: %d\n", rc);
 +	}
 +#endif
++
+ 	/*
+ 	 * Note: We currently don't support runtime services on an EFI
+ 	 * that doesn't match the kernel 32/64-bit mode.
+diff --git a/include/linux/efi.h b/include/linux/efi.h
+index 01617830f0e3..81aa2416c922 100644
+--- a/include/linux/efi.h
++++ b/include/linux/efi.h
+@@ -1368,6 +1368,13 @@ struct linux_efi_vtpm_proxy {
+ 	u64 size;
+ 	u8 data[] __counted_by(size);
+ };
++
++struct efi_vtpm_proxy_image {
++	phys_addr_t base;
++	size_t size;
++};
++
++extern struct efi_vtpm_proxy_image efi_vtpm_proxy;
+ #endif
  
- 	return rc;
- }
+ /* Header of a populated EFI secret area */
 -- 
 2.47.3
 
