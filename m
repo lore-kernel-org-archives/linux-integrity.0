@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798885012;
-	b=hcQJeg3h5jqfC9Sn12jUxjABKCm3wYLM/YjM65ZS1F3wsEfTDKAb7FgKXHjnFTqdB2zZ
-	 QftUVEzqXolCcqqCfp5ERf9CKZq/daAB3OOhf7sCtCYnOJHn2kwWsOdEUaQXin4koca9t
-	 9ywWv/VYcClhGSS9urSHm//0FeBecRM11mdXqMjAhpho7ijlw3q0gwEBD7i067uX2R2e9
-	 wkbvEoEOaV9TSoUhVcxu3RqUgBkW3sxfvD5LAH1Pq8eR8R2TyjLosNeop7e2prAgi6B5M
-	 wVCQKQ0ThWIQuehrMxdlTu9M9sRWFXjRHniJ9t2xd7/BA/ySA7eLl4jsUS24s2R2VWw==
+	t=1798885020;
+	b=ThSd70+NYmW+qKQpVjHtaHO6MaGd59eZDJmPOVeFvxbHrS1VvSnnIMKULgRDT4KZiRcd
+	 6eGJVyomcazSBvJ3k+VAz2he95KwWJUppp4vDHFKKNLig3pjY3RsiARk5Wy3A7BFi3inW
+	 YkiekNZhuK69L6rE62x6PgHxed1QFGr0MUbCEmOWptick7aOBFnMp2uVDnxyEqTzgdD69
+	 uifyrMBVHI8t2GtsBtINIEZd3lX9j4jNJezJIS+iQrBolNNeMJ4EMsu84G9OqtgbfNn5B
+	 uAS0VnsBeCV5e6c9zO497Jz5QtMWNY1h3qdpqbg/pXvNZhNLj6nphsktz/ZRKz93D/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798885012;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798885020;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=i2nkaa/ndNnzcb/KSSyK83qlEHaGwqqgMTAKTVGcY1E=;
-	b=KzG/fK9YSrOGO83rwTQgfWzaAFwsqojUc7hbAxvGDBsUQN62jcozXHQHkUtzcKJ1J0FC
-	 +qUb9/1xhZ1ZfLH2vy23PP1aR4kpOhMj+jMezANNwL15j86RQIisv4iJpDtbXE7+FNkYx
-	 pAO8JCaBPmRZDyBuetVsjGs7f5xvPJszdsnL1oOexjiJG4BOSoMLJU4g0zd7AkygYMCkv
-	 nSYQRfywWUv1e9aMw7fxkTflLHb6Pxa7TGlvMs8zxCGjgCS0Aw27f4Zq45aiVbAbYp1QV
-	 iXWukqVV42/cO1MsajjcyNKCs+FzgJmq/ImcIysRnW0WytUrnSfrgQqGZ4yhrWqBbTQ==
+	bh=c9+Ppv0uw1d4IhQXxIoaLMx5k7eX1I1yRbuokNb/Rss=;
+	b=QGZpaXnflHNC8kE0Ypi+qEe3xtxs9UuDTcdzkel2e4IXUKWbFnowyHWsVod6IOKdlle4
+	 LLHBXMocPUkSSDWb60GEAnVUf0fwkwZDQh2oueMc3q33WQi8LLizjow4HjxT1cK6S6Vn4
+	 co3m1u/+lID392w+TRihZcuO/dgkIsGJvou1Bvt7KAqV7EEsKkDLIPquFcNHou9CCYaIU
+	 hF5DSD18RK9Yu4m/oQm8gT+nXFgslTG7rucAK5BrBL3Xbk3DoMQH0G+WSsltPR6Zw8H3r
+	 mqkC1dy3Ic9lpHb8riU5CeHPgV+YtpO4dpAhBEZhJ6Ci0wyi9wqcTbK6JDvAz1ScH5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EM8sD2G9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ss4qAd96;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D1874606A684;
-	Sat,  2 Jan 2027 10:16:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 147EB606A68D;
+	Sat,  2 Jan 2027 10:17:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EM8sD2G9
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E677B1F000CA;
-	Sat,  2 Jan 2027 10:16:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ss4qAd96
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 669511F000C4;
+	Sat,  2 Jan 2027 10:16:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798885012;
-	bh=i2nkaa/ndNnzcb/KSSyK83qlEHaGwqqgMTAKTVGcY1E=;
+	s=k20260515; t=1798885019;
+	bh=c9+Ppv0uw1d4IhQXxIoaLMx5k7eX1I1yRbuokNb/Rss=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EM8sD2G9dC5lylsZ6rahuYifJRWZw1fRCishnOBplspBGtsBe/4PSpkES0efIPdLu
-	 v7qO368GGF4T/5eho5gt3vN9SDCDrTfhYrHsK+OwPstDSqklUsrQBfgiYTC/s7ZaFq
-	 VztK4DVcA60ETkM5+pQxULnsNIVYXa/UXWSNlwJE7z/rqFnQvndHibxLEA7HpbYn9N
-	 De3urTfS7lWUKSf0l1FgitK5s3j+0JCH/yE92/cm6IDw6yByPps6v12Vsf3OBGjcng
-	 G7mZdR84KmJupWzHGLfvU7rZMWGT/ylD/yJa52kPCxK6Js7bm1UlOeQqE+JxuZjZwj
-	 1MN/6aThMmpag==
+	b=Ss4qAd96Uhi/PxKNxBa+sHfFOP+hYMmntv2iEWdhhDrqwyYgbx0uu86CH9otNi2H0
+	 83vfNv8//3XxWkG93dTK4Imvh/DpoGt/GKABMJBn+/T93Zr8GWr14jxQNEXR+sShe8
+	 DaeynEMyp0WPjAHd9z8zaVx/zXBssB4QyLLRhWlPnuvlPpdElDWVkQtv/rfan0rt+T
+	 EbBLk6wTceRvJu5r3jxz8Q3Nf7xcNSJokzd+9LDfb7ppX82Ug2QxSNRT+n7ARZ+1XR
+	 ARIWFBvtZJoT6J7dQozgksYorLDGHUDXCe5tYH+f4wYdKj2S/b3/zFerx1AiQPTF/e
+	 FOUsGF2Jk/3Kw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -59,9 +59,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Paul Moore <paul@paul-moore.com>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Stefan Berger <stefanb@linux.ibm.com>
-Subject: [PATCH v5 04/10] tpm: vtpm_proxy: Gate EPOLLOUT on STATE_WAIT_RESPONSE_FLAG
-Date: Sat,  2 Jan 2027 12:16:21 +0200
-Message-ID: <20270102101627.2103016-5-jarkko@kernel.org>
+Subject: [PATCH v5 06/10] tpm: vtpm_proxy: Queue proxy_dev->work after copy_to_user()
+Date: Sat,  2 Jan 2027 12:16:23 +0200
+Message-ID: <20270102101627.2103016-7-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20270102101627.2103016-1-jarkko@kernel.org>
 References: <20270102101627.2103016-1-jarkko@kernel.org>
@@ -76,73 +76,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-vtpm_proxy_fops_poll() always reports EPOLLOUT, even when the next
-write() cannot succeed:
+VTPM_PROXY_IOC_NEW_DEV can start tpm_chip_register() even when it
+returns -EFAULT:
 
-1. Before read() consumes a request, vtpm_proxy_fops_write() returns
-   -EIO because STATE_WAIT_RESPONSE_FLAG is clear.
-2. After vtpm_proxy_fops_undo_open() clears STATE_OPENED_FLAG,
-   vtpm_proxy_fops_write() returns -EPIPE.
+1. vtpm_proxy_create_device() queues proxy_dev->work.
+2. vtpm_proxy_work() calls tpm_chip_register(), which can issue a TPM
+   command and wait for a response.
+3. copy_to_user() fails in vtpmx_ioc_new_dev(). The ioctl returns
+   -EFAULT without installing the file descriptor needed to read
+   the command.
 
-Fix:
+Move queue_work() into vtpmx_ioc_new_dev():
 
-1. Report EPOLLOUT | EPOLLWRNORM only while STATE_WAIT_RESPONSE_FLAG
-   is set. Wake pollers with both bits when vtpm_proxy_fops_read()
-   sets the flag so that callers waiting only for POLLWRNORM wake up.
-2. Return EPOLLHUP | EPOLLERR when STATE_OPENED_FLAG is clear.
-   select() checks EPOLLERR but not EPOLLHUP for writefds. Without
-   EPOLLERR, a caller waiting only for write access can sleep forever
-   if tpm_chip_register() fails.
+1. Queue proxy_dev->work only after copy_to_user() succeeds.
+2. Call fd_install() last so another thread cannot close the file
+   descriptor before queue_work() runs.
 
 Fixes: 6f99612e2500 ("tpm: Proxy driver for supporting multiple emulated TPMs")
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- drivers/char/tpm/tpm_vtpm_proxy.c | 20 ++++++++------------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+ drivers/char/tpm/tpm_vtpm_proxy.c | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/char/tpm/tpm_vtpm_proxy.c b/drivers/char/tpm/tpm_vtpm_proxy.c
-index b67386cdd696..98072f1e38a4 100644
+index f024eb3fd1c4..86e2f2d7ae5e 100644
 --- a/drivers/char/tpm/tpm_vtpm_proxy.c
 +++ b/drivers/char/tpm/tpm_vtpm_proxy.c
-@@ -120,6 +120,7 @@ static ssize_t vtpm_proxy_fops_read(struct file *filp, char __user *buf,
- 	set_bit(STATE_WAIT_RESPONSE_FLAG, &proxy_dev->state);
- 
- 	mutex_unlock(&proxy_dev->buf_lock);
-+	wake_up_interruptible_poll(&proxy_dev->wq, EPOLLOUT | EPOLLWRNORM);
- 
- 	return len;
- }
-@@ -185,23 +186,18 @@ static ssize_t vtpm_proxy_fops_write(struct file *filp, const char __user *buf,
- static __poll_t vtpm_proxy_fops_poll(struct file *filp, poll_table *wait)
- {
- 	struct proxy_dev *proxy_dev = filp->private_data;
--	__poll_t ret;
- 
- 	poll_wait(filp, &proxy_dev->wq, wait);
- 
--	ret = EPOLLOUT;
--
--	mutex_lock(&proxy_dev->buf_lock);
--
--	if (proxy_dev->req_len)
--		ret |= EPOLLIN | EPOLLRDNORM;
--
-+	guard(mutex)(&proxy_dev->buf_lock);
- 	if (!test_bit(STATE_OPENED_FLAG, &proxy_dev->state))
--		ret |= EPOLLHUP;
--
--	mutex_unlock(&proxy_dev->buf_lock);
-+		return EPOLLHUP | EPOLLERR;
-+	if (proxy_dev->req_len)
-+		return EPOLLIN | EPOLLRDNORM;
-+	if (test_bit(STATE_WAIT_RESPONSE_FLAG, &proxy_dev->state))
-+		return EPOLLOUT | EPOLLWRNORM;
- 
--	return ret;
-+	return 0;
+@@ -468,14 +468,6 @@ static void vtpm_proxy_work(struct work_struct *work)
+ 		set_bit(STATE_REGISTERED_FLAG, &proxy_dev->state);
  }
  
+-/*
+- * vtpm_proxy_work_start: Schedule the work for TPM 1.2 & 2 initialization
+- */
+-static inline void vtpm_proxy_work_start(struct proxy_dev *proxy_dev)
+-{
+-	queue_work(workqueue, &proxy_dev->work);
+-}
+-
  /*
+  * Code related to creation and deletion of device pairs
+  */
+@@ -562,8 +554,6 @@ static struct file *vtpm_proxy_create_device(
+ 	if (proxy_dev->flags & VTPM_PROXY_FLAG_TPM2)
+ 		proxy_dev->chip->flags |= TPM_CHIP_FLAG_TPM2;
+ 
+-	vtpm_proxy_work_start(proxy_dev);
+-
+ 	vtpm_new_dev->fd = fd;
+ 	vtpm_new_dev->major = MAJOR(proxy_dev->chip->dev.devt);
+ 	vtpm_new_dev->minor = MINOR(proxy_dev->chip->dev.devt);
+@@ -621,6 +611,7 @@ static long vtpmx_ioc_new_dev(struct file *file, unsigned int ioctl,
+ 	void __user *argp = (void __user *)arg;
+ 	struct vtpm_proxy_new_dev __user *vtpm_new_dev_p;
+ 	struct vtpm_proxy_new_dev vtpm_new_dev;
++	struct proxy_dev *proxy_dev;
+ 	struct file *vtpm_file;
+ 
+ 	if (!capable(CAP_SYS_ADMIN))
+@@ -643,6 +634,8 @@ static long vtpmx_ioc_new_dev(struct file *file, unsigned int ioctl,
+ 		return -EFAULT;
+ 	}
+ 
++	proxy_dev = vtpm_file->private_data;
++	queue_work(workqueue, &proxy_dev->work);
+ 	fd_install(vtpm_new_dev.fd, vtpm_file);
+ 	return 0;
+ }
 -- 
 2.47.3
 
